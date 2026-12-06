@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d10">
@@ -99,15 +99,15 @@ try {
 .lp-theme .vtoggle button{padding:0 9px}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;overflow-x:clip;overscroll-behavior-x:none}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.35;touch-action:pan-y pinch-zoom}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.35;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vtoggle button:focus-visible,.chip:focus-visible,.locbtn:focus-visible,.lp-addfav:focus-visible,.favgo:focus-visible,.favremove:focus-visible{outline-offset:1px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:480px;margin:0 auto;background:var(--phone);min-height:100dvh;container-type:inline-size;container-name:phone;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom));--stick-banner:0px}
 
-.apphead{background:var(--phone-head);color:#fff;padding:5px 12px 6px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+.apphead{background:var(--phone-head);color:#fff;padding:calc(5px + env(safe-area-inset-top, 0px)) 12px 6px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .stickwrap{position:sticky;top:var(--stick-banner,0px);z-index:30;background:var(--phone)}
 .ghead-tab{border-bottom:1px solid var(--line)}
 .datestick{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
@@ -116,6 +116,15 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .head-now{font-weight:800;color:#fff}
 .verdict{font-weight:700;color:inherit}
 .head-cond{font-weight:700;color:inherit}
+.nowline{display:flex;align-items:baseline;gap:8px;min-height:30px;margin-top:1px}
+.nowline:empty{display:none}
+.now-temp{font-size:27px;line-height:1;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.now-cond{font-size:14px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-rate{font-size:12px;line-height:1.2;font-weight:700;color:#7dd3fc;white-space:nowrap}
+:root[data-theme="light"] .now-temp{color:#15222d}
+:root[data-theme="light"] .now-cond{color:rgba(21,34,45,.85)}
+:root[data-theme="light"] .now-rate{color:#0284c7}
+.nowbadge{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0b0d10;background:#fbbf24;border-radius:4px;padding:2px 4px;line-height:1;vertical-align:2px;margin-left:4px}
 :root[data-theme="light"] .head-now{color:#15222d}
 .ahead-top{display:flex;align-items:flex-start;gap:10px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
@@ -359,6 +368,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
     <div class="ahead-top">
       <div class="ahead-main">
         <div class="ahead-title-row"><h1 id="locName">Hoboken</h1><span class="current-tag" id="currentTag" hidden>current</span></div>
+        <div class="nowline" id="headNow"></div>
       </div>
       <div class="headside">
         <div class="btnrow">
@@ -407,7 +417,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 49 &middot; Built Dec 6, 2026, 4:48 PM ET</div>
+  <div class="verline">Version 50 &middot; Built Dec 6, 2026, 5:09 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -822,7 +832,7 @@ else {
   if (coreEl) coreEl.__hro = null;
   var $ = function (id) { return document.getElementById(id); };
   var el = {
-    name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), chips: $("favChips"),
+    name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), now: $("headNow"), chips: $("favChips"),
     notice: $("notice"), tableBox: $("tableBox"), foot: $("footNote"),
     toast: $("shareToast"), strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
@@ -1066,9 +1076,10 @@ else {
     var nowTxt = (p.weekday + ", " + p.month + " " + p.day + " · " + p.hour + ":" + p.minute + " " + p.dayPeriod).replace(/ /g, "\u00a0");
     var parts = ['<span class="head-now">' + esc(nowTxt) + "</span>"];
     if (view.saved && view.at) parts.push(esc(("Updated " + stampShort(view.at, tz)).replace(/ /g, "\u00a0")));
-    // Current conditions (v49): show what is happening NOW, not just the
-    // projection. Uses the current hour row: condition label, and the
-    // precipitation rate when wet. Skipped when the row has no data.
+    // Prominent Now line (v50): big temp + condition + rate when wet.
+    // Lives in #headNow next to the controls, so the left column
+    // (title + Now) matches the right column (buttons + toggle) and
+    // there is no blank space. The sub below keeps date/time + verdict.
     if (rows && rows.length) {
       var nowS = H.nowSec(), nowRow = null;
       for (var ni = 0; ni < rows.length; ni++) { if (H.isNowRow(rows[ni], nowS)) { nowRow = rows[ni]; break; } }
@@ -1076,11 +1087,13 @@ else {
       if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null)) {
         var wi = wxInfo(nowRow, tz);
         var wetNow = nowRow.amt != null && nowRow.amt >= CFG.LIGHT_MIN;
-        var nowSegs = ['<span class="vseg">' + esc(("Now: " + wi.label).replace(/ /g, "\u00a0")) + "</span>"];
-        if (wetNow) nowSegs.push('<span class="vseg">' + esc((nowRow.amt.toFixed(2) + " in/hr").replace(/ /g, "\u00a0")) + "</span>");
-        parts.push('<span class="head-cond">' + nowSegs.join(" \u00b7 ") + "</span>");
-      }
-    }
+        var nh = "";
+        if (nowRow.temp != null) nh += '<span class="now-temp">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>";
+        nh += '<span class="now-cond">' + esc(wi.label) + "</span>";
+        if (wetNow) nh += '<span class="now-rate">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
+        el.now.innerHTML = nh;
+      } else { el.now.innerHTML = ""; }
+    } else { el.now.innerHTML = ""; }
     var cond = "";
     if (rows && rows.length) {
       var oi = onsetInfo(rows, tz);
@@ -1351,8 +1364,8 @@ else {
     if (v == null) return '<div class="arow ' + cls + ' z"><i>' + label + '</i><span>&mdash;</span></div>';
     return '<div class="arow ' + cls + (v === 0 ? " z" : "") + '" style="--p:' + v + '%"><i>' + label + "</i><span>" + v + "%</span></div>";
   }
-  function chitTop(r, tz, info) {
-    return '<div class="aday">' + H.shortDay(r.ts, tz) + '</div><span class="ah">' + H.hourLabel(r.ts, tz) + "</span>" +
+  function chitTop(r, tz, info, isNow) {
+    return '<div class="aday">' + H.shortDay(r.ts, tz) + '</div><span class="ah">' + H.hourLabel(r.ts, tz) + (isNow ? '<span class="nowbadge">Now</span>' : "") + "</span>" +
       '<div class="awx-slot">' + wxImgTag(info.kind) + '</div><div class="at">' + tempHtml(r.temp) + "</div>";
   }
   function renderStrip(rows, tz) {
@@ -1365,10 +1378,10 @@ else {
         var pt = precipType(r) || "Rain";
         var lbl = (pt === "Snow" || pt === "Sleet") ? pt + " " + t + "%" : pt;
         if (r.amt != null && r.amt >= 0.01) lbl += " · " + H.amtLabel(r.amt);
-        h += '<div class="achit wetc" style="flex:' + Math.max(84, Math.ceil(lbl.length * 6.6) + 38) + ' 1 0">' + chitTop(r, tz, info) + arow("L", r.l, "pl") + arow("M", r.m, "pm") + arow("H", r.h, "ph") + stackChit(r) +
+        h += '<div class="achit wetc" style="flex:' + Math.max(84, Math.ceil(lbl.length * 6.6) + 38) + ' 1 0">' + chitTop(r, tz, info, k === 0) + arow("L", r.l, "pl") + arow("M", r.m, "pm") + arow("H", r.h, "ph") + stackChit(r) +
           '<div class="atype ' + (CHIT_CLS[pt] || "rain") + '"><span class="atype-ic">' + wxImgTag(CHIT_IC[pt] || "rain") + '</span><span class="atype-txt">' + lbl + "</span></div></div>";
       } else {
-        h += '<div class="achit dryc" style="flex:' + Math.max(64, Math.ceil(info.cond.length * 6.9) + 26) + ' 1 0">' + chitTop(r, tz, info) + '<div class="acond">' + esc(info.cond) + "</div></div>";
+        h += '<div class="achit dryc" style="flex:' + Math.max(64, Math.ceil(info.cond.length * 6.9) + 26) + ' 1 0">' + chitTop(r, tz, info, k === 0) + '<div class="acond">' + esc(info.cond) + "</div></div>";
       }
     }
     h += "</div>";
