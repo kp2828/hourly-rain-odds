@@ -115,6 +115,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :root[data-theme="light"] .datestick{color:#47617a}
 .head-now{font-weight:800;color:#fff}
 .verdict{font-weight:700;color:inherit}
+.head-cond{font-weight:700;color:inherit}
 :root[data-theme="light"] .head-now{color:#15222d}
 .ahead-top{display:flex;align-items:flex-start;gap:10px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
@@ -122,6 +123,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .ahead-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
 .current-tag{font-size:10px;font-weight:600;letter-spacing:.01em;text-transform:lowercase;color:#c9a227;line-height:1;white-space:nowrap}
 .apphead .sub{font-size:clamp(10.5px,3.2cqw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line}
+.apphead>.sub{margin-top:2px}
 .vseg{white-space:nowrap}
 .ibtn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto}
 .ibtn svg{display:block}
@@ -357,7 +359,6 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
     <div class="ahead-top">
       <div class="ahead-main">
         <div class="ahead-title-row"><h1 id="locName">Hoboken</h1><span class="current-tag" id="currentTag" hidden>current</span></div>
-        <div class="sub" id="headSub">Loading&hellip;</div>
       </div>
       <div class="headside">
         <div class="btnrow">
@@ -370,6 +371,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
         </div>
       </div>
     </div>
+    <div class="sub" id="headSub">Loading&hellip;</div>
     <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
   </div>
   <table class="gtab ghead-tab" id="headTab"><colgroup><col class="col-hour"><col class="col-sky"><col class="col-temp"><col class="col-hum"><col class="col-wind"><col class="col-pct"><col class="col-pct"><col class="col-pct"></colgroup><thead><tr class="gsuper"><th colspan="5" aria-hidden="true"></th><th colspan="3" scope="colgroup" class="c-pct">Precipitation odds</th></tr><tr><th scope="col">Hour</th><th scope="col" class="wx"><span class="vh">Sky</span></th><th scope="col" class="c-temp">Temp</th><th scope="col" class="c-hum">HUM</th><th scope="col" class="c-wind">Wind</th><th scope="col" class="c-pct h-light">Light</th><th scope="col" class="c-pct h-med">Med</th><th scope="col" class="c-pct h-heavy">Heavy</th></tr></thead></table>
@@ -405,7 +407,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 48 &middot; Built Dec 2, 2026, 4:35 PM ET</div>
+  <div class="verline">Version 49 &middot; Built Dec 6, 2026, 4:48 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -1064,6 +1066,21 @@ else {
     var nowTxt = (p.weekday + ", " + p.month + " " + p.day + " · " + p.hour + ":" + p.minute + " " + p.dayPeriod).replace(/ /g, "\u00a0");
     var parts = ['<span class="head-now">' + esc(nowTxt) + "</span>"];
     if (view.saved && view.at) parts.push(esc(("Updated " + stampShort(view.at, tz)).replace(/ /g, "\u00a0")));
+    // Current conditions (v49): show what is happening NOW, not just the
+    // projection. Uses the current hour row: condition label, and the
+    // precipitation rate when wet. Skipped when the row has no data.
+    if (rows && rows.length) {
+      var nowS = H.nowSec(), nowRow = null;
+      for (var ni = 0; ni < rows.length; ni++) { if (H.isNowRow(rows[ni], nowS)) { nowRow = rows[ni]; break; } }
+      if (!nowRow) nowRow = rows[0];
+      if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null)) {
+        var wi = wxInfo(nowRow, tz);
+        var wetNow = nowRow.amt != null && nowRow.amt >= CFG.LIGHT_MIN;
+        var nowSegs = ['<span class="vseg">' + esc(("Now: " + wi.label).replace(/ /g, "\u00a0")) + "</span>"];
+        if (wetNow) nowSegs.push('<span class="vseg">' + esc((nowRow.amt.toFixed(2) + " in/hr").replace(/ /g, "\u00a0")) + "</span>");
+        parts.push('<span class="head-cond">' + nowSegs.join(" \u00b7 ") + "</span>");
+      }
+    }
     var cond = "";
     if (rows && rows.length) {
       var oi = onsetInfo(rows, tz);

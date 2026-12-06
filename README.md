@@ -6,7 +6,7 @@ For each of the next 48 hours it shows the chance of precipitation by intensity 
 **Light / Med / Heavy** — from hourly ensemble forecast runs, plus temperature,
 humidity, wind, and gusts. No account, no API key, nothing tracked.
 
-Version 48 · Built Dec 2, 2026
+Version 49 · Built Dec 6, 2026
 
 ## Run it
 
@@ -23,6 +23,10 @@ the file and used as a last resort when the network is unreachable.
 
 ## What it shows
 
+- **Current conditions** in the header: a `Now:` segment shows what is
+  happening right now (condition label and precipitation rate when wet, e.g.
+  `Now: Light rain · 0.06 in/hr`), alongside the rain projection, so the
+  header is not just a forecast.
 - **48-hour grid** of hourly Light / Med / Heavy precipitation odds, with a
   cumulative bar under each hour showing total chance of rain and how it splits
   across intensities.
