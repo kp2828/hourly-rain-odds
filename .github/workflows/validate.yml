@@ -1,0 +1,68 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JavaScript syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const scripts = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)];
+            // Skip the baked JSON block (index 1); check the three JS blocks.
+            scripts.forEach((m, i) => {
+              if (i === 1) return;
+              fs.writeFileSync(`/tmp/check-${i}.js`, m[1]);
+            });
+            console.log("extracted", scripts.length, "script blocks");
+          '
+          for f in /tmp/check-0.js /tmp/check-2.js /tmp/check-3.js; do
+            node --check "$f" || exit 1
+          done
+
+      - name: Version line matches CHANGELOG
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const m = html.match(/Version (\d+) &middot; Built/);
+            if (!m) { console.error("no version line in index.html"); process.exit(1); }
+            const changelog = fs.readFileSync("CHANGELOG.md", "utf8");
+            const top = changelog.match(/^## \[(\d+)\]/m);
+            if (!top) { console.error("no version heading in CHANGELOG.md"); process.exit(1); }
+            if (m[1] !== top[1]) {
+              console.error(`version mismatch: index.html says ${m[1]}, CHANGELOG top is ${top[1]}`);
+              process.exit(1);
+            }
+            console.log("version", m[1], "matches CHANGELOG");
+          '
+
+      - name: Baked fallback data is current
+        run: |
+          node -e '
+            const fs = require("fs");
+            const html = fs.readFileSync("index.html", "utf8");
+            const m = html.match(/<script id="hro-baked" type="application\/json">([\s\S]*?)<\/script>/);
+            if (!m) { console.error("no baked block"); process.exit(1); }
+            const b = JSON.parse(m[1]);
+            const now = Math.floor(Date.now() / 1000);
+            const first = b.rows[0][0], last = b.rows[b.rows.length - 1][0];
+            if (b.rows.length < 40) { console.error("too few baked rows:", b.rows.length); process.exit(1); }
+            if (last < now) { console.error("baked data is fully expired; last row", new Date(last * 1000).toISOString()); process.exit(1); }
+            if (first > now + 3600) { console.error("baked data starts in the future; first row", new Date(first * 1000).toISOString()); process.exit(1); }
+            console.log("baked data current:", b.rows.length, "rows,", new Date(first * 1000).toISOString(), "to", new Date(last * 1000).toISOString());
+          '

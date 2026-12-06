@@ -1,0 +1,59 @@
+# Changelog
+
+All notable changes to Hourly Rain Odds. The version line in the page
+(`Version N · Built ...`) matches the version here. The live page and
+`main` are always the same version.
+
+## [53] - 2026-12-06
+
+- Independent audit (15 findings, 0 critical) addressed in full.
+- **Header:** colored weather icon in the Now line, current temperature
+  colored by the same bands as the grid, holiday/event callout pill that
+  looks ahead 48 hours when today has no holiday.
+- **Correctness:** minutely_15 "preceding 15 minutes" convention documented
+  per Open-Meteo docs (the 15-minute offset is correct, not early);
+  weather code now sampled at the hour start to match temperature;
+  current-conditions amount no longer overridden from
+  `current.precipitation` (a trailing sum, not a rate); L/M/H percentages
+  use largest-remainder rounding so they sum to exactly 100.
+- **Accessibility:** visually-hidden table header so screen readers can
+  tell Light from Med from Heavy; view toggle buttons raised to 28px.
+- **Share:** share text now includes current conditions and the next rain
+  hour's L/M/H odds, and no longer shares a literal "Loading…".
+- **Fallback:** fresh baked forecast (Dec 6-8); an expired saved copy now
+  shows its most recent rows with an "hours old" warning instead of an
+  empty grid.
+- Dead code removed (data-cond attribute, summarize top/intensity,
+  mockup banner check). Pinch zoom lock unchanged.
+
+## [52] - 2026-12-06
+
+- Header color and life: colored weather icon in the Now line, current
+  temperature colored by temperature band, holiday/event callout pill for
+  today. (Rolled into v53 before release; never published on its own.)
+
+## [51] - 2026-12-06
+
+- Compact Apple-style header: icon-only Refresh and Share, compact
+  Grid/Hourly segmented toggle in the same row, Now line full width.
+- Real current conditions: the page requests `current=` from Open-Meteo
+  and overrides the current hour row with observed temperature, humidity,
+  wind, gusts, code, and precipitation. "Updated" removed from the sub.
+
+## [50] - 2026-12-06
+
+- Prominent Now line (big temperature, condition, rate when wet) in the
+  header; NOW badge on the first Hourly chit; iOS optimizations
+  (viewport-fit, safe-area insets, no tap callout, no overscroll).
+
+## [49] - 2026-12-06
+
+- Current conditions in the header sub ("Now: Light rain · 0.06 in/hr");
+  sub moved to full width below the title row.
+
+## [48] - 2026-12-02
+
+- Production release. Version line in About & sources. Header uses a
+  JS-synced separate table (Safari cannot stick table elements); footer
+  sources hidden behind a details element; current-location tag in dull
+  yellow. GitHub repo created and merged to main.

@@ -20,6 +20,20 @@ If a change needs a build step, it does not belong here.
 4. Do not push directly to `main` and do not merge your own PR unless a
    maintainer asks you to.
 
+## Release checklist
+
+For every release (a version bump):
+
+1. Bump the version line in `index.html` (`Version N · Built ...` in
+   About & sources) and add a `CHANGELOG.md` entry for the new version.
+2. Re-bake the fallback data in `index.html` (`#hro-baked`) so it covers
+   the next 48 hours from the current hour. A stale baked copy is caught
+   by the validation workflow, but re-baking at release time is the rule.
+3. Test at 320px and 390px: no horizontal overflow, header and body
+   columns aligned, and the version line shows the new version.
+4. Push the branch, merge to `main`, and tag the release (`git tag vN`).
+   Delete the merged branch after merging.
+
 ## What not to change
 
 - **Light / Med / Heavy is the point of the project.** Never remove or

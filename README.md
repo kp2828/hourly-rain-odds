@@ -97,3 +97,12 @@ never leaves the device except as coordinates in the forecast request.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+## Releases
+
+Version history lives in [CHANGELOG.md](CHANGELOG.md). The version line
+in the page and the top entry in the changelog always match. Every push
+to `main` and every pull request runs the validation workflow
+(`.github/workflows/validate.yml`): JavaScript syntax check, version
+line vs changelog, and baked fallback data freshness. See
+[CONTRIBUTING.md](CONTRIBUTING.md) for the release checklist.
