@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .head-now{font-weight:800;color:#fff}
 .verdict{font-weight:700;color:inherit}
 .head-cond{font-weight:700;color:inherit}
-.nowline{display:flex;align-items:baseline;gap:8px;min-height:30px;margin-top:1px}
+.nowline{display:flex;align-items:baseline;gap:8px;margin-top:2px}
 .nowline:empty{display:none}
 .now-temp{font-size:27px;line-height:1;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 .now-cond{font-size:14px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -126,24 +126,24 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :root[data-theme="light"] .now-rate{color:#0284c7}
 .nowbadge{display:inline-block;font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#0b0d10;background:#fbbf24;border-radius:4px;padding:2px 4px;line-height:1;vertical-align:2px;margin-left:4px}
 :root[data-theme="light"] .head-now{color:#15222d}
-.ahead-top{display:flex;align-items:flex-start;gap:10px}
+.ahead-top{display:flex;align-items:center;gap:10px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
 .apphead h1{margin:0 0 2px;font-size:clamp(18px,5.6cqw,21px);line-height:1.05;letter-spacing:-.01em;font-weight:800;overflow-wrap:anywhere}
 .ahead-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
 .current-tag{font-size:10px;font-weight:600;letter-spacing:.01em;text-transform:lowercase;color:#c9a227;line-height:1;white-space:nowrap}
-.apphead .sub{font-size:clamp(10.5px,3.2cqw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line}
+.apphead .sub{font-size:clamp(10.5px,3.2cqw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line;text-wrap:balance}
 .apphead>.sub{margin-top:2px}
 .vseg{white-space:nowrap}
 .ibtn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto}
 .ibtn svg{display:block}
 .ibtn:active{background:rgba(255,255,255,.26)}
-.headside{display:flex;flex-direction:column;gap:4px;flex:0 1 auto;padding-top:1px;min-width:148px;max-width:48%}
+.headside{display:flex;flex-direction:row;align-items:center;flex:0 1 auto;min-width:0}
 .btnrow{display:flex;gap:5px;align-items:center}
 .ibtn.oblong{flex:1 1 auto;width:auto;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.01em}
 .headside .vtoggle{display:flex}
 .headside .vtoggle button{flex:1 1 0}
-.vtoggle{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px}
-.vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;color:var(--muted);height:28px;min-height:28px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.vtoggle{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
+.vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 8px;font-weight:700;font-size:11px;color:var(--muted);height:26px;min-height:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .vtoggle button.on{background:var(--blue);color:#fff}
 
 .locrow{display:flex;align-items:center;gap:5px;padding:4px 12px 0}
@@ -368,19 +368,19 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
     <div class="ahead-top">
       <div class="ahead-main">
         <div class="ahead-title-row"><h1 id="locName">Hoboken</h1><span class="current-tag" id="currentTag" hidden>current</span></div>
-        <div class="nowline" id="headNow"></div>
       </div>
       <div class="headside">
         <div class="btnrow">
-          <button class="ibtn oblong" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span>Refresh</button>
+          <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
           <button class="ibtn" type="button" id="shareBtn" title="Share forecast" aria-label="Share forecast"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
-        </div>
-        <div class="vtoggle" role="group" aria-label="View">
-          <button type="button" id="vtGrid" class="on" aria-pressed="true">Grid</button>
-          <button type="button" id="vtHourly" aria-pressed="false">Hourly</button>
+          <div class="vtoggle" role="group" aria-label="View">
+            <button type="button" id="vtGrid" class="on" aria-pressed="true">Grid</button>
+            <button type="button" id="vtHourly" aria-pressed="false">Hourly</button>
+          </div>
         </div>
       </div>
     </div>
+    <div class="nowline" id="headNow"></div>
     <div class="sub" id="headSub">Loading&hellip;</div>
     <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
   </div>
@@ -417,7 +417,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 50 &middot; Built Dec 6, 2026, 5:09 PM ET</div>
+  <div class="verline">Version 51 &middot; Built Dec 6, 2026, 5:18 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -497,6 +497,7 @@ var HRO = (function () {
   function forecastUrl(loc) {
     return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
       "&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code,is_day" +
+      "&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day" +
       "&daily=sunrise,sunset" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=" + CFG.FETCH_HOURS;
   }
@@ -563,6 +564,25 @@ var HRO = (function () {
       r.prob = num(h.precipitation_probability && h.precipitation_probability[w]);
       r.amt = num(h.precipitation && h.precipitation[w]);
       rows.push(r);
+    }
+    // Real current conditions (v51): override the current hour row with
+    // j.current (observed right now), so the Now line and the current
+    // grid row show what is actually happening, not just the hourly
+    // forecast for that hour. Ensemble L/M/H odds are kept.
+    var cur = j && j.current;
+    if (cur && rows.length) {
+      var nowS2 = nowSec(), curRow = null;
+      for (var ci = 0; ci < rows.length; ci++) { if (rows[ci].ts <= nowS2 && nowS2 < rows[ci].ts + 3600) { curRow = rows[ci]; break; } }
+      if (curRow) {
+        var v;
+        v = num(cur.temperature_2m); if (v != null) curRow.temp = v;
+        v = num(cur.relative_humidity_2m); if (v != null) curRow.hum = v;
+        v = num(cur.wind_speed_10m); if (v != null) curRow.wind = v;
+        v = num(cur.wind_gusts_10m); if (v != null) curRow.gust = v;
+        v = num(cur.is_day); if (v != null) curRow.day = v;
+        v = num(cur.weather_code); if (v != null) curRow.code = v;
+        v = num(cur.precipitation); if (v != null) curRow.amt = v;
+      }
     }
     var sun = null, d = j.daily;
     if (d && Array.isArray(d.time) && Array.isArray(d.sunrise) && Array.isArray(d.sunset)) {
@@ -1075,7 +1095,6 @@ else {
     var p = H.partsAt(Date.now(), tz, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
     var nowTxt = (p.weekday + ", " + p.month + " " + p.day + " · " + p.hour + ":" + p.minute + " " + p.dayPeriod).replace(/ /g, "\u00a0");
     var parts = ['<span class="head-now">' + esc(nowTxt) + "</span>"];
-    if (view.saved && view.at) parts.push(esc(("Updated " + stampShort(view.at, tz)).replace(/ /g, "\u00a0")));
     // Prominent Now line (v50): big temp + condition + rate when wet.
     // Lives in #headNow next to the controls, so the left column
     // (title + Now) matches the right column (buttons + toggle) and
