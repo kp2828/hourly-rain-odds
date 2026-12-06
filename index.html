@@ -105,10 +105,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vtoggle button:focus-visible,.chip:focus-visible,.locbtn:focus-visible,.lp-addfav:focus-visible,.favgo:focus-visible,.favremove:focus-visible{outline-offset:1px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.wrap{max-width:480px;margin:0 auto;background:var(--phone);min-height:100dvh;container-type:inline-size;container-name:phone;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom));--stick-banner:0px}
+.wrap{max-width:480px;margin:0 auto;background:var(--phone);min-height:100dvh;container-type:inline-size;container-name:phone;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 
 .apphead{background:var(--phone-head);color:#fff;padding:calc(5px + env(safe-area-inset-top, 0px)) 12px 6px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
-.stickwrap{position:sticky;top:var(--stick-banner,0px);z-index:30;background:var(--phone)}
+.stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
 .ghead-tab{border-bottom:1px solid var(--line)}
 .datestick{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
 .datestick[hidden]{display:none}
@@ -116,7 +116,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .head-now{font-weight:800;color:#fff}
 .verdict{font-weight:700;color:inherit}
 .head-cond{font-weight:700;color:inherit}
-.nowline{display:flex;align-items:baseline;gap:8px;margin-top:2px}
+.nowline{display:flex;align-items:center;gap:8px;margin-top:2px}
+.now-ic{display:inline-flex;width:30px;height:30px;flex:0 0 auto}
+.now-ic svg{width:100%;height:100%;display:block}
+.holcall{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;font-size:11.5px;font-weight:700;line-height:1.3;padding:3px 10px;margin-top:4px;border-radius:999px;background:rgba(251,191,36,.13);color:#fcd34d;border:1px solid rgba(251,191,36,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.holcall[hidden]{display:none}
+:root[data-theme="light"] .holcall{background:rgba(180,83,9,.10);color:#92400e;border-color:rgba(180,83,9,.30)}
 .nowline:empty{display:none}
 .now-temp{font-size:27px;line-height:1;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap}
 .now-cond{font-size:14px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -143,7 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .headside .vtoggle{display:flex}
 .headside .vtoggle button{flex:1 1 0}
 .vtoggle{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
-.vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 8px;font-weight:700;font-size:11px;color:var(--muted);height:26px;min-height:26px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 8px;font-weight:700;font-size:11px;color:var(--muted);height:28px;min-height:28px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .vtoggle button.on{background:var(--blue);color:#fff}
 
 .locrow{display:flex;align-items:center;gap:5px;padding:4px 12px 0}
@@ -381,6 +386,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
       </div>
     </div>
     <div class="nowline" id="headNow"></div>
+    <div class="holcall" id="headHol" hidden></div>
     <div class="sub" id="headSub">Loading&hellip;</div>
     <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
   </div>
@@ -417,7 +423,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 51 &middot; Built Dec 6, 2026, 5:18 PM ET</div>
+  <div class="verline">Version 53 &middot; Built Dec 6, 2026, 5:49 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -425,7 +431,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 
 
 <!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1796226231288,"src":"om","rows":[[1796223600,42.3,73,3.3,0,1,0,0,0,0,0,58,0],[1796227200,44.5,67,1.6,0,1,0,0,0,0,0,58,0],[1796230800,46.1,59,1.2,0,1,0,0,0,0,0,58,0],[1796234400,47,58,4,0,1,0,0,0,0,0,58,0],[1796238000,47.2,57,5,0,1,0,0,0,0,0,58,0],[1796241600,46.8,59,5.6,0,1,0,0,0,0,0,58,0],[1796245200,44.7,62,5.3,0,1,0,0,0,0,0,58,0],[1796248800,41.2,68,4.4,0,0,0,0,0,0,0,58,0],[1796252400,39.7,73,4.5,0,0,0,0,0,0,0,58,0],[1796256000,39,74,4.6,0,0,0,0,0,0,0,58,0],[1796259600,38.6,77,5.1,3,0,0,0,0,0,0,58,0],[1796263200,37.1,82,3.3,3,0,0,0,0,0,0,58,0],[1796266800,36.4,81,3.3,3,0,0,0,0,0,0,58,0],[1796270400,35.5,82,2.7,3,0,0,0,0,0,0,58,0],[1796274000,34.8,83,4.2,3,0,0,0,0,0,0,58,0],[1796277600,34.2,84,4.3,3,0,0,0,0,0,0,58,0],[1796281200,33.7,83,3.6,3,0,0,0,0,0,0,58,0],[1796284800,33.5,83,2.7,3,0,0,0,0,0,0,58,0],[1796288400,33.5,80,1.7,2,0,0,0,0,0,0,58,0],[1796292000,33.5,80,2.8,0,0,0,0,0,0,0,58,0],[1796295600,33.5,80,4.8,0,0,0,0,0,0,0,58,0],[1796299200,33.4,81,4.9,1,0,0,0,0,0,0,58,0],[1796302800,34.8,86,4.5,2,1,1,0,0,0,0,58,0],[1796306400,40,80,7.3,3,1,1,0,0,0,0,58,0],[1796310000,43.7,79,8,3,1,1,0,0,0,0,58,0],[1796313600,46.5,79,8.4,3,1,1,0,0,0,0,58,0],[1796317200,49.1,78,9,3,1,0,0,0,0,0,58,0],[1796320800,50.3,77,9.1,3,1,0,0,0,0,0,58,0],[1796324400,51.5,75,8.9,3,1,0,0,0,0,0,58,0],[1796328000,51.5,76,8.2,3,1,0,0,0,0,0,58,0],[1796331600,48.8,82,6.7,3,1,0,0,0,0,0,58,0],[1796335200,46,87,6.9,3,0,0,0,0,0,0,58,0],[1796338800,44.8,87,6.2,2,0,0,0,0,0,0,58,0],[1796342400,44.4,88,7.8,3,0,0,0,0,0,0,58,0],[1796346000,44,89,7.1,0,0,0,0,0,0,0,58,0],[1796349600,43.7,90,7.6,3,0,0,0,0,0,0,58,0],[1796353200,43.6,90,7.3,3,0,0,0,0,0,0,58,0],[1796356800,43.4,90,7.3,3,0,0,0,0,0,0,58,0],[1796360400,42.9,90,6,3,0,0,0,0,0,0,58,0],[1796364000,42.5,89,6.2,3,0,0,0,0,0,0,58,0],[1796367600,42.6,89,6,3,0,0,0,0,0,0,58,0],[1796371200,42.3,89,5.6,3,0,0,0,0,0,0,58,0],[1796374800,41.7,89,5.3,3,0,0,0,0,0,0,58,0],[1796378400,43.4,82,5.1,3,0,0,0,0,0,0,58,0],[1796382000,45.2,79,4.8,3,0,0,0,0,0,0,58,0],[1796385600,47.1,78,4.7,3,0,0,0,0,0,0,58,0],[1796389200,49.5,76,3.4,3,1,0,0,0,0,0,58,0],[1796392800,50.2,74,3.6,3,1,0,0,0,0,0,58,0]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1796597272440,"src":"om","rows":[[1796594400,47.5,77,10.8,3,0,1,0,34,33,33,58,0,25.3],[1796598000,47.6,77,10.3,3,0,3,0,34,33,33,58,0,25.3],[1796601600,48.2,79,11.7,3,0,7,0,34,33,33,58,0,28.4],[1796605200,49.4,82,11.7,3,0,10,0,37,32,31,58,0,30],[1796608800,50.3,83,12.9,3,0,31,0,70,15,15,58,0,32.7],[1796612400,51.6,83,15.1,3,0,84,0.043,96,3,1,58,0,35.6],[1796616000,52.2,91,15.4,55,0,95,0.146,76,24,0,58,0,32.7],[1796619600,53.7,94,17.3,63,0,100,0.236,33,67,0,58,0,35.8],[1796623200,55.9,94,15.1,63,0,100,0.283,31,66,3,58,0,37.4],[1796626800,57.7,96,16,63,0,99,0.11,19,62,19,58,0,36.5],[1796630400,59.5,95,19.5,63,0,91,0.236,38,44,18,58,0,34.7],[1796634000,60.7,94,21.9,63,0,71,0.343,54,36,10,58,0,43.4],[1796637600,61.1,96,15.8,65,0,36,0.008,55,25,20,58,0,28.2],[1796641200,61.5,92,15.6,51,0,22,0,45,28,27,58,0,29.3],[1796644800,63,90,16.9,3,0,11,0,45,28,27,58,0,36.9],[1796648400,62.9,90,14.3,1,1,13,0,42,29,29,58,0,32.4],[1796652000,63.9,88,15.5,0,1,6,0,39,31,30,58,0,36],[1796655600,63.6,84,18.3,2,1,2,0,40,30,30,58,0,39.4],[1796659200,62.9,81,17.5,1,1,1,0,34,33,33,58,0,36.9],[1796662800,59.9,74,18.7,2,1,0,0,34,33,33,58,0,37.1],[1796666400,57.3,73,19.1,1,1,0,0,34,33,33,58,0,34.9],[1796670000,52.2,67,17.6,2,1,0,0,34,33,33,58,0,32.9],[1796673600,48.8,65,16,0,1,0,0,34,33,33,58,0,31.8],[1796677200,45.8,71,11.9,0,1,0,0,34,33,33,58,0,29.8],[1796680800,42.2,70,12.4,0,0,0,0,34,33,33,58,0,30.9],[1796684400,40.8,71,12.8,0,0,0,0,34,33,33,58,0,33.8],[1796688000,39.8,75,8.3,0,0,0,0,34,33,33,58,0,23.3],[1796691600,38.9,77,8.1,0,0,0,0,34,33,33,58,0,22.1],[1796695200,38.1,81,6.5,0,0,0,0,34,33,33,58,0,19.7],[1796698800,37.4,81,6.7,0,0,0,0,34,33,33,58,0,20.6],[1796702400,36.5,79,7.3,0,0,0,0,34,33,33,58,0,22.4],[1796706000,36,82,7.4,0,0,0,0,34,33,33,58,0,19.5],[1796709600,35.4,79,7.9,0,0,0,0,34,33,33,58,0,17.4],[1796713200,34.9,81,7.5,0,0,0,0,34,33,33,58,0,17.4],[1796716800,34.5,82,7.8,0,0,0,0,34,33,33,58,0,16.8],[1796720400,34.3,84,7.7,0,0,0,0,34,33,33,58,0,16.6],[1796724000,33.9,85,7.6,0,0,0,0,34,33,33,58,0,16.8],[1796727600,33.6,85,7.9,0,0,0,0,34,33,33,58,0,17],[1796731200,33.3,86,7.8,0,0,0,0,34,33,33,58,0,16.6],[1796734800,34.6,86,7.8,0,1,0,0,34,33,33,58,0,15.7],[1796738400,37.9,83,8.6,0,1,0,0,34,33,33,58,0,17.4],[1796742000,40.7,75,9,0,1,0,0,34,33,33,58,0,19.2],[1796745600,42.9,66,9.9,0,1,0,0,34,33,33,58,0,17.1],[1796749200,44.6,56,9.6,0,1,0,0,34,33,33,58,0,15.7],[1796752800,46.7,46,9.7,1,1,0,0,34,33,33,58,0,14.5],[1796756400,48.7,38,9.4,0,1,0,0,34,33,33,58,0,13.2],[1796760000,49,40,9.5,0,1,0,0,34,33,33,58,0,13],[1796763600,48.7,43,9.7,0,1,0,0,34,33,33,58,0,13.6]]}</script>
 
 <!-- ======================================================================
      CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
@@ -453,6 +459,18 @@ var HRO = (function () {
   function num(v) { return (v == null || typeof v !== "number" || !isFinite(v)) ? null : v; }
   function r2(x) { return Math.round(x * 100) / 100; }
   function pct(k, n) { return Math.round(k / n * 100); }
+  // Largest-remainder rounding for the three bands (audit L1): the
+  // three percentages sum to exactly 100, so 3/7, 2/7, 2/7 gives
+  // 43 + 29 + 28 = 100, not 43 + 29 + 29 = 101.
+  function pct3(l, m, h, n) {
+    if (!n) return [0, 0, 0];
+    var raw = [l / n * 100, m / n * 100, h / n * 100];
+    var out = raw.map(function (v) { return Math.floor(v); });
+    var rem = 100 - (out[0] + out[1] + out[2]);
+    var order = [0, 1, 2].sort(function (a, b) { return (raw[b] - out[b]) - (raw[a] - out[a]); });
+    for (var k = 0; k < rem; k++) out[order[k % 3]]++;
+    return out;
+  }
 
   function validTz(tz) {
     if (typeof tz !== "string" || !tz || tz.length > 64) return null;
@@ -523,6 +541,12 @@ var HRO = (function () {
   }
   function minuteOf(ts, tz) { return +partsAt(ts * 1000, tz, { minute: "numeric" }).minute; }
 
+  // minutely_15 precipitation is a "Preceding 15 minutes sum" per the
+  // Open-Meteo docs (https://open-meteo.com/en/docs, 15-Minutely
+  // Parameter Definition): the value at ts covers ts-900..ts. So the
+  // onset (when rain starts) is ts-900, and the -900 below is correct.
+  // Do not "fix" it to ts. (Hourly precipitation is likewise a
+  // "Preceding hour sum", which is why amt/prob are read at index i+1.)
   function minutelyPack(slots, tz) {
     if (!slots || !slots.length || !tz) return null;
     var now = nowSec(), oi = -1;
@@ -553,6 +577,12 @@ var HRO = (function () {
     var h = j && j.hourly;
     if (!h || !Array.isArray(h.time)) return { rows: [], tz: null };
     var T = h.time, rows = [];
+    // Row time convention (audit M1): temp/hum/wind/gust/day/code are
+    // instant values at the hour START (index i, matching each other),
+    // while prob/amt are "preceding hour" sums read at index i+1 (the
+    // value at the hour END, covering the hour the row labels), and the
+    // ensemble L/M/H odds are likewise for that hour. Do not move code
+    // back to i+1 or temp/code will disagree by an hour at fronts.
     for (var i = 0; i < T.length - 1; i++) {
       var r = blankRow(T[i]), w = i + 1;
       r.temp = num(h.temperature_2m && h.temperature_2m[i]);
@@ -560,7 +590,7 @@ var HRO = (function () {
       r.wind = num(h.wind_speed_10m && h.wind_speed_10m[i]);
       r.gust = num(h.wind_gusts_10m && h.wind_gusts_10m[i]);
       r.day = num(h.is_day && h.is_day[i]);
-      r.code = num(h.weather_code && h.weather_code[w]);
+      r.code = num(h.weather_code && h.weather_code[i]);
       r.prob = num(h.precipitation_probability && h.precipitation_probability[w]);
       r.amt = num(h.precipitation && h.precipitation[w]);
       rows.push(r);
@@ -568,7 +598,12 @@ var HRO = (function () {
     // Real current conditions (v51): override the current hour row with
     // j.current (observed right now), so the Now line and the current
     // grid row show what is actually happening, not just the hourly
-    // forecast for that hour. Ensemble L/M/H odds are kept.
+    // forecast for that hour. Ensemble L/M/H odds are kept. amt is NOT
+    // overridden (audit M2): current.precipitation is a backward-looking
+    // trailing sum, not an instantaneous rate and not the total for the
+    // current clock hour, so labelling it "in/hr" can contradict the
+    // icon after a shower ends, and it is on a different window than
+    // the row's ensemble odds. The row keeps its forecast hourly amt.
     var cur = j && j.current;
     if (cur && rows.length) {
       var nowS2 = nowSec(), curRow = null;
@@ -581,7 +616,6 @@ var HRO = (function () {
         v = num(cur.wind_gusts_10m); if (v != null) curRow.gust = v;
         v = num(cur.is_day); if (v != null) curRow.day = v;
         v = num(cur.weather_code); if (v != null) curRow.code = v;
-        v = num(cur.precipitation); if (v != null) curRow.amt = v;
       }
     }
     var sun = null, d = j.daily;
@@ -625,7 +659,7 @@ var HRO = (function () {
       var vals = E.cols.map(function (c) { return c[ei]; });
       var b = bandCounts(vals);
       if (!b.n) return;
-      r.l = pct(b.l, b.n); r.m = pct(b.m, b.n); r.h = pct(b.h, b.n); r.n = b.n; r.est = false;
+      var p3 = pct3(b.l, b.m, b.h, b.n); r.l = p3[0]; r.m = p3[1]; r.h = p3[2]; r.n = b.n; r.est = false;
       filled++;
     });
     return filled;
@@ -777,18 +811,16 @@ var HRO = (function () {
 
   function total(r) { return r.l == null ? null : r.l + r.m + r.h; }
 
-  function intensity(r) { return r.l == null ? -1 : (r.h * 0.45 + r.m * 0.2 + r.l * 0.04) / 100; }
   function summarize(rows) {
     var known = (rows || []).filter(function (r) { return r.l != null; });
     if (!rows || !rows.length) return { kind: "none" };
     if (!known.length) return { kind: "unknown" };
-    var next = null, top = null;
+    var next = null;
     known.forEach(function (r) {
       if (!next && total(r) >= CFG.NEXT_RAIN_MIN) next = r;
-      if (total(r) > 0 && (!top || intensity(r) > intensity(top) || (intensity(r) === intensity(top) && (r.amt || 0) > (top.amt || 0)))) top = r;
     });
     return {
-      kind: next ? "rain" : "dry", next: next, top: next ? top : null,
+      kind: next ? "rain" : "dry", next: next,
       partial: known.length < rows.length, est: known.some(function (r) { return r.est; })
     };
   }
@@ -852,7 +884,7 @@ else {
   if (coreEl) coreEl.__hro = null;
   var $ = function (id) { return document.getElementById(id); };
   var el = {
-    name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), now: $("headNow"), chips: $("favChips"),
+    name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), now: $("headNow"), hol: $("headHol"), chips: $("favChips"),
     notice: $("notice"), tableBox: $("tableBox"), foot: $("footNote"),
     toast: $("shareToast"), strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
@@ -1072,7 +1104,11 @@ else {
       rows.forEach(function (r) { if (ots >= r.ts && ots < r.ts + 3600) orow = r; });
       var type = (orow && precipType(orow)) || "Rain";
       var mins = Math.round((ots * 1000 - Date.now()) / 60000);
-      if (mins >= -14) return { type: type, when: H.shortDay(ots, tz) + " " + H.hourLabel(ots, tz), until: fmtUntil(Math.max(0, mins)), ts: ots };
+      if (mins >= -14) {
+        var firstDay = (rows && rows.length) ? H.dayKey(rows[0].ts, tz) : null;
+        var when15 = (firstDay != null && H.dayKey(ots, tz) !== firstDay ? H.shortDay(ots, tz) + " " : "") + H.hourLabel(ots, tz);
+        return { type: type, when: when15, until: fmtUntil(Math.max(0, mins)), ts: ots };
+      }
     }
     var s = H.summarize(rows);
     if (s.kind === "rain" && s.next) {
@@ -1106,13 +1142,41 @@ else {
       if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null)) {
         var wi = wxInfo(nowRow, tz);
         var wetNow = nowRow.amt != null && nowRow.amt >= CFG.LIGHT_MIN;
-        var nh = "";
-        if (nowRow.temp != null) nh += '<span class="now-temp">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>";
+        var nh = '<span class="now-ic">' + wxImgTag(wi.kind) + "</span>";
+        if (nowRow.temp != null) {
+          var tc = tempColor(nowRow.temp);
+          nh += tc ? '<span class="now-temp" style="color:' + tc + '">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>" : '<span class="now-temp">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>";
+        }
         nh += '<span class="now-cond">' + esc(wi.label) + "</span>";
         if (wetNow) nh += '<span class="now-rate">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
         el.now.innerHTML = nh;
       } else { el.now.innerHTML = ""; }
     } else { el.now.innerHTML = ""; }
+    // Holiday / event callout (v52): show today's holiday or event at
+    // the displayed location as a small festive pill. If today has no
+    // mark, look ahead in the 48h window (audit L8) and show the first
+    // one with a qualifier ("tomorrow" or the weekday). Hidden when
+    // there is no mark in the window.
+    var isUS = !!(view && view.loc && H.maybeUS(view.loc));
+    var holMark = null, holWhen = "";
+    var todayMarks = dayMarks(Math.floor(Date.now() / 1000), tz, isUS);
+    if (todayMarks && todayMarks.length) { holMark = todayMarks[0]; }
+    else {
+      var nowS = Math.floor(Date.now() / 1000), seenDay = {};
+      seenDay[H.dayKey(nowS, tz)] = true;
+      var tomKey = H.dayKey(nowS + 86400, tz);
+      for (var hh = 1; hh <= 48 && !holMark; hh++) {
+        var ts2 = nowS + hh * 3600, dk2 = H.dayKey(ts2, tz);
+        if (seenDay[dk2]) continue;
+        seenDay[dk2] = true;
+        var mk2 = dayMarks(ts2, tz, isUS);
+        if (mk2 && mk2.length) { holMark = mk2[0]; holWhen = (dk2 === tomKey) ? " tomorrow" : " " + H.shortDay(ts2, tz); }
+      }
+    }
+    if (holMark) {
+      el.hol.hidden = false;
+      el.hol.innerHTML = "<span>" + esc(holMark[1]) + "</span><span>" + esc(holMark[0]) + esc(holWhen) + "</span>";
+    } else { el.hol.hidden = true; el.hol.innerHTML = ""; }
     var cond = "";
     if (rows && rows.length) {
       var oi = onsetInfo(rows, tz);
@@ -1120,8 +1184,6 @@ else {
       else if (oi) { cond = String(oi.type || "rain").toLowerCase(); parts.push('<span class="verdict"><span class="vseg">' + esc((oi.type + " starts " + oi.when).replace(/ /g, "\u00a0")) + '</span> · <span class="vseg">' + esc(oi.until.replace(/ /g, "\u00a0")) + "</span></span>"); }
     }
     if (busy) parts.push("Updating…");
-    var headEl = document.querySelector(".apphead");
-    if (headEl) { if (cond) headEl.setAttribute("data-cond", cond); else headEl.removeAttribute("data-cond"); }
     el.sub.innerHTML = parts.join(" · ");
   }
 
@@ -1198,10 +1260,6 @@ else {
       '<span class="stack-seg h" style="width:' + Math.min(100, Math.max(0, r.h)) + '%"></span></span></div>';
   }
   function lockGridHeader() {
-    var banner = document.body ? document.body.firstElementChild : null;
-    var bannerH = 0;
-    if (banner && banner.tagName === "DIV" && /MOCKUP|SIMULATED/.test(banner.textContent || "")) bannerH = banner.getBoundingClientRect().height;
-    el.wrap.style.setProperty("--stick-banner", bannerH + "px");
     syncHeaderCols();
     updateDateBar();
   }
@@ -1289,6 +1347,10 @@ else {
       if (mo === 3 && wd === 0 && d >= 8 && d <= 14) out.push(["Clocks forward", "🕐"]);
       if (mo === 11 && wd === 0 && d <= 7) out.push(["Clocks back", "🕐"]);
     }
+    // Season starts are fixed approximations (audit L9): equinoxes and
+    // solstices move by a day in some years (e.g. the December solstice
+    // occasionally falls on Dec 22). Correct for 2026-2027; decorative
+    // marks only, do not let them block anything.
     if (mo === 3 && d === 20) out.push(["Spring begins", "🌱"]);
     if (mo === 6 && d === 21) out.push(["Summer begins", "☀️"]);
     if (mo === 9 && d === 22) out.push(["Fall begins", "🍂"]);
@@ -1335,7 +1397,7 @@ else {
     });
     var colgroup = '<colgroup><col class="col-hour"><col class="col-sky"><col class="col-temp"><col class="col-hum"><col class="col-wind"><col class="col-pct"><col class="col-pct"><col class="col-pct"></colgroup>';
     var html = '<table class="gtab" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">' + colgroup +
-      "<tbody>";
+      '<thead class="vh"><tr><th scope="col">Hour</th><th scope="col">Sky</th><th scope="col">Temp</th><th scope="col">HUM</th><th scope="col">Wind</th><th scope="col">Light</th><th scope="col">Med</th><th scope="col">Heavy</th></tr></thead><tbody>';
     var prev = null;
     rows.forEach(function (r) {
       var dk = H.dayKey(r.ts, tz);
@@ -1411,6 +1473,12 @@ else {
   function render() {
     if (!view) return;
     var tz = view.tz, now = H.nowSec(), rows = H.visibleRows(view.rows, now);
+    if (!rows.length && view.rows && view.rows.length && view.saved) {
+      // Expired saved/baked copy (audit H2): show the most recent rows
+      // anyway, with the "hours old" warning from the note, rather
+      // than an empty grid.
+      rows = view.rows.slice(-CFG.HOURS);
+    }
     renderHead(rows, tz);
     renderGrid(rows, tz, now);
     renderStrip(rows, tz);
@@ -1942,8 +2010,24 @@ else {
 
   $("shareBtn").addEventListener("click", function () {
     var lines = ["Hourly Rain Odds — " + currentLoc.name];
-    var sub = el.sub.textContent.replace(" · Updating…", "").replace(/\u00a0/g, " ");
-    if (sub) lines.push(sub);
+    var srows = view && view.rows ? H.visibleRows(view.rows) : [];
+    var snowRow = null, sns = H.nowSec();
+    for (var si = 0; si < srows.length; si++) { if (H.isNowRow(srows[si], sns)) { snowRow = srows[si]; break; } }
+    if (!snowRow && srows.length) snowRow = srows[0];
+    if (snowRow && (snowRow.temp != null || snowRow.amt != null || snowRow.code != null)) {
+      var swi = wxInfo(snowRow, view.tz);
+      var curTxt = "Now: " + swi.label + (snowRow.temp != null ? " " + Math.round(snowRow.temp) + "\u00b0" : "");
+      if (snowRow.amt != null && snowRow.amt >= CFG.LIGHT_MIN) curTxt += " \u00b7 " + snowRow.amt.toFixed(2) + " in/hr";
+      lines.push(curTxt);
+    }
+    var sub = el.sub.textContent.replace(" \u00b7 Updating\u2026", "").replace(/\u00a0/g, " ");
+    if (sub && sub.indexOf("Loading") !== 0) lines.push(sub);
+    var soi = srows.length ? onsetInfo(srows, view.tz) : null;
+    if (soi && !soi.dry) {
+      var sorow = null;
+      srows.forEach(function (r) { if (soi.ts >= r.ts && soi.ts < r.ts + 3600) sorow = r; });
+      if (sorow && sorow.l != null) lines.push("Next rain: Light " + sorow.l + "% \u00b7 Med " + sorow.m + "% \u00b7 Heavy " + sorow.h + "%");
+    }
     lines.push("48-hour hourly rain odds by intensity (Light, Med, Heavy).");
     var text = lines.join("\n");
     var data = { title: "Hourly Rain Odds", text: text };

@@ -6,7 +6,7 @@ For each of the next 48 hours it shows the chance of precipitation by intensity 
 **Light / Med / Heavy** — from hourly ensemble forecast runs, plus temperature,
 humidity, wind, and gusts. No account, no API key, nothing tracked.
 
-Version 51 · Built Dec 6, 2026
+Version 53 · Built Dec 6, 2026
 
 ## Run it
 
@@ -24,8 +24,9 @@ the file and used as a last resort when the network is unreachable.
 ## What it shows
 
 - **Current conditions** in the header: a prominent full-width `Now` line
-  shows what is happening right now, with a big temperature plus the
-  condition label and precipitation rate when wet (e.g.
+  shows what is happening right now, with a colored weather icon, a big
+  temperature colored by the same temperature bands as the grid, the
+  condition label, and the precipitation rate when wet (e.g.
   `48° Drizzle · 0.03 in/hr`), alongside the rain projection, so the header
   is not just a forecast. The current hour row and the `Now` line use
   real-time current conditions from Open-Meteo, overriding the hourly
