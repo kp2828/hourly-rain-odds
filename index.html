@@ -85,9 +85,9 @@ try {
 :root[data-theme="light"] .gsun{color:#71879a}
 :root[data-theme="light"] .gsun-rise svg{color:#d97706}
 :root[data-theme="light"] .gsun-set svg{color:#ea580c}
-:root[data-theme="light"] thead th{color:rgba(21,34,45,.85)}
-:root[data-theme="light"] tbody td.c-hum,:root[data-theme="light"] tbody td.c-wind{color:#42586a}
-:root[data-theme="light"] .min15row td{background:#eef2f5}
+:root[data-theme="light"] .ghead-cell{color:rgba(21,34,45,.85)}
+:root[data-theme="light"] .gcell.c-hum,:root[data-theme="light"] .gcell.c-wind{color:#42586a}
+:root[data-theme="light"] .min15row{background:#eef2f5}
 :root[data-theme="light"] .m15-tag{color:#527186;background:rgba(21,34,45,.05)}
 :root[data-theme="light"] .zero{color:#5b7488}
 :root[data-theme="light"] .pct-meter{background:var(--pct-track)}
@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 
 .apphead{background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
-.ghead-tab{border-bottom:1px solid var(--line)}
+.ghead{border-bottom:1px solid var(--line);background:var(--panel)}
 .datestick{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
 .datestick[hidden]{display:none}
 :root[data-theme="light"] .datestick{color:#47617a}
@@ -216,22 +216,23 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .notice p+p{margin-top:5px}
 
 [data-table]{width:100%;min-width:0;background:var(--panel)}
-.gtab{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);font-variant-numeric:tabular-nums}
-.col-hour{width:18%}.col-sky{width:8%}.col-temp{width:10%}.col-hum{width:9.5%}.col-wind{width:14%}.col-pct{width:13.5%}
-.gday{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
+.ggrid{width:100%;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);font-variant-numeric:tabular-nums}
+.grow,.gsuper{display:grid;grid-template-columns:18% 8% 10% 9.5% 14% 13.5% 13.5% 13.5%}
+.cell-hour{grid-column:1}.cell-sky{grid-column:2}.cell-temp{grid-column:3}.cell-hum{grid-column:4}.cell-wind{grid-column:5}.cell-pct-l{grid-column:6}.cell-pct-m{grid-column:7}.cell-pct-h{grid-column:8}
+.gday{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line);grid-column:1 / -1}
 .ghol{margin-left:9px;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#8fa4b5}
 .gsun{display:flex;align-items:center;gap:3px;font-size:9px;font-weight:600;color:#8fa4b5;letter-spacing:.01em;line-height:1.25;white-space:nowrap;min-width:0}
 .gsun svg{width:13px;height:13px;flex:0 0 13px;display:block}
 .gsun-rise svg{color:#fbbf24}
 .gsun-set svg{color:#fb923c}
-thead th{background:var(--phone-head);color:rgba(255,255,255,.92);text-align:left;font-size:10px;font-weight:700;letter-spacing:.03em;padding:6px 5px;white-space:nowrap;line-height:1.2;min-width:0}
-thead tr.gsuper th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:5px 5px 0;border:0}
-tbody td{padding:5px 5px;border-top:1px solid var(--line);white-space:nowrap;line-height:1.3;min-width:0;height:31px;vertical-align:middle}
-thead th:first-child,tbody td:first-child{padding-left:12px}
-thead th:last-child,tbody td:last-child{padding-right:12px}
+.ghead-cell{background:var(--phone-head);color:rgba(255,255,255,.92);text-align:left;font-size:10px;font-weight:700;letter-spacing:.03em;padding:6px 5px;white-space:nowrap;line-height:1.2;min-width:0}
+.gsuper-label{grid-column:6 / span 3;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:5px 5px 0;white-space:nowrap}
+.gcell{padding:5px 5px;border-top:1px solid var(--line);white-space:nowrap;line-height:1.3;min-width:0;min-height:31px;display:flex;flex-direction:column;justify-content:center}
+.ghead-cell:first-child,.gcell:first-child{padding-left:12px}
+.ghead-cell:last-child,.gcell:last-child{padding-right:12px}
 .c-pct,.c-hum,.c-wind,.c-temp,.wx{text-align:center}
-tbody td.c-hum,tbody td.c-wind{color:#cbd8e2;font-weight:600}
-.min15row td{background:#0e1113;padding:6px 12px;white-space:normal;height:auto;overflow:visible}
+.gcell.c-hum,.gcell.c-wind{color:#cbd8e2;font-weight:600}
+.min15row{background:#0e1113;padding:6px 12px;white-space:normal;grid-column:1 / -1}
 .m15{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:10.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
 .m15-tag{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:9px;color:#9fb3c2;border:1px solid var(--line);border-radius:5px;padding:1px 5px;line-height:1.4;background:rgba(255,255,255,.04)}
 .m15-slot{white-space:nowrap;font-weight:600}
@@ -240,8 +241,8 @@ tbody td.c-hum,tbody td.c-wind{color:#cbd8e2;font-weight:600}
 .m15-slot.wet b{color:var(--now-line)}
 .m15-slot.first{font-weight:800;color:var(--ink)}
 .m15-slot.first b{color:var(--now-line)}
-tbody tr.now{background:var(--now);font-weight:700}
-tbody tr.now td:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
+.grow.now{background:var(--now);font-weight:700}
+.grow.now .gcell:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
 .hour{font-weight:700;letter-spacing:-.01em}
 .hour-stack{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;height:100%;line-height:1.25;min-width:0;max-width:100%}
 .hour-lab{font-weight:700;white-space:nowrap}
@@ -269,16 +270,16 @@ tbody tr.now td:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
 .num{display:inline-block;font-weight:800;font-size:12px;white-space:nowrap;letter-spacing:-.01em}
 .num.l{color:var(--rain-light)}.num.m{color:var(--rain-med-t)}.num.h{color:var(--rain-heavy-t)}
 .zero{color:#7f95a6;font-weight:800;font-size:12px}
-thead th.h-light{color:var(--rain-light)}
-thead th.h-med{color:var(--rain-med-t)}
-thead th.h-heavy{color:var(--rain-heavy-t)}
+.ghead-cell.h-light{color:var(--rain-light)}
+.ghead-cell.h-med{color:var(--rain-med-t)}
+.ghead-cell.h-heavy{color:var(--rain-heavy-t)}
 .pct-wrap{display:flex;flex-direction:column;align-items:stretch;gap:3px;line-height:1.2;min-width:0}
 .pct-wrap{height:100%;justify-content:center}
 .c-pct{vertical-align:middle}
 .pct-wrap .num,.pct-wrap .zero{align-self:center;height:15px;line-height:15px;display:inline-flex;align-items:center;justify-content:center}
 .pct-meter{display:block;width:calc(100% + 10px);height:3px;flex:0 0 3px;border-radius:0;background:var(--pct-track);margin-top:0;margin-left:-5px;margin-right:-5px;overflow:hidden}
-td:nth-child(6) .pct-meter{border-radius:999px 0 0 999px}
-td:nth-child(8) .pct-meter{width:calc(100% + 17px);margin-right:-12px;border-radius:0 999px 999px 0}
+.cell-pct-l .pct-meter{border-radius:999px 0 0 999px}
+.cell-pct-h .pct-meter{width:calc(100% + 17px);margin-right:-12px;border-radius:0 999px 999px 0}
 .stackbar{display:flex;width:100%;height:4px;flex:0 0 4px;border-radius:999px;background:var(--pct-track);overflow:hidden}
 .stack-seg{display:block;height:100%}
 .stack-seg.l{background:var(--rain-light)}
@@ -287,8 +288,8 @@ td:nth-child(8) .pct-meter{width:calc(100% + 17px);margin-right:-12px;border-rad
 .stackchit{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%}
 .stackchit .stackbar{margin-top:0}
 .wind-num{font-weight:700;white-space:nowrap;letter-spacing:-.01em}
-thead th.c-wind,tbody td.c-wind{padding-left:2px;padding-right:2px}
-tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5;padding:14px 12px;height:auto}
+.ghead-cell.c-wind,.gcell.c-wind{padding-left:2px;padding-right:2px}
+.gmsg{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5;padding:14px 12px;grid-column:1 / -1}
 .foot{padding:9px 16px 4px;font-size:10.5px;color:var(--muted);line-height:1.5;text-align:center}
 .credits{padding:0 16px 8px;font-size:10px;color:#728696;line-height:1.5;text-align:center}
 .srcdetails{padding:6px 16px 8px;text-align:center}
@@ -303,7 +304,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 .locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
 @media (max-width:385px){
   .c-wind{display:none}
-  .col-hour{width:19%}.col-sky{width:8.5%}.col-temp{width:10.5%}.col-hum{width:10%}.col-wind{width:0}.col-pct{width:17.33%}
+  .grow,.gsuper{grid-template-columns:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.33%}
 }
 @media (max-width:360px){
   .wx-ic{width:18px;height:18px}
@@ -314,30 +315,30 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 @media (max-width:345px){
   .apphead{padding:4px 10px 5px}.locrow{padding:3px 10px 0;gap:4px}.chips{gap:4px}.locpanel{padding:6px 10px 0}.notice{margin-left:10px;margin-right:10px}
   .currbtn{width:28px;padding:0}.locbtn{width:28px;padding:0;justify-content:center}.currbtn-label,.locbtn-label{display:none}
-  thead th:first-child,tbody td:first-child{padding-left:10px}
-  thead th:last-child,tbody td:last-child{padding-right:10px}
-  td:nth-child(8) .pct-meter{width:calc(100% + 15px);margin-right:-10px}
+  .ghead-cell:first-child,.gcell:first-child{padding-left:10px}
+  .ghead-cell:last-child,.gcell:last-child{padding-right:10px}
+  .cell-pct-h .pct-meter{width:calc(100% + 15px);margin-right:-10px}
   .gday{padding-left:10px;padding-right:10px}
-  .min15row td{padding-left:10px;padding-right:10px}
+  .min15row{padding-left:10px;padding-right:10px}
   .apphead h1{font-size:19px}
   .apphead .sub{font-size:11px}
 }
 @media (max-width:320px){
   .c-hum{display:none}
-  .col-hour{width:19%}.col-sky{width:9%}.col-temp{width:12%}.col-hum{width:0}.col-wind{width:0}.col-pct{width:20%}
+  .grow,.gsuper{grid-template-columns:19% 9% 12% 0 0 20% 20% 20%}
   .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
   .locrow{gap:3px;padding-left:8px;padding-right:8px}.currbtn,.locbtn,.locrow.many .currbtn,.locrow.many .locbtn{width:26px;height:26px}.chips{gap:3px}.locbtns{gap:3px}
   .locpanel{padding-left:8px;padding-right:8px}.notice{margin-left:8px;margin-right:8px}
   .wx-ic{width:16px;height:16px}
   .num{font-size:11px}
-  thead th{font-size:8.5px;padding-left:3px;padding-right:3px}
+  .ghead-cell{font-size:8.5px;padding-left:3px;padding-right:3px}
   .pct-meter{width:calc(100% + 6px);margin-left:-3px;margin-right:-3px}
-  td:nth-child(8) .pct-meter{width:calc(100% + 11px);margin-right:-8px}
-  tbody td{padding-left:3px;padding-right:3px}
-  thead th:first-child,tbody td:first-child{padding-left:8px}
-  thead th:last-child,tbody td:last-child{padding-right:8px}
+  .cell-pct-h .pct-meter{width:calc(100% + 11px);margin-right:-8px}
+  .gcell{padding-left:3px;padding-right:3px}
+  .ghead-cell:first-child,.gcell:first-child{padding-left:8px}
+  .ghead-cell:last-child,.gcell:last-child{padding-right:8px}
   .gday{padding-left:8px;padding-right:8px}
-  .min15row td{padding-left:8px;padding-right:8px}
+  .min15row{padding-left:8px;padding-right:8px}
   .headside{min-width:126px}
   .ibtn.oblong{padding:0 8px;font-size:10.5px}
   .vtoggle button{padding:0 6px;font-size:10.5px}
@@ -395,7 +396,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
     <div class="sub" id="headSub">Loading&hellip;</div>
     <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
   </div>
-  <table class="gtab ghead-tab" id="headTab"><colgroup><col class="col-hour"><col class="col-sky"><col class="col-temp"><col class="col-hum"><col class="col-wind"><col class="col-pct"><col class="col-pct"><col class="col-pct"></colgroup><thead><tr class="gsuper"><th colspan="5" aria-hidden="true"></th><th colspan="3" scope="colgroup" class="c-pct">Precipitation odds</th></tr><tr><th scope="col">Hour</th><th scope="col" class="wx"><span class="vh">Sky</span></th><th scope="col" class="c-temp">Temp</th><th scope="col" class="c-hum">HUM</th><th scope="col" class="c-wind">Wind</th><th scope="col" class="c-pct h-light">Light</th><th scope="col" class="c-pct h-med">Med</th><th scope="col" class="c-pct h-heavy">Heavy</th></tr></thead></table>
+  <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
   <div class="datestick" id="dateStick" hidden></div>
   </div>
 
@@ -425,10 +426,10 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
 
-  <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
+  <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 65 &middot; Built Dec 7, 2026, 3:05 PM ET</div>
+  <div class="verline">Version 66 &middot; Built Dec 7, 2026, 3:15 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -1325,8 +1326,17 @@ else {
   function renderDiag() {
     var d = document.getElementById("diagLine");
     if (!d) return;
-    var headTab = document.getElementById("headTab");
-    var bodyTab = el.tableBox ? el.tableBox.querySelector("table.gtab") : null;
+    var headGrid = document.getElementById("headGrid");
+    var firstRow = el.tableBox ? el.tableBox.querySelector(".grow") : null;
+    var pctGap = -1, pctLast = -1;
+    if (firstRow) {
+      var pcs = firstRow.querySelectorAll(".c-pct");
+      if (pcs.length === 3) {
+        var c0 = pcs[0].getBoundingClientRect(), c1 = pcs[1].getBoundingClientRect(), c2 = pcs[2].getBoundingClientRect();
+        pctGap = Math.round((c1.left + c1.width / 2) - (c0.left + c0.width / 2));
+        pctLast = Math.round(c2.left + c2.width / 2);
+      }
+    }
     var vp = "";
     var m = document.querySelector('meta[name="viewport"]');
     if (m) vp = m.getAttribute("content") || "";
@@ -1334,47 +1344,16 @@ else {
       " docW=" + document.documentElement.clientWidth +
       " wrapW=" + (el.wrap ? el.wrap.offsetWidth : -1) +
       " boxW=" + (el.tableBox ? el.tableBox.clientWidth : -1) +
-      " bodyW=" + (bodyTab ? Math.round(bodyTab.getBoundingClientRect().width) : -1) +
-      " headW=" + (headTab ? Math.round(headTab.getBoundingClientRect().width) : -1) +
+      " bodyW=" + (firstRow ? Math.round(firstRow.getBoundingClientRect().width) : -1) +
+      " headW=" + (headGrid ? Math.round(headGrid.getBoundingClientRect().width) : -1) +
+      " pctGap=" + pctGap +
+      " pctLast=" + pctLast +
       " dpr=" + (window.devicePixelRatio || 1) +
-      " syncRuns=" + diagSyncRuns +
-      " syncBoxW=" + diagSyncBoxW +
       " vp=[" + vp + "]";
   }
   function lockGridHeader() {
-    syncHeaderCols();
     updateDateBar();
     renderDiag();
-  }
-  // v10: the header table lives in the sticky div (Safari cannot stick a
-  // thead/th/td), so its column widths are copied from the body table's
-  // measured widths. Same table, same columns, no drift in any browser.
-  var diagSyncRuns = 0, diagSyncBoxW = -1;
-  function syncHeaderCols() {
-    diagSyncRuns++;
-    var headTab = document.getElementById("headTab");
-    var bodyTab = el.tableBox ? el.tableBox.querySelector("table.gtab") : null;
-    if (!headTab || !bodyTab) return;
-    var row = bodyTab.querySelector("tbody tr:not(.gdayrow):not(.min15row):not(.msg)");
-    if (!row) return;
-    var tds = row.querySelectorAll("td");
-    var cols = headTab.querySelectorAll("colgroup col");
-    if (tds.length !== 8 || cols.length !== 8) return;
-    var boxW = el.tableBox ? el.tableBox.clientWidth : 0;
-    if (boxW <= 0) return;
-    diagSyncBoxW = boxW;
-    // Force the body table to exactly the container width. WebKit can
-    // size the JS-built body table off its container on the .pct-meter
-    // calc(100% + 10px) overflow, too wide or too narrow; an explicit
-    // px width overrides that. getBoundingClientRect below forces a
-    // reflow, so the td widths re-measured after this are correct.
-    bodyTab.style.width = boxW.toFixed(1) + "px";
-    bodyTab.style.maxWidth = boxW.toFixed(1) + "px";
-    var total = 0, w = [], i;
-    for (i = 0; i < 8; i++) { w[i] = tds[i].getBoundingClientRect().width; total += w[i]; }
-    w[7] += boxW - total;
-    for (i = 0; i < 8; i++) cols[i].style.width = Math.max(0, w[i]).toFixed(1) + "px";
-    headTab.style.width = boxW.toFixed(1) + "px";
   }
   var dateBarPending = false;
   function scheduleDateBar() {
@@ -1385,9 +1364,9 @@ else {
   function updateDateBar() {
     var bar = document.getElementById("dateStick");
     if (!bar) return;
-    var headTab = document.querySelector(".ghead-tab");
-    var ref = headTab ? headTab.getBoundingClientRect().bottom : 0;
-    var days = el.tableBox.querySelectorAll("td.gday");
+    var headGrid = document.getElementById("headGrid");
+    var ref = headGrid ? headGrid.getBoundingClientRect().bottom : 0;
+    var days = el.tableBox.querySelectorAll(".gday");
     var current = null, nearTop = false, i, r;
     for (i = 0; i < days.length; i++) {
       r = days[i].getBoundingClientRect();
@@ -1460,7 +1439,7 @@ else {
   }
   function renderGrid(rows, tz, now) {
     if (!rows.length) {
-      el.tableBox.innerHTML = '<table><tbody><tr class="msg"><td>' + esc(view.emptyMsg || "No forecast hours to show yet.") + "</td></tr></tbody></table>";
+      el.tableBox.innerHTML = '<div class="ggrid"><div class="gmsg">' + esc(view.emptyMsg || "No forecast hours to show yet.") + "</div></div>";
       updateDateBar();
       return;
     }
@@ -1491,9 +1470,7 @@ else {
         if (pair[1] >= r.ts && pair[1] < r.ts + 3600) sunByHour[r.ts] = '<span class="gsun gsun-set">' + sunMark(pair[1], tz) + SUN_DOWN_SVG + "</span>";
       });
     });
-    var colgroup = '<colgroup><col class="col-hour"><col class="col-sky"><col class="col-temp"><col class="col-hum"><col class="col-wind"><col class="col-pct"><col class="col-pct"><col class="col-pct"></colgroup>';
-    var html = '<table class="gtab" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">' + colgroup +
-      '<thead class="vh"><tr><th scope="col">Hour</th><th scope="col">Sky</th><th scope="col">Temp</th><th scope="col">HUM</th><th scope="col">Wind</th><th scope="col">Light</th><th scope="col">Med</th><th scope="col">Heavy</th></tr></thead><tbody>';
+    var html = '<div class="ggrid" role="table" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
     var prev = null;
     rows.forEach(function (r) {
       var dk = H.dayKey(r.ts, tz);
@@ -1501,7 +1478,7 @@ else {
         var dayLbl = prev === null ? firstLabel : dayHeadLabel(r.ts, tz);
         var marks = dayMarks(r.ts, tz, !!(view && view.loc && H.maybeUS(view.loc)));
         var marksHtml = marks.map(function (mk) { return '<span class="ghol">' + mk[1] + " " + esc(mk[0]) + "</span>"; }).join("");
-        html += '<tr class="gdayrow"><td colspan="8" class="gday">' + esc(dayLbl) + marksHtml + "</td></tr>";
+        html += '<div class="gdayrow"><div class="gday">' + esc(dayLbl) + marksHtml + "</div></div>";
         prev = dk;
       }
       var info = wxInfo(r, tz);
@@ -1510,11 +1487,11 @@ else {
 
       var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
       var hsub = sub ? '<span class="hsub pt-' + (AMT_CLS[pt] || "rain") + '">' + esc(sub) + "</span>" : "";
-      html += "<tr" + (now1 ? ' class="now" aria-current="time"' : "") + ">" +
-        '<td class="hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></td>" +
-        '<td class="wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></td>" +
-        '<td class="temp c-temp"><span class="cell-center">' + tempHtml(r.temp) + '</span></td><td class="c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></td><td class="c-wind">' + windCell(r) + "</td>" +
-        '<td class="c-pct">' + cumPctCell(r, 0) + '</td><td class="c-pct">' + cumPctCell(r, 1) + '</td><td class="c-pct">' + cumPctCell(r, 2) + "</td></tr>";
+      html += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' role="row">' +
+        '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
+        '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
+        '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
+        '<div class="gcell c-pct cell-pct-l">' + cumPctCell(r, 0) + '</div><div class="gcell c-pct cell-pct-m">' + cumPctCell(r, 1) + '</div><div class="gcell c-pct cell-pct-h">' + cumPctCell(r, 2) + "</div></div>";
       if (m15Ok && onsetHourTs === r.ts && view.m15 && view.m15.slots && view.m15.slots.length) {
         var slots = "", firstWet = true;
         view.m15.slots.forEach(function (s) {
@@ -1523,10 +1500,10 @@ else {
           slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && firstWet ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + (wet && firstWet ? (rainingNow ? " resumes" : " start") : "") + "</span>";
           if (wet) firstWet = false;
         });
-        html += '<tr class="min15row"><td colspan="8"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></td></tr>";
+        html += '<div class="min15row"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></div>";
       }
     });
-    html += "</tbody></table>";
+    html += "</div>";
     el.tableBox.innerHTML = html;
     lockGridHeader();
     var hasSnow = rows.some(function (r) { return ["Snow", "Sleet"].indexOf(precipType(r)) >= 0; });
