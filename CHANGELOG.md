@@ -4,6 +4,29 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [64] - 2026-12-07
+
+- **Diagnostics, no layout change.** v63 still renders narrow in the
+  Muse app, so guessing is over. Adds a `Diag` line in the About &
+  sources footer that reports `innerW`, `docW`, `wrapW`, `boxW`,
+  `bodyW`, `headW`, `dpr`, `syncRuns`, `syncBoxW`, and the viewport
+  meta, updated after every render and header sync. The header sync
+  records how many times it ran and the container width it used.
+  Reading those numbers off Kevin's phone is the only way to get
+  ground truth from the Muse app webview.
+- **Dev/test kit.** `hidden_files/check/test-kit/` now has a Chrome
+  sweep (`run.js`) and a WebKit sweep (`webkit-check.py`), both
+  PASS/FAIL per width at 320/360/375/390/414/430, reading the on-page
+  diagnostics. The WebKit sweep found a real header-table bug: at
+  320/360/375 the sticky header table renders wider than the viewport
+  (393 at vw 360) even though its inline width and column widths sum
+  to the viewport width. Still under investigation; not Kevin's
+  Muse-app symptom (his body table is narrow, header fits).
+- **Layout-check workflow.** `.github/workflows/layout-check.yml`
+  runs JS syntax checks and the Chrome width sweep on every push to
+  main and on PRs touching `index.html`, failing the run on overflow
+  or a grid that does not fill the viewport.
+
 ## [63] - 2026-12-07
 
 - **Rebuild for the Muse app webview.** The rollback proved it: v53
