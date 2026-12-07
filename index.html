@@ -423,7 +423,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 53 &middot; Built Dec 6, 2026, 5:49 PM ET</div>
+  <div class="verline">Version 54 &middot; Built Dec 7, 2026, 1:45 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -1099,6 +1099,16 @@ else {
   }
   function onsetInfo(rows, tz) {
 
+    // If it is raining right now, say so. The m15/hourly onset below is
+    // for the NEXT rain; reporting it while it is already raining
+    // contradicts the Now line (e.g. "Drizzle starts 2:15 AM" while
+    // Light rain is falling at 1:40 AM). A wet current hour is
+    // amt >= 0.01 in/hr or L/M/H total >= 20%.
+    var nowS = H.nowSec(), curRow = null;
+    (rows || []).forEach(function (r) { if (H.isNowRow(r, nowS)) curRow = r; });
+    if (curRow && ((curRow.amt != null && curRow.amt >= CFG.LIGHT_MIN) || (H.total(curRow) != null && H.total(curRow) >= CFG.NEXT_RAIN_MIN))) {
+      return { type: (precipType(curRow) || "Rain"), now: true, ts: curRow.ts };
+    }
     if (view && view.m15 && view.m15.onset) {
       var ots = view.m15.onset, orow = null;
       rows.forEach(function (r) { if (ots >= r.ts && ots < r.ts + 3600) orow = r; });
@@ -1181,6 +1191,7 @@ else {
     if (rows && rows.length) {
       var oi = onsetInfo(rows, tz);
       if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
+      else if (oi && oi.now) { cond = String(oi.type || "rain").toLowerCase(); parts.push('<span class="verdict">' + esc((oi.type + " now").replace(/ /g, "\u00a0")) + "</span>"); }
       else if (oi) { cond = String(oi.type || "rain").toLowerCase(); parts.push('<span class="verdict"><span class="vseg">' + esc((oi.type + " starts " + oi.when).replace(/ /g, "\u00a0")) + '</span> · <span class="vseg">' + esc(oi.until.replace(/ /g, "\u00a0")) + "</span></span>"); }
     }
     if (busy) parts.push("Updating…");
