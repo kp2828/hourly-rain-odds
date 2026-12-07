@@ -4,6 +4,19 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [58] - 2026-12-07
+
+- **Even Hourly chits.** A long type label (e.g. "Light rain ·
+  0.63 in") made its chit both wider (the flex-basis grew with the
+  label length) and taller (the label wrapped to two lines), so cards
+  were uneven. The type label area (`.atype`) is now a fixed two-line
+  height (min-height 35px, content vertically centered), so a one-line
+  label like "Drizzle" and a two-line label occupy the same space, and
+  the wet chit width is a fixed flex-basis of 84 instead of growing
+  with the label length, so a long label wraps inside the fixed-height
+  box at the bottom. Verified by a headless render: all 4 chits
+  202px tall and 88.5px wide, all `.atype` boxes 35px, no overflow.
+
 ## [57] - 2026-12-07
 
 - **Chit class unification.** The legacy Hourly-chit mapping
