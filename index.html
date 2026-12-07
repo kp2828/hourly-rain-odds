@@ -64,11 +64,11 @@ try {
 :root[data-theme="light"] .stripA{color:#15222d}
 :root[data-theme="light"] .achit{background:rgba(21,34,45,.05);border-color:rgba(21,34,45,.14)}
 :root[data-theme="light"] .atype{background:rgba(21,34,45,.08)}
-:root[data-theme="light"] .atype.snow{color:#0369a1}
-:root[data-theme="light"] .atype.mix{color:#b45309}
-:root[data-theme="light"] .atype.rain{color:#1d4ed8}
-:root[data-theme="light"] .atype.storm{color:#a16207}
-:root[data-theme="light"] .atype.drizzle{color:#0284c7}
+:root[data-theme="light"] .atype.snow{color:#075985}
+:root[data-theme="light"] .atype.mix{color:#7c3aed}
+:root[data-theme="light"] .atype.rain{color:#0284c7}
+:root[data-theme="light"] .atype.storm{color:#b45309}
+:root[data-theme="light"] .atype.drizzle{color:#0ea5e9}
 :root[data-theme="light"] .arow{background:rgba(21,34,45,.08)}
 :root[data-theme="light"] .arow.pl,:root[data-theme="light"] .arow.pm,:root[data-theme="light"] .arow.ph{background:rgba(21,34,45,.08)}
 :root[data-theme="light"] .locbtn{background:#edf1f4;border-color:#c3ced6;color:#22303c}
@@ -129,6 +129,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :root[data-theme="light"] .now-temp{color:#15222d}
 :root[data-theme="light"] .now-cond{color:rgba(21,34,45,.85)}
 :root[data-theme="light"] .now-rate{color:#0284c7}
+/* One canonical precipitation-type palette (v56): the Now line
+   condition + rate and the sub verdict type use the same colors as
+   the grid caption (.hsub.pt-*), so a type reads the same color
+   everywhere it is named. */
+.now-cond.pt-snow,.now-rate.pt-snow,.vtype.pt-snow{color:#e0f2fe}.now-cond.pt-rain,.now-rate.pt-rain,.vtype.pt-rain{color:#38bdf8}.now-cond.pt-drizzle,.now-rate.pt-drizzle,.vtype.pt-drizzle{color:#7dd3fc}.now-cond.pt-sleet,.now-rate.pt-sleet,.vtype.pt-sleet{color:#a78bfa}.now-cond.pt-thunderstorm,.now-rate.pt-thunderstorm,.vtype.pt-thunderstorm{color:#fbbf24}
+:root[data-theme="light"] .now-cond.pt-snow,:root[data-theme="light"] .now-rate.pt-snow,:root[data-theme="light"] .vtype.pt-snow{color:#075985}:root[data-theme="light"] .now-cond.pt-rain,:root[data-theme="light"] .now-rate.pt-rain,:root[data-theme="light"] .vtype.pt-rain{color:#0284c7}:root[data-theme="light"] .now-cond.pt-drizzle,:root[data-theme="light"] .now-rate.pt-drizzle,:root[data-theme="light"] .vtype.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .now-cond.pt-sleet,:root[data-theme="light"] .now-rate.pt-sleet,:root[data-theme="light"] .vtype.pt-sleet{color:#7c3aed}:root[data-theme="light"] .now-cond.pt-thunderstorm,:root[data-theme="light"] .now-rate.pt-thunderstorm,:root[data-theme="light"] .vtype.pt-thunderstorm{color:#b45309}
 :root[data-theme="light"] .head-now{color:#15222d}
 .ahead-top{display:flex;align-items:center;gap:10px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
@@ -351,8 +357,8 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 .atype-txt{white-space:normal;overflow-wrap:anywhere;min-width:0}
 .atype-ic{width:14px;min-width:14px;height:14px;display:grid;place-items:center;line-height:1;flex:0 0 auto}
 .atype-ic svg{width:14px;height:14px;display:block}
-.atype.snow{color:#bae6fd}.atype.mix{color:#fcd34d}.atype.rain{color:#bfdbfe}
-.atype.storm{color:#fde047}.atype.drizzle{color:#7dd3fc}
+.atype.snow{color:#e0f2fe}.atype.mix{color:#a78bfa}.atype.rain{color:#38bdf8}
+.atype.storm{color:#fbbf24}.atype.drizzle{color:#7dd3fc}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;height:19px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 4px;font-size:clamp(10px,3cqw,11px);font-weight:700;white-space:nowrap;line-height:1.3;overflow:hidden}
 .arow i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.85;width:10px;text-align:left;flex:0 0 10px}
 .arow span{text-align:right}
@@ -422,7 +428,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 55 &middot; Built Dec 7, 2026, 2:00 AM ET</div>
+  <div class="verline">Version 56 &middot; Built Dec 7, 2026, 2:05 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -1065,8 +1071,8 @@ else {
       pmoon: '<path d="M13.5 3.2A5.2 5.2 0 1 1 7 10.5a4.2 4.2 0 0 0 6.5-7.3z" fill="#d7dee6"/>' + cs,
       cloud: cl,
       fog: '<path d="M7 14h9.2a3.6 3.6 0 0 0 .7-7.1A5.3 5.3 0 0 0 6.2 8.6 3 3 0 0 0 7 14z" fill="#8e9aa3"/><g stroke="#b9c2c9" stroke-width="1.7" stroke-linecap="round"><path d="M5 17.5h14M7 20.5h10"/></g>',
-      drizzle: cl + '<g stroke="#6db3f2" stroke-width="1.8" stroke-linecap="round"><path d="M9 20l-.6 1.8M13 20l-.6 1.8M17 20l-.6 1.8"/></g>',
-      rain: cl + drops("#6db3f2", 1.9),
+      drizzle: cl + '<g stroke="#a5d8ff" stroke-width="1.8" stroke-linecap="round"><path d="M9 20l-.6 1.8M13 20l-.6 1.8M17 20l-.6 1.8"/></g>',
+      rain: cl + drops("#38bdf8", 1.9),
       heavy: '<path d="M7 16h9.2a3.8 3.8 0 0 0 .7-7.5A5.5 5.5 0 0 0 6.2 10 3.2 3.2 0 0 0 7 16z" fill="#6f7d88"/><g stroke="#4aa3e8" stroke-width="2" stroke-linecap="round"><path d="M7.5 18l-1.2 3M11.5 18l-1.2 3M15.5 18l-1.2 3M19 18l-1.2 3"/></g>',
       ice: cl + '<g fill="#cfe8f7"><circle cx="9" cy="20.6" r="1.1"/></g>' + '<g stroke="#6db3f2" stroke-width="1.8" stroke-linecap="round"><path d="M13 19.6l-1 2.4M17 19.6l-1 2.4"/></g>',
       snow: cl + '<g fill="#cfe8f7"><circle cx="9" cy="20.6" r="1.15"/><circle cx="13" cy="20.6" r="1.15"/><circle cx="17" cy="20.6" r="1.15"/></g>',
@@ -1091,6 +1097,16 @@ else {
     if (c === 56 || c === 57 || c === 66 || c === 67) return "Sleet";
     if (c >= 51 && c <= 55) return "Drizzle";
     return "Rain";
+  }
+  // Map a precipitation label to its pt-* class suffix, for the
+  // header condition/rate and the sub verdict type (v56).
+  function typeCls(label) {
+    if (!label) return "rain";
+    if (label === "Drizzle") return "drizzle";
+    if (label === "Snow") return "snow";
+    if (label === "Sleet") return "sleet";
+    if (label === "Thunderstorm") return "thunderstorm";
+    return "rain";
   }
   // Precipitation label with intensity: wxInfo gives the condition
   // with intensity ("Light rain", "Heavy rain", "Drizzle"), while
@@ -1169,13 +1185,15 @@ else {
       if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null)) {
         var wi = wxInfo(nowRow, tz);
         var wetNow = nowRow.amt != null && nowRow.amt >= CFG.LIGHT_MIN;
+        var nowPt = precipType(nowRow);
+        var nowPtCls = nowPt ? " pt-" + (AMT_CLS[nowPt] || "rain") : "";
         var nh = '<span class="now-ic">' + wxImgTag(wi.kind) + "</span>";
         if (nowRow.temp != null) {
           var tc = tempColor(nowRow.temp);
           nh += tc ? '<span class="now-temp" style="color:' + tc + '">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>" : '<span class="now-temp">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>";
         }
-        nh += '<span class="now-cond">' + esc(wi.label) + "</span>";
-        if (wetNow) nh += '<span class="now-rate">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
+        nh += '<span class="now-cond' + nowPtCls + '">' + esc(wi.label) + "</span>";
+        if (wetNow) nh += '<span class="now-rate' + nowPtCls + '">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
         el.now.innerHTML = nh;
       } else { el.now.innerHTML = ""; }
     } else { el.now.innerHTML = ""; }
@@ -1210,7 +1228,7 @@ else {
       if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
       else if (oi && oi.now) {
         cond = String(oi.type || "rain").toLowerCase();
-        var nowSeg = '<span class="vseg">' + esc((oi.type + " now").replace(/ /g, "\u00a0")) + "</span>";
+        var nowSeg = '<span class="vseg"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc("\u00a0now") + "</span>";
         if (oi.ends != null) {
           var firstD = H.dayKey(rows[0].ts, tz);
           var endLbl = (H.dayKey(oi.ends, tz) !== firstD ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
@@ -1223,8 +1241,8 @@ else {
         var startLbl = (H.dayKey(oi.start, tz) !== firstD2 ? H.shortDay(oi.start, tz) + " " : "") + H.hourLabel(oi.start, tz);
         if (oi.ends != null) {
           var endLbl = (H.dayKey(oi.ends, tz) !== H.dayKey(oi.start, tz) ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
-          parts.push('<span class="verdict">' + esc((oi.type + " " + startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
-        } else { parts.push('<span class="verdict">' + esc((oi.type + " starts " + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
+          parts.push('<span class="verdict"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0" + startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
+        } else { parts.push('<span class="verdict"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
       }
     }
     if (busy) parts.push("Updating…");
