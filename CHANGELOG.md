@@ -4,6 +4,19 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [61] - 2026-12-07
+
+- **Body table cut-off root cause.** Kevin's v60 screenshot proved it:
+  the sticky header table ("Heavy" header) fits, but the body table's
+  Heavy "0%" is still cut off. v59 added `max-width:100%` to
+  `.ghead-tab` (the header) and that fixed the header. The body table
+  is plain `.gtab` with `width:100%` and `table-layout:fixed` but no
+  `max-width`, and WebKit stretches it wider than its container on
+  unbreakable content (the `.pct-meter` is `width:calc(100% + 10px)`
+  by design). `.gtab` now has `max-width:100%`, giving the body table
+  the same constraint v59 gave the header. No content, color, or meter
+  change. Verified no overflow at 320-430px in Chrome.
+
 ## [60] - 2026-12-07
 
 - **v55 regression fix.** Kevin noted the page worked perfectly until
