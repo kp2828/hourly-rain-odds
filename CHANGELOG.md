@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [72] - 2026 Dec 7
+
+- Structured error codes: stable e.code on every error, documented catalog, data-err on notes
+
 ## [71] - 2026 Dec 7
 
 - Clear service-named error messages; do not misattribute post-paint errors to the rain odds

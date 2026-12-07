@@ -429,7 +429,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 71 &middot; Built Dec 7, 2026, 6:06 PM ET</div>
+  <div class="verline">Version 72 &middot; Built Dec 7, 2026, 6:21 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -978,10 +978,33 @@ else {
     if (host === "api.met.no") return "MET Norway";
     return host || "weather service";
   }
+  function svcCode(host) {
+    if (host === "api.open-meteo.com") return "OM";
+    if (host === "ensemble-api.open-meteo.com") return "ENS";
+    if (host === "api.weather.gov") return "NWS";
+    if (host === "api.met.no") return "MET";
+    return "SVC";
+  }
+  /* Error codes (one catalog; every error carries e.code). Plain
+     language goes in e.message for users; the code is for AI/agents
+     and for code. Notes also carry it as data-err in the DOM.
+       OM_<status>  Open-Meteo forecast HTTP error (OM_429 daily
+                    limit, OM_503 unavailable, OM_404, OM_500).
+       ENS_<status> Open-Meteo ensemble HTTP error (ENS_429, ...).
+       NWS_<status> NWS HTTP error (NWS_404 point/forecast not
+                    found, NWS_500).
+       MET_<status> MET Norway HTTP error.
+       <SVC>_TIMEOUT  Request timed out (OM_TIMEOUT, NWS_TIMEOUT).
+       <SVC>_NETWORK  Network error reaching it (OM_NETWORK).
+       <SVC>_OFFLINE  Device offline reaching it (OM_OFFLINE).
+       ABORTED      Request aborted; a newer load superseded it.
+       NWS_NO_URL   NWS points had no forecast URL.
+       NWS_OUTSIDE  Location is outside NWS coverage.
+       EMPTY        Forecast returned no usable hours. */
   function getJSON(url, o) {
     o = o || {};
     var host = hostOf(url), b = breakers[host];
-    if (!o.force && b && Date.now() < b.until) return Promise.reject(mkErr(b.reason + ", paused for a few minutes", { breaker: true }));
+    if (!o.force && b && Date.now() < b.until) return Promise.reject(mkErr(b.reason + ", paused for a few minutes", { breaker: true, code: b.code || "BREAKER" }));
     var key = url + (o.force ? "#force" : "");
     if (inflight[key]) return inflight[key];
     var ctl = new AbortController(), timedOut = false;
@@ -994,18 +1017,20 @@ else {
         return r.json().catch(function () { return null; }).then(function (j) {
           var why = j && (j.reason || j.detail) ? " — " + (j.reason || j.detail) : "";
           var msg = svcName(host) + ": HTTP " + r.status + why;
+          var code = svcCode(host) + "_" + r.status;
           if (r.status === 429 || r.status === 503) {
             var ra = parseFloat(r.headers.get("Retry-After"));
-            breakers[host] = { until: Date.now() + (ra > 0 ? Math.min(ra * 1000, 15 * 60000) : CFG.BREAKER_MS), reason: msg };
+            breakers[host] = { until: Date.now() + (ra > 0 ? Math.min(ra * 1000, 15 * 60000) : CFG.BREAKER_MS), reason: msg, code: code };
           }
-          throw mkErr(msg, { status: r.status });
+          throw mkErr(msg, { status: r.status, code: code });
         });
       })
       .catch(function (e) {
-        if (o.signal && o.signal.aborted) throw mkErr("aborted", { aborted: true });
-        if (timedOut) throw mkErr(svcName(host) + ": timed out", { timeout: true });
+        if (o.signal && o.signal.aborted) throw mkErr("Request aborted", { aborted: true, code: "ABORTED" });
+        if (timedOut) throw mkErr(svcName(host) + ": timed out", { timeout: true, code: svcCode(host) + "_TIMEOUT" });
         if (e && e.status) throw e;
-        throw mkErr(svcName(host) + ": " + (navigator.onLine === false ? "offline" : "network error"), { network: true });
+        var off = navigator.onLine === false;
+        throw mkErr(svcName(host) + ": " + (off ? "offline" : "network error"), { network: true, code: svcCode(host) + "_" + (off ? "OFFLINE" : "NETWORK") });
       })
       .then(function (v) { cleanup(); return v; }, function (e) { cleanup(); throw e; });
     function cleanup() {
@@ -1038,7 +1063,7 @@ else {
       getJSON(H.nwsPointsUrl(loc), Object.assign({}, o, { noStore: true })).then(function (j) {
         var p = j && j.properties;
 
-        if (!p || typeof p.forecastHourly !== "string" || p.forecastHourly.indexOf("https://api.weather.gov/") !== 0) throw mkErr("no NWS forecast here");
+        if (!p || typeof p.forecastHourly !== "string" || p.forecastHourly.indexOf("https://api.weather.gov/") !== 0) throw mkErr("NWS: no forecast URL for this point", { code: "NWS_NO_URL" });
         var v = { url: p.forecastHourly, tz: p.timeZone, at: Date.now() };
         nwsPoints[k] = v; saveNwsPoints(); return v;
       }, function (e) {
@@ -1046,7 +1071,7 @@ else {
         throw e;
       });
     return pointP.then(function (v) {
-      if (v.none) throw mkErr("outside NWS coverage");
+      if (v.none) throw mkErr("NWS: outside coverage area", { code: "NWS_OUTSIDE" });
       return getJSON(v.url, o).then(function (j) { return H.rowsFromNws(j, v.tz); });
     });
   }
@@ -1682,10 +1707,11 @@ else {
     syncLocRow();
   }
   var notes = {};
-  function setNote(k, text) { notes[k] = text || ""; drawNotes(); }
+  var noteCodes = {};
+  function setNote(k, text, code) { notes[k] = text || ""; noteCodes[k] = code || ""; drawNotes(); }
   function drawNotes() {
     var order = ["saved", "source", "odds"], html = "";
-    order.forEach(function (k) { if (notes[k]) html += "<p>" + esc(notes[k]) + "</p>"; });
+    order.forEach(function (k) { if (notes[k]) html += noteCodes[k] ? "<p data-err=\"" + esc(noteCodes[k]) + "\">" + esc(notes[k]) + "</p>" : "<p>" + esc(notes[k]) + "</p>"; });
     if (el.notice.innerHTML !== html) el.notice.innerHTML = html;
   }
   function setBusy(b) { busy = b; if (view) renderHead(H.visibleRows(view.rows), view.tz); }
@@ -1741,17 +1767,19 @@ else {
 
   function savedView(loc, s) { return { loc: loc, rows: s.rows, tz: tzFor(loc, s.tz), at: s.at, src: s.src, oddsOk: s.oddsOk, saved: true, m15: s.m15 || null, sun: s.sun || null }; }
 
-  function showSaved(loc, reason) {
+  function showSaved(loc, err) {
+    var reason = (err && err.message) || (typeof err === "string" ? err : "error");
+    var code = (err && err.code) || "";
     var s = getEntry(loc) || bakedFor(loc);
     var tail = retryN < CFG.RETRY_MS.length ? " Trying again automatically in a few minutes, or tap Refresh." : " Automatic retries have stopped; tap Refresh to try again.";
     if (s && H.visibleRows(s.rows).length) {
       view = savedView(loc, s);
       var ageH = (Date.now() - s.at) / 36e5;
       setNote("saved", "Live weather is unreachable right now (" + reason + "), so this is the copy saved " + H.fmtStamp(s.at, view.tz) + "." +
-        (ageH > CFG.STALE_H ? " It is " + Math.floor(ageH) + " hours old, so treat it as a rough guide." : "") + tail);
+        (ageH > CFG.STALE_H ? " It is " + Math.floor(ageH) + " hours old, so treat it as a rough guide." : "") + tail, code);
     } else {
       view = { loc: loc, rows: [], tz: tzFor(loc), at: s ? s.at : 0, emptyMsg: "No live forecast and no usable saved copy for this place yet.", m15: null };
-      setNote("saved", "Live weather is unreachable right now (" + reason + ") and there is no saved copy for this place." + tail);
+      setNote("saved", "Live weather is unreachable right now (" + reason + ") and there is no saved copy for this place." + tail, code);
     }
     setNote("source", ""); setNote("odds", "");
     render();
@@ -1818,7 +1846,7 @@ else {
           return getWithRetry(H.metUrl(loc), Object.assign({ timeout: 15000 }, o)).then(function (j) { return H.rowsFromMet(j, loc.tz); });
         });
       })
-      .then(function (b) { if (!b.rows.length) throw mkErr("empty forecast"); return b; })
+      .then(function (b) { if (!b.rows.length) throw mkErr("Forecast returned no usable hours", { code: "EMPTY" }); return b; })
       .catch(function (e) { if (e.aborted) throw e; return null; });
 
     function stale() { return seq !== loadSeq; }
@@ -1835,7 +1863,7 @@ else {
       var srcNote = src === "om" ? "" : "Open-Meteo’s forecast is unavailable (" + why + "), so temperature, humidity" +
         (src === "nws" ? " and wind are from the US National Weather Service" : ", wind and rain amounts are from MET Norway") + ". Rain odds still come from the ensemble.";
       if (!tzKnown) srcNote = (srcNote ? srcNote + " " : "") + "This place's time zone is unknown, so times are shown in UTC.";
-      setNote("source", srcNote);
+      setNote("source", srcNote, baseErr && baseErr.code);
       return { rows: rows, oddsOk: oddsOk };
     }
 
@@ -1851,18 +1879,18 @@ else {
           if (sk.rows.length) {
             H.mergeBase(sk.rows, saved && saved.rows);
             view = { loc: loc, rows: sk.rows, tz: tzFor(loc, sk.tz), at: Date.now(), src: "ens", oddsOk: true, m15: (m15Fresh && view && view.m15) || null, sun: (view && view.sun) || null };
-            setNote("saved", ""); setNote("source", "Forecast services are unreachable (" + (baseErr ? baseErr.message : "error") + "). Rain odds are live; temperature, humidity and wind are from the saved copy where available.");
+            setNote("saved", ""); setNote("source", "Forecast services are unreachable (" + (baseErr ? baseErr.message : "error") + "). Rain odds are live; temperature, humidity and wind are from the saved copy where available.", baseErr && baseErr.code);
             setNote("odds", ""); putEntry(loc, view); render(); maybeMinutely(view.rows); scheduleRetry(); return;
           }
         }
-        showSaved(loc, baseErr ? baseErr.message : (ens.e ? ens.e.message : "network error"));
+        showSaved(loc, baseErr || ens.e || "network error");
       });
 
       paint(base, ensSettled);
       render();
       maybeMinutely(view.rows);
       var ensDone = ensSettled ? Promise.resolve(ensSettled) : ensP.then(function (ens) {
-        if (!stale()) { try { paint(base, ens); } catch (pe) { setNote("odds", "Rain odds are unavailable right now (" + (pe && pe.message || "error") + ")."); } }
+        if (!stale()) { try { paint(base, ens); } catch (pe) { setNote("odds", "Rain odds are unavailable right now (" + (pe && pe.message || "error") + ").", pe && pe.code); } }
         return ens;
       });
       return ensDone.then(function (ens) {
@@ -1870,7 +1898,7 @@ else {
         if (!view.oddsOk) {
           var n = H.applyProbFallback(view.rows);
           setNote("odds", "Rain odds from the ensemble are unavailable right now (" + (ens.e ? ens.e.message : "no data") + "). " +
-            (n ? "Odds marked ~ are estimates from the forecast rain chance." : "") + " Hours with no estimate show —.");
+            (n ? "Odds marked ~ are estimates from the forecast rain chance." : "") + " Hours with no estimate show —.", ens.e && ens.e.code);
         } else setNote("odds", "");
         try { putEntry(loc, view); } catch (pe) { /* save failure is non-fatal */ }
         render();
@@ -1888,7 +1916,7 @@ else {
       // ensDone.then when the ensemble actually fails, and a generic
       // post-paint error (save, render) is not an odds failure.
       if (view && view.rows && view.rows.length && !view.saved) return;
-      showSaved(loc, e && e.message || "error");
+      showSaved(loc, e || "error");
     }).then(function () { if (!stale()) setBusy(false); });
 
     return main;
