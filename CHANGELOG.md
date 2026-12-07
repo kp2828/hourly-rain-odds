@@ -4,6 +4,22 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [56] - 2026-12-07
+
+- **Full color review.** One canonical precipitation-type palette
+  (from the grid caption) is now used everywhere a type is named:
+  dark snow #e0f2fe, rain #38bdf8, drizzle #7dd3fc, sleet #a78bfa,
+  thunderstorm #fbbf24 (light theme variants). The header Now line
+  condition label and rate are colored by type, so "Drizzle
+  0.04 in/hr" reads in drizzle light cyan and "Rain 0.28 in/hr" in
+  rain cyan; the sub verdict type word is colored the same way. The
+  Hourly chit type label colors are unified with the grid caption
+  (Sleet was yellow in the chit, purple in the grid; now purple
+  everywhere). Drizzle vs rain icons now differ by color: drizzle
+  drops pale #a5d8ff, rain drops rain cyan #38bdf8. L/M/H numbers
+  and bars, temp bands, wind bands, current tag, holiday callout,
+  and notice were verified consistent and unchanged.
+
 ## [55] - 2026-12-07
 
 - **Critical fix: dry hours showed 100% rain chance.** The `pct3`
