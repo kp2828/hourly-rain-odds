@@ -1,0 +1,94 @@
+name: layout-check
+
+# Runs on every push to main and on pull requests. Fails the run if the
+# page's JS has a syntax error or if the grid does not fill the viewport
+# at any phone width in headless Chrome. This is the gate that stops a
+# broken layout from shipping: do not merge or release while it is red.
+# It cannot reproduce the Muse app iOS webview; the on-page diagnostics
+# line (#diagLine) is the instrument for that.
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  pull_request:
+    paths: [index.html]
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: JS syntax check (script blocks)
+        run: |
+          node -e "
+          const fs=require('fs');
+          const s=fs.readFileSync('index.html','utf8');
+          const blocks=[...s.matchAll(/<script(?![^>]*type=\"application\/json\")[^>]*>([\s\S]*?)<\/script>/g)];
+          if (!blocks.length) { console.error('no script blocks found'); process.exit(1); }
+          blocks.forEach((b,i)=>{ try{ new Function(b[1]); console.log('block',i,'OK'); }catch(e){ console.error('block',i,'FAIL',e.message); process.exit(1); } });
+          const baked=s.match(/<script id=\"hro-baked\" type=\"application\/json\">([\s\S]*?)<\/script>/);
+          if (!baked) { console.error('no baked block'); process.exit(1); }
+          const j=JSON.parse(baked[1]);
+          if (!j.rows || j.rows.length < 40) { console.error('baked rows < 40:', j.rows ? j.rows.length : 0); process.exit(1); }
+          console.log('baked rows:', j.rows.length);
+          "
+      - name: Chrome width sweep (no overflow, grid fills viewport)
+        run: |
+          # google-chrome is preinstalled on ubuntu-latest runners.
+          cat > /tmp/sweep.js <<'EOF'
+          const { execFile } = require("child_process");
+          const PORT = 9352;
+          const URL = "file://" + process.cwd() + "/index.html";
+          function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+          async function main() {
+            const chrome = execFile("google-chrome", ["--headless=new", "--disable-gpu", "--no-sandbox",
+              `--remote-debugging-port=${PORT}`, "--window-size=390,844", "--hide-scrollbars", "about:blank"], () => {});
+            await sleep(2500);
+            const targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
+            const page = targets.find((t) => t.type === "page");
+            const ws = new WebSocket(page.webSocketDebuggerUrl);
+            let id = 0; const pending = new Map();
+            const send = (method, params = {}) => new Promise((resolve) => { const mid = ++id; pending.set(mid, { resolve }); ws.send(JSON.stringify({ id: mid, method, params })); });
+            ws.onmessage = (ev) => { const msg = JSON.parse(ev.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id).resolve(msg.result); pending.delete(msg.id); } };
+            await new Promise((r) => ws.onopen = r);
+            await send("Page.enable"); await send("Runtime.enable");
+            const evalJs = async (expr) => { const r = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 500)); return r.result.value; };
+            await send("Page.navigate", { url: URL });
+            await sleep(3000);
+            let failures = 0;
+            for (const w of [320, 360, 375, 390, 414, 430]) {
+              await send("Emulation.setDeviceMetricsOverride", { width: w, height: 844, deviceScaleFactor: 2, mobile: true });
+              await sleep(700);
+              const m = await evalJs(`(() => {
+                const vw = document.documentElement.clientWidth;
+                const docSW = document.documentElement.scrollWidth;
+                const gtab = document.querySelector("table.gtab:not(.ghead-tab)");
+                const gr = gtab ? gtab.getBoundingClientRect() : null;
+                const headTab = document.getElementById("headTab");
+                const hr = headTab ? headTab.getBoundingClientRect() : null;
+                const setBtn = [...document.querySelectorAll('.locbtn,.favchip,.chip')].find(e => e.textContent.trim().startsWith('Set'));
+                const sr = setBtn ? setBtn.getBoundingClientRect() : null;
+                return { vw, docSW, overflow: docSW - vw,
+                  bodyRight: gr ? Math.round(gr.right) : null,
+                  headRight: hr ? Math.round(hr.right) : null,
+                  setRight: sr ? Math.round(sr.right) : null };
+              })()`);
+              const problems = [];
+              if (m.overflow !== 0) problems.push("overflow=" + m.overflow);
+              if (m.bodyRight !== m.vw) problems.push("bodyRight=" + m.bodyRight + " != vw=" + m.vw);
+              if (m.headRight !== m.vw) problems.push("headRight=" + m.headRight + " != vw=" + m.vw);
+              if (m.setRight == null || m.setRight > m.vw - 8) problems.push("setRight=" + m.setRight);
+              console.log(problems.length ? "FAIL" : "PASS", w + "px:", JSON.stringify(m), problems.join("; "));
+              if (problems.length) failures++;
+            }
+            chrome.kill();
+            if (failures) { console.error(failures + " width(s) FAILED"); process.exit(1); }
+            console.log("ALL PASS");
+          }
+          main().catch((e) => { console.error(e); process.exit(1); });
+          EOF
+          node /tmp/sweep.js

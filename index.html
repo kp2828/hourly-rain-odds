@@ -428,7 +428,8 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 63 &middot; Built Dec 7, 2026, 2:47 PM ET</div>
+  <div class="verline">Version 64 &middot; Built Dec 7, 2026, 2:55 PM ET</div>
+  <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -1321,14 +1322,36 @@ else {
       '<span class="stack-seg m" style="width:' + Math.min(100, Math.max(0, r.m)) + '%"></span>' +
       '<span class="stack-seg h" style="width:' + Math.min(100, Math.max(0, r.h)) + '%"></span></span></div>';
   }
+  function renderDiag() {
+    var d = document.getElementById("diagLine");
+    if (!d) return;
+    var headTab = document.getElementById("headTab");
+    var bodyTab = el.tableBox ? el.tableBox.querySelector("table.gtab") : null;
+    var vp = "";
+    var m = document.querySelector('meta[name="viewport"]');
+    if (m) vp = m.getAttribute("content") || "";
+    d.textContent = "Diag innerW=" + window.innerWidth +
+      " docW=" + document.documentElement.clientWidth +
+      " wrapW=" + (el.wrap ? el.wrap.offsetWidth : -1) +
+      " boxW=" + (el.tableBox ? el.tableBox.clientWidth : -1) +
+      " bodyW=" + (bodyTab ? Math.round(bodyTab.getBoundingClientRect().width) : -1) +
+      " headW=" + (headTab ? Math.round(headTab.getBoundingClientRect().width) : -1) +
+      " dpr=" + (window.devicePixelRatio || 1) +
+      " syncRuns=" + diagSyncRuns +
+      " syncBoxW=" + diagSyncBoxW +
+      " vp=[" + vp + "]";
+  }
   function lockGridHeader() {
     syncHeaderCols();
     updateDateBar();
+    renderDiag();
   }
   // v10: the header table lives in the sticky div (Safari cannot stick a
   // thead/th/td), so its column widths are copied from the body table's
   // measured widths. Same table, same columns, no drift in any browser.
+  var diagSyncRuns = 0, diagSyncBoxW = -1;
   function syncHeaderCols() {
+    diagSyncRuns++;
     var headTab = document.getElementById("headTab");
     var bodyTab = el.tableBox ? el.tableBox.querySelector("table.gtab") : null;
     if (!headTab || !bodyTab) return;
@@ -1339,6 +1362,7 @@ else {
     if (tds.length !== 8 || cols.length !== 8) return;
     var boxW = el.tableBox ? el.tableBox.clientWidth : 0;
     if (boxW <= 0) return;
+    diagSyncBoxW = boxW;
     // Force the body table to exactly the container width. WebKit can
     // size the JS-built body table off its container on the .pct-meter
     // calc(100% + 10px) overflow, too wide or too narrow; an explicit
@@ -1547,6 +1571,7 @@ else {
 
   var view = null;
   function render() {
+    renderDiag();
     if (!view) return;
     var tz = view.tz, now = H.nowSec(), rows = H.visibleRows(view.rows, now);
     if (!rows.length && view.rows && view.rows.length && view.saved) {
