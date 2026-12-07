@@ -4,6 +4,25 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [63] - 2026-12-07
+
+- **Rebuild for the Muse app webview.** The rollback proved it: v53
+  is also narrow/broken in the Muse app while rendering full-width in
+  Safari and in desktop WebKit/Chrome, so the cause is not a v54-v62
+  regression. It is the page's dependence on CSS container queries.
+  The layout used `container-type:inline-size` on `.wrap` plus
+  `@container phone (...)` breakpoints and `cqw` font units. Safari
+  handles them, but the Muse app's webview sizes the container off
+  the screen width, so the grid renders narrower than the screen and
+  the Heavy column looks cut off. This rebuild removes the
+  container-query dependency entirely: `.wrap` loses
+  `container-type`/`container-name`; all four `@container phone`
+  blocks become `@media` (viewport-based); all `cqw` units become
+  `vw` (identical when the wrap fills the viewport; the `clamp()`
+  bounds keep desktop sizes sane). Restores v62 plus this change. No
+  content, color, meter, or data change. Verified no overflow at
+  320-430px in Chrome and WebKit.
+
 ## [62] - 2026-12-07
 
 - **Body table forced to container width.** Kevin confirmed v61 is
