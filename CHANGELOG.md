@@ -4,6 +4,22 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [62] - 2026-12-07
+
+- **Body table forced to container width.** Kevin confirmed v61 is
+  loaded (footer says Version 61) and the Heavy column is still cut
+  off; v61's CSS `max-width` did not fix it. The CSS diff v53 to v61
+  shows nothing that should widen the table, so the cause is WebKit
+  sizing the JS-built body table off its container on the `.pct-meter`
+  `calc(100% + 10px)` overflow. `syncHeaderCols` already measures the
+  container (`boxW`) and sets the header width from it; it now also
+  forces the body table to that same px width (`bodyTab.style.width`
+  and `maxWidth`), then re-measures the tds so the header cols match
+  the corrected body. The header target is now `boxW`, not the body's
+  measured width. Fixes the body whether WebKit sizes it too wide or
+  too narrow. No content, color, or meter change. Verified no
+  overflow at 320-430px in Chrome.
+
 ## [61] - 2026-12-07
 
 - **Body table cut-off root cause.** Kevin's v60 screenshot proved it:
