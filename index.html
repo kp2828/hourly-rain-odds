@@ -105,7 +105,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vtoggle button:focus-visible,.chip:focus-visible,.locbtn:focus-visible,.lp-addfav:focus-visible,.favgo:focus-visible,.favremove:focus-visible{outline-offset:1px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
-.wrap{max-width:480px;margin:0 auto;background:var(--phone);min-height:100dvh;container-type:inline-size;container-name:phone;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;background:var(--phone);min-height:100dvh;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 
 .apphead{background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
@@ -138,10 +138,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :root[data-theme="light"] .head-now{color:#15222d}
 .ahead-top{display:flex;align-items:center;gap:8px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
-.apphead h1{margin:0;font-size:clamp(18px,5.6cqw,21px);line-height:1.05;letter-spacing:-.01em;font-weight:800;overflow-wrap:anywhere}
+.apphead h1{margin:0;font-size:clamp(18px,5.6vw,21px);line-height:1.05;letter-spacing:-.01em;font-weight:800;overflow-wrap:anywhere}
 .ahead-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
 .current-tag{font-size:10px;font-weight:600;letter-spacing:.01em;text-transform:lowercase;color:#c9a227;line-height:1;white-space:nowrap}
-.apphead .sub{font-size:clamp(10.5px,3.2cqw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line;text-wrap:balance}
+.apphead .sub{font-size:clamp(10.5px,3.2vw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line;text-wrap:balance}
 .apphead>.sub{margin-top:1px}
 .vseg{white-space:nowrap}
 .ibtn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto}
@@ -216,7 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .notice p+p{margin-top:5px}
 
 [data-table]{width:100%;min-width:0;background:var(--panel)}
-.gtab{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2cqw,12.5px);table-layout:fixed;font-variant-numeric:tabular-nums}
+.gtab{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);table-layout:fixed;font-variant-numeric:tabular-nums}
 .col-hour{width:18%}.col-sky{width:8%}.col-temp{width:10%}.col-hum{width:9.5%}.col-wind{width:14%}.col-pct{width:13.5%}
 .gday{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
 .ghol{margin-left:9px;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#8fa4b5}
@@ -301,17 +301,17 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 
 .locrow.many .currbtn{width:28px;padding:0}.locrow.many .locbtn{width:28px;padding:0;justify-content:center}.locrow.many .currbtn-label,.locrow.many .locbtn-label{display:none}
 .locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
-@container phone (max-width:385px){
+@media (max-width:385px){
   .c-wind{visibility:hidden;padding:0 !important;font-size:0;overflow:hidden}
   .col-hour{width:19%}.col-sky{width:8.5%}.col-temp{width:10.5%}.col-hum{width:10%}.col-wind{width:0}.col-pct{width:17.33%}
 }
-@container phone (max-width:360px){
+@media (max-width:360px){
   .wx-ic{width:18px;height:18px}
   .num{font-size:11.5px}
   .headside{min-width:136px}
   .vtoggle button{padding:3px 7px}
 }
-@container phone (max-width:345px){
+@media (max-width:345px){
   .apphead{padding:4px 10px 5px}.locrow{padding:3px 10px 0;gap:4px}.chips{gap:4px}.locpanel{padding:6px 10px 0}.notice{margin-left:10px;margin-right:10px}
   .currbtn{width:28px;padding:0}.locbtn{width:28px;padding:0;justify-content:center}.currbtn-label,.locbtn-label{display:none}
   thead th:first-child,tbody td:first-child{padding-left:10px}
@@ -322,7 +322,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   .apphead h1{font-size:19px}
   .apphead .sub{font-size:11px}
 }
-@container phone (max-width:320px){
+@media (max-width:320px){
   .c-hum{visibility:hidden;padding:0 !important;font-size:0;overflow:hidden}
   .col-hour{width:19%}.col-sky{width:9%}.col-temp{width:12%}.col-hum{width:0}.col-wind{width:0}.col-pct{width:20%}
   .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
@@ -351,15 +351,15 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 .ah{width:100%;height:13px;line-height:13px;font-size:10.5px;font-weight:800;white-space:nowrap;text-align:center}
 .awx-slot{width:100%;height:26px;display:grid;place-items:center}
 .awx-slot svg{width:26px;height:26px;display:block}
-.at{width:100%;height:18px;line-height:18px;font-size:clamp(14px,4.4cqw,16px);font-weight:800;text-align:center}
-.acond{width:100%;min-height:13px;line-height:1.3;font-size:clamp(9px,2.8cqw,10px);font-weight:800;opacity:.85;white-space:normal;overflow-wrap:break-word;text-align:center}
-.atype{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:3px;width:100%;min-height:35px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 3px;font-size:clamp(9.5px,2.9cqw,10.5px);font-weight:800;text-align:center;line-height:1.3}
+.at{width:100%;height:18px;line-height:18px;font-size:clamp(14px,4.4vw,16px);font-weight:800;text-align:center}
+.acond{width:100%;min-height:13px;line-height:1.3;font-size:clamp(9px,2.8vw,10px);font-weight:800;opacity:.85;white-space:normal;overflow-wrap:break-word;text-align:center}
+.atype{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:3px;width:100%;min-height:35px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 3px;font-size:clamp(9.5px,2.9vw,10.5px);font-weight:800;text-align:center;line-height:1.3}
 .atype-txt{white-space:normal;overflow-wrap:anywhere;min-width:0}
 .atype-ic{width:14px;min-width:14px;height:14px;display:grid;place-items:center;line-height:1;flex:0 0 auto}
 .atype-ic svg{width:14px;height:14px;display:block}
 .atype.snow{color:#e0f2fe}.atype.sleet{color:#a78bfa}.atype.rain{color:#38bdf8}
 .atype.thunderstorm{color:#fbbf24}.atype.drizzle{color:#7dd3fc}
-.arow{display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;height:19px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 4px;font-size:clamp(10px,3cqw,11px);font-weight:700;white-space:nowrap;line-height:1.3;overflow:hidden}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;height:19px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 4px;font-size:clamp(10px,3vw,11px);font-weight:700;white-space:nowrap;line-height:1.3;overflow:hidden}
 .arow i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.85;width:10px;text-align:left;flex:0 0 10px}
 .arow span{text-align:right}
 .arow.pl span{color:var(--rain-light)}.arow.pm span{color:var(--rain-med-t)}.arow.ph span{color:var(--rain-heavy-t)}
@@ -428,7 +428,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 62 &middot; Built Dec 7, 2026, 2:31 PM ET</div>
+  <div class="verline">Version 63 &middot; Built Dec 7, 2026, 2:47 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
