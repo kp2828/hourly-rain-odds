@@ -65,9 +65,9 @@ try {
 :root[data-theme="light"] .achit{background:rgba(21,34,45,.05);border-color:rgba(21,34,45,.14)}
 :root[data-theme="light"] .atype{background:rgba(21,34,45,.08)}
 :root[data-theme="light"] .atype.snow{color:#075985}
-:root[data-theme="light"] .atype.mix{color:#7c3aed}
+:root[data-theme="light"] .atype.sleet{color:#7c3aed}
 :root[data-theme="light"] .atype.rain{color:#0284c7}
-:root[data-theme="light"] .atype.storm{color:#b45309}
+:root[data-theme="light"] .atype.thunderstorm{color:#b45309}
 :root[data-theme="light"] .atype.drizzle{color:#0ea5e9}
 :root[data-theme="light"] .arow{background:rgba(21,34,45,.08)}
 :root[data-theme="light"] .arow.pl,:root[data-theme="light"] .arow.pm,:root[data-theme="light"] .arow.ph{background:rgba(21,34,45,.08)}
@@ -357,8 +357,8 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 .atype-txt{white-space:normal;overflow-wrap:anywhere;min-width:0}
 .atype-ic{width:14px;min-width:14px;height:14px;display:grid;place-items:center;line-height:1;flex:0 0 auto}
 .atype-ic svg{width:14px;height:14px;display:block}
-.atype.snow{color:#e0f2fe}.atype.mix{color:#a78bfa}.atype.rain{color:#38bdf8}
-.atype.storm{color:#fbbf24}.atype.drizzle{color:#7dd3fc}
+.atype.snow{color:#e0f2fe}.atype.sleet{color:#a78bfa}.atype.rain{color:#38bdf8}
+.atype.thunderstorm{color:#fbbf24}.atype.drizzle{color:#7dd3fc}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;height:19px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 4px;font-size:clamp(10px,3cqw,11px);font-weight:700;white-space:nowrap;line-height:1.3;overflow:hidden}
 .arow i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.85;width:10px;text-align:left;flex:0 0 10px}
 .arow span{text-align:right}
@@ -428,7 +428,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 56 &middot; Built Dec 7, 2026, 2:05 AM ET</div>
+  <div class="verline">Version 57 &middot; Built Dec 7, 2026, 2:16 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -1099,7 +1099,7 @@ else {
     return "Rain";
   }
   // Map a precipitation label to its pt-* class suffix, for the
-  // header condition/rate and the sub verdict type (v56).
+  // sub verdict type (v56). The header condition/rate uses AMT_CLS.
   function typeCls(label) {
     if (!label) return "rain";
     if (label === "Drizzle") return "drizzle";
@@ -1502,7 +1502,7 @@ else {
   }
 
   var viewMode = "grid";
-  var CHIT_CLS = { Snow: "snow", Sleet: "mix", Thunderstorm: "storm", Drizzle: "drizzle" };
+  var CHIT_CLS = { Snow: "snow", Sleet: "sleet", Thunderstorm: "thunderstorm", Drizzle: "drizzle" };
   var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", Thunderstorm: "thunderstorm" };
   var CHIT_IC = { Snow: "snow", Sleet: "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
   function arow(label, v, cls) {
