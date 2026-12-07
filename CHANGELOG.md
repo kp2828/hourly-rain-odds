@@ -4,6 +4,21 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [57] - 2026-12-07
+
+- **Chit class unification.** The legacy Hourly-chit mapping
+  `CHIT_CLS` used `mix` for Sleet and `storm` for Thunderstorm while
+  every other path (AMT_CLS, .now-cond, .now-rate, .vtype) used
+  `sleet` and `thunderstorm`. It now uses `sleet` and `thunderstorm`,
+  with matching `.atype.sleet` and `.atype.thunderstorm` CSS rules in
+  both themes. No color or behavior change: sleet stays purple
+  #a78bfa (light #7c3aed), thunderstorm stays amber #fbbf24 (light
+  #b45309). The `typeCls` comment is corrected: it serves only the
+  sub verdict type; the header condition/rate uses AMT_CLS.
+  Verified by a headless render: the sleet chit carries class
+  `atype sleet` at rgb(167, 139, 250) and the thunderstorm chit
+  `atype thunderstorm` at rgb(251, 191, 36), with no overflow.
+
 ## [56] - 2026-12-07
 
 - **Full color review.** One canonical precipitation-type palette
