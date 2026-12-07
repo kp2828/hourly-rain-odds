@@ -43,6 +43,7 @@ try {
   --pct-track:rgba(255,255,255,.10);
 
   --focus:#facc15;
+  --grid-cols:18% 8% 10% 9.5% 14% 13.5% 13.5% 13.5%;
   --rain-light:#facc15; --rain-med-t:#fb923c; --rain-heavy-t:#f87171;
 }
 :root[data-theme="light"]{
@@ -217,7 +218,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 
 [data-table]{width:100%;min-width:0;background:var(--panel)}
 .ggrid{width:100%;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);font-variant-numeric:tabular-nums}
-.grow,.gsuper{display:grid;grid-template-columns:18% 8% 10% 9.5% 14% 13.5% 13.5% 13.5%}
+.grow,.gsuper{display:grid;grid-template-columns:var(--grid-cols)}
 .cell-hour{grid-column:1}.cell-sky{grid-column:2}.cell-temp{grid-column:3}.cell-hum{grid-column:4}.cell-wind{grid-column:5}.cell-pct-l{grid-column:6}.cell-pct-m{grid-column:7}.cell-pct-h{grid-column:8}
 .gday{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line);grid-column:1 / -1}
 .ghol{margin-left:9px;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#8fa4b5}
@@ -292,7 +293,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
 @media (max-width:385px){
   .c-wind{display:none}
-  .grow,.gsuper{grid-template-columns:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.33%}
+  :root{--grid-cols:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.33%}
 }
 @media (max-width:360px){
   .wx-ic{width:18px;height:18px}
@@ -313,7 +314,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 }
 @media (max-width:320px){
   .c-hum{display:none}
-  .grow,.gsuper{grid-template-columns:19% 9% 12% 0 0 20% 20% 20%}
+  :root{--grid-cols:19% 9% 12% 0 0 20% 20% 20%}
   .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
   .locrow{gap:3px;padding-left:8px;padding-right:8px}.currbtn,.locbtn,.locrow.many .currbtn,.locrow.many .locbtn{width:26px;height:26px}.chips{gap:3px}.locbtns{gap:3px}
   .locpanel{padding-left:8px;padding-right:8px}.notice{margin-left:8px;margin-right:8px}
@@ -417,7 +418,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 67 &middot; Built Dec 7, 2026, 3:20 PM ET</div>
+  <div class="verline">Version 68 &middot; Built Dec 7, 2026, 5:34 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -830,7 +831,9 @@ var HRO = (function () {
   function rnd(v, d) { if (v == null) return null; var p = Math.pow(10, d); return Math.round(v * p) / p; }
   function pack(rows) {
     return rows.map(function (r) {
-      return [r.ts, rnd(r.temp, 1), rnd(r.hum, 0), rnd(r.wind, 1), r.code, r.day, r.prob, rnd(r.amt, 3), r.l, r.m, r.h, r.n || 0, r.est ? 1 : 0, rnd(r.gust, 1)];
+      var a = [r.ts, rnd(r.temp, 1), rnd(r.hum, 0), rnd(r.wind, 1), r.code, r.day, r.prob, rnd(r.amt, 3), r.l, r.m, r.h, r.n || 0, r.est ? 1 : 0, rnd(r.gust, 1)];
+      while (a.length > 11 && (a[a.length - 1] === 0 || a[a.length - 1] == null)) a.pop();
+      return a;
     });
   }
   function unpack(arr) {
@@ -1424,6 +1427,65 @@ else {
     var h = String(p.hour).replace(/^0/, ""), m = p.minute;
     return h + ":" + m + (p.dayPeriod === "PM" ? "p" : "a");
   }
+  var gridHtmlCache = {};
+  var GRID_OPEN = '<div class="ggrid" role="table" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
+  // Update only the grid blocks whose HTML changed. A block is one
+  // hour row plus its day row (when the day changes) and its 15-minute
+  // row (when it is the rain-onset hour), keyed by the hour timestamp.
+  // Unchanged blocks keep their DOM nodes (no flicker, no lost state);
+  // new blocks are inserted, dropped blocks removed. Falls back to a
+  // full rebuild when the grid does not exist yet.
+  function applyGridBlocks(blocks) {
+    var grid = el.tableBox.querySelector(".ggrid");
+    if (!grid) {
+      el.tableBox.innerHTML = GRID_OPEN + blocks.map(function (b) { return b.html; }).join("") + "</div>";
+      gridHtmlCache = {};
+      blocks.forEach(function (b) { gridHtmlCache[b.ts] = b.html; });
+      return;
+    }
+    Array.prototype.slice.call(grid.children).forEach(function (node) {
+      if (node.getAttribute("data-ts") == null) grid.removeChild(node);
+    });
+    var existing = {};
+    var order = [];
+    Array.prototype.forEach.call(grid.children, function (node) {
+      var ts = node.getAttribute("data-ts");
+      if (ts == null) return;
+      if (!existing[ts]) { existing[ts] = []; order.push(ts); }
+      existing[ts].push(node);
+    });
+    var cursor = null;
+    var seen = {};
+    blocks.forEach(function (b) {
+      var key = String(b.ts);
+      seen[key] = true;
+      var nodes = existing[key];
+      if (nodes && gridHtmlCache[key] === b.html) {
+        nodes.forEach(function (node) {
+          var ref = cursor ? cursor.nextSibling : grid.firstChild;
+          if (node !== ref) grid.insertBefore(node, ref);
+          cursor = node;
+        });
+      } else {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = b.html;
+        var newNodes = Array.prototype.slice.call(tmp.childNodes);
+        var ref = cursor ? cursor.nextSibling : grid.firstChild;
+        if (nodes) nodes.forEach(function (node) { grid.removeChild(node); });
+        newNodes.forEach(function (node) {
+          grid.insertBefore(node, ref);
+          cursor = node;
+        });
+        gridHtmlCache[key] = b.html;
+      }
+    });
+    order.forEach(function (key) {
+      if (!seen[key]) {
+        existing[key].forEach(function (node) { if (node.parentNode === grid) grid.removeChild(node); });
+        delete gridHtmlCache[key];
+      }
+    });
+  }
   function renderGrid(rows, tz, now) {
     if (!rows.length) {
       el.tableBox.innerHTML = '<div class="ggrid"><div class="gmsg">' + esc(view.emptyMsg || "No forecast hours to show yet.") + "</div></div>";
@@ -1457,15 +1519,16 @@ else {
         if (pair[1] >= r.ts && pair[1] < r.ts + 3600) sunByHour[r.ts] = '<span class="gsun gsun-set">' + sunMark(pair[1], tz) + SUN_DOWN_SVG + "</span>";
       });
     });
-    var html = '<div class="ggrid" role="table" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
+    var blocks = [];
     var prev = null;
     rows.forEach(function (r) {
+      var blockHtml = "";
       var dk = H.dayKey(r.ts, tz);
       if (dk !== prev) {
         var dayLbl = prev === null ? firstLabel : dayHeadLabel(r.ts, tz);
         var marks = dayMarks(r.ts, tz, !!(view && view.loc && H.maybeUS(view.loc)));
         var marksHtml = marks.map(function (mk) { return '<span class="ghol">' + mk[1] + " " + esc(mk[0]) + "</span>"; }).join("");
-        html += '<div class="gdayrow"><div class="gday">' + esc(dayLbl) + marksHtml + "</div></div>";
+        blockHtml += '<div class="gdayrow" data-ts="' + r.ts + '"><div class="gday">' + esc(dayLbl) + marksHtml + "</div></div>";
         prev = dk;
       }
       var info = wxInfo(r, tz);
@@ -1474,7 +1537,7 @@ else {
 
       var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
       var hsub = sub ? '<span class="hsub pt-' + (AMT_CLS[pt] || "rain") + '">' + esc(sub) + "</span>" : "";
-      html += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' role="row">' +
+      blockHtml += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '" role="row">' +
         '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
         '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
         '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
@@ -1487,11 +1550,11 @@ else {
           slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && firstWet ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + (wet && firstWet ? (rainingNow ? " resumes" : " start") : "") + "</span>";
           if (wet) firstWet = false;
         });
-        html += '<div class="min15row"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></div>";
+        blockHtml += '<div class="min15row" data-ts="' + r.ts + '"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></div>";
       }
+      blocks.push({ ts: r.ts, html: blockHtml });
     });
-    html += "</div>";
-    el.tableBox.innerHTML = html;
+    applyGridBlocks(blocks);
     lockGridHeader();
     var hasSnow = rows.some(function (r) { return ["Snow", "Sleet"].indexOf(precipType(r)) >= 0; });
     el.foot.textContent = hasSnow ? "Light / Med / Heavy = chance of that intensity in the hour. The bar under them is one bar: total filled = chance of rain. Snow = chance of snow." : "Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.";
