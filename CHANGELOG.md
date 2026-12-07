@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [70] - 2026 Dec 7
+
+- Do not revert live NWS data to the stale saved copy after a post-paint error; guard ensemble paint
+
 ## [69] - 2026 Dec 7
 
 - Current-hour precipitation detail strip (no NOW label, thin, L/M/H bar, amount, easing/ending)

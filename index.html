@@ -429,7 +429,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 69 &middot; Built Dec 7, 2026, 5:47 PM ET</div>
+  <div class="verline">Version 70 &middot; Built Dec 7, 2026, 6:00 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -1853,7 +1853,10 @@ else {
       paint(base, ensSettled);
       render();
       maybeMinutely(view.rows);
-      var ensDone = ensSettled ? Promise.resolve(ensSettled) : ensP.then(function (ens) { if (!stale()) paint(base, ens); return ens; });
+      var ensDone = ensSettled ? Promise.resolve(ensSettled) : ensP.then(function (ens) {
+        if (!stale()) { try { paint(base, ens); } catch (pe) { setNote("odds", "Rain odds are unavailable right now (" + (pe && pe.message || "error") + ")."); } }
+        return ens;
+      });
       return ensDone.then(function (ens) {
         if (stale() || !ens) return;
         if (!view.oddsOk) {
@@ -1868,7 +1871,16 @@ else {
       });
     }).catch(function (e) {
       if (e && e.aborted) return;
-      if (!stale()) showSaved(loc, e && e.message || "error");
+      if (stale()) return;
+      // paint() may already have shown live data (e.g. the NWS fallback
+      // after an Open-Meteo 429). A later error (ensemble, save, minutely)
+      // must not wipe that live view out and revert to the stale saved
+      // copy. Only fall back when there is no live view yet.
+      if (view && view.rows && view.rows.length && !view.saved) {
+        setNote("odds", "Rain odds are unavailable right now (" + (e && e.message || "error") + ").");
+        return;
+      }
+      showSaved(loc, e && e.message || "error");
     }).then(function () { if (!stale()) setBusy(false); });
 
     return main;
