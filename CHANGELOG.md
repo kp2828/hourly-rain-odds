@@ -4,6 +4,17 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [54] - 2026-12-07
+
+- Rain-start verdict fix: when it is raining right now, the sub says
+  "[Type] now" (e.g. "Rain now") instead of reporting a future start.
+  Kevin caught it at 1:40 AM ET: the Now line said "Light rain 0.04
+  in/hr" while the sub said "Drizzle starts 2:15 AM · in ~34m". The
+  onset logic found the next 15-minute wet slot and reported it as the
+  start even though it was already raining in the current hour. The
+  current hour is now checked first (wet = amt >= 0.01 in/hr or L/M/H
+  total >= 20%); the future onset is only reported when it is dry now.
+
 ## [53] - 2026-12-06
 
 - Independent audit (15 findings, 0 critical) addressed in full.
