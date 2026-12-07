@@ -4,6 +4,26 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [66] - 2026-12-07
+
+- **Rebuild the grid with CSS Grid divs, no HTML tables.** The Muse
+  app webview's table-layout algorithm is the fault and neither fixed
+  nor automatic table layout renders the columns correctly there. The
+  v64 Diag proved the DOM is correct (all widths 393) while pixels
+  show the pct columns compressed (0% centers 31px apart instead of
+  53); only the tables are wrong, the footer divs render full-width.
+  v65 (removed `table-layout:fixed`) did not fix the Muse app
+  display. Header and body rows are now divs using CSS Grid with the
+  same `grid-template-columns`, so header and body align by
+  construction. No `syncHeaderCols`, no colgroup, no separate header
+  table. Each cell gets an explicit `grid-column`, so hiding wind/hum
+  (`display:none`) cannot shift the pct columns. The Diag line now
+  measures the div grid and reports `pctGap` (spacing between the
+  first row's pct cell centers) and `pctLast` (Heavy cell center).
+  The test kit measures the div grid and checks the pct spacing, and
+  passes all widths 320-430 in Chrome and WebKit with pctGap 53 at
+  390px. No content, color, meter, or data change.
+
 ## [65] - 2026-12-07
 
 - **Fix the narrow grid in the Muse app: remove
