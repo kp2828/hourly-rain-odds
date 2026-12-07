@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [67] - 2026 Dec 7
+
+- Remove dead code: stampShort function and .amtrow CSS
+
 ## [66] - 2026-12-07
 
 - **Rebuild the grid with CSS Grid divs, no HTML tables.** The Muse

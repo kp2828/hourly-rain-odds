@@ -252,18 +252,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .cell-center{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-width:0}
 .wind-stack{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;height:100%;line-height:1.25;min-width:0}
 .wind-gust{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
-.amtrow td{padding-top:0;padding-bottom:5px;height:auto;border-top:0}
-.amtrow .amt{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
-.amtrow .amt.pt-snow{color:#e0f2fe;font-weight:600}
-.amtrow .amt.pt-rain{color:#38bdf8;font-weight:600}
-.amtrow .amt.pt-drizzle{color:#7dd3fc;font-weight:600}
-.amtrow .amt.pt-sleet{color:#a78bfa;font-weight:600}
-.amtrow .amt.pt-thunderstorm{color:#fbbf24;font-weight:600}
-:root[data-theme="light"] .amtrow .amt.pt-snow{color:#075985}
-:root[data-theme="light"] .amtrow .amt.pt-rain{color:#0284c7}
-:root[data-theme="light"] .amtrow .amt.pt-drizzle{color:#0ea5e9}
-:root[data-theme="light"] .amtrow .amt.pt-sleet{color:#7c3aed}
-:root[data-theme="light"] .amtrow .amt.pt-thunderstorm{color:#b45309}
 .temp{font-weight:800}
 .wx-ic{width:20px;height:20px;line-height:1;display:inline-grid;place-items:center;vertical-align:middle}
 .wx-ic svg{width:100%;height:100%;display:block}
@@ -429,7 +417,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 66 &middot; Built Dec 7, 2026, 3:15 PM ET</div>
+  <div class="verline">Version 67 &middot; Built Dec 7, 2026, 3:20 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -1125,7 +1113,6 @@ else {
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[kind] || ICON.cloud) + "</svg>";
   }
 
-  function stampShort(ms, tz) { return H.fmt(tz, { weekday: "short", hour: "numeric", minute: "2-digit", hour12: true }).format(new Date(ms)); }
   // First dry hour after a timestamp: total < 20% and amt < 0.01.
   // Null when the rain does not end within the 48h window.
   function firstDryAfter(rows, ts) {
