@@ -4,6 +4,27 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [65] - 2026-12-07
+
+- **Fix the narrow grid in the Muse app: remove
+  `table-layout:fixed`.** The v64 Diag line proved the DOM layout is
+  correct in the Muse app (`innerW=393`, `wrapW=393`, `boxW=393`,
+  `bodyW=393`, `headW=393`, `syncRuns=11`, `syncBoxW=393`), yet pixel
+  measurement of Kevin's screenshot shows the pct columns compressed
+  (the three 0% centers are 31 CSS px apart instead of 53) while the
+  footer div renders full-width and centered. Only the tables are
+  wrong, so the fault is the table layout algorithm in the Muse app
+  webview. The test kit reproduced a table-layout bug in desktop
+  WebKit: at 320/360/375 the sticky header table renders wider than
+  the viewport (393 at vw 360) even though its inline width and
+  column widths sum to the viewport width. Removing
+  `table-layout:fixed` fixes it in WebKit, and the test kit now passes
+  all widths (320-430) in Chrome and WebKit. Wind/hum hiding switches
+  from `visibility:hidden` to `display:none`, because
+  `visibility:hidden` still occupies layout space in automatic layout
+  (wind measured 34px at vw 360 instead of 0). No content, color,
+  meter, or data change.
+
 ## [64] - 2026-12-07
 
 - **Diagnostics, no layout change.** v63 still renders narrow in the
