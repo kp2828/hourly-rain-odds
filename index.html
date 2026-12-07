@@ -216,7 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .notice p+p{margin-top:5px}
 
 [data-table]{width:100%;min-width:0;background:var(--panel)}
-.gtab{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);table-layout:fixed;font-variant-numeric:tabular-nums}
+.gtab{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);font-variant-numeric:tabular-nums}
 .col-hour{width:18%}.col-sky{width:8%}.col-temp{width:10%}.col-hum{width:9.5%}.col-wind{width:14%}.col-pct{width:13.5%}
 .gday{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
 .ghol{margin-left:9px;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#8fa4b5}
@@ -302,7 +302,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
 .locrow.many .currbtn{width:28px;padding:0}.locrow.many .locbtn{width:28px;padding:0;justify-content:center}.locrow.many .currbtn-label,.locrow.many .locbtn-label{display:none}
 .locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
 @media (max-width:385px){
-  .c-wind{visibility:hidden;padding:0 !important;font-size:0;overflow:hidden}
+  .c-wind{display:none}
   .col-hour{width:19%}.col-sky{width:8.5%}.col-temp{width:10.5%}.col-hum{width:10%}.col-wind{width:0}.col-pct{width:17.33%}
 }
 @media (max-width:360px){
@@ -323,7 +323,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   .apphead .sub{font-size:11px}
 }
 @media (max-width:320px){
-  .c-hum{visibility:hidden;padding:0 !important;font-size:0;overflow:hidden}
+  .c-hum{display:none}
   .col-hour{width:19%}.col-sky{width:9%}.col-temp{width:12%}.col-hum{width:0}.col-wind{width:0}.col-pct{width:20%}
   .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
   .locrow{gap:3px;padding-left:8px;padding-right:8px}.currbtn,.locbtn,.locrow.many .currbtn,.locrow.many .locbtn{width:26px;height:26px}.chips{gap:3px}.locbtns{gap:3px}
@@ -428,7 +428,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 64 &middot; Built Dec 7, 2026, 2:55 PM ET</div>
+  <div class="verline">Version 65 &middot; Built Dec 7, 2026, 3:05 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
