@@ -4,6 +4,28 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [55] - 2026-12-07
+
+- **Critical fix: dry hours showed 100% rain chance.** The `pct3`
+  rounding helper forced L/M/H to sum to 100 even when no ensemble
+  member predicted rain, so every dry hour showed L34 M33 H33, the
+  "No rain likely" verdict could never appear, and the cumulative bar
+  was full for dry hours. It now targets the rounded true total, so
+  dry hours show 0/0/0 and partly wet hours show their true total.
+  The baked fallback was recomputed from the live ensemble (inches).
+- **Rain timeframe in the header.** The sub now shows a timeframe
+  instead of the "starts ... in ~Xm" countdown: when it is raining,
+  "[Type] now · until [end]" (e.g. "Rain now · until 7 AM"); when
+  rain is expected, "[Type] [start]-[end]" (e.g. "Rain 2 PM-8 PM").
+- **Label consistency.** Precipitation labels carry intensity
+  everywhere (Light rain / Rain / Heavy rain / Drizzle), so the sub,
+  grid caption, and Hourly chit agree with the Now line.
+- Hourly chit NOW badge removed (the first chit is always now).
+- 15-minute row labels its first wet slot "resumes" when it is
+  already raining, "start" when it is dry.
+- Share text says "Now:" when it is raining now, "Next rain:"
+  otherwise.
+
 ## [54] - 2026-12-07
 
 - Rain-start verdict fix: when it is raining right now, the sub says
