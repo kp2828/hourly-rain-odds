@@ -107,7 +107,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:480px;margin:0 auto;background:var(--phone);min-height:100dvh;container-type:inline-size;container-name:phone;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 
-.apphead{background:var(--phone-head);color:#fff;padding:calc(5px + env(safe-area-inset-top, 0px)) 12px 6px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+.apphead{background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
 .ghead-tab{border-bottom:1px solid var(--line)}
 .datestick{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .head-now{font-weight:800;color:#fff}
 .verdict{font-weight:700;color:inherit}
 .head-cond{font-weight:700;color:inherit}
-.nowline{display:flex;align-items:center;gap:8px;margin-top:2px}
+.nowline{display:flex;align-items:center;gap:6px;margin-top:1px}
 .now-ic{display:inline-flex;width:30px;height:30px;flex:0 0 auto}
 .now-ic svg{width:100%;height:100%;display:block}
 .holcall{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;font-size:11.5px;font-weight:700;line-height:1.3;padding:3px 10px;margin-top:4px;border-radius:999px;background:rgba(251,191,36,.13);color:#fcd34d;border:1px solid rgba(251,191,36,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -136,19 +136,19 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .now-cond.pt-snow,.now-rate.pt-snow,.vtype.pt-snow{color:#e0f2fe}.now-cond.pt-rain,.now-rate.pt-rain,.vtype.pt-rain{color:#38bdf8}.now-cond.pt-drizzle,.now-rate.pt-drizzle,.vtype.pt-drizzle{color:#7dd3fc}.now-cond.pt-sleet,.now-rate.pt-sleet,.vtype.pt-sleet{color:#a78bfa}.now-cond.pt-thunderstorm,.now-rate.pt-thunderstorm,.vtype.pt-thunderstorm{color:#fbbf24}
 :root[data-theme="light"] .now-cond.pt-snow,:root[data-theme="light"] .now-rate.pt-snow,:root[data-theme="light"] .vtype.pt-snow{color:#075985}:root[data-theme="light"] .now-cond.pt-rain,:root[data-theme="light"] .now-rate.pt-rain,:root[data-theme="light"] .vtype.pt-rain{color:#0284c7}:root[data-theme="light"] .now-cond.pt-drizzle,:root[data-theme="light"] .now-rate.pt-drizzle,:root[data-theme="light"] .vtype.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .now-cond.pt-sleet,:root[data-theme="light"] .now-rate.pt-sleet,:root[data-theme="light"] .vtype.pt-sleet{color:#7c3aed}:root[data-theme="light"] .now-cond.pt-thunderstorm,:root[data-theme="light"] .now-rate.pt-thunderstorm,:root[data-theme="light"] .vtype.pt-thunderstorm{color:#b45309}
 :root[data-theme="light"] .head-now{color:#15222d}
-.ahead-top{display:flex;align-items:center;gap:10px}
+.ahead-top{display:flex;align-items:center;gap:8px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
-.apphead h1{margin:0 0 2px;font-size:clamp(18px,5.6cqw,21px);line-height:1.05;letter-spacing:-.01em;font-weight:800;overflow-wrap:anywhere}
+.apphead h1{margin:0;font-size:clamp(18px,5.6cqw,21px);line-height:1.05;letter-spacing:-.01em;font-weight:800;overflow-wrap:anywhere}
 .ahead-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
 .current-tag{font-size:10px;font-weight:600;letter-spacing:.01em;text-transform:lowercase;color:#c9a227;line-height:1;white-space:nowrap}
 .apphead .sub{font-size:clamp(10.5px,3.2cqw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line;text-wrap:balance}
-.apphead>.sub{margin-top:2px}
+.apphead>.sub{margin-top:1px}
 .vseg{white-space:nowrap}
 .ibtn{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto}
 .ibtn svg{display:block}
 .ibtn:active{background:rgba(255,255,255,.26)}
 .headside{display:flex;flex-direction:row;align-items:center;flex:0 1 auto;min-width:0}
-.btnrow{display:flex;gap:5px;align-items:center}
+.btnrow{display:flex;gap:4px;align-items:center}
 .ibtn.oblong{flex:1 1 auto;width:auto;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.01em}
 .headside .vtoggle{display:flex}
 .headside .vtoggle button{flex:1 1 0}
@@ -216,7 +216,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .notice p+p{margin-top:5px}
 
 [data-table]{width:100%;min-width:0;background:var(--panel)}
-.gtab{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2cqw,12.5px);table-layout:fixed;font-variant-numeric:tabular-nums}
+.gtab{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);font-size:clamp(10.5px,3.2cqw,12.5px);table-layout:fixed;font-variant-numeric:tabular-nums}.ghead-tab{max-width:100%}
 .col-hour{width:18%}.col-sky{width:8%}.col-temp{width:10%}.col-hum{width:9.5%}.col-wind{width:14%}.col-pct{width:13.5%}
 .gday{background:var(--sky);font-weight:800;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
 .ghol{margin-left:9px;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#8fa4b5}
@@ -428,7 +428,7 @@ tr.msg td{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5
   <div data-table id="tableBox"><table><tbody><tr class="msg"><td>Loading live weather&hellip;</td></tr></tbody></table></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 58 &middot; Built Dec 7, 2026, 2:20 AM ET</div>
+  <div class="verline">Version 59 &middot; Built Dec 7, 2026, 1:33 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -1338,6 +1338,8 @@ else {
     var cols = headTab.querySelectorAll("colgroup col");
     if (tds.length !== 8 || cols.length !== 8) return;
     var bodyW = bodyTab.getBoundingClientRect().width;
+    var boxW = el.tableBox ? el.tableBox.clientWidth : 0;
+    if (boxW > 0 && bodyW > boxW) bodyW = boxW;
     var total = 0, w = [], i;
     for (i = 0; i < 8; i++) { w[i] = tds[i].getBoundingClientRect().width; total += w[i]; }
     if (bodyW > 0) w[7] += bodyW - total;
