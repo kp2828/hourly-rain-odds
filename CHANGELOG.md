@@ -4,6 +4,17 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [60] - 2026-12-07
+
+- **v55 regression fix.** Kevin noted the page worked perfectly until
+  recently. v55 changed dry hours from showing L34 M33 H33 (the `.num`
+  class, 12px, weight 800) to L0 M0 H0 (the `.zero` class, 11.5px,
+  weight 600). `.zero` now uses the same font-size (12px) and weight
+  (800) as `.num`, keeping only the muted gray color, so a dry "0%"
+  cell lays out identically to the previously-working non-zero cells.
+  No value, color, or meter change. Verified no overflow at 320-430px
+  in Chrome.
+
 ## [59] - 2026-12-07
 
 - **Right-edge cut-off hardening.** Kevin reported the Heavy column
