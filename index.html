@@ -429,7 +429,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 72 &middot; Built Dec 7, 2026, 6:21 PM ET</div>
+  <div class="verline">Version 73 &middot; Built Dec 7, 2026, 6:30 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -1514,8 +1514,16 @@ else {
         var tmp = document.createElement("div");
         tmp.innerHTML = b.html;
         var newNodes = Array.prototype.slice.call(tmp.childNodes);
-        var ref = cursor ? cursor.nextSibling : grid.firstChild;
+        // Remove the old nodes FIRST, then compute ref. ref was
+        // cursor.nextSibling (or grid.firstChild); when the block
+        // being replaced sits right after the cursor, ref IS one of
+        // the old nodes, so computing it before the removal leaves
+        // insertBefore with a ref that is no longer a child of grid
+        // and throws NotFoundError ("The object can not be found
+        // here."), which broke the Hourly chits. Computing ref
+        // after the removal guarantees a live child (or null).
         if (nodes) nodes.forEach(function (node) { grid.removeChild(node); });
+        var ref = cursor ? cursor.nextSibling : grid.firstChild;
         newNodes.forEach(function (node) {
           grid.insertBefore(node, ref);
           cursor = node;
