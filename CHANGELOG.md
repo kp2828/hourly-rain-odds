@@ -4,6 +4,23 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [59] - 2026-12-07
+
+- **Right-edge cut-off hardening.** Kevin reported the Heavy column
+  and the Set chip clipped on the right on his iPhone. The layout is
+  correct in Chrome at 320-430px (no overflow at any width), so this
+  is defensive against a WKWebView measurement quirk: the sticky
+  header table (`.ghead-tab`) now has `max-width:100%` so it can never
+  exceed its container even if `syncHeaderCols` sets a stale px width,
+  and `syncHeaderCols` clamps the measured body width to the tableBox
+  clientWidth before applying it, so a transient over-wide measurement
+  cannot stick.
+- **Compact header.** Tighter vertical padding on `.apphead`
+  (5px/6px to 3px/4px), h1 bottom margin removed, Now line gap 8px to
+  6px and top margin 2px to 1px, sub top margin 2px to 1px, title row
+  gap 10px to 8px, button row gap 5px to 4px. Header height 96.7px to
+  90.7px at 390px. No content removed, no colors changed.
+
 ## [58] - 2026-12-07
 
 - **Even Hourly chits.** A long type label (e.g. "Light rain ·
