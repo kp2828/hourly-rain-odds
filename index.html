@@ -429,7 +429,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 70 &middot; Built Dec 7, 2026, 6:00 PM ET</div>
+  <div class="verline">Version 71 &middot; Built Dec 7, 2026, 6:06 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -971,6 +971,13 @@ else {
   var inflight = {}, breakers = {};
   function mkErr(msg, extra) { var e = new Error(msg); for (var k in extra) e[k] = extra[k]; return e; }
   function hostOf(url) { try { return new URL(url).host; } catch (e) { return url; } }
+  function svcName(host) {
+    if (host === "api.open-meteo.com") return "Open-Meteo forecast";
+    if (host === "ensemble-api.open-meteo.com") return "Open-Meteo ensemble";
+    if (host === "api.weather.gov") return "NWS";
+    if (host === "api.met.no") return "MET Norway";
+    return host || "weather service";
+  }
   function getJSON(url, o) {
     o = o || {};
     var host = hostOf(url), b = breakers[host];
@@ -985,7 +992,8 @@ else {
       .then(function (r) {
         if (r.ok) return r.json();
         return r.json().catch(function () { return null; }).then(function (j) {
-          var msg = "HTTP " + r.status + (j && j.reason ? " — " + j.reason : "");
+          var why = j && (j.reason || j.detail) ? " — " + (j.reason || j.detail) : "";
+          var msg = svcName(host) + ": HTTP " + r.status + why;
           if (r.status === 429 || r.status === 503) {
             var ra = parseFloat(r.headers.get("Retry-After"));
             breakers[host] = { until: Date.now() + (ra > 0 ? Math.min(ra * 1000, 15 * 60000) : CFG.BREAKER_MS), reason: msg };
@@ -995,9 +1003,9 @@ else {
       })
       .catch(function (e) {
         if (o.signal && o.signal.aborted) throw mkErr("aborted", { aborted: true });
-        if (timedOut) throw mkErr("timed out", { timeout: true });
+        if (timedOut) throw mkErr(svcName(host) + ": timed out", { timeout: true });
         if (e && e.status) throw e;
-        throw mkErr(navigator.onLine === false ? "offline" : "network error", { network: true });
+        throw mkErr(svcName(host) + ": " + (navigator.onLine === false ? "offline" : "network error"), { network: true });
       })
       .then(function (v) { cleanup(); return v; }, function (e) { cleanup(); throw e; });
     function cleanup() {
@@ -1864,7 +1872,7 @@ else {
           setNote("odds", "Rain odds from the ensemble are unavailable right now (" + (ens.e ? ens.e.message : "no data") + "). " +
             (n ? "Odds marked ~ are estimates from the forecast rain chance." : "") + " Hours with no estimate show —.");
         } else setNote("odds", "");
-        putEntry(loc, view);
+        try { putEntry(loc, view); } catch (pe) { /* save failure is non-fatal */ }
         render();
         maybeMinutely(view.rows);
         clearRetry(); retryN = 0;
@@ -1875,11 +1883,11 @@ else {
       // paint() may already have shown live data (e.g. the NWS fallback
       // after an Open-Meteo 429). A later error (ensemble, save, minutely)
       // must not wipe that live view out and revert to the stale saved
-      // copy. Only fall back when there is no live view yet.
-      if (view && view.rows && view.rows.length && !view.saved) {
-        setNote("odds", "Rain odds are unavailable right now (" + (e && e.message || "error") + ").");
-        return;
-      }
+      // copy. Only fall back when there is no live view yet. Do not set
+      // an odds note here: the ensemble-specific note is already set in
+      // ensDone.then when the ensemble actually fails, and a generic
+      // post-paint error (save, render) is not an odds failure.
+      if (view && view.rows && view.rows.length && !view.saved) return;
       showSaved(loc, e && e.message || "error");
     }).then(function () { if (!stale()) setBusy(false); });
 

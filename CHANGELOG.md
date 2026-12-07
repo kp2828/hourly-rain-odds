@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [71] - 2026 Dec 7
+
+- Clear service-named error messages; do not misattribute post-paint errors to the rain odds
+
 ## [70] - 2026 Dec 7
 
 - Do not revert live NWS data to the stale saved copy after a post-paint error; guard ensemble paint
