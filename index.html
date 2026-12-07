@@ -242,6 +242,17 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .m15-slot.wet b{color:var(--now-line)}
 .m15-slot.first{font-weight:800;color:var(--ink)}
 .m15-slot.first b{color:var(--now-line)}
+.nowdetail{background:#0e1113;padding:6px 12px 7px;grid-column:1 / -1}
+.nd-bar{display:flex;height:3px;border-radius:999px;overflow:hidden;background:var(--pct-track);margin-bottom:5px}
+.nd-seg{display:block;height:100%}
+.nd-seg.l{background:var(--rain-light)}
+.nd-seg.m{background:var(--rain-med-t)}
+.nd-seg.h{background:var(--rain-heavy-t)}
+.nd-text{font-size:11px;line-height:1.4;color:var(--muted);white-space:normal}
+.nd-text b{color:var(--ink)}
+.nd-type{font-weight:800}
+.nd-type.pt-snow{color:#e0f2fe}.nd-type.pt-rain{color:#38bdf8}.nd-type.pt-drizzle{color:#7dd3fc}.nd-type.pt-sleet{color:#a78bfa}.nd-type.pt-thunderstorm{color:#fbbf24}
+:root[data-theme="light"] .nd-type.pt-snow{color:#075985}:root[data-theme="light"] .nd-type.pt-rain{color:#0284c7}:root[data-theme="light"] .nd-type.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .nd-type.pt-sleet{color:#7c3aed}:root[data-theme="light"] .nd-type.pt-thunderstorm{color:#b45309}
 .grow.now{background:var(--now);font-weight:700}
 .grow.now .gcell:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
 .hour{font-weight:700;letter-spacing:-.01em}
@@ -418,7 +429,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 68 &middot; Built Dec 7, 2026, 5:34 PM ET</div>
+  <div class="verline">Version 69 &middot; Built Dec 7, 2026, 5:47 PM ET</div>
   <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
@@ -1486,6 +1497,52 @@ else {
       }
     });
   }
+  // Current-hour precipitation detail strip. Only when precipitation
+  // is expected in the current hour above a nominal amount
+  // (amt >= 0.01 in/hr or L/M/H total >= 20%, the page's wet
+  // definition). No "NOW" label: the top line and the correct time
+  // already say it is now. One thin strip: a stacked Light/Med/Heavy
+  // bar, then intensity + amount + next-15-min + easing/ending.
+  function nowDetailHtml(r, rows, tz, now) {
+    var amt = r.amt;
+    var tot = H.total(r);
+    var wet = (amt != null && amt >= CFG.LIGHT_MIN) || (tot != null && tot >= CFG.NEXT_RAIN_MIN);
+    if (!wet) return "";
+    var label = precipLabel(r, tz);
+    var cls = typeCls(label);
+    var p = [r.l || 0, r.m || 0, r.h || 0]; // already percentages: the ensemble sets them via pct3
+    var bar = '<div class="nd-bar">' +
+      '<span class="nd-seg l" style="width:' + p[0] + '%"></span>' +
+      '<span class="nd-seg m" style="width:' + p[1] + '%"></span>' +
+      '<span class="nd-seg h" style="width:' + p[2] + '%"></span></div>';
+    var band = amt == null ? null : amt > CFG.HEAVY_OVER ? "Heavy" : amt >= CFG.MED_MIN ? "Medium" : amt >= CFG.LIGHT_MIN ? "Light" : null;
+    var bandRank = { Light: 1, Medium: 2, Heavy: 3 };
+    var curRank = band ? bandRank[band] : 0;
+    var endsTs = firstDryAfter(rows, r.ts);
+    var easeTs = null, easeBand = null;
+    if (curRank > 1) {
+      (rows || []).forEach(function (f) {
+        if (easeTs != null || f.ts <= r.ts) return;
+        var fb = f.amt == null ? null : f.amt > CFG.HEAVY_OVER ? "Heavy" : f.amt >= CFG.MED_MIN ? "Medium" : f.amt >= CFG.LIGHT_MIN ? "Light" : null;
+        if (fb && bandRank[fb] < curRank) { easeTs = f.ts; easeBand = fb; }
+      });
+    }
+    var ease = "";
+    if (easeTs != null && (endsTs == null || easeTs < endsTs)) ease = "easing to " + easeBand + " by " + H.hourLabel(easeTs, tz);
+    else if (endsTs != null) ease = "ends " + H.hourLabel(endsTs, tz);
+    var m15 = "";
+    if (view && view.m15 && view.m15.slots) {
+      var nowS = now == null ? H.nowSec() : now;
+      view.m15.slots.forEach(function (sl) {
+        if (sl[0] <= nowS && nowS < sl[0] + 900 && sl[1] >= H.CFG.MIN15_WET) m15 = "next 15 min " + sl[1].toFixed(2) + " in";
+      });
+    }
+    var parts = ['<b class="nd-type pt-' + cls + '">' + esc(label) + "</b>"];
+    if (amt != null) parts.push("<b>" + esc(H.amtLabel(amt)) + "/hr</b>");
+    if (m15) parts.push(esc(m15));
+    if (ease) parts.push(esc(ease));
+    return '<div class="nowdetail" data-ts="' + r.ts + '">' + bar + '<div class="nd-text">' + parts.join(" · ") + "</div></div>";
+  }
   function renderGrid(rows, tz, now) {
     if (!rows.length) {
       el.tableBox.innerHTML = '<div class="ggrid"><div class="gmsg">' + esc(view.emptyMsg || "No forecast hours to show yet.") + "</div></div>";
@@ -1542,6 +1599,10 @@ else {
         '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
         '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
         '<div class="gcell c-pct cell-pct-l">' + cumPctCell(r, 0) + '</div><div class="gcell c-pct cell-pct-m">' + cumPctCell(r, 1) + '</div><div class="gcell c-pct cell-pct-h">' + cumPctCell(r, 2) + "</div></div>";
+      if (now1) {
+        var nd = nowDetailHtml(r, rows, tz, now);
+        if (nd) blockHtml += nd;
+      }
       if (m15Ok && onsetHourTs === r.ts && view.m15 && view.m15.slots && view.m15.slots.length) {
         var slots = "", firstWet = true;
         view.m15.slots.forEach(function (s) {
