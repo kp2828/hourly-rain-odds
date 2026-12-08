@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [80] - 2026 Dec 8
+
+- Header now-line aligns on the text baseline so Feels and Clear sit on the same line instead of being center-aligned
+
 ## [79] - 2026 Dec 8
 
 - Header shows the full city name (San Francisco, New York City, Hoboken) instead of the chip abbreviation; Muse app Space optimization: fluid wrap up to 720px, 36px tap targets, 11px labels
