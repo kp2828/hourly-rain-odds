@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [78] - 2026 Dec 8
+
+- Third default location is now San Francisco (SF on the quick bar) instead of Orlando
+
 ## [77] - 2026 Dec 8
 
 - Share URL fix for the Muse artifact: inside the iframe location.href is an internal gateway URL, so the share payload uses the public link there and location.href when top-level on http/https
