@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [74] - 2026 Dec 8
+
+- Clean up About & sources: remove Diagnostics line and renderDiag, tighten credits
+
 ## [73] - 2026 Dec 7
 
 - Fix applyGridBlocks NotFoundError that broke the Hourly chits on view switch

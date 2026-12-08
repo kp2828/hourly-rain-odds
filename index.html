@@ -429,10 +429,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 73 &middot; Built Dec 7, 2026, 6:30 PM ET</div>
-  <div class="foot" id="diagLine">Diagnostics: collecting&hellip;</div>
+  <div class="verline">Version 74 &middot; Built Dec 8, 2026, 2:03 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
-  <div class="credits">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> (CC BY 4.0): forecast, geocoding, and the DWD ICON and UK Met Office ensembles. Backup forecasts: <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> (CC BY 4.0). Place name for Current location: <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
+  <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
 <div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 
@@ -1357,37 +1356,8 @@ else {
       '<span class="stack-seg m" style="width:' + Math.min(100, Math.max(0, r.m)) + '%"></span>' +
       '<span class="stack-seg h" style="width:' + Math.min(100, Math.max(0, r.h)) + '%"></span></span></div>';
   }
-  function renderDiag() {
-    var d = document.getElementById("diagLine");
-    if (!d) return;
-    var headGrid = document.getElementById("headGrid");
-    var firstRow = el.tableBox ? el.tableBox.querySelector(".grow") : null;
-    var pctGap = -1, pctLast = -1;
-    if (firstRow) {
-      var pcs = firstRow.querySelectorAll(".c-pct");
-      if (pcs.length === 3) {
-        var c0 = pcs[0].getBoundingClientRect(), c1 = pcs[1].getBoundingClientRect(), c2 = pcs[2].getBoundingClientRect();
-        pctGap = Math.round((c1.left + c1.width / 2) - (c0.left + c0.width / 2));
-        pctLast = Math.round(c2.left + c2.width / 2);
-      }
-    }
-    var vp = "";
-    var m = document.querySelector('meta[name="viewport"]');
-    if (m) vp = m.getAttribute("content") || "";
-    d.textContent = "Diag innerW=" + window.innerWidth +
-      " docW=" + document.documentElement.clientWidth +
-      " wrapW=" + (el.wrap ? el.wrap.offsetWidth : -1) +
-      " boxW=" + (el.tableBox ? el.tableBox.clientWidth : -1) +
-      " bodyW=" + (firstRow ? Math.round(firstRow.getBoundingClientRect().width) : -1) +
-      " headW=" + (headGrid ? Math.round(headGrid.getBoundingClientRect().width) : -1) +
-      " pctGap=" + pctGap +
-      " pctLast=" + pctLast +
-      " dpr=" + (window.devicePixelRatio || 1) +
-      " vp=[" + vp + "]";
-  }
   function lockGridHeader() {
     updateDateBar();
-    renderDiag();
   }
   var dateBarPending = false;
   function scheduleDateBar() {
@@ -1700,7 +1670,6 @@ else {
 
   var view = null;
   function render() {
-    renderDiag();
     if (!view) return;
     var tz = view.tz, now = H.nowSec(), rows = H.visibleRows(view.rows, now);
     if (!rows.length && view.rows && view.rows.length && view.saved) {
