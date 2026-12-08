@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [77] - 2026 Dec 8
+
+- Share URL fix for the Muse artifact: inside the iframe location.href is an internal gateway URL, so the share payload uses the public link there and location.href when top-level on http/https
+
 ## [76] - 2026 Dec 8
 
 - Plain-language errors and offline backstops; minutely_15 folded into main forecast call (one fewer request); geocoding and geolocation errors say why; reverse-geocode failure caught; device clock skew warning

@@ -431,7 +431,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 76 &middot; Built Dec 8, 2026, 3:56 PM ET</div>
+  <div class="verline">Version 77 &middot; Built Dec 8, 2026, 4:01 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -2336,8 +2336,12 @@ else {
     // Include the page url so the share is a link share (title + text
     // + url). Without a url, iOS can present the share as just the
     // title and the forecast text does not travel with it. Only for
-    // http(s); a downloaded file has no shareable url.
-    if (/^https?:/.test(location.href)) data.url = location.href;
+    // http(s); a downloaded file has no shareable url. Inside the
+    // Muse artifact the page runs in an iframe and location.href is
+    // an internal gateway url, not a shareable link, so there use
+    // the public link instead.
+    var SHARE_URL = "https://muse.ai/s/hourly-rain-odds-xsp6xnrxhxj2kvxs/nzQG9VTEOdGIy97vDk2989RGPO0ZVZqcI3VeSOqn5ps";
+    if (/^https?:/.test(location.href)) data.url = (window.self !== window.top) ? SHARE_URL : location.href;
     if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
       navigator.share(data).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") copy(text); });
     } else copy(text);
