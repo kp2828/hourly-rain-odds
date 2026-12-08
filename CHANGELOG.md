@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [83] - 2026 Dec 8
+
+- Share button now calls navigator.share directly instead of gating on navigator.canShare, which on iOS could return false for a url payload and drop the link, falling back to text-only copy. The share now includes the title, forecast text, and url; if share() rejects it still falls back to copying the text
+
 ## [82] - 2026 Dec 8
 
 - Toggle made quieter and more standard: active Grid/Hourly segment now uses a subtle translucent background instead of strong blue, and the toggle is 30px tall to match the temperature line, so it stops competing with the weather info
