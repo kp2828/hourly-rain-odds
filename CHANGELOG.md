@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [75] - 2026 Dec 8
+
+- Top-10 fixes: BREAKER in error catalog, current-hour strip label uses amount band, Nominatim geocoding fallback, share includes page URL, current hour grid/chit/header agree, small feels-like in header
+
 ## [74] - 2026 Dec 8
 
 - Clean up About & sources: remove Diagnostics line and renderDiag, tighten credits
