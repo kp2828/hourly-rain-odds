@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [82] - 2026 Dec 8
+
+- Toggle made quieter and more standard: active Grid/Hourly segment now uses a subtle translucent background instead of strong blue, and the toggle is 30px tall to match the temperature line, so it stops competing with the weather info
+
 ## [81] - 2026 Dec 8
 
 - Header rearranged: Grid/Hourly toggle moved down to the temperature row (right side) and Refresh/Share are the only buttons in the top-right, so the city name row has room for 'New York City' plus the 'current' tag on one line at full size. The 'current' tag is also hidden when the location name is the 'Current location' placeholder
