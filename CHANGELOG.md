@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [85] - 2026 Dec 9
+
+- Share text now includes the page url as the last line, so the link is visible in the shared message and in any paste of it, not only as a link preview that some apps and pastes drop. The clipboard fallback no longer appends the url a second time. Baked fallback data re-baked to Dec 9-11
+
 ## [84] - 2026 Dec 8
 
 - Share fallback now appends the page url to the copied text, so when navigator.share is unavailable or rejects and the page falls back to copying, the link still travels instead of text only. The share itself still sends title, forecast text, and url via navigator.share
