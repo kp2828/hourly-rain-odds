@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 86 &middot; Built Dec 9, 2026, 11:59 AM ET</div>
+  <div class="verline">Version 87 &middot; Built Dec 9, 2026, 12:02 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -2352,11 +2352,15 @@ else {
     if (window.self !== window.top) {
       // Inside the Muse artifact iframe: always use the public link.
       // location.href there is an internal gateway url whose scheme
-      // is not guaranteed to be http(s), so do not gate on it;
-      // gating on it is what dropped the url on v85.
+      // is not guaranteed to be http(s), so do not gate on it.
       shareUrl = SHARE_URL;
     } else if (/^https?:/.test(location.href)) {
       shareUrl = location.href;
+    } else if (!/^file:/.test(location.href)) {
+      // Top-level but not http(s) and not a downloaded file, e.g.
+      // an app WebView with a custom scheme: still share the
+      // public link, which is the canonical url for this page.
+      shareUrl = SHARE_URL;
     }
     // Top-level file:// copies have no shareable url, text only.
     if (shareUrl) lines.push(shareUrl);
