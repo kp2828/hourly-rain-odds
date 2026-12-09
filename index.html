@@ -372,8 +372,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .arow.pl,.arow.pm,.arow.ph{background:rgba(255,255,255,.14)}
 .arow.z{opacity:.55}
 
-.share-toast{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,8px);background:#eef4f8;color:#0d141b;font-size:11.5px;font-weight:700;line-height:1.3;padding:7px 14px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:50;white-space:nowrap;max-width:92%}
-.share-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 </style>
 </head>
@@ -388,7 +386,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
       <div class="headside">
         <div class="btnrow">
           <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
-          <button class="ibtn" type="button" id="shareBtn" title="Share forecast" aria-label="Share forecast"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
         </div>
       </div>
     </div>
@@ -436,11 +433,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 90 &middot; Built Dec 9, 2026, 12:13 PM ET</div>
+  <div class="verline">Version 91 &middot; Built Dec 9, 2026, 12:15 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
-<div class="share-toast" id="shareToast" role="status" aria-live="polite"></div>
 
 
 <!-- Baked last-resort copy (HRO.pack rows) -->
@@ -921,7 +917,7 @@ else {
   var el = {
     name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), now: $("headNow"), hol: $("headHol"), chips: $("favChips"),
     notice: $("notice"), tableBox: $("tableBox"), foot: $("footNote"),
-    toast: $("shareToast"), strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
+    strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
 
   var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1" };
@@ -2310,116 +2306,6 @@ else {
   applyTheme();
 
   $("refreshBtn").addEventListener("click", function () { clearRetry(); retryN = 0; load(currentLoc, { force: true }); });
-
-  var toastT = null;
-  function toast(msg) {
-    el.toast.textContent = msg;
-    el.toast.classList.add("show");
-    clearTimeout(toastT);
-    toastT = setTimeout(function () { el.toast.classList.remove("show"); toastT = setTimeout(function () { el.toast.textContent = ""; }, 300); }, 2200);
-  }
-
-  $("shareBtn").addEventListener("click", function () {
-    var lines = ["Hourly Rain Odds — " + currentLoc.name];
-    var srows = view && view.rows ? H.visibleRows(view.rows) : [];
-    var snowRow = null, sns = H.nowSec();
-    for (var si = 0; si < srows.length; si++) { if (H.isNowRow(srows[si], sns)) { snowRow = srows[si]; break; } }
-    if (!snowRow && srows.length) snowRow = srows[0];
-    if (snowRow && (snowRow.temp != null || snowRow.amt != null || snowRow.code != null)) {
-      var swi = wxInfo(snowRow, view.tz);
-      var curTxt = "Now: " + swi.label + (snowRow.temp != null ? " " + Math.round(snowRow.temp) + "\u00b0" : "");
-      if (snowRow.amt != null && snowRow.amt >= CFG.LIGHT_MIN) curTxt += " \u00b7 " + snowRow.amt.toFixed(2) + " in/hr";
-      lines.push(curTxt);
-    }
-    var sub = el.sub.textContent.replace(" \u00b7 Updating\u2026", "").replace(/\u00a0/g, " ");
-    if (sub && sub.indexOf("Loading") !== 0) lines.push(sub);
-    var soi = srows.length ? onsetInfo(srows, view.tz) : null;
-    if (soi && !soi.dry) {
-      var sorow = null;
-      srows.forEach(function (r) { if (soi.ts >= r.ts && soi.ts < r.ts + 3600) sorow = r; });
-      if (sorow && sorow.l != null) lines.push((soi.now ? "Now: " : "Next rain: ") + "Light " + sorow.l + "% \u00b7 Med " + sorow.m + "% \u00b7 Heavy " + sorow.h + "%");
-    }
-    lines.push("48-hour hourly rain odds by intensity (Light, Med, Heavy).");
-    // The page url goes in the text itself as the last line, so the
-    // link is visible in the shared message and in any paste of it,
-    // not only as a link preview that some apps and pastes drop.
-    // Only for http(s); a downloaded file has no shareable url.
-    // Inside the Muse artifact the page runs in an iframe and
-    // location.href is an internal gateway url, not a shareable
-    // link, so there use the public link instead.
-    var SHARE_URL = "https://muse.ai/s/hourly-rain-odds-xsp6xnrxhxj2kvxs/nzQG9VTEOdGIy97vDk2989RGPO0ZVZqcI3VeSOqn5ps";
-    var shareUrl = null;
-    if (window.self !== window.top) {
-      // Inside the Muse artifact iframe: always use the public link.
-      // location.href there is an internal gateway url whose scheme
-      // is not guaranteed to be http(s), so do not gate on it.
-      shareUrl = SHARE_URL;
-    } else if (/^https?:/.test(location.href)) {
-      shareUrl = location.href;
-    } else if (!/^file:/.test(location.href)) {
-      // Top-level but not http(s) and not a downloaded file, e.g.
-      // an app WebView with a custom scheme: still share the
-      // public link, which is the canonical url for this page.
-      shareUrl = SHARE_URL;
-    }
-    // Top-level file:// copies have no shareable url, text only.
-    if (shareUrl) lines.push(shareUrl);
-    var text = lines.join("\n");
-    // The share sends the html file itself, so the recipient gets
-    // the page to open. Build it from the live document.
-    // If file sharing is not supported or fails, fall back to
-    // sharing the forecast text with the url as its last line.
-    shareFile();
-    function shareFile() {
-      var file = null;
-      try {
-        // Serialize a clone with the rendered forecast stripped out,
-        // so the file is close to the source size instead of carrying
-        // all 48 rendered grid rows and chits with it. The page
-        // re-renders them on open from the baked data or a live
-        // fetch, exactly like the source file does.
-        var doc = document.documentElement.cloneNode(true);
-        var tb = doc.querySelector("#tableBox");
-        if (tb) tb.innerHTML = '<div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div>';
-        var sb = doc.querySelector("#stripBox");
-        if (sb) sb.innerHTML = "";
-        var nt = doc.querySelector("#notice");
-        if (nt) nt.innerHTML = "";
-        var src = "<!DOCTYPE html>\n" + doc.outerHTML;
-        file = new File([src], "hourly-rain-odds.html", { type: "text/html" });
-      } catch (e) { file = null; }
-      if (file && navigator.share) {
-        var fileData = { title: "Hourly Rain Odds", text: text, files: [file] };
-        var canFile = false;
-        try { canFile = !navigator.canShare || navigator.canShare(fileData); } catch (e) { canFile = false; }
-        if (canFile) {
-          navigator.share(fileData).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") shareText(); });
-          return;
-        }
-      }
-      shareText();
-    }
-    function shareText() {
-      // Do not also pass data.url: iOS appends the url to the text
-      // when sharing, so passing both puts the same link in twice.
-      // The url is in the text itself, which is what survives a
-      // paste and what the recipient sees as a clickable link.
-      var data = { title: "Hourly Rain Odds", text: text };
-      // Call navigator.share directly when it exists. Do not gate on
-      // navigator.canShare(data): on iOS canShare can return false for
-      // a url payload that share() itself accepts, and gating on it
-      // drops the url and falls back to text-only copy. If share()
-      // rejects, or share is unavailable, fall back to copying the
-      // text, which already ends with the url.
-      if (navigator.share) {
-        navigator.share(data).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") copy(text); });
-      } else copy(text);
-    }
-    function copy(s) {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { toast("Forecast copied"); }, function () { toast("Could not share or copy the forecast"); });
-      else toast("Could not share or copy the forecast");
-    }
-  });
 
   var tick = null;
   function scheduleTick() {

@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [91] - 2026 Dec 9
+
+- Share button removed for now, per Kevin. Removed the share button, the share toast, the toast helper, and the whole share handler (file share plus text fallback). Refresh is now the only top-right button. The share code stays in git history (v83-v90) for when we come back to it
+
 ## [90] - 2026 Dec 9
 
 - Shared html file is now close to source size. It was serializing the live DOM with all 48 rendered grid rows and chits, about 210KB. The share now strips the rendered forecast from a clone before serializing, so the file is about 148KB, and the page re-renders on open from baked data or a live fetch
