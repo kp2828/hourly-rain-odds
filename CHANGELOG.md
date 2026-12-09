@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [92] - 2026 Dec 9
+
+- Clock-skew warning removed. It was a false positive: Open-Meteo current.time is the top of the current hour, so it lags the device clock by up to 59 minutes and tripped the 10-minute threshold most of the time. Kevin's clock was never off. Removed the skew computation and the warning
+
 ## [91] - 2026 Dec 9
 
 - Share button removed for now, per Kevin. Removed the share button, the share toast, the toast helper, and the whole share handler (file share plus text fallback). Refresh is now the only top-right button. The share code stays in git history (v83-v90) for when we come back to it

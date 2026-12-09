@@ -433,7 +433,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 91 &middot; Built Dec 9, 2026, 12:15 PM ET</div>
+  <div class="verline">Version 92 &middot; Built Dec 9, 2026, 1:14 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -652,11 +652,9 @@ var HRO = (function () {
       if (!sun.length) sun = null;
     }
     // Minutely slots ride with the forecast (folded in, no separate
-    // request). Clock skew: the API's current time vs the device clock.
+    // request).
     var m15 = parseMinutely(j);
-    var skew = null;
-    if (j && j.current && typeof j.current.time === "number") skew = Math.round(j.current.time - Date.now() / 1000);
-    return { rows: rows, tz: validTz(j.timezone), sun: sun, m15: m15, skew: skew };
+    return { rows: rows, tz: validTz(j.timezone), sun: sun, m15: m15 };
   }
 
   function bandCounts(values) {
@@ -1916,12 +1914,6 @@ else {
         (src === "nws" ? " and wind are from the US National Weather Service" : ", wind and rain amounts are from MET Norway") + ". Rain odds still come from the ensemble.";
       if (!tzKnown) srcNote = (srcNote ? srcNote + " " : "") + "This place's time zone is unknown, so times are shown in UTC.";
       setNote("source", srcNote, baseErr && baseErr.code);
-      // Device clock skew: if the API time and the device clock differ
-      // by more than 10 minutes, the 'current hour' is wrong, so say so.
-      if (base.skew != null && Math.abs(base.skew) > 600) {
-        var mins = Math.round(Math.abs(base.skew) / 60);
-        setNote("saved", (notes.saved ? notes.saved + " " : "") + "Your device clock looks off by about " + mins + " minutes, so times may be wrong. Check your date and time settings.", "CLOCK_SKEW");
-      }
       return { rows: rows, oddsOk: oddsOk };
     }
 
