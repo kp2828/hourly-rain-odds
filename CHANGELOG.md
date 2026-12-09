@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [89] - 2026 Dec 9
+
+- Share button now shares the html file itself (hourly-rain-odds.html, built from the live document) instead of just a link. If file sharing is not supported or fails, it falls back to the forecast text with the url as its last line
+
 ## [88] - 2026 Dec 9
 
 - Share no longer passes data.url alongside the url in the text. iOS appends the url to the text when sharing, so passing both put the same link in twice. The url now appears exactly once, as the last line of the shared text

@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 88 &middot; Built Dec 9, 2026, 12:05 PM ET</div>
+  <div class="verline">Version 89 &middot; Built Dec 9, 2026, 12:10 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -2365,20 +2365,44 @@ else {
     // Top-level file:// copies have no shareable url, text only.
     if (shareUrl) lines.push(shareUrl);
     var text = lines.join("\n");
-    // Do not also pass data.url: iOS appends the url to the text
-    // when sharing, so passing both puts the same link in twice.
-    // The url is in the text itself, which is what survives a
-    // paste and what the recipient sees as a clickable link.
-    var data = { title: "Hourly Rain Odds", text: text };
-    // Call navigator.share directly when it exists. Do not gate on
-    // navigator.canShare(data): on iOS canShare can return false for
-    // a url payload that share() itself accepts, and gating on it
-    // drops the url and falls back to text-only copy. If share()
-    // rejects, or share is unavailable, fall back to copying the
-    // text, which already ends with the url.
-    if (navigator.share) {
-      navigator.share(data).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") copy(text); });
-    } else copy(text);
+    // The share sends the html file itself, so the recipient gets
+    // the page to open. Build it from the live document.
+    // If file sharing is not supported or fails, fall back to
+    // sharing the forecast text with the url as its last line.
+    shareFile();
+    function shareFile() {
+      var file = null;
+      try {
+        var src = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        file = new File([src], "hourly-rain-odds.html", { type: "text/html" });
+      } catch (e) { file = null; }
+      if (file && navigator.share) {
+        var fileData = { title: "Hourly Rain Odds", text: text, files: [file] };
+        var canFile = false;
+        try { canFile = !navigator.canShare || navigator.canShare(fileData); } catch (e) { canFile = false; }
+        if (canFile) {
+          navigator.share(fileData).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") shareText(); });
+          return;
+        }
+      }
+      shareText();
+    }
+    function shareText() {
+      // Do not also pass data.url: iOS appends the url to the text
+      // when sharing, so passing both puts the same link in twice.
+      // The url is in the text itself, which is what survives a
+      // paste and what the recipient sees as a clickable link.
+      var data = { title: "Hourly Rain Odds", text: text };
+      // Call navigator.share directly when it exists. Do not gate on
+      // navigator.canShare(data): on iOS canShare can return false for
+      // a url payload that share() itself accepts, and gating on it
+      // drops the url and falls back to text-only copy. If share()
+      // rejects, or share is unavailable, fall back to copying the
+      // text, which already ends with the url.
+      if (navigator.share) {
+        navigator.share(data).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") copy(text); });
+      } else copy(text);
+    }
     function copy(s) {
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { toast("Forecast copied"); }, function () { toast("Could not share or copy the forecast"); });
       else toast("Could not share or copy the forecast");
