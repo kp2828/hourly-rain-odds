@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [88] - 2026 Dec 9
+
+- Share no longer passes data.url alongside the url in the text. iOS appends the url to the text when sharing, so passing both put the same link in twice. The url now appears exactly once, as the last line of the shared text
+
 ## [87] - 2026 Dec 9
 
 - Share url now falls back to the public link for any non-http(s) non-file page, not just inside an iframe. v86 only fixed the iframe case; if the app loads the page top-level with a custom scheme, v86 still dropped the url. Tested in Chrome: top-level blob:, iframe blob:, top-level http, and top-level file:// all behave correctly

@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 87 &middot; Built Dec 9, 2026, 12:02 PM ET</div>
+  <div class="verline">Version 88 &middot; Built Dec 9, 2026, 12:05 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -2365,8 +2365,11 @@ else {
     // Top-level file:// copies have no shareable url, text only.
     if (shareUrl) lines.push(shareUrl);
     var text = lines.join("\n");
+    // Do not also pass data.url: iOS appends the url to the text
+    // when sharing, so passing both puts the same link in twice.
+    // The url is in the text itself, which is what survives a
+    // paste and what the recipient sees as a clickable link.
     var data = { title: "Hourly Rain Odds", text: text };
-    if (shareUrl) data.url = shareUrl;
     // Call navigator.share directly when it exists. Do not gate on
     // navigator.canShare(data): on iOS canShare can return false for
     // a url payload that share() itself accepts, and gating on it
