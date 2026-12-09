@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [86] - 2026 Dec 9
+
+- Share url no longer gated on location.href being http(s) inside the iframe. The Muse gateway url is not http(s), so v85 added no url on the phone. Inside an iframe the share now always uses the public link; top-level http(s) still uses location.href; top-level file:// stays text only
+
 ## [85] - 2026 Dec 9
 
 - Share text now includes the page url as the last line, so the link is visible in the shared message and in any paste of it, not only as a link preview that some apps and pastes drop. The clipboard fallback no longer appends the url a second time. Baked fallback data re-baked to Dec 9-11
