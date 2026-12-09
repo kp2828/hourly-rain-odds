@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 83 &middot; Built Dec 8, 2026, 6:58 PM ET</div>
+  <div class="verline">Version 84 &middot; Built Dec 8, 2026, 11:18 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -2350,17 +2350,21 @@ else {
     // an internal gateway url, not a shareable link, so there use
     // the public link instead.
     var SHARE_URL = "https://muse.ai/s/hourly-rain-odds-xsp6xnrxhxj2kvxs/nzQG9VTEOdGIy97vDk2989RGPO0ZVZqcI3VeSOqn5ps";
-    if (/^https?:/.test(location.href)) data.url = (window.self !== window.top) ? SHARE_URL : location.href;
+    var shareUrl = null;
+    if (/^https?:/.test(location.href)) shareUrl = (window.self !== window.top) ? SHARE_URL : location.href;
+    if (shareUrl) data.url = shareUrl;
     // Call navigator.share directly when it exists. Do not gate on
     // navigator.canShare(data): on iOS canShare can return false for
     // a url payload that share() itself accepts, and gating on it
     // drops the url and falls back to text-only copy. If share()
-    // rejects, fall back to copying the text.
+    // rejects, or share is unavailable, fall back to copying the
+    // text with the url appended, so the link still travels.
     if (navigator.share) {
-      navigator.share(data).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") copy(text); });
-    } else copy(text);
-    function copy(s) {
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(s).then(function () { toast("Forecast copied"); }, function () { toast("Could not share or copy the forecast"); });
+      navigator.share(data).then(function () { toast("Forecast shared"); }, function (e) { if (e && e.name !== "AbortError") copy(text, shareUrl); });
+    } else copy(text, shareUrl);
+    function copy(s, url) {
+      var full = url ? s + "\n" + url : s;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(function () { toast("Forecast copied"); }, function () { toast("Could not share or copy the forecast"); });
       else toast("Could not share or copy the forecast");
     }
   });

@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [84] - 2026 Dec 8
+
+- Share fallback now appends the page url to the copied text, so when navigator.share is unavailable or rejects and the page falls back to copying, the link still travels instead of text only. The share itself still sends title, forecast text, and url via navigator.share
+
 ## [83] - 2026 Dec 8
 
 - Share button now calls navigator.share directly instead of gating on navigator.canShare, which on iOS could return false for a url payload and drop the link, falling back to text-only copy. The share now includes the title, forecast text, and url; if share() rejects it still falls back to copying the text
