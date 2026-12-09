@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [90] - 2026 Dec 9
+
+- Shared html file is now close to source size. It was serializing the live DOM with all 48 rendered grid rows and chits, about 210KB. The share now strips the rendered forecast from a clone before serializing, so the file is about 148KB, and the page re-renders on open from baked data or a live fetch
+
 ## [89] - 2026 Dec 9
 
 - Share button now shares the html file itself (hourly-rain-odds.html, built from the live document) instead of just a link. If file sharing is not supported or fails, it falls back to the forecast text with the url as its last line

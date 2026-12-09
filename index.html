@@ -436,7 +436,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 89 &middot; Built Dec 9, 2026, 12:10 PM ET</div>
+  <div class="verline">Version 90 &middot; Built Dec 9, 2026, 12:13 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -2373,7 +2373,19 @@ else {
     function shareFile() {
       var file = null;
       try {
-        var src = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        // Serialize a clone with the rendered forecast stripped out,
+        // so the file is close to the source size instead of carrying
+        // all 48 rendered grid rows and chits with it. The page
+        // re-renders them on open from the baked data or a live
+        // fetch, exactly like the source file does.
+        var doc = document.documentElement.cloneNode(true);
+        var tb = doc.querySelector("#tableBox");
+        if (tb) tb.innerHTML = '<div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div>';
+        var sb = doc.querySelector("#stripBox");
+        if (sb) sb.innerHTML = "";
+        var nt = doc.querySelector("#notice");
+        if (nt) nt.innerHTML = "";
+        var src = "<!DOCTYPE html>\n" + doc.outerHTML;
         file = new File([src], "hourly-rain-odds.html", { type: "text/html" });
       } catch (e) { file = null; }
       if (file && navigator.share) {
