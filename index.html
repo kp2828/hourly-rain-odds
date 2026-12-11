@@ -204,12 +204,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .loc-row.dragging{z-index:3;box-shadow:0 12px 28px rgba(0,0,0,.45);border-radius:12px}
 .loc-slot{width:26px;height:26px;border-radius:50%;background:#0a84ff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .loc-slot.empty{background:var(--sline);color:var(--sval)}
-.loc-name{font-size:17px;font-weight:600}
+.loc-name{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:38vw}
 .loc-name.empty{color:var(--sval);font-weight:500}
 .loc-defline{font-size:13px;color:#30d158;font-weight:600;margin-top:1px}
 .loc-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
-.loc-makedef{border:0;background:none;color:var(--sval);font-size:13px;font-weight:600;padding:10px 4px;cursor:pointer}
-.loc-change{border:1px solid var(--sline);background:var(--sheet);color:#4da3ff;border-radius:999px;height:38px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer}
+.loc-makedef{border:0;background:none;color:var(--sval);font-size:13px;font-weight:600;padding:10px 4px;cursor:pointer;white-space:nowrap}
+.loc-change{border:1px solid var(--sline);background:var(--sheet);color:#4da3ff;border-radius:999px;height:38px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
 .loc-grip{color:var(--sval);font-size:18px;letter-spacing:-2px;padding:12px 8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
 .chg-q{font-size:15px;font-weight:600;margin:12px 4px 9px}
 .chg-input{width:100%;height:50px;border-radius:12px;border:1.5px solid #0a84ff;background:var(--sheet);color:var(--ink);padding:0 14px;font-size:17px}
@@ -224,6 +224,8 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .chg-here .tile{background:#0a84ff}
 .chg-here-lab{font-size:16px;font-weight:600}
 .chg-here-sub{font-size:12.5px;color:var(--sval);margin-top:1px}
+.loc-msg{font-size:14px;font-weight:600;color:#30d158;margin:12px 4px 0}
+.loc-msg[hidden]{display:none}
 .chg-or{display:flex;align-items:center;gap:10px;color:var(--sval);font-size:12.5px;font-weight:600;margin:14px 2px 10px}
 .chg-or::before,.chg-or::after{content:"";flex:1;border-top:1px solid var(--sline)}
 .tile{width:29px;height:29px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
@@ -528,6 +530,7 @@ body.sheet-open{overflow:hidden}
       <div class="sheet-page" id="sheetPage1">
         <p class="loc-intro">These are your 3 places, in the order they appear at the top of the app. The app opens on the one marked <b>Default</b>.</p>
         <div class="sheet-group" id="locRows"></div>
+        <p class="loc-msg" id="locMsg" role="status" aria-live="polite" hidden></p>
         <p class="loc-note">Drag the handle on the right to reorder. Changes save as you go.</p>
       </div>
       <div class="sheet-page" id="sheetPage2">
@@ -2499,6 +2502,13 @@ else {
       });
     }, 250);
   });
+  var locMsgTimer = null;
+  function showLocMsg(m) {
+    var el = $("locMsg");
+    el.textContent = m; el.hidden = false;
+    clearTimeout(locMsgTimer);
+    locMsgTimer = setTimeout(function () { el.hidden = true; }, 6000);
+  }
   function pickPlace(loc) {
     var old = FAVS[chgSlot] || null;
     var dup = -1;
@@ -2508,21 +2518,30 @@ else {
     if (old && lsGet(LS.def) === H.keyOf(old)) lsSet(LS.def, H.keyOf(loc));
     saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
     showSheetPage(1);
+    showLocMsg("\u2713 Saved. " + locCity(loc) + " is now place " + (chgSlot + 1) + ".");
     if (old && H.sameLoc(old, currentLoc) && !isCurrentMode) goTo(loc);
   }
   $("chgHere").addEventListener("click", function () {
     var btn = $("chgHere"), lab = $("chgHereLab");
     if (!("geolocation" in navigator)) { chgMsg("Location is not available in this browser. Type a city instead."); return; }
     btn.disabled = true; lab.textContent = "Finding you\u2026";
+    var settled = false;
+    var watchdog = setTimeout(function () {
+      if (settled) return; settled = true;
+      btn.disabled = false; lab.textContent = "Use my current location";
+      chgMsg("Location did not answer. Check location permission for this app, or type a city instead.");
+    }, 12000);
     navigator.geolocation.getCurrentPosition(function (pos) {
+      if (settled) return; settled = true; clearTimeout(watchdog);
       btn.disabled = false; lab.textContent = "Use my current location";
       var loc = H.normLoc({ name: "Current location", short: "Here", lat: pos.coords.latitude, lon: pos.coords.longitude });
       if (!loc) { chgMsg("Could not read your location. Type a city instead."); return; }
       pickPlace(loc);
       nameCoordsLoc(loc);
     }, function () {
+      if (settled) return; settled = true; clearTimeout(watchdog);
       btn.disabled = false; lab.textContent = "Use my current location";
-      chgMsg("Could not get your location. Check location permission for this site, or type a city instead.");
+      chgMsg("Could not get your location. Check location permission for this app, or type a city instead.");
     }, { timeout: 12000, maximumAge: 300000 });
   });
   $("chgCancel").addEventListener("click", function () { showSheetPage(1); });
