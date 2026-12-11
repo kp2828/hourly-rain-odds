@@ -26,11 +26,15 @@ For every release (a version bump):
 
 1. Bump the version line in `index.html` (`Version N · Built ...` in
    About & sources) and add a `CHANGELOG.md` entry for the new version.
-2. Re-bake the fallback data in `index.html` (`#hro-baked`) so it covers
-   the next 48 hours from the current hour. A stale baked copy is caught
-   by the validation workflow, but re-baking at release time is the rule.
-3. Test at 320px and 390px: no horizontal overflow, header and body
-   columns aligned, and the version line shows the new version.
+2. Re-bake the fallback data in `index.html` (`#hro-baked`) when it is
+   stale. The page refreshes live data on use; the baked copy is only
+   the offline last resort. The gate fails when the baked copy ended
+   more than 6 hours ago, and the validation workflow checks freshness
+   too, so a release cannot ship with dead fallback data.
+3. Run the dev-kit gate (`check.sh`): JS syntax, core unit tests,
+   Chrome and WebKit width sweeps at 320-430px, the `file://` smoke
+   test, and baked-data freshness. A skipped WebKit sweep is reported
+   as skipped, not passed.
 4. Push the branch, merge to `main`, and tag the release (`git tag vN`).
    Delete the merged branch after merging.
 
