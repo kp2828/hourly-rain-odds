@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [94] - 2026 Dec 11
+
+- Temp/Feels grid toggle: tap the Temp header to switch the column to feels-like, choice persists
+
 ## [93] - 2026 Dec 11
 
 - Dual-model audit fixes: Nominatim fallback, empty-response chain, ensemble coverage honesty, core unit tests, re-baked fallback

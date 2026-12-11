@@ -231,6 +231,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .gsun-rise svg{color:#fbbf24}
 .gsun-set svg{color:#fb923c}
 .ghead-cell{background:var(--phone-head);color:rgba(255,255,255,.92);text-align:left;font-size:11px;font-weight:700;letter-spacing:.03em;padding:6px 5px;white-space:nowrap;line-height:1.2;min-width:0}
+button.temp-tog{border:0;border-radius:8px;background:rgba(255,255,255,.14);font:inherit;font-size:10px;cursor:pointer;padding:6px 2px;margin:2px 0;text-align:center;-webkit-tap-highlight-color:transparent}
+button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-offset:1px}
+:root[data-theme="light"] button.temp-tog{background:rgba(21,34,45,.10)}
 .gsuper-label{grid-column:6 / span 3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:5px 5px 0;white-space:nowrap}
 .gcell{padding:5px 5px;border-top:1px solid var(--line);white-space:nowrap;line-height:1.3;min-width:0;min-height:31px;display:flex;flex-direction:column;justify-content:center}
 .ghead-cell:first-child,.gcell:first-child{padding-left:12px}
@@ -399,7 +402,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
     <div class="sub" id="headSub">Loading&hellip;</div>
     <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
   </div>
-  <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
+  <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><button type="button" id="tempToggle" class="ghead-cell cell-temp c-temp temp-tog" aria-pressed="false" aria-label="Temperature column showing temperature. Tap to show feels-like.">Temp</button><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
   <div class="datestick" id="dateStick" hidden></div>
   </div>
 
@@ -432,7 +435,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 93 &middot; Built Dec 11, 2026, 2:47 PM ET</div>
+  <div class="verline">Version 94 &middot; Built Dec 11, 2026, 4:55 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 </main>
@@ -928,7 +931,7 @@ else {
     strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
 
-  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1" };
+  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1" };
   function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -1658,7 +1661,7 @@ else {
       blockHtml += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '" role="row">' +
         '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
         '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
-        '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
+        '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
         '<div class="gcell c-pct cell-pct-l">' + cumPctCell(r, 0) + '</div><div class="gcell c-pct cell-pct-m">' + cumPctCell(r, 1) + '</div><div class="gcell c-pct cell-pct-h">' + cumPctCell(r, 2) + "</div></div>";
       if (now1) {
         var nd = nowDetailHtml(r, rows, tz, now);
@@ -1683,6 +1686,7 @@ else {
   }
 
   var viewMode = "grid";
+  var tempMode = "temp"; // "temp" | "feels": which value the grid Temp column shows
   var CHIT_CLS = { Snow: "snow", Sleet: "sleet", Thunderstorm: "thunderstorm", Drizzle: "drizzle" };
   var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", Thunderstorm: "thunderstorm" };
   var CHIT_IC = { Snow: "snow", Sleet: "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
@@ -2291,6 +2295,23 @@ else {
   vtG.addEventListener("click", function () { setViewMode("grid"); });
   vtH.addEventListener("click", function () { setViewMode("hourly"); });
 
+  var tempTog = $("tempToggle");
+  function syncTempToggle() {
+    var feels = tempMode === "feels";
+    tempTog.textContent = feels ? "Feels" : "Temp";
+    tempTog.setAttribute("aria-pressed", String(feels));
+    tempTog.setAttribute("aria-label", feels
+      ? "Temperature column showing feels-like. Tap to show temperature."
+      : "Temperature column showing temperature. Tap to show feels-like.");
+  }
+  function setTempMode(m) {
+    tempMode = m === "feels" ? "feels" : "temp";
+    lsSet(LS.temp, tempMode);
+    syncTempToggle();
+    if (view) render();
+  }
+  tempTog.addEventListener("click", function () { setTempMode(tempMode === "feels" ? "temp" : "feels"); });
+
   var themeChoice = lsGet(LS.theme);
   if (themeChoice !== "light" && themeChoice !== "system") themeChoice = "dark";
   var themeMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -2354,6 +2375,8 @@ else {
   window.addEventListener("scroll", scheduleDateBar, { passive: true });
 
   if (lsGet(LS.view) === "hourly") setViewMode("hourly");
+  if (lsGet(LS.temp) === "feels") tempMode = "feels";
+  syncTempToggle();
   renderChips();
   rememberLoc(currentLoc);
   load(currentLoc);
