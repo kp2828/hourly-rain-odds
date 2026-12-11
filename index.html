@@ -160,6 +160,54 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;color:var(--muted);height:30px;min-height:30px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .vtoggle button.on{background:rgba(255,255,255,.16);color:#fff}
 :root[data-theme="light"] .vtoggle button.on{background:#fff;color:#15222d}
+/* Settings bottom sheet (v95) */
+:root{--sheet:#1c1e22;--sgroup:#26282d;--sline:#33363c;--sval:#8b98a5}
+:root[data-theme="light"]{--sheet:#f2f2f7;--sgroup:#ffffff;--sline:#e3e3e8;--sval:#8a8a8e}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s ease;z-index:60}
+.sheet-backdrop.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.55);max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.show{transform:translateY(0)}
+.sheet-grab{padding:8px 0 2px;touch-action:none;cursor:grab}
+.grabber{width:36px;height:5px;border-radius:3px;background:#484b51;margin:0 auto}
+:root[data-theme="light"] .grabber{background:#c7c7cc}
+.sheet-head{display:flex;align-items:center;padding:6px 20px 2px}
+.sheet-title{font-size:17px;font-weight:700}
+.sheet-done{margin-left:auto;color:#4da3ff;font-size:15px;font-weight:600;background:none;border:0;padding:6px 0 6px 16px;cursor:pointer}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 16px 22px}
+.sheet-sect{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sval);margin:16px 4px 6px}
+.sheet-group{background:var(--sgroup);border-radius:14px;overflow:hidden}
+.sheet-row{display:flex;align-items:center;gap:11px;min-height:50px;padding:6px 14px;width:100%}
+.sheet-row + .sheet-row{border-top:1px solid var(--sline)}
+.sheet-link{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sheet-link:active{background:rgba(127,140,155,.16)}
+.sheet-lab{font-size:15px}
+.sheet-lab.red{color:#ff6961}
+:root[data-theme="light"] .sheet-lab.red{color:#ff3b30}
+.sheet-val{margin-left:auto;color:var(--sval);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-chev{color:var(--sval);font-size:18px;line-height:1}
+.sheet-row .vtoggle{margin-left:auto}
+.tile{width:29px;height:29px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.tile svg{width:17px;height:17px}
+.t-temp{background:linear-gradient(180deg,#ff9f0a,#ff6a00)}
+.t-view{background:linear-gradient(180deg,#32ade6,#0a84ff)}
+.t-appr{background:linear-gradient(180deg,#bf5af2,#7d3ff2)}
+.t-cols{background:linear-gradient(180deg,#64d2ff,#0a84ff)}
+.t-loc{background:linear-gradient(180deg,#30d158,#0fae4e)}
+.t-about{background:linear-gradient(180deg,#8e8e93,#636366)}
+.t-reset{background:linear-gradient(180deg,#ffd60a,#ff9f0a)}
+.t-clear{background:linear-gradient(180deg,#ff6961,#ff3b30)}
+.colpills{display:flex;gap:5px;margin-left:auto}
+.colpill{height:26px;padding:0 11px;border-radius:999px;border:1px solid var(--sline);background:var(--chip);color:var(--sval);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.colpill.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+body.sheet-open{overflow:hidden}
+/* Optional columns (v95): setting-driven at every width, grid
+   redistributes the freed space. Sky/Temp/Light/Med/Heavy always on. */
+:root[data-cols="h"]{--grid-cols:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.34%}
+:root[data-cols="h"] .c-wind{display:none}
+:root[data-cols="w"]{--grid-cols:18% 8% 10% 0 14% 16.66% 16.66% 16.68%}
+:root[data-cols="w"] .c-hum{display:none}
+:root[data-cols="none"]{--grid-cols:19% 9% 12% 0 0 20% 20% 20%}
+:root[data-cols="none"] .c-hum,:root[data-cols="none"] .c-wind{display:none}
 
 .locrow{display:flex;align-items:center;gap:5px;padding:4px 12px 0}
 .chips{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;flex:1 1 auto;min-width:0}
@@ -231,9 +279,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .gsun-rise svg{color:#fbbf24}
 .gsun-set svg{color:#fb923c}
 .ghead-cell{background:var(--phone-head);color:rgba(255,255,255,.92);text-align:left;font-size:11px;font-weight:700;letter-spacing:.03em;padding:6px 5px;white-space:nowrap;line-height:1.2;min-width:0}
-button.temp-tog{border:0;border-radius:8px;background:rgba(255,255,255,.14);font:inherit;font-size:10px;cursor:pointer;padding:6px 2px;margin:2px 0;text-align:center;-webkit-tap-highlight-color:transparent}
-button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-offset:1px}
-:root[data-theme="light"] button.temp-tog{background:rgba(21,34,45,.10)}
+.stickwrap .locrow{padding-bottom:6px;background:var(--phone)}
 .gsuper-label{grid-column:6 / span 3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:5px 5px 0;white-space:nowrap}
 .gcell{padding:5px 5px;border-top:1px solid var(--line);white-space:nowrap;line-height:1.3;min-width:0;min-height:31px;display:flex;flex-direction:column;justify-content:center}
 .ghead-cell:first-child,.gcell:first-child{padding-left:12px}
@@ -309,10 +355,6 @@ button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-off
 
 .locrow.many .currbtn{width:28px;padding:0}.locrow.many .locbtn{width:28px;padding:0;justify-content:center}.locrow.many .currbtn-label,.locrow.many .locbtn-label{display:none}
 .locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
-@media (max-width:385px){
-  .c-wind{display:none}
-  :root{--grid-cols:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.33%}
-}
 @media (max-width:360px){
   .wx-ic{width:18px;height:18px}
   .num{font-size:11.5px}
@@ -331,8 +373,6 @@ button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-off
   .apphead .sub{font-size:11px}
 }
 @media (max-width:320px){
-  .c-hum{display:none}
-  :root{--grid-cols:19% 9% 12% 0 0 20% 20% 20%}
   .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
   .locrow{gap:3px;padding-left:8px;padding-right:8px}.currbtn,.locbtn,.locrow.many .currbtn,.locrow.many .locbtn{width:26px;height:26px}.chips{gap:3px}.locbtns{gap:3px}
   .locpanel{padding-left:8px;padding-right:8px}.notice{margin-left:8px;margin-right:8px}
@@ -387,6 +427,7 @@ button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-off
       </div>
       <div class="headside">
         <div class="btnrow">
+          <button class="ibtn" type="button" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
           <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
         </div>
       </div>
@@ -402,16 +443,15 @@ button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-off
     <div class="sub" id="headSub">Loading&hellip;</div>
     <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
   </div>
-  <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><button type="button" id="tempToggle" class="ghead-cell cell-temp c-temp temp-tog" aria-pressed="false" aria-label="Temperature column showing temperature. Tap to show feels-like.">Temp</button><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
-  <div class="datestick" id="dateStick" hidden></div>
-  </div>
-
   <div class="locrow">
     <button type="button" class="currbtn" id="currentLocBtn" title="Use current location" aria-label="Use current location" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span class="currbtn-label">Current</span></button>
     <div class="chips" id="favChips" role="group" aria-label="Favorite locations"></div>
     <div class="locbtns">
       <button type="button" class="locbtn wide" id="locationBtn" title="Set location and favorites" aria-label="Set location and favorites" aria-expanded="false" aria-controls="locationPanel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="locbtn-label">Set</span><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
     </div>
+  </div>
+  <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp" id="tempHeadLabel">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
+  <div class="datestick" id="dateStick" hidden></div>
   </div>
 
   <div id="locationPanel" class="locpanel" hidden>
@@ -425,7 +465,7 @@ button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-off
       <div class="favlist" id="favList"></div>
       <div class="lp-msg" id="locPanelMsg" role="status" aria-live="polite"></div>
       <button type="button" class="lp-done" id="locationDone">Done</button>
-      <div class="lp-theme"><span class="lp-label" id="themeLabel">Appearance</span><div class="vtoggle" role="group" aria-labelledby="themeLabel"><button type="button" id="thDark" aria-pressed="true">Dark</button><button type="button" id="thSystem" aria-pressed="false">System</button><button type="button" id="thLight" aria-pressed="false">Light</button></div></div>
+      <div class="lp-theme"><span class="lp-label" id="themeLabel">Appearance</span><div class="vtoggle" role="group" aria-labelledby="themeLabel"><button type="button" id="thSystem" aria-pressed="false">System</button><button type="button" id="thDark" aria-pressed="true">Dark</button><button type="button" id="thLight" aria-pressed="false">Light</button></div></div>
     </form>
   </div>
   <div class="locstatus" id="locStatus" role="status" aria-live="polite" hidden></div>
@@ -435,9 +475,34 @@ button.temp-tog:focus-visible{outline:2px solid var(--focus,#7cc4ff);outline-off
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 94 &middot; Built Dec 11, 2026, 4:55 PM ET</div>
+  <div class="verline">Version 95 &middot; Built Dec 11, 2026, 5:21 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+    <div class="sheet-grab" id="sheetGrab"><div class="grabber"></div></div>
+    <div class="sheet-head"><span class="sheet-title">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
+    <div class="sheet-body" id="sheetBody">
+      <div class="sheet-sect">Display</div>
+      <div class="sheet-group">
+        <div class="sheet-row"><span class="tile t-temp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">Temperature</span><div class="vtoggle" role="group" aria-label="Temperature"><button type="button" id="stTemp" class="on" aria-pressed="true">Temp</button><button type="button" id="stFeels" aria-pressed="false">Feels</button></div></div>
+        <div class="sheet-row"><span class="tile t-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v16M15 4v16"/></svg></span><span class="sheet-lab">View</span><div class="vtoggle" role="group" aria-label="View"><button type="button" id="stGrid" class="on" aria-pressed="true">Grid</button><button type="button" id="stHourly" aria-pressed="false">Hourly</button></div></div>
+        <div class="sheet-row"><span class="tile t-appr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">Appearance</span><div class="vtoggle" role="group" aria-label="Appearance"><button type="button" id="stSystem" aria-pressed="false">System</button><button type="button" id="stDark" class="on" aria-pressed="true">Dark</button><button type="button" id="stLight" aria-pressed="false">Light</button></div></div>
+        <div class="sheet-row"><span class="tile t-cols"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5v14M9.3 5v14M14.6 5v14M20 5v14"/></svg></span><span class="sheet-lab">Columns</span><div class="colpills" role="group" aria-label="Optional columns"><button type="button" class="colpill on" id="colHumBtn" aria-pressed="true">Hum</button><button type="button" class="colpill on" id="colWindBtn" aria-pressed="true">Wind</button></div></div>
+      </div>
+      <div class="sheet-sect">Location</div>
+      <div class="sheet-group">
+        <button type="button" class="sheet-row sheet-link" id="sheetLocRow"><span class="tile t-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><span class="sheet-lab">Set location &amp; favorites</span><span class="sheet-val" id="sheetLocVal"></span><span class="sheet-chev" aria-hidden="true">&#8250;</span></button>
+      </div>
+      <div class="sheet-sect">General</div>
+      <div class="sheet-group">
+        <button type="button" class="sheet-row sheet-link" id="sheetAboutRow"><span class="tile t-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">About &amp; sources</span><span class="sheet-val" id="sheetVerVal"></span><span class="sheet-chev" aria-hidden="true">&#8250;</span></button>
+        <button type="button" class="sheet-row sheet-link" id="sheetResetRow"><span class="tile t-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5"/></svg></span><span class="sheet-lab">Reset settings</span></button>
+        <button type="button" class="sheet-row sheet-link" id="sheetClearRow"><span class="tile t-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="sheet-lab red" id="sheetClearLab">Clear saved data</span></button>
+      </div>
+    </div>
+  </div>
 </main>
 
 
@@ -931,7 +996,7 @@ else {
     strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
 
-  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1" };
+  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1", cols: "hro.cols.v1" };
   function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
@@ -981,6 +1046,7 @@ else {
     return { rows: H.unpack(BAKED.rows), tz: BAKED.tz, at: BAKED.at, src: BAKED.src, oddsOk: true, baked: true, m15: null, sun: null };
   }
 
+  var tempMode = "temp", viewMode = "grid", themeChoice = "dark", colHum = true, colWind = true;
   var currentLoc = FAVS[0] || H.normLoc(DEFAULT_FAVS[0]);
   var savedLoc = H.normLoc(lsGet(LS.loc));
   if (savedLoc) currentLoc = savedLoc;
@@ -988,7 +1054,16 @@ else {
   if (urlLoc && !(savedLoc && H.sameLoc(savedLoc, urlLoc))) currentLoc = urlLoc;
   var isCurrentMode = lsGet(LS.cur) === H.keyOf(currentLoc);
 
-  function writeUrl(loc) { try { history.replaceState(null, "", H.buildQuery(isCurrentMode ? { lat: loc.lat, lon: loc.lon, tz: loc.tz } : loc)); } catch (e) {} }
+  function settingsSuffix() {
+    var p = [];
+    if (tempMode === "feels") p.push("t=feels");
+    if (viewMode === "hourly") p.push("v=hourly");
+    if (themeChoice === "system" || themeChoice === "light") p.push("th=" + themeChoice);
+    if (!colHum || !colWind) { var c = (colHum ? "h" : "") + (colWind ? "w" : ""); p.push("cols=" + (c || "none")); }
+    return p.length ? "&" + p.join("&") : "";
+  }
+  function writeUrl(loc) { try { history.replaceState(null, "", H.buildQuery(isCurrentMode ? { lat: loc.lat, lon: loc.lon, tz: loc.tz } : loc) + settingsSuffix()); } catch (e) {} }
+  function writeSettingsUrl() { if (currentLoc) writeUrl(currentLoc); }
   function rememberLoc(loc) {
     lsSet(LS.loc, loc);
     if (isCurrentMode) lsSet(LS.cur, H.keyOf(loc)); else lsDel(LS.cur);
@@ -1268,12 +1343,14 @@ else {
         var nowPt = precipType(nowRow);
         var nowPtCls = nowPt ? " pt-" + (AMT_CLS[nowPt] || "rain") : "";
         var nh = '<span class="now-ic">' + wxImgTag(wi.kind) + "</span>";
-        if (nowRow.temp != null) {
-          var tc = tempColor(nowRow.temp);
-          nh += tc ? '<span class="now-temp" style="color:' + tc + '">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>" : '<span class="now-temp">' + esc(Math.round(nowRow.temp) + "\u00b0") + "</span>";
+        var swapFeels = tempMode === "feels" && nowRow.feels != null;
+        var bigTemp = swapFeels ? nowRow.feels : nowRow.temp;
+        if (bigTemp != null) {
+          var tc = tempColor(bigTemp);
+          nh += tc ? '<span class="now-temp" style="color:' + tc + '">' + esc(Math.round(bigTemp) + "\u00b0") + "</span>" : '<span class="now-temp">' + esc(Math.round(bigTemp) + "\u00b0") + "</span>";
         }
         nh += '<span class="now-cond' + nowPtCls + '">' + esc(wi.label) + "</span>";
-        if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) nh += '<span class="now-feels">Feels ' + esc(Math.round(nowRow.feels) + "\u00b0") + "</span>";
+        if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) nh += '<span class="now-feels">' + (swapFeels ? "Real " + esc(Math.round(nowRow.temp) + "\u00b0") : "Feels " + esc(Math.round(nowRow.feels) + "\u00b0")) + "</span>";
         if (wetNow) nh += '<span class="now-rate' + nowPtCls + '">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
         el.now.innerHTML = nh;
       } else { el.now.innerHTML = ""; }
@@ -1685,8 +1762,6 @@ else {
     el.foot.textContent = hasSnow ? "Light / Med / Heavy = chance of that intensity in the hour. The bar under them is one bar: total filled = chance of rain. Snow = chance of snow." : "Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.";
   }
 
-  var viewMode = "grid";
-  var tempMode = "temp"; // "temp" | "feels": which value the grid Temp column shows
   var CHIT_CLS = { Snow: "snow", Sleet: "sleet", Thunderstorm: "thunderstorm", Drizzle: "drizzle" };
   var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", Thunderstorm: "thunderstorm" };
   var CHIT_IC = { Snow: "snow", Sleet: "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
@@ -1699,7 +1774,7 @@ else {
   // highlight is unchanged.
   function chitTop(r, tz, info) {
     return '<div class="aday">' + H.shortDay(r.ts, tz) + '</div><span class="ah">' + H.hourLabel(r.ts, tz) + "</span>" +
-      '<div class="awx-slot">' + wxImgTag(info.kind) + '</div><div class="at">' + tempHtml(r.temp) + "</div>";
+      '<div class="awx-slot">' + wxImgTag(info.kind) + '</div><div class="at">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + "</div>";
   }
   function renderStrip(rows, tz, now, nowRow) {
     if (viewMode !== "hourly" || !rows.length) return;
@@ -2287,32 +2362,137 @@ else {
   var vtG = $("vtGrid"), vtH = $("vtHourly");
   function setViewMode(m) {
     viewMode = m;
-    [[vtG, "grid"], [vtH, "hourly"]].forEach(function (b) { b[0].classList.toggle("on", m === b[1]); b[0].setAttribute("aria-pressed", String(m === b[1])); });
+    [[vtG, "grid"], [vtH, "hourly"], [$("stGrid"), "grid"], [$("stHourly"), "hourly"]].forEach(function (b) { if (!b[0]) return; b[0].classList.toggle("on", m === b[1]); b[0].setAttribute("aria-pressed", String(m === b[1])); });
     el.headStrip.hidden = m !== "hourly";
     lsSet(LS.view, m);
+    writeSettingsUrl();
     if (view) render();
   }
   vtG.addEventListener("click", function () { setViewMode("grid"); });
   vtH.addEventListener("click", function () { setViewMode("hourly"); });
+  $("stGrid").addEventListener("click", function () { setViewMode("grid"); });
+  $("stHourly").addEventListener("click", function () { setViewMode("hourly"); });
 
-  var tempTog = $("tempToggle");
+  var stTemp = $("stTemp"), stFeels = $("stFeels"), tempHeadLabel = $("tempHeadLabel");
   function syncTempToggle() {
     var feels = tempMode === "feels";
-    tempTog.textContent = feels ? "Feels" : "Temp";
-    tempTog.setAttribute("aria-pressed", String(feels));
-    tempTog.setAttribute("aria-label", feels
-      ? "Temperature column showing feels-like. Tap to show temperature."
-      : "Temperature column showing temperature. Tap to show feels-like.");
+    [[stTemp, !feels], [stFeels, feels]].forEach(function (b) {
+      b[0].classList.toggle("on", b[1]);
+      b[0].setAttribute("aria-pressed", String(b[1]));
+    });
+    tempHeadLabel.textContent = feels ? "Feels" : "Temp";
   }
   function setTempMode(m) {
     tempMode = m === "feels" ? "feels" : "temp";
     lsSet(LS.temp, tempMode);
     syncTempToggle();
+    writeSettingsUrl();
     if (view) render();
   }
-  tempTog.addEventListener("click", function () { setTempMode(tempMode === "feels" ? "temp" : "feels"); });
+  stTemp.addEventListener("click", function () { setTempMode("temp"); });
+  stFeels.addEventListener("click", function () { setTempMode("feels"); });
 
-  var themeChoice = lsGet(LS.theme);
+  var colHumBtn = $("colHumBtn"), colWindBtn = $("colWindBtn");
+  function applyCols() {
+    var c = (colHum ? "h" : "") + (colWind ? "w" : "");
+    document.documentElement.setAttribute("data-cols", c || "none");
+    [[colHumBtn, colHum], [colWindBtn, colWind]].forEach(function (b) {
+      b[0].classList.toggle("on", b[1]);
+      b[0].setAttribute("aria-pressed", String(b[1]));
+    });
+    lsSet(LS.cols, { h: colHum ? 1 : 0, w: colWind ? 1 : 0 });
+    writeSettingsUrl();
+    lockGridHeader();
+  }
+  colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); if (view) render(); });
+  colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); if (view) render(); });
+
+  // Settings bottom sheet: slide up over a dimmed page; close via
+  // Done, backdrop tap, Escape, or swipe down on the grabber/head.
+  var sheet = $("settingsSheet"), backdrop = $("sheetBackdrop"), sheetOpen = false, clearArmed = false;
+  function syncSheetMeta() {
+    $("sheetLocVal").textContent = currentLoc ? (currentLoc.short || String(currentLoc.name || "").split(",")[0]) : "";
+    var vm = document.querySelector(".verline");
+    var m = vm && vm.textContent.match(/Version\s+(\d+)/);
+    $("sheetVerVal").textContent = m ? "v" + m[1] : "";
+  }
+  function openSheet() {
+    syncSheetMeta();
+    clearArmed = false;
+    $("sheetClearLab").textContent = "Clear saved data";
+    sheet.hidden = false; backdrop.hidden = false;
+    void sheet.offsetHeight;
+    sheet.classList.add("show"); backdrop.classList.add("show");
+    document.body.classList.add("sheet-open");
+    sheetOpen = true;
+    $("sheetDone").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheet.style.transform = "";
+    sheet.classList.remove("show"); backdrop.classList.remove("show");
+    document.body.classList.remove("sheet-open");
+    setTimeout(function () { if (!sheetOpen) { sheet.hidden = true; backdrop.hidden = true; } }, 360);
+    $("settingsBtn").focus({ preventScroll: true });
+  }
+  $("settingsBtn").addEventListener("click", openSheet);
+  $("sheetDone").addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  (function () {
+    var startY = null, dy = 0;
+    var grab = $("sheetGrab"), head = sheet.querySelector(".sheet-head");
+    function onStart(e) { startY = e.touches[0].clientY; dy = 0; sheet.style.transition = "none"; }
+    function onMove(e) {
+      if (startY == null) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      sheet.style.transform = "translateY(" + dy + "px)";
+      backdrop.style.opacity = String(Math.max(0, 1 - dy / 320));
+    }
+    function onEnd() {
+      if (startY == null) return;
+      startY = null;
+      sheet.style.transition = ""; backdrop.style.opacity = "";
+      if (dy > 90) closeSheet(); else sheet.style.transform = "";
+    }
+    [grab, head].forEach(function (elm) {
+      elm.addEventListener("touchstart", onStart, { passive: true });
+      elm.addEventListener("touchmove", onMove, { passive: true });
+      elm.addEventListener("touchend", onEnd);
+      elm.addEventListener("touchcancel", onEnd);
+    });
+  })();
+  $("sheetLocRow").addEventListener("click", function () {
+    closeSheet();
+    if (panel.hidden) locBtn.click();
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  $("sheetAboutRow").addEventListener("click", function () {
+    closeSheet();
+    var d = document.querySelector(".srcdetails");
+    if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+  });
+  $("sheetResetRow").addEventListener("click", function () {
+    setTempMode("temp");
+    setViewMode("grid");
+    setTheme("dark");
+    colHum = true; colWind = true; applyCols();
+    if (view) render();
+  });
+  $("sheetClearRow").addEventListener("click", function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      $("sheetClearLab").textContent = "Tap again to clear everything";
+      return;
+    }
+    Object.keys(LS).forEach(function (k) { lsDel(LS[k]); });
+    try { localStorage.removeItem("hro.debug"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    location.reload();
+  });
+
+  themeChoice = lsGet(LS.theme);
   if (themeChoice !== "light" && themeChoice !== "system") themeChoice = "dark";
   var themeMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
   function resolvedTheme() {
@@ -2321,6 +2501,7 @@ else {
     return "dark";
   }
   var thBtns = { dark: $("thDark"), system: $("thSystem"), light: $("thLight") };
+  var stThBtns = { dark: $("stDark"), system: $("stSystem"), light: $("stLight") };
   function applyTheme() {
     var r = resolvedTheme();
     document.documentElement.setAttribute("data-theme", r);
@@ -2328,21 +2509,26 @@ else {
     if (tm) tm.setAttribute("content", r === "light" ? "#eef3f7" : "#0b0d10");
     var cm = document.querySelector('meta[name="color-scheme"]');
     if (cm) cm.setAttribute("content", r);
-    Object.keys(thBtns).forEach(function (k) {
-      var b = thBtns[k];
-      if (!b) return;
-      var on = themeChoice === k;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", String(on));
+    [thBtns, stThBtns].forEach(function (set) {
+      Object.keys(set).forEach(function (k) {
+        var b = set[k];
+        if (!b) return;
+        var on = themeChoice === k;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
     });
   }
-  Object.keys(thBtns).forEach(function (k) {
-    if (!thBtns[k]) return;
-    thBtns[k].addEventListener("click", function () {
-      themeChoice = k;
-      lsSet(LS.theme, k);
-      applyTheme();
-      if (view) render();
+  function setTheme(k) {
+    themeChoice = k;
+    lsSet(LS.theme, k);
+    applyTheme();
+    writeSettingsUrl();
+    if (view) render();
+  }
+  [thBtns, stThBtns].forEach(function (set) {
+    Object.keys(set).forEach(function (k) {
+      if (set[k]) set[k].addEventListener("click", function () { setTheme(k); });
     });
   });
   if (themeMq) {
@@ -2374,9 +2560,24 @@ else {
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockGridHeader);
   window.addEventListener("scroll", scheduleDateBar, { passive: true });
 
-  if (lsGet(LS.view) === "hourly") setViewMode("hourly");
-  if (lsGet(LS.temp) === "feels") tempMode = "feels";
-  syncTempToggle();
+  (function initSettings() {
+    var savedCols = lsGet(LS.cols);
+    if (savedCols && typeof savedCols === "object") { colHum = savedCols.h !== 0; colWind = savedCols.w !== 0; }
+    if (lsGet(LS.temp) === "feels") tempMode = "feels";
+    var q = null;
+    try { q = new URLSearchParams(String(location.hash || "").replace(/^#/, "")); } catch (e) {}
+    if (q) {
+      if (q.get("t") === "feels") tempMode = "feels"; else if (q.get("t") === "temp") tempMode = "temp";
+      if (q.has("cols")) { var c = q.get("cols") || ""; colHum = c.indexOf("h") >= 0; colWind = c.indexOf("w") >= 0; }
+      var th = q.get("th");
+      if (th === "system" || th === "light" || th === "dark") { themeChoice = th; lsSet(LS.theme, th); applyTheme(); }
+    }
+    lsSet(LS.temp, tempMode);
+    applyCols();
+    syncTempToggle();
+    if ((q && q.get("v") === "hourly") || lsGet(LS.view) === "hourly") setViewMode("hourly");
+    else if (q && q.get("v") === "grid") setViewMode("grid");
+  })();
   renderChips();
   rememberLoc(currentLoc);
   load(currentLoc);

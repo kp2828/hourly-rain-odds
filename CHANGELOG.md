@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [95] - 2026 Dec 11
+
+- Settings bottom sheet: gear button, Temp/Feels full swap, View, Appearance System/Dark/Light, Hum/Wind column toggles, reset and clear; settings persist and ride in the link; header order fix
+
 ## [94] - 2026 Dec 11
 
 - Temp/Feels grid toggle: tap the Temp header to switch the column to feels-like, choice persists
