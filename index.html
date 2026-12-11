@@ -479,7 +479,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 96 &middot; Built Dec 11, 2026, 5:32 PM ET</div>
+  <div class="verline">Version 97 &middot; Built Dec 11, 2026, 5:33 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -1948,14 +1948,9 @@ else {
     if (!opts.auto || !view.saved) { notes = {}; }
     render(); drawNotes();
 
-    if (!force && saved && saved.oddsOk && saved.src !== "ens" && Date.now() - saved.at < CFG.TTL_MS && H.visibleRows(saved.rows).length >= CFG.HOURS - 2) {
-      notes = {};
-      if (Date.now() - saved.at > 5 * 60000) {
-        setNote("saved", "Forecast saved " + H.fmtStamp(saved.at, view.tz) + ". Tap Refresh for live data.", "CACHED");
-        drawNotes();
-      }
-      return Promise.resolve();
-    }
+    // No cache-hit shortcut and no "saved at X" message (Kevin,
+    // Dec 11, 2026): paint the saved copy instantly, then always
+    // fetch live in the background and update in place.
 
     setBusy(true);
     var o = { signal: sig, force: force };

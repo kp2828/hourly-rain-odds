@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [97] - 2026 Dec 11
+
+- Always update on open: no saved-at message, no cache-hit shortcut
+
 ## [96] - 2026 Dec 11
 
 - Lucide gear icon top-right-most; Easter eggs: Nice. at 69, umbrella verdict over 80% Light odds, Midnight rain
