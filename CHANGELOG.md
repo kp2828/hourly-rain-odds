@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [100] - 2026 Dec 11
+
+- Use my current location in Change page: save where you are as a favorite place
+
 ## [99] - 2026 Dec 11
 
 - Lock settings sheet height; pages scroll internally so expanding suggestions never resize or jump the sheet
