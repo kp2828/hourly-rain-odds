@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [98] - 2026 Dec 11
+
+- My locations submenu: 3 places, checkmark default, drag reorder, grandma-easy change page; Set panel retired
+
 ## [97] - 2026 Dec 11
 
 - Always update on open: no saved-at message, no cache-hit shortcut

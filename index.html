@@ -190,6 +190,35 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .sheet-val{margin-left:auto;color:var(--sval);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-chev{color:var(--sval);font-size:18px;line-height:1}
 .sheet-row .vtoggle{margin-left:auto}
+.sheet-head{position:relative;min-height:38px}
+.sheet-back{color:#4da3ff;font-size:16px;font-weight:600;background:none;border:0;padding:6px 12px 6px 0;cursor:pointer;display:flex;align-items:center;gap:1px}
+.sheet-back[hidden]{display:none}
+.sheet-title{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.sheet-viewport{overflow:hidden;transition:height .32s cubic-bezier(.32,.72,0,1)}
+.sheet-track{display:flex;align-items:flex-start;transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.sheet-page{flex:0 0 100%;min-width:0}
+.loc-intro{font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.85;margin:10px 4px 12px}
+.loc-note{font-size:13px;color:var(--sval);margin:10px 4px 0;line-height:1.5}
+.loc-row{display:flex;align-items:center;min-height:64px;padding:8px 8px 8px 14px;gap:12px;background:var(--sgroup);position:relative}
+.loc-row + .loc-row{border-top:1px solid var(--sline)}
+.loc-row.dragging{z-index:3;box-shadow:0 12px 28px rgba(0,0,0,.45);border-radius:12px}
+.loc-slot{width:26px;height:26px;border-radius:50%;background:#0a84ff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.loc-slot.empty{background:var(--sline);color:var(--sval)}
+.loc-name{font-size:17px;font-weight:600}
+.loc-name.empty{color:var(--sval);font-weight:500}
+.loc-defline{font-size:13px;color:#30d158;font-weight:600;margin-top:1px}
+.loc-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.loc-makedef{border:0;background:none;color:var(--sval);font-size:13px;font-weight:600;padding:10px 4px;cursor:pointer}
+.loc-change{border:1px solid var(--sline);background:var(--sheet);color:#4da3ff;border-radius:999px;height:38px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer}
+.loc-grip{color:var(--sval);font-size:18px;letter-spacing:-2px;padding:12px 8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.chg-q{font-size:15px;font-weight:600;margin:12px 4px 9px}
+.chg-input{width:100%;height:50px;border-radius:12px;border:1.5px solid #0a84ff;background:var(--sheet);color:var(--ink);padding:0 14px;font-size:17px}
+.chg-sug{display:flex;align-items:center;width:100%;min-height:56px;padding:8px 14px;gap:10px;background:none;border:0;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.chg-sug + .chg-sug{border-top:1px solid var(--sline)}
+.chg-msg{font-size:14px;color:var(--sval);padding:14px;line-height:1.5}
+.chg-btns{display:flex;gap:10px;margin-top:14px}
+.chg-btns button{flex:1;height:48px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid var(--sline);background:var(--sgroup);color:var(--ink);cursor:pointer}
+.chg-btns .remove{color:#ff6961}
 .tile{width:29px;height:29px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
 .tile svg{width:17px;height:17px}
 .t-temp{background:linear-gradient(180deg,#ff9f0a,#ff6a00)}
@@ -450,28 +479,11 @@ body.sheet-open{overflow:hidden}
   <div class="locrow">
     <button type="button" class="currbtn" id="currentLocBtn" title="Use current location" aria-label="Use current location" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span class="currbtn-label">Current</span></button>
     <div class="chips" id="favChips" role="group" aria-label="Favorite locations"></div>
-    <div class="locbtns">
-      <button type="button" class="locbtn wide" id="locationBtn" title="Set location and favorites" aria-label="Set location and favorites" aria-expanded="false" aria-controls="locationPanel"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="locbtn-label">Set</span><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
-    </div>
   </div>
   <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp" id="tempHeadLabel">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
   <div class="datestick" id="dateStick" hidden></div>
   </div>
 
-  <div id="locationPanel" class="locpanel" hidden>
-    <form class="lp-box" id="locationForm">
-      <div class="lp-label">Set location</div>
-      <div class="lp-row"><input id="locationInput" type="text" placeholder="City or ZIP" aria-label="Location: city or ZIP code" autocomplete="off" autocapitalize="words" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="locSuggest"><button type="submit" class="lp-set" id="locSetBtn">Set</button></div>
-      <div class="lp-suggest" id="locSuggest" role="listbox" aria-label="Location suggestions" hidden></div>
-      <div class="lp-now">Now showing: <b id="locNowName">Hoboken</b></div>
-      <button type="button" class="lp-addfav" id="addFavBtn"><span class="favstar" aria-hidden="true"></span><span id="addFavText">Save Hoboken as a favorite</span></button>
-      <div class="lp-label">Favorites</div>
-      <div class="favlist" id="favList"></div>
-      <div class="lp-msg" id="locPanelMsg" role="status" aria-live="polite"></div>
-      <button type="button" class="lp-done" id="locationDone">Done</button>
-      <div class="lp-theme"><span class="lp-label" id="themeLabel">Appearance</span><div class="vtoggle" role="group" aria-labelledby="themeLabel"><button type="button" id="thSystem" aria-pressed="false">System</button><button type="button" id="thDark" aria-pressed="true">Dark</button><button type="button" id="thLight" aria-pressed="false">Light</button></div></div>
-    </form>
-  </div>
   <div class="locstatus" id="locStatus" role="status" aria-live="polite" hidden></div>
 
   <div class="notice" id="notice" role="status" aria-live="polite"></div>
@@ -479,15 +491,15 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 97 &middot; Built Dec 11, 2026, 5:33 PM ET</div>
+  <div class="verline">Version 98 &middot; Built Dec 11, 2026, 5:49 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
   <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Settings" hidden>
     <div class="sheet-grab" id="sheetGrab"><div class="grabber"></div></div>
-    <div class="sheet-head"><span class="sheet-title">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
-    <div class="sheet-body" id="sheetBody">
+    <div class="sheet-head"><button type="button" class="sheet-back" id="sheetBack" hidden>&#8249; <span id="sheetBackLab">Settings</span></button><span class="sheet-title" id="sheetTitle">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
+    <div class="sheet-body" id="sheetBody"><div class="sheet-viewport" id="sheetViewport"><div class="sheet-track" id="sheetTrack"><div class="sheet-page" id="sheetPage0">
       <div class="sheet-sect">Display</div>
       <div class="sheet-group">
         <div class="sheet-row"><span class="tile t-temp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">Temperature</span><div class="vtoggle" role="group" aria-label="Temperature"><button type="button" id="stTemp" class="on" aria-pressed="true">Temp</button><button type="button" id="stFeels" aria-pressed="false">Feels</button></div></div>
@@ -497,7 +509,7 @@ body.sheet-open{overflow:hidden}
       </div>
       <div class="sheet-sect">Location</div>
       <div class="sheet-group">
-        <button type="button" class="sheet-row sheet-link" id="sheetLocRow"><span class="tile t-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><span class="sheet-lab">Set location &amp; favorites</span><span class="sheet-val" id="sheetLocVal"></span><span class="sheet-chev" aria-hidden="true">&#8250;</span></button>
+        <button type="button" class="sheet-row sheet-link" id="sheetLocRow"><span class="tile t-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><span class="sheet-lab">My locations</span><span class="sheet-val" id="sheetLocVal"></span><span class="sheet-chev" aria-hidden="true">&#8250;</span></button>
       </div>
       <div class="sheet-sect">General</div>
       <div class="sheet-group">
@@ -505,7 +517,20 @@ body.sheet-open{overflow:hidden}
         <button type="button" class="sheet-row sheet-link" id="sheetResetRow"><span class="tile t-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5"/></svg></span><span class="sheet-lab">Reset settings</span></button>
         <button type="button" class="sheet-row sheet-link" id="sheetClearRow"><span class="tile t-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="sheet-lab red" id="sheetClearLab">Clear saved data</span></button>
       </div>
-    </div>
+      </div>
+      <div class="sheet-page" id="sheetPage1">
+        <p class="loc-intro">These are your 3 places, in the order they appear at the top of the app. The app opens on the one marked <b>Default</b>.</p>
+        <div class="sheet-group" id="locRows"></div>
+        <p class="loc-note">Drag the handle on the right to reorder. Changes save as you go.</p>
+      </div>
+      <div class="sheet-page" id="sheetPage2">
+        <div class="chg-q" id="chgQ">Change location</div>
+        <input class="chg-input" id="chgInput" type="text" placeholder="Type a city or ZIP code" aria-label="Type a city or ZIP code" autocomplete="off" autocapitalize="words">
+        <div class="sheet-group" id="chgSug" style="margin-top:10px" hidden></div>
+        <div class="chg-btns"><button type="button" id="chgCancel">Cancel</button><button type="button" class="remove" id="chgRemove">Remove this place</button></div>
+        <p class="loc-note">Tap a place above and it takes this spot. Cancel leaves everything as it was.</p>
+      </div>
+    </div></div></div>
   </div>
 </main>
 
@@ -1000,13 +1025,13 @@ else {
     strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
 
-  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1", cols: "hro.cols.v1" };
+  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1", cols: "hro.cols.v1", def: "hro.default.v1" };
   function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   lsDel("hro.lastGood.v2");
 
-  var MAX_FAVS = 6;
+  var MAX_FAVS = 3;
   var DEFAULT_FAVS = [
     { name: "Hoboken, New Jersey", short: "Hoboken", lat: 40.7433, lon: -74.0324, tz: "America/New_York", cc: "US" },
     { name: "New York City, New York", short: "NYC", lat: 40.7128, lon: -74.006, tz: "America/New_York", cc: "US" },
@@ -1022,6 +1047,11 @@ else {
   lsDel("hro.quick.v1");
   function saveFavs() { lsSet(LS.favs, FAVS); }
   function isFav(loc) { return FAVS.some(function (f) { return H.sameLoc(f, loc); }); }
+  function defaultLoc() {
+    var k = lsGet(LS.def);
+    for (var i = 0; i < FAVS.length; i++) if (H.keyOf(FAVS[i]) === k) return FAVS[i];
+    return FAVS[0] || null;
+  }
 
   var store = lsGet(LS.data);
   if (!H.storeValid(store)) store = H.storeNew();
@@ -1057,6 +1087,7 @@ else {
   var urlLoc = H.parseQuery(location.hash) || H.parseQuery(location.search);
   if (urlLoc && !(savedLoc && H.sameLoc(savedLoc, urlLoc))) currentLoc = urlLoc;
   var isCurrentMode = lsGet(LS.cur) === H.keyOf(currentLoc);
+  if (!urlLoc) { var dl = defaultLoc(); if (dl) { currentLoc = dl; isCurrentMode = false; } }
 
   function settingsSuffix() {
     var p = [];
@@ -1862,7 +1893,7 @@ else {
   }
   function setBusy(b) { busy = b; if (view) renderHead(H.visibleRows(view.rows), view.tz); }
 
-  var currentBtn = $("currentLocBtn"), locBtn = $("locationBtn"), panel = $("locationPanel");
+  var currentBtn = $("currentLocBtn");
   function syncLocRow() {
     Array.prototype.forEach.call(el.chips.children, function (b, i) {
       var on = !isCurrentMode && FAVS[i] && H.sameLoc(FAVS[i], currentLoc);
@@ -1878,12 +1909,12 @@ else {
   }
   function renderChips() {
     el.chips.textContent = "";
-    el.chips.parentNode.classList.toggle("many", FAVS.length > 3);
+    el.chips.parentNode.classList.remove("many");
     FAVS.forEach(function (loc) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = loc.short;
       b.addEventListener("click", function () {
-        if (!H.sameLoc(loc, currentLoc) || isCurrentMode || !view || view.saved) goTo(loc); else setLocPanel(false);
+        if (!H.sameLoc(loc, currentLoc) || isCurrentMode || !view || view.saved) goTo(loc); else load(currentLoc, { force: true });
       });
       el.chips.appendChild(b);
     });
@@ -2096,7 +2127,7 @@ else {
     FAVS.forEach(function (f) { if (!f.tz && H.sameLoc(f, loc)) { f.tz = tz; changed = true; } });
     if (changed) saveFavs();
   }
-  function goTo(loc) { isCurrentMode = false; setLocPanel(false); setLocation(loc); }
+  function goTo(loc) { isCurrentMode = false; setLocation(loc); }
   function setLocation(loc) {
     clearRetry(); retryN = 0;
     rememberLoc(loc);
@@ -2125,153 +2156,6 @@ else {
     });
   }
 
-  var form = $("locationForm"), input = $("locationInput"), suggest = $("locSuggest"),
-      nowName = $("locNowName"), addFavBtn = $("addFavBtn"), addFavText = $("addFavText"),
-      favList = $("favList"), panelMsg = $("locPanelMsg"), setBtn = $("locSetBtn");
-  function star(n) { return '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>'; }
-  addFavBtn.firstChild.innerHTML = star(14);
-  function setPanelMsg(m) { panelMsg.textContent = m || ""; }
-  function syncPanel() {
-    nowName.textContent = currentLoc.name;
-    var saved = isFav(currentLoc);
-    addFavBtn.classList.toggle("saved", saved);
-    addFavText.textContent = saved ? currentLoc.short + " is a favorite" : "Save " + currentLoc.short + " as a favorite";
-    renderFavList();
-  }
-  function renderFavList() {
-    favList.textContent = "";
-    if (!FAVS.length) { favList.innerHTML = '<div class="favempty">No favorites yet.</div>'; return; }
-    FAVS.forEach(function (loc) {
-      var row = document.createElement("div"); row.className = "favrow";
-      var go = document.createElement("button");
-      go.type = "button";
-      go.className = "favgo" + (!isCurrentMode && H.sameLoc(loc, currentLoc) ? " on" : "");
-      go.setAttribute("aria-label", "Switch to " + loc.short + (loc.name !== loc.short ? ", " + loc.name : ""));
-      go.innerHTML = '<span class="favstar" aria-hidden="true">' + star(13) + '</span><span class="favname"></span>';
-      go.querySelector(".favname").textContent = loc.short;
-      go.addEventListener("click", function () {
-        isCurrentMode = false;
-        setLocPanel(false);
-        if (!H.sameLoc(loc, currentLoc) || !view || view.saved) setLocation(loc); else { rememberLoc(currentLoc); syncLocRow(); }
-        locBtn.focus();
-      });
-      var rm = document.createElement("button");
-      rm.type = "button"; rm.className = "favremove"; rm.textContent = "×";
-      rm.title = "Remove " + loc.short + " from favorites";
-      rm.setAttribute("aria-label", "Remove " + loc.short + " from favorites");
-      rm.addEventListener("click", function () {
-        FAVS = FAVS.filter(function (f) { return !H.sameLoc(f, loc); });
-        saveFavs(); renderChips(); syncPanel();
-        setPanelMsg(loc.short + " removed from favorites.");
-      });
-      row.appendChild(go); row.appendChild(rm);
-      favList.appendChild(row);
-    });
-  }
-  function setLocPanel(open) {
-    panel.hidden = !open;
-    locBtn.classList.toggle("on", open);
-    locBtn.setAttribute("aria-expanded", String(open));
-    if (open) syncPanel(); else hideSuggest();
-  }
-  locBtn.addEventListener("click", function () {
-    var willOpen = panel.hidden;
-    setLocPanel(willOpen);
-    if (willOpen) { input.value = ""; setPanelMsg(""); input.focus(); }
-  });
-  $("locationDone").addEventListener("click", function () { setLocPanel(false); locBtn.focus(); });
-  addFavBtn.addEventListener("click", function () {
-    if (isFav(currentLoc)) { setPanelMsg(currentLoc.short + " is already a favorite."); return; }
-    if (FAVS.length >= MAX_FAVS) { setPanelMsg("Favorites is full (" + MAX_FAVS + "). Remove one with its × first."); return; }
-    FAVS.push(H.normLoc(currentLoc));
-    saveFavs(); renderChips(); syncPanel();
-    setPanelMsg(currentLoc.short + " saved to favorites.");
-  });
-
-  var sugItems = [], sugActive = -1, sugToken = 0, sugTimer = null;
-  function hideSuggest() {
-    sugToken++; clearTimeout(sugTimer);
-    sugItems = []; sugActive = -1;
-    suggest.hidden = true; suggest.innerHTML = "";
-    input.setAttribute("aria-expanded", "false");
-    input.removeAttribute("aria-activedescendant");
-  }
-  function showSuggest(items) {
-    if (!items.length) { hideSuggest(); return; }
-    sugItems = items; sugActive = -1;
-    suggest.innerHTML = "";
-    items.forEach(function (loc, idx) {
-
-      var b = document.createElement("div");
-      b.className = "lp-sug"; b.id = "locSug-" + idx;
-      b.setAttribute("role", "option");
-      b.setAttribute("aria-selected", "false");
-      b.textContent = loc.name;
-      b.addEventListener("mousedown", function (e) { e.preventDefault(); pickSuggest(idx); });
-      b.addEventListener("click", function () { pickSuggest(idx); });
-      suggest.appendChild(b);
-    });
-    suggest.hidden = false;
-    input.setAttribute("aria-expanded", "true");
-  }
-  function pickSuggest(idx) {
-    var loc = sugItems[idx];
-    if (!loc) return;
-    hideSuggest();
-    input.value = "";
-    goTo(loc);
-  }
-  function paintSugActive() {
-    for (var i = 0; i < suggest.children.length; i++) {
-      var on = i === sugActive;
-      suggest.children[i].classList.toggle("active", on);
-      suggest.children[i].setAttribute("aria-selected", String(on));
-    }
-    if (sugActive >= 0 && suggest.children[sugActive]) input.setAttribute("aria-activedescendant", suggest.children[sugActive].id);
-    else input.removeAttribute("aria-activedescendant");
-  }
-  input.addEventListener("input", function () {
-    var q = input.value.trim();
-    if (q.length < 2) { hideSuggest(); return; }
-    var token = ++sugToken;
-    if (sugTimer) clearTimeout(sugTimer);
-    sugTimer = setTimeout(function () {
-      geocode(q).then(function (list) {
-        if (token !== sugToken) return;
-        showSuggest(list.slice(0, 6));
-      }, function () { if (token === sugToken) hideSuggest(); });
-    }, 250);
-  });
-  input.addEventListener("keydown", function (e) {
-    if (suggest.hidden || !sugItems.length) return;
-    if (e.key === "ArrowDown") { e.preventDefault(); sugActive = (sugActive + 1) % sugItems.length; paintSugActive(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); sugActive = (sugActive - 1 + sugItems.length) % sugItems.length; paintSugActive(); }
-    else if (e.key === "Enter" && sugActive >= 0) { e.preventDefault(); pickSuggest(sugActive); }
-  });
-  input.addEventListener("blur", function () { setTimeout(hideSuggest, 150); });
-  form.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var q = input.value.trim();
-    if (!q) { setPanelMsg("Type a city, a city and state, or a ZIP code."); input.focus(); return; }
-    if (!suggest.hidden && sugItems.length === 1) { pickSuggest(0); return; }
-    setBtn.disabled = true; setBtn.textContent = "…";
-    geocode(q).then(function (list) {
-      setBtn.disabled = false; setBtn.textContent = "Set";
-      if (!list.length) { setPanelMsg("No place found for “" + q + "”. Try a city and state, or a ZIP code."); return; }
-      if (list.length === 1) { input.value = ""; goTo(list[0]); return; }
-      showSuggest(list.slice(0, 6));
-    }, function (e) { setBtn.disabled = false; setBtn.textContent = "Set"; setPanelMsg("Place search failed (" + plainWhy(e) + "). Check your connection and try again."); });
-  });
-
-  document.addEventListener("click", function (e) {
-    if (panel.hidden) return;
-    if (panel.contains(e.target) || locBtn.contains(e.target)) return;
-    setLocPanel(false);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && !panel.hidden) { setLocPanel(false); locBtn.focus(); }
-  });
-
   var locStatus = $("locStatus"), locating = false, locStatusTimer = null;
   function setLocStatus(msg, isErr, sticky) {
     if (locStatusTimer) { clearTimeout(locStatusTimer); locStatusTimer = null; }
@@ -2291,7 +2175,6 @@ else {
     setLocating(false);
     if (!loc) { locatingFailed("Could not get your location. Pick a city above instead."); return; }
     isCurrentMode = true;
-    setLocPanel(false);
     setLocation(loc);
     nameCoordsLoc(loc);
     setLocStatus("Showing weather for your current location.");
@@ -2330,7 +2213,7 @@ else {
       var favChanged = false;
       FAVS.forEach(function (f) { if (H.sameLoc(f, loc) && f.name !== named.name && isPlaceholder(f.name)) { apply(f); favChanged = true; } });
       if (favChanged) { saveFavs(); renderChips(); }
-      render(); syncPanel();
+      render();
     }, function () {});
   }
   currentBtn.addEventListener("click", function () {
@@ -2416,13 +2299,27 @@ else {
   // Done, backdrop tap, Escape, or swipe down on the grabber/head.
   var sheet = $("settingsSheet"), backdrop = $("sheetBackdrop"), sheetOpen = false, clearArmed = false;
   function syncSheetMeta() {
-    $("sheetLocVal").textContent = currentLoc ? (currentLoc.short || String(currentLoc.name || "").split(",")[0]) : "";
+    var dl = defaultLoc(); $("sheetLocVal").textContent = dl ? String(dl.name || dl.short || "").split(",")[0] : "";
     var vm = document.querySelector(".verline");
     var m = vm && vm.textContent.match(/Version\s+(\d+)/);
     $("sheetVerVal").textContent = m ? "v" + m[1] : "";
   }
+  var sheetPage = 0;
+  var PAGE_TITLES = ["Settings", "My locations", "Change location"];
+  var PAGE_BACK = ["", "Settings", "My locations"];
+  function showSheetPage(i) {
+    sheetPage = i;
+    $("sheetTrack").style.transform = "translateX(" + (-100 * i) + "%)";
+    $("sheetTitle").textContent = PAGE_TITLES[i];
+    $("sheetBack").hidden = i === 0;
+    $("sheetBackLab").textContent = PAGE_BACK[i];
+    var page = $("sheetPage" + i);
+    $("sheetViewport").style.height = page.offsetHeight + "px";
+    $("sheetBody").scrollTop = 0;
+  }
   function openSheet() {
     syncSheetMeta();
+    showSheetPage(0);
     clearArmed = false;
     $("sheetClearLab").textContent = "Clear saved data";
     sheet.hidden = false; backdrop.hidden = false;
@@ -2438,13 +2335,13 @@ else {
     sheet.style.transform = "";
     sheet.classList.remove("show"); backdrop.classList.remove("show");
     document.body.classList.remove("sheet-open");
-    setTimeout(function () { if (!sheetOpen) { sheet.hidden = true; backdrop.hidden = true; } }, 360);
+    setTimeout(function () { if (!sheetOpen) { sheet.hidden = true; backdrop.hidden = true; showSheetPage(0); } }, 360);
     $("settingsBtn").focus({ preventScroll: true });
   }
   $("settingsBtn").addEventListener("click", openSheet);
   $("sheetDone").addEventListener("click", closeSheet);
   backdrop.addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetOpen) { if (sheetPage > 0) showSheetPage(sheetPage - 1); else closeSheet(); } });
   (function () {
     var startY = null, dy = 0;
     var grab = $("sheetGrab"), head = sheet.querySelector(".sheet-head");
@@ -2468,10 +2365,153 @@ else {
       elm.addEventListener("touchcancel", onEnd);
     });
   })();
-  $("sheetLocRow").addEventListener("click", function () {
-    closeSheet();
-    if (panel.hidden) locBtn.click();
-    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  $("sheetBack").addEventListener("click", function () { if (sheetPage > 0) showSheetPage(sheetPage - 1); });
+  $("sheetLocRow").addEventListener("click", function () { renderLocPage(); showSheetPage(1); });
+
+  // My locations page: 3 slots, checkmark default, drag to
+  // reorder, Change opens a search page. Grandma rules: every
+  // action is a labeled button, nothing hides behind a gesture.
+  var chgSlot = 0, chgTimer = null, chgToken = 0;
+  function locCity(loc) { return String(loc.name || loc.short || "").split(",")[0]; }
+  function renderLocPage() {
+    var box = $("locRows");
+    box.textContent = "";
+    var dl = defaultLoc();
+    for (var i = 0; i < 3; i++) {
+      (function (i) {
+        var loc = FAVS[i] || null;
+        var row = document.createElement("div");
+        row.className = "loc-row";
+        row.setAttribute("data-slot", String(i));
+        var isDef = !!(loc && dl && H.sameLoc(loc, dl));
+        var html = '<span class="loc-slot' + (loc ? "" : " empty") + '">' + (i + 1) + "</span>" +
+          '<span><span class="loc-name' + (loc ? "" : " empty") + '">' + esc(loc ? locCity(loc) : "Empty spot") + "</span>" +
+          (isDef ? '<div class="loc-defline">&#10003; Default</div>' : "") + "</span>" +
+          '<span class="loc-actions">' +
+          (loc && !isDef ? '<button type="button" class="loc-makedef">Make default</button>' : "") +
+          '<button type="button" class="loc-change">' + (loc ? "Change" : "Add") + "</button>" +
+          (loc ? '<span class="loc-grip" aria-hidden="true">&#8801;</span>' : "") +
+          "</span>";
+        row.innerHTML = html;
+        var md = row.querySelector(".loc-makedef");
+        if (md) md.addEventListener("click", function () {
+          lsSet(LS.def, H.keyOf(loc));
+          renderLocPage(); syncSheetMeta();
+          if (sheetPage === 1) $("sheetViewport").style.height = $("sheetPage1").offsetHeight + "px";
+        });
+        row.querySelector(".loc-change").addEventListener("click", function () { openChange(i); });
+        var grip = row.querySelector(".loc-grip");
+        if (grip) grip.addEventListener("pointerdown", function (e) { startDrag(e, row, i); });
+        box.appendChild(row);
+      })(i);
+    }
+  }
+  function startDrag(e, row, fromIdx) {
+    e.preventDefault();
+    var box = $("locRows");
+    var rows = Array.prototype.slice.call(box.children);
+    var tops = rows.map(function (r) { return r.offsetTop; });
+    var startY = e.clientY, toIdx = fromIdx;
+    row.classList.add("dragging");
+    row.style.transition = "none";
+    rows.forEach(function (r) { if (r !== row) r.style.transition = "transform .18s ease"; });
+    function move(ev) {
+      var dy = ev.clientY - startY;
+      row.style.transform = "translateY(" + dy + "px) scale(1.02)";
+      var center = tops[fromIdx] + row.offsetHeight / 2 + dy;
+      toIdx = fromIdx;
+      rows.forEach(function (r, j) {
+        if (j === fromIdx) return;
+        var mid = tops[j] + r.offsetHeight / 2;
+        if (j < fromIdx && center < mid) toIdx = Math.min(toIdx, j);
+        if (j > fromIdx && center > mid) toIdx = Math.max(toIdx, j);
+      });
+      rows.forEach(function (r, j) {
+        if (j === fromIdx) return;
+        var shift = 0;
+        if (fromIdx < toIdx && j > fromIdx && j <= toIdx) shift = -row.offsetHeight;
+        if (fromIdx > toIdx && j < fromIdx && j >= toIdx) shift = row.offsetHeight;
+        r.style.transform = shift ? "translateY(" + shift + "px)" : "";
+      });
+    }
+    function up() {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", up);
+      if (toIdx !== fromIdx && FAVS[fromIdx]) {
+        var moved = FAVS.splice(fromIdx, 1)[0];
+        FAVS.splice(toIdx, 0, moved);
+        saveFavs(); renderChips();
+      }
+      renderLocPage();
+      if (sheetPage === 1) $("sheetViewport").style.height = $("sheetPage1").offsetHeight + "px";
+    }
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", up);
+  }
+  function openChange(i) {
+    chgSlot = i;
+    var loc = FAVS[i] || null;
+    $("chgQ").textContent = loc ? "Replace " + locCity(loc) + " with:" : "Add a place:";
+    $("chgRemove").hidden = !loc;
+    $("chgInput").value = "";
+    $("chgSug").hidden = true;
+    $("chgSug").textContent = "";
+    showSheetPage(2);
+    setTimeout(function () { $("chgInput").focus({ preventScroll: true }); }, 340);
+  }
+  function chgMsg(m) {
+    var box = $("chgSug");
+    box.hidden = false;
+    box.innerHTML = '<div class="chg-msg">' + esc(m) + "</div>";
+    $("sheetViewport").style.height = $("sheetPage2").offsetHeight + "px";
+  }
+  $("chgInput").addEventListener("input", function () {
+    var q = $("chgInput").value.trim();
+    clearTimeout(chgTimer);
+    if (q.length < 2) { $("chgSug").hidden = true; return; }
+    var token = ++chgToken;
+    chgTimer = setTimeout(function () {
+      geocode(q).then(function (list) {
+        if (token !== chgToken) return;
+        if (!list.length) { chgMsg("No place found for \u201c" + q + "\u201d. Try a city and state, or a ZIP code."); return; }
+        var box = $("chgSug");
+        box.hidden = false;
+        box.textContent = "";
+        list.slice(0, 6).forEach(function (loc) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chg-sug";
+          b.innerHTML = '<span aria-hidden="true">&#128205;</span><span>' + esc(loc.name) + "</span>";
+          b.addEventListener("click", function () { pickPlace(loc); });
+          box.appendChild(b);
+        });
+        $("sheetViewport").style.height = $("sheetPage2").offsetHeight + "px";
+      }, function (e) {
+        if (token !== chgToken) return;
+        chgMsg("Place search failed (" + plainWhy(e) + "). Check your connection and try again.");
+      });
+    }, 250);
+  });
+  function pickPlace(loc) {
+    var old = FAVS[chgSlot] || null;
+    var dup = -1;
+    FAVS.forEach(function (f, j) { if (j !== chgSlot && H.sameLoc(f, loc)) dup = j; });
+    if (dup >= 0) FAVS.splice(dup, 1);
+    if (chgSlot >= FAVS.length) FAVS.push(loc); else FAVS[chgSlot] = loc;
+    if (old && lsGet(LS.def) === H.keyOf(old)) lsSet(LS.def, H.keyOf(loc));
+    saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
+    showSheetPage(1);
+    if (old && H.sameLoc(old, currentLoc) && !isCurrentMode) goTo(loc);
+  }
+  $("chgCancel").addEventListener("click", function () { showSheetPage(1); });
+  $("chgRemove").addEventListener("click", function () {
+    var old = FAVS[chgSlot] || null;
+    if (!old) { showSheetPage(1); return; }
+    FAVS.splice(chgSlot, 1);
+    if (lsGet(LS.def) === H.keyOf(old)) lsDel(LS.def);
+    saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
+    showSheetPage(1);
   });
   $("sheetAboutRow").addEventListener("click", function () {
     closeSheet();
@@ -2505,7 +2545,7 @@ else {
     if (themeChoice === "system") return themeMq && themeMq.matches ? "light" : "dark";
     return "dark";
   }
-  var thBtns = { dark: $("thDark"), system: $("thSystem"), light: $("thLight") };
+  var thBtns = {};
   var stThBtns = { dark: $("stDark"), system: $("stSystem"), light: $("stLight") };
   function applyTheme() {
     var r = resolvedTheme();
