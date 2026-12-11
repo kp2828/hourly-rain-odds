@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [96] - 2026 Dec 11
+
+- Lucide gear icon top-right-most; Easter eggs: Nice. at 69, umbrella verdict over 80% Light odds, Midnight rain
+
 ## [95] - 2026 Dec 11
 
 - Settings bottom sheet: gear button, Temp/Feels full swap, View, Appearance System/Dark/Light, Hum/Wind column toggles, reset and clear; settings persist and ride in the link; header order fix

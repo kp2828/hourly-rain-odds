@@ -129,6 +129,10 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .now-cond{font-size:14px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now-rate{font-size:12px;line-height:1.2;font-weight:700;color:#7dd3fc;white-space:nowrap}
 .now-feels{font-size:11px;line-height:1.2;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap}
+.now-nice{font-size:11px;line-height:1.2;font-weight:700;color:#ffd60a;white-space:nowrap}
+:root[data-theme="light"] .now-nice{color:#b45309}
+.umb{color:#38bdf8;display:inline-flex;vertical-align:-2px}
+.umb svg{width:14px;height:14px}
 :root[data-theme="light"] .now-temp{color:#15222d}
 :root[data-theme="light"] .now-cond{color:rgba(21,34,45,.85)}
 :root[data-theme="light"] .now-rate{color:#0284c7}
@@ -427,8 +431,8 @@ body.sheet-open{overflow:hidden}
       </div>
       <div class="headside">
         <div class="btnrow">
-          <button class="ibtn" type="button" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
           <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
+          <button class="ibtn" type="button" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
     </div>
@@ -475,7 +479,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 95 &middot; Built Dec 11, 2026, 5:21 PM ET</div>
+  <div class="verline">Version 96 &middot; Built Dec 11, 2026, 5:32 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -1349,7 +1353,10 @@ else {
           var tc = tempColor(bigTemp);
           nh += tc ? '<span class="now-temp" style="color:' + tc + '">' + esc(Math.round(bigTemp) + "\u00b0") + "</span>" : '<span class="now-temp">' + esc(Math.round(bigTemp) + "\u00b0") + "</span>";
         }
-        nh += '<span class="now-cond' + nowPtCls + '">' + esc(wi.label) + "</span>";
+        if (bigTemp != null && Math.round(bigTemp) === 69) nh += '<span class="now-nice">Nice.</span>';
+        var condLabel = wi.label;
+        if (wetNow && nowPt === "Rain" && H.localHour(nowRow.ts, tz) === 0) condLabel = "Midnight rain";
+        nh += '<span class="now-cond' + nowPtCls + '">' + esc(condLabel) + "</span>";
         if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) nh += '<span class="now-feels">' + (swapFeels ? "Real " + esc(Math.round(nowRow.temp) + "\u00b0") : "Feels " + esc(Math.round(nowRow.feels) + "\u00b0")) + "</span>";
         if (wetNow) nh += '<span class="now-rate' + nowPtCls + '">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
         el.now.innerHTML = nh;
@@ -1381,6 +1388,9 @@ else {
       el.hol.innerHTML = "<span>" + esc(holMark[1]) + "</span><span>" + esc(holMark[0]) + esc(holWhen) + "</span>";
     } else { el.hol.hidden = true; el.hol.innerHTML = ""; }
     var cond = "";
+    var umb = (nowRow && nowRow.l != null && nowRow.l > 80)
+      ? '<span class="umb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/></svg></span> '
+      : "";
     if (rows && rows.length) {
       var oi = onsetInfo(rows, tz);
       if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
@@ -1390,8 +1400,8 @@ else {
         if (oi.ends != null) {
           var firstD = H.dayKey(rows[0].ts, tz);
           var endLbl = (H.dayKey(oi.ends, tz) !== firstD ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
-          parts.push('<span class="verdict">' + nowSeg + ' · <span class="vseg">' + esc(("until " + endLbl).replace(/ /g, "\u00a0")) + "</span></span>");
-        } else { parts.push('<span class="verdict">' + nowSeg + "</span>"); }
+          parts.push('<span class="verdict">' + umb + nowSeg + ' · <span class="vseg">' + esc(("until " + endLbl).replace(/ /g, "\u00a0")) + "</span></span>");
+        } else { parts.push('<span class="verdict">' + umb + nowSeg + "</span>"); }
       }
       else if (oi) {
         cond = String(oi.type || "rain").toLowerCase();
@@ -1399,8 +1409,8 @@ else {
         var startLbl = (H.dayKey(oi.start, tz) !== firstD2 ? H.shortDay(oi.start, tz) + " " : "") + H.hourLabel(oi.start, tz);
         if (oi.ends != null) {
           var endLbl = (H.dayKey(oi.ends, tz) !== H.dayKey(oi.start, tz) ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
-          parts.push('<span class="verdict"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0" + startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
-        } else { parts.push('<span class="verdict"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
+          parts.push('<span class="verdict">' + umb + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0" + startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
+        } else { parts.push('<span class="verdict">' + umb + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
       }
     }
     if (busy) parts.push("Updating…");
