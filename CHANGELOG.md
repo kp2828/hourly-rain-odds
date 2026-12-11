@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [93] - 2026 Dec 11
+
+- Dual-model audit fixes: Nominatim fallback, empty-response chain, ensemble coverage honesty, core unit tests, re-baked fallback
+
 ## [92] - 2026 Dec 9
 
 - Clock-skew warning removed. It was a false positive: Open-Meteo current.time is the top of the current hour, so it lags the device clock by up to 59 minutes and tripped the 10-minute threshold most of the time. Kevin's clock was never off. Removed the skew computation and the warning
