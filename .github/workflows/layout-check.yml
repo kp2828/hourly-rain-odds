@@ -18,6 +18,9 @@ on:
   pull_request:
     paths: [index.html, devkit/run.js]
 
+permissions:
+  contents: read
+
 jobs:
   layout:
     runs-on: ubuntu-latest

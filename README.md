@@ -52,12 +52,12 @@ can see whether to grab a shell, an umbrella, or just stay in.
   saved on your device and can ride in a shared link.
 - **Settings** — Temp/Feels swap, Grid/Hourly, appearance
   (System/Dark/Light), and optional Humidity/Wind columns, in an
-  Apple-style settings sheet.
+  settings sheet.
 - **Sunrise/sunset markers** and date marks for US federal holidays,
   Super Bowl Sunday, daylight-saving changes, and season starts.
 
 Intensity thresholds: Light starts at 0.01 in/hr, Medium at 0.1 in/hr,
-Heavy above 0.3 in/hr. Odds come from ensemble members, so 60% Heavy means
+Heavy over 0.3 in/hr (Light 0.01 to under 0.1, Med 0.1 to 0.3; the three are mutually exclusive bands, so they do not sum to a total chance). Odds come from ensemble members, so 60% Heavy means
 60% of ensemble runs expect heavy precipitation that hour.
 
 ## Use it
@@ -65,7 +65,7 @@ Heavy above 0.3 in/hr. Odds come from ensemble members, so 60% Heavy means
 Open **[kp2828.github.io/hourly-rain-odds](https://kp2828.github.io/hourly-rain-odds/)**
 on any phone or desktop browser. No account, no API key, nothing tracked.
 On iPhone, Share → Add to Home Screen installs it with its own icon and
-full-screen launch. It updates itself on open.
+full-screen launch. It checks for updates on open; offline it shows the saved or bundled forecast, which may be stale.
 
 There is no build step and no server. To run it locally, open `index.html`
 in a browser or serve the folder with any static file server:

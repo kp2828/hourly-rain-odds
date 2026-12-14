@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [110] - 2026 Dec 14
+
+- Codex repo review: docs accuracy, CI hardening, social meta, SW cache prefix
+
 ## [109] - 2026 Dec 14
 
 - Post-production phases: SW hardening, ARIA roles, keyboard reorder, failure injection, calibration

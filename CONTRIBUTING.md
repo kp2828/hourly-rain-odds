@@ -3,65 +3,63 @@
 Thanks for helping with Hourly Rain Odds. This project is intentionally simple.
 Please keep it that way.
 
-## The one rule
+## Source of truth
 
-`index.html` is the whole app: HTML, CSS, and JavaScript in a single file.
-There is no build step, no server, no package manager, and no external fonts
-or scripts. Do not split it into multiple files and do not add a build tool.
-If a change needs a build step, it does not belong here.
+Edit `src/hourly-rain-odds.html`, the readable source. The shipped
+`index.html` is generated from it (minified) by the release process;
+never hand-edit `index.html`, your change would be overwritten.
+The deployed app runs with no build step, no server, no package
+manager, and no external fonts or scripts. Generating a release does
+require the maintainer's dev kit (gate, re-bake, minify, tag, push).
+Do not split the app into multiple runtime files.
 
 ## How to contribute
 
 1. Branch from `main` (for example `feature/shorter-name` or
    `fix/header-alignment`).
-2. Make the change in `index.html` (and `README.md` if it affects documented
-   behavior).
+2. Make the change in `src/hourly-rain-odds.html` (and `README.md` if
+   it affects documented behavior).
 3. Open a pull request against `main`. One change per PR when possible.
+   CI runs syntax, version/changelog, baked-data, layout, audit, and
+   core tests. The maintainer regenerates `index.html` on release.
 4. Do not push directly to `main` and do not merge your own PR unless a
    maintainer asks you to.
 
-## Release checklist
+## Release checklist (maintainer)
 
-For every release (a version bump):
-
-1. Bump the version line in `index.html` (`Version N · Built ...` in
-   About & sources) and add a `CHANGELOG.md` entry for the new version.
-2. Re-bake the fallback data in `index.html` (`#hro-baked`) when it is
-   stale. The page refreshes live data on use; the baked copy is only
-   the offline last resort. The gate fails when the baked copy ended
-   more than 6 hours ago, and the validation workflow checks freshness
-   too, so a release cannot ship with dead fallback data.
-3. Run the dev-kit gate (`check.sh`): JS syntax, core unit tests,
-   Chrome and WebKit width sweeps at 320-430px, the `file://` smoke
-   test, and baked-data freshness. A skipped WebKit sweep is reported
-   as skipped, not passed.
-4. Push the branch, merge to `main`, and tag the release (`git tag vN`).
-   Delete the merged branch after merging.
+1. Re-bake the fallback data (`#hro-baked`) in the source. The gate
+   and CI fail when the baked copy ended more than 6 hours ago.
+2. Run the dev-kit gate: JS syntax, 34 core unit tests, Chrome and
+   WebKit width sweeps at 320-430px, `file://` smoke test, baked
+   freshness. A skipped WebKit sweep is reported as skipped.
+3. Release script bumps the version line and CHANGELOG, minifies the
+   source into `index.html`, bumps the service worker cache name,
+   commits, tags `vN`, and pushes. GitHub Pages deploys from `main`
+   and may lag a minute behind.
 
 ## What not to change
 
 - **Light / Med / Heavy is the point of the project.** Never remove or
-  replace the Light/Med/Heavy numbers or their headers. Everything else is
-  secondary.
-- **Do not minify** the file. It is meant to stay readable.
-- **Do not add tracking, analytics, accounts, or API keys.** The page fetches
-  public forecast data in the browser and stores only local preferences.
+  replace the Light/Med/Heavy numbers or their headers.
+- **Do not add tracking, analytics, accounts, or API keys.**
+- Pinch-zoom lock in the viewport is a deliberate product decision.
 
 ## Before opening a PR
 
-- Open `index.html` in a browser (or serve the folder with
-  `python3 -m http.server`) and confirm the page loads and fetches live data.
-- Check phone widths 320 to 430px: no horizontal scroll, header and grid
-  columns aligned, no cut-off text.
-- If the change is user-visible, update the version line in the
-  About & sources section (`Version <n> · Built <date>`) so the deployed
-  build can be identified.
-- Keep the data-source attribution in the README and in the page footer
-  accurate (Open-Meteo, NWS, MET Norway, BigDataCloud).
+- Serve the folder (`python3 -m http.server`) and confirm the page
+  loads and fetches live data.
+- Check phone widths 320 to 430px: no horizontal scroll, header and
+  grid columns aligned, no cut-off text.
+- Keep data-source attribution accurate (Open-Meteo, NWS, MET
+  Norway, BigDataCloud, Nominatim).
 
 ## Data and privacy
 
-Forecasts come from Open-Meteo (CC BY 4.0), with the US National Weather
-Service and MET Norway as fallbacks. Location search uses Open-Meteo
-geocoding. No data is sent anywhere except as coordinates in the forecast
-request, and nothing is tracked.
+Forecasts come from Open-Meteo (CC BY 4.0), with the US National
+Weather Service and MET Norway as fallbacks. Location search text
+goes to the Open-Meteo geocoding API (Nominatim fallback);
+coordinates go to the forecast providers and to BigDataCloud for
+reverse geocoding of the current location. The app has no analytics
+or tracking code; third-party providers may log requests under their
+own policies. Preferences, favorites, and a saved forecast are stored
+in the browser's localStorage only.

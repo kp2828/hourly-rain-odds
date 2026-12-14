@@ -34,3 +34,4 @@ for (const f of ["README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", "CONTRIB
 // a11y static
 out.push("A11Y aria-labels " + (src.match(/aria-label/g) || []).length + " roles " + (src.match(/role=/g) || []).length + " alt " + (src.match(/alt=/g) || []).length + " viewport-zoom-lock " + /user-scalable=no/.test(src));
 console.log(out.join("\n"));
+if (out.some(l => l.includes("MISSING"))) { console.error("AUDIT FAIL: missing required files"); process.exitCode = 1; }
