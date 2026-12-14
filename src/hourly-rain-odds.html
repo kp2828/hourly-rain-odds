@@ -208,7 +208,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .loc-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
 .loc-makedef{border:0;background:none;color:var(--sval);font-size:13px;font-weight:600;padding:10px 4px;cursor:pointer;white-space:nowrap}
 .loc-change{border:1px solid var(--sline);background:var(--sheet);color:#4da3ff;border-radius:999px;height:38px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
-.loc-grip{color:var(--sval);font-size:18px;letter-spacing:-2px;padding:12px 8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.loc-grip{color:var(--sval);font-size:18px;letter-spacing:-2px;padding:12px 8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;background:none;border:0;font-family:inherit}
 .chg-q{font-size:15px;font-weight:600;margin:12px 4px 9px}
 .chg-input{width:100%;height:50px;border-radius:12px;border:1.5px solid #0a84ff;background:var(--sheet);color:var(--ink);padding:0 14px;font-size:17px}
 .chg-sug{display:flex;align-items:center;width:100%;min-height:56px;padding:8px 14px;gap:10px;background:none;border:0;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}
@@ -457,7 +457,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 108 &middot; Built Dec 14, 2026, 10:44 AM ET</div>
+  <div class="verline">Version 109 &middot; Built Dec 14, 2026, 10:54 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -505,7 +505,7 @@ body.sheet-open{overflow:hidden}
 
 
 <!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797262999913,"src":"nws","rows":[[1797260400,59,80,10,61,1,52,null,36,0,0,58],[1797264000,60,81,13,61,1,52,null,71,0,0,58],[1797267600,61,81,14,61,1,52,null,79,5,0,58],[1797271200,62,81,16,61,1,76,null,83,0,0,58],[1797274800,62,81,17,61,1,76,null,67,4,0,58],[1797278400,62,81,17,61,1,76,null,77,14,0,58],[1797282000,63,78,18,61,1,99,null,52,45,0,58],[1797285600,62,84,20,61,1,99,null,33,60,2,58],[1797289200,62,87,20,61,0,99,null,29,66,2,58],[1797292800,62,87,21,63,0,96,null,36,57,4,58],[1797296400,62,90,22,63,0,96,null,41,36,2,58],[1797300000,63,87,23,63,0,96,null,47,10,2,58],[1797303600,64,87,23,61,0,53,null,29,5,0,58],[1797307200,64,90,22,61,0,53,null,19,0,0,58],[1797310800,63,93,18,61,0,53,null,3,0,0,58],[1797314400,64,93,17,61,0,37,null,2,0,0,58],[1797318000,64,93,16,61,0,37,null,10,0,0,58],[1797321600,62,97,15,61,0,37,null,3,0,0,58],[1797325200,63,93,14,61,0,36,null,3,0,0,58],[1797328800,63,93,14,61,0,36,null,3,0,0,58],[1797332400,63,93,13,61,1,36,null,3,0,0,58],[1797336000,64,90,12,61,1,42,null,3,0,0,58],[1797339600,64,90,12,61,1,42,null,3,2,0,58],[1797343200,64,93,12,61,1,42,null,8,2,0,58],[1797346800,65,90,12,61,1,60,null,19,2,0,58],[1797350400,66,87,12,61,1,60,null,24,0,0,58],[1797354000,66,84,10,61,1,60,null,22,2,0,58],[1797357600,67,78,10,61,1,46,null,19,2,0,58],[1797361200,66,78,10,61,1,46,null,19,0,0,58],[1797364800,66,78,9,61,1,46,null,22,0,0,58],[1797368400,65,78,9,61,1,71,null,22,2,0,58],[1797372000,63,81,8,61,1,71,null,33,0,0,58],[1797375600,62,84,8,61,0,71,null,29,0,0,58],[1797379200,62,81,8,61,0,87,null,40,0,0,58],[1797382800,60,84,8,61,0,87,null,50,0,0,58],[1797386400,59,83,8,61,0,87,null,52,0,0,58],[1797390000,59,78,8,61,0,87,null,41,7,0,58],[1797393600,58,77,8,61,0,87,null,41,2,0,58],[1797397200,57,77,9,61,0,87,null,38,2,0,58],[1797400800,55,80,9,61,0,43,null,22,0,0,58],[1797404400,53,80,10,61,0,43,null,26,0,0,58],[1797408000,52,80,10,61,0,43,null,21,0,0,58],[1797411600,50,80,12,61,0,43,null,9,0,0,58],[1797415200,48,80,12,61,0,43,null,10,0,0,58],[1797418800,47,79,12,61,1,43,null,9,0,0,58],[1797422400,46,76,13,61,1,22,null,9,0,0,58],[1797426000,46,73,13,61,1,22,null,9,0,0,58],[1797429600,47,68,14,61,1,22,null,9,0,0,58]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797263630729,"src":"nws","rows":[[1797260400,59,80,10,61,1,52,null,29,0,0,58],[1797264000,60,81,13,61,1,52,null,57,0,0,58],[1797267600,61,81,14,61,1,52,null,78,5,0,58],[1797271200,62,81,16,61,1,76,null,81,5,0,58],[1797274800,62,81,17,61,1,76,null,60,2,0,58],[1797278400,62,81,17,61,1,76,null,86,2,0,58],[1797282000,63,78,18,61,1,99,null,64,34,0,58],[1797285600,62,84,20,61,1,99,null,29,69,2,58],[1797289200,62,87,20,61,0,99,null,26,69,5,58],[1797292800,62,87,21,63,0,96,null,8,76,14,58],[1797296400,62,90,22,63,0,96,null,45,43,5,58],[1797300000,63,87,23,63,0,96,null,43,10,4,58],[1797303600,64,87,23,61,0,53,null,34,2,0,58],[1797307200,64,90,22,61,0,53,null,16,0,0,58],[1797310800,63,93,18,61,0,53,null,2,0,0,58],[1797314400,64,93,17,61,0,37,null,0,0,0,58],[1797318000,64,93,16,61,0,37,null,3,0,0,58],[1797321600,62,97,15,61,0,37,null,5,0,0,58],[1797325200,63,93,14,61,0,36,null,9,0,0,58],[1797328800,63,93,14,61,0,36,null,3,0,0,58],[1797332400,63,93,13,61,1,36,null,10,0,0,58],[1797336000,64,90,12,61,1,42,null,20,2,0,58],[1797339600,64,90,12,61,1,42,null,19,5,0,58],[1797343200,64,93,12,61,1,42,null,22,9,0,58],[1797346800,65,90,12,61,1,60,null,33,8,0,58],[1797350400,66,87,12,61,1,60,null,42,5,0,58],[1797354000,66,84,10,61,1,60,null,33,3,0,58],[1797357600,67,78,10,61,1,46,null,29,4,0,58],[1797361200,66,78,10,61,1,46,null,17,0,0,58],[1797364800,66,78,9,61,1,46,null,22,0,0,58],[1797368400,65,78,9,61,1,71,null,40,0,0,58],[1797372000,63,81,8,61,1,71,null,34,2,0,58],[1797375600,62,84,8,61,0,71,null,36,0,0,58],[1797379200,62,81,8,61,0,87,null,41,2,0,58],[1797382800,60,84,8,61,0,87,null,57,0,0,58],[1797386400,59,83,8,61,0,87,null,55,0,0,58],[1797390000,59,78,8,61,0,87,null,50,7,0,58],[1797393600,58,77,8,61,0,87,null,46,2,0,58],[1797397200,57,77,9,61,0,87,null,36,4,0,58],[1797400800,55,80,9,61,0,43,null,26,0,0,58],[1797404400,53,80,10,61,0,43,null,21,0,0,58],[1797408000,52,80,10,61,0,43,null,12,0,0,58],[1797411600,50,80,12,61,0,43,null,10,0,0,58],[1797415200,48,80,12,61,0,43,null,5,0,0,58],[1797418800,47,79,12,61,1,43,null,5,0,0,58],[1797422400,46,76,13,61,1,22,null,2,0,0,58],[1797426000,46,73,13,61,1,22,null,2,0,0,58],[1797429600,47,68,14,61,1,22,null,2,0,0,58]]}</script>
 
 <!-- ======================================================================
      CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
@@ -1390,9 +1390,7 @@ else {
       el.hol.innerHTML = "<span>" + esc(holMark[1]) + "</span><span>" + esc(holMark[0]) + esc(holWhen) + "</span>";
     } else { el.hol.hidden = true; el.hol.innerHTML = ""; }
     var cond = "";
-    var umb = true
-      ? '<span class="umb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/></svg></span> '
-      : "";
+    var umb = '<span class="umb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/></svg></span> ';
     if (rows && rows.length) {
       var oi = onsetInfo(rows, tz);
       if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
@@ -1578,7 +1576,7 @@ else {
     return h + ":" + m + (p.dayPeriod === "PM" ? "p" : "a");
   }
   var gridHtmlCache = {};
-  var GRID_OPEN = '<div class="ggrid" role="table" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
+  var GRID_OPEN = '<div class="ggrid" role="group" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
   // Update only the grid blocks whose HTML changed. A block is one
   // hour row plus its day row (when the day changes) and its 15-minute
   // row (when it is the rain-onset hour), keyed by the hour timestamp.
@@ -1748,7 +1746,7 @@ else {
 
       var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
       var hsub = sub ? '<span class="hsub pt-' + (AMT_CLS[pt] || "rain") + '">' + esc(sub) + "</span>" : "";
-      blockHtml += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '" role="row">' +
+      blockHtml += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '">' +
         '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
         '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
         '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
@@ -2363,7 +2361,7 @@ else {
           '<span class="loc-actions">' +
           (loc && !isDef ? '<button type="button" class="loc-makedef">Make default</button>' : "") +
           '<button type="button" class="loc-change">' + (loc ? "Change" : "Add") + "</button>" +
-          (loc ? '<span class="loc-grip" aria-hidden="true">&#8801;</span>' : "") +
+          (loc ? '<button type="button" class="loc-grip" aria-label="Reorder ' + esc(locCity(loc)) + '. Use arrow keys to move.">&#8801;</button>' : "") +
           "</span>";
         row.innerHTML = html;
         var md = row.querySelector(".loc-makedef");
@@ -2373,7 +2371,20 @@ else {
         });
         row.querySelector(".loc-change").addEventListener("click", function () { openChange(i); });
         var grip = row.querySelector(".loc-grip");
-        if (grip) grip.addEventListener("pointerdown", function (e) { startDrag(e, row, i); });
+        if (grip) {
+          grip.addEventListener("pointerdown", function (e) { startDrag(e, row, i); });
+          grip.addEventListener("keydown", function (e) {
+            var d = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
+            var j = i + d;
+            if (!d || j < 0 || j > 2 || !FAVS[i]) return;
+            e.preventDefault();
+            var moved = FAVS.splice(i, 1)[0];
+            FAVS.splice(j, 0, moved);
+            saveFavs(); renderChips(); renderLocPage();
+            var g2 = $("locRows").children[j].querySelector(".loc-grip");
+            if (g2) g2.focus();
+          });
+        }
         box.appendChild(row);
       })(i);
     }

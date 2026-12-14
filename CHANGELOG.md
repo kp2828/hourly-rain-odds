@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [109] - 2026 Dec 14
+
+- Post-production phases: SW hardening, ARIA roles, keyboard reorder, failure injection, calibration
+
 ## [108] - 2026 Dec 14
 
 - Audit batch: dead CSS removed, 30px column pills, SW cache versioning, CI audit, DST tests
