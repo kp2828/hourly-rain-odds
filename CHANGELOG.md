@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [104] - 2026 Dec 14
+
+- Toggle as rounded pill aligned to right edge (A2), not docked
+
 ## [103] - 2026 Dec 14
 
 - Header: toggle docked flush right, condition never truncates, centered grid labels, fluid sizing
