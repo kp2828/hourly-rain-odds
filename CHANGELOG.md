@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [106] - 2026 Dec 14
+
+- Umbrella shows whenever raining now
+
 ## [105] - 2026 Dec 14
 
 - Grid/Hourly vertical stack toggle, rounded, right aligned
