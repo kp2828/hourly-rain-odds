@@ -1,0 +1,12 @@
+name: Forecast or data question
+description: The forecast looks wrong or differs from another source
+body:
+  - type: input
+    id: place
+    attributes: {label: Approximate place, description: "A nearby city is enough; no exact coordinates needed"}
+  - type: input
+    id: when
+    attributes: {label: Forecast hour and time zone}
+  - type: textarea
+    id: shown
+    attributes: {label: What the app showed, and the comparison source if any}

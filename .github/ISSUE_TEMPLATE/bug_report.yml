@@ -1,0 +1,17 @@
+name: Bug report
+description: Something broken in the app
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What happened, description: What you saw, and what you expected instead}
+    validations: {required: true}
+  - type: textarea
+    id: steps
+    attributes: {label: Steps to reproduce}
+  - type: input
+    id: env
+    attributes: {label: Browser and OS, placeholder: "Safari, iPhone 15, iOS 26"}
+  - type: input
+    id: version
+    attributes: {label: App version, description: "In About & sources, e.g. Version 110"}
