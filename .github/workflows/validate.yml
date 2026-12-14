@@ -66,3 +66,6 @@ jobs:
             if (first > now + 3600) { console.error("baked data starts in the future; first row", new Date(first * 1000).toISOString()); process.exit(1); }
             console.log("baked data current:", b.rows.length, "rows,", new Date(first * 1000).toISOString(), "to", new Date(last * 1000).toISOString());
           '
+
+      - name: Static audit (size, dead CSS, sinks, PWA, repo hygiene)
+        run: node tools/audit.js

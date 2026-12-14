@@ -133,7 +133,10 @@ device unless the link is copied and shared. Requests omit credentials.
 Every push to `main` and every pull request runs the validation and layout
 workflows in `.github/workflows/`: JavaScript syntax check, version line vs
 changelog, baked fallback data freshness, and a headless-Chrome phone-width
-layout sweep. The local gate in `devkit/` adds core unit tests and a WebKit
+layout sweep, and a static audit (`tools/audit.js`: size, dead CSS, sinks,
+PWA files, repo hygiene). The local gate adds 34 core unit tests (including
+DST and date-line cases), a browser audit (tap targets, labels, width x
+theme matrix), and a WebKit
 sweep (320–430 px, no horizontal scroll). See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the release checklist.
 

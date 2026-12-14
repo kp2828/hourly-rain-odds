@@ -1,7 +1,7 @@
 // Hourly Rain Odds service worker: network-first page, cache-first icons.
 // Live weather always comes from the network; this only makes the app
 // installable and lets the shell open offline with the baked forecast.
-const CACHE = "hro-v1";
+const CACHE = "hro-v108";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "favicon.svg",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 self.addEventListener("install", (e) => {
