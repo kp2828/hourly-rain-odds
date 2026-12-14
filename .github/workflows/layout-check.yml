@@ -14,9 +14,9 @@ name: layout-check
 on:
   push:
     branches: [main]
-    paths: [index.html, devkit/run.js]
+    paths: [index.html, src/hourly-rain-odds.html, devkit/run.js]
   pull_request:
-    paths: [index.html, devkit/run.js]
+    paths: [index.html, src/hourly-rain-odds.html, devkit/run.js]
 
 permissions:
   contents: read
@@ -44,4 +44,6 @@ jobs:
           console.log('baked rows:', j.rows.length);
           "
       - name: Chrome width sweep (devkit/run.js)
-        run: node devkit/run.js "file://$PWD/index.html"
+        run: |
+          node devkit/run.js "file://$PWD/src/hourly-rain-odds.html"
+          node devkit/run.js "file://$PWD/index.html"

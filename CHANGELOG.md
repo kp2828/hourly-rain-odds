@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [113] - 2026 Dec 14
+
+- Astra fixes, README redo, cloud brand
+
 ## [112] - 2026 Dec 14
 
 - Codex refined brand: flat droplet mark, icon set, social card

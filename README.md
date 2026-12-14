@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <strong>See the odds of light, medium, and heavy precipitation for each of the next 48 hours.</strong>
+  <strong>Find the best time to head outside with separate odds of light, medium, and heavy precipitation for each of the next 48 hours.</strong>
 </p>
 
 <p align="center">
@@ -18,142 +18,265 @@
 </p>
 
 <p align="center">
-  <img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/validate.yml/badge.svg" alt="Validate">
-  <img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/layout-check.yml/badge.svg" alt="Layout check">
-  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license">
+  <a href="https://github.com/kp2828/hourly-rain-odds/actions/workflows/validate.yml"><img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/kp2828/hourly-rain-odds/actions/workflows/layout-check.yml"><img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/layout-check.yml/badge.svg" alt="Layout check"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <img src="assets/screenshot-dark.png" alt="Hourly Rain Odds showing a 48-hour grid of Light, Med, and Heavy precipitation odds" width="320">
+  <img src="assets/screenshot-dark.png" alt="Hourly Rain Odds in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="320">
 </p>
 
-## Why Hourly Rain Odds?
+## How hard is it going to rain?
 
-A single chance-of-rain percentage does not tell you whether to expect drizzle
-or a downpour. Hourly Rain Odds shows a separate estimate for each intensity,
-hour by hour, so you can plan around both the chance and the expected severity.
+A 60% chance of rain can mean very different things for a walk, a bike ride,
+or an outdoor event. Knowing how hard it might rain can change which hour
+you choose.
 
-The app uses ensemble forecasts: multiple forecast runs provide a range of
-possible outcomes. There is no account or API key to set up.
+Consider two hours with the same total odds across the three intensity bands.
+
+| Hour | Light | Med | Heavy | Total |
+| --- | ---: | ---: | ---: | ---: |
+| 9 AM | 50% | 10% | 0% | 60% |
+| 3 PM | 10% | 10% | 40% | 60% |
+
+If you're trying to avoid a downpour, the morning looks like the better bet.
+
+Hourly Rain Odds makes that comparison easy. Open it in your browser,
+choose a location, and read across each hour. No account or API key required.
 
 ## Features
 
-- **48-hour grid:** Light, Med, and Heavy odds for each hour, with a
-  precipitation bar, temperature, humidity, wind, and gusts.
-- **Hourly view:** Switch from the grid to larger detail cards.
-- **Current conditions:** See the temperature or feels-like temperature,
-  current condition, and a plain-language rain summary.
-- **Rain timing:** See when precipitation is expected to start and a
-  15-minute detail row under the onset hour.
-- **Precipitation details:** See the expected rate and type for wet hours:
-  rain, snow, thunderstorm, sleet, or drizzle.
-- **Places:** Use your current location or search for a city or ZIP code.
-  Save up to three places, choose a default, and drag to reorder them.
-- **Personal settings:** Choose a view, System/Dark/Light appearance,
-  temperature display, and optional humidity and wind columns.
-- **Time markers:** See sunrise and sunset, plus date marks for US federal
-  holidays, Super Bowl Sunday, daylight-saving changes, and season starts.
+- **48-hour forecast.** Compare Light, Med, and Heavy odds in a compact
+  grid or switch to larger hourly cards.
+- **Rain timing.** See when precipitation is expected to start, with
+  15-minute detail under the onset hour.
+- **Precipitation details.** Check the expected rate and type, including
+  rain, drizzle, snow, sleet, and thunderstorms.
+- **Current conditions.** Get a plain-language rain summary, current
+  conditions, and actual or feels-like temperature.
+- **Weather at a glance.** Compare precipitation bars, temperature,
+  humidity, wind, and gusts alongside the odds.
+- **Saved places.** Use your current location or search by city or ZIP
+  code. Save favorite places, reorder them, and choose a default.
+- **Display preferences.** Choose light, dark, or system appearance and
+  customize the forecast view and optional weather columns.
+- **Time markers.** See sunrise, sunset, daylight-saving changes, season
+  starts, US federal holidays, and Super Bowl Sunday.
 
 ## How the odds work
 
-An ensemble contains multiple forecast runs, called members. For each hour,
-the app uses those members to estimate the percentage in each precipitation
-intensity band:
+An ensemble is a collection of forecast runs, called *members*, that
+represent different possible weather outcomes. Hourly Rain Odds uses
+these outcomes to estimate how likely each precipitation intensity is
+for a given hour.
 
-| Band | Precipitation rate |
+### Intensity bands
+
+| Band | Average precipitation rate |
 | --- | --- |
-| Light | 0.01 to less than 0.1 in/hr |
-| Med | 0.1 to 0.3 in/hr |
+| Light | At least 0.01 but less than 0.1 in/hr |
+| Med | 0.1 through 0.3 in/hr, inclusive |
 | Heavy | More than 0.3 in/hr |
 
-For example, **60% Heavy** means 60% of the ensemble runs expect heavy
-precipitation in that hour. These are forecast estimates, not guarantees.
+The rate is the precipitation accumulated over an hour, expressed as an
+average rate for that hour. A brief burst of intense rain can have a lower
+hourly average.
 
-The bands are mutually exclusive: a member's rate falls in at most one band
-for an hour. Adding the band percentages gives the share of members in those
-defined bands; it is not necessarily the same as a separately reported overall
-precipitation chance.
+Amounts are measured as **liquid-equivalent precipitation**, including
+snow. For snowfall, the rate represents the equivalent amount of liquid
+water, rather than the depth of accumulated snow.
 
-## Data sources and privacy
+Trace amounts below 0.01 in/hr fall outside all three bands.
 
-Forecasts are fetched in your browser. The app uses:
+### Calculating the percentages
 
-- [Open-Meteo](https://open-meteo.com/) for forecasts, geocoding, and the
-  DWD ICON and UK Met Office ensembles (CC BY 4.0).
-- [US National Weather Service](https://www.weather.gov/documentation/services-web-api)
-  and [MET Norway](https://api.met.no/) for backup forecasts (MET Norway:
-  CC BY 4.0).
-- [BigDataCloud](https://www.bigdatacloud.com/) to name the current location.
-- [Nominatim / OpenStreetMap](https://nominatim.openstreetmap.org/) as a
-  backup for place search.
+For each hour, the app:
 
-There is **no account, API key, analytics, or tracking** in the app. Forecast
-requests send the selected location's coordinates to the relevant weather
-service. Place searches go to Open-Meteo geocoding, with Nominatim as a
-backup. If you use current location, the browser asks for location access and
-the coordinates are also sent to BigDataCloud for a place name. Requests
-omit credentials.
+1. Pools forecast members from the DWD ICON and UK Met Office (UKMO)
+   ensembles.
+2. Gives every valid member equal weight. A model contributing more valid
+   members therefore has more influence on the result.
+3. Assigns each valid member to at most one intensity band based on its
+   hourly precipitation rate.
+4. Divides the number of members in each band by the total number of valid
+   members for that hour, including dry and trace outcomes.
+5. Converts each result to a percentage and rounds it to the nearest
+   whole percent.
 
-Places, settings, and a saved forecast are stored on your device. The selected
-location and non-default settings are also written to the URL fragment; they
-can be shared when you copy the link. Clearing site data resets locally saved
-state.
+```text
+Band odds = 100 × members in the band / all valid members for the hour
+```
+
+For example, **60% Heavy** means that approximately 60% of the valid
+ensemble members forecast more than 0.3 inches of liquid-equivalent
+precipitation during that hour.
+
+The three bands are mutually exclusive. Their percentages can add up to
+less than 100% because some members predict dry or trace conditions.
+Rounding can also affect the displayed total.
+
+The sum of the bands can differ from an overall precipitation probability
+reported by another forecast.
+
+### When ensemble data is unavailable
+
+When ensemble data is unavailable, the app can fall back to estimated
+intensity odds derived from the available forecast data. These fallback
+percentages are estimates rather than direct counts of ensemble members.
+
+All forecast odds carry uncertainty. Actual conditions can differ from
+the forecast.
+
+## Data sources
+
+The app fetches public weather and location data directly from your browser.
+
+| Provider | Purpose |
+| --- | --- |
+| [Open-Meteo](https://open-meteo.com/) | Forecasts, place search, and access to DWD ICON and UK Met Office ensembles (CC BY 4.0) |
+| [US National Weather Service](https://www.weather.gov/documentation/services-web-api) | Backup forecasts |
+| [MET Norway](https://api.met.no/) | Backup forecasts (CC BY 4.0) |
+| [BigDataCloud](https://www.bigdatacloud.com/) | Place names for your current coordinates |
+| [Nominatim / OpenStreetMap](https://nominatim.openstreetmap.org/) | Backup place search |
+
+## Privacy
+
+**No accounts, API keys, analytics, or tracking.** Hourly Rain Odds runs
+in your browser and has no application backend or database.
+
+### What leaves your browser
+
+- **Forecast requests** send the selected location's coordinates to the
+  relevant weather services.
+- **Place searches** send your search text to Open-Meteo's geocoding
+  service, with Nominatim as a fallback.
+- **Current location** requires browser permission. The app also sends
+  your coordinates to BigDataCloud to obtain a place name.
+
+Requests omit credentials. Third-party providers may log requests under
+their own privacy policies.
+
+### What stays on your device
+
+Saved places, preferences, and a saved forecast are stored in your
+browser's `localStorage` under `hro.*` keys. Clearing site data resets
+this locally saved state.
+
+### Sharing a link
+
+The URL fragment (the part after `#`) contains the selected location and
+non-default settings. Anyone you share the full link with can see that
+information. Check the link before sharing a private location.
 
 ## Install and use offline
 
-Open **[Hourly Rain Odds](https://kp2828.github.io/hourly-rain-odds/)** in a
-phone or desktop browser. On iPhone, choose **Share → Add to Home Screen** to
-launch it with its own icon and a full-screen display.
+[Open Hourly Rain Odds](https://kp2828.github.io/hourly-rain-odds/) in a
+phone or desktop browser.
 
-The app checks for updates when opened. Its service worker lets the app shell
-open offline; a saved or bundled forecast can provide a fallback when weather
-services are unreachable. An offline forecast may be stale.
+On iPhone, choose **Share → Add to Home Screen** to launch the app from
+its own icon. Other supported browsers offer installation through their
+browser menus.
 
-## How it works
+The app checks for updates when opened. A service worker caches the app
+shell so it can open offline after an initial online visit.
 
-`index.html` is the whole app: HTML, CSS, and JavaScript in one file, with
-no external fonts or scripts and no backend. The shipped file is minified
-(about 39 KB gzipped); the readable source is `src/hourly-rain-odds.html`,
-and releases minify it into `index.html`. A small service worker (`sw.js`)
-makes the Pages copy installable and lets the shell open offline.
-
-- **Baked data block** (`#hro-baked`): a JSON snapshot of a recent
-  forecast, first paint and offline fallback.
-- **Core** (`#hro-core`): pure logic, no DOM. Converts Open-Meteo, NWS,
-  and MET Norway responses into hour rows, applies ensemble odds,
-  computes the rain summary. Exported for Node unit tests.
-- **UI script**: DOM, network, storage, lifecycle.
-
-State is kept in `localStorage` under `hro.*` keys. Clearing site data
-resets it.
+**Live weather requires an internet connection.** If weather services are
+unreachable, the app can display a saved forecast or a bundled forecast
+snapshot. Offline forecasts may be out of date.
 
 ## Development
 
-The app has no backend or build step for local use. The deployed `index.html`
-contains the HTML, CSS, and JavaScript; the readable source is
-[`src/hourly-rain-odds.html`](src/hourly-rain-odds.html). Releases minify the
-source into `index.html`.
+Hourly Rain Odds is a static, single-page web app built with HTML, CSS,
+and JavaScript. It runs without a backend, package manager, external
+fonts, or external scripts.
 
-Open `index.html` in a browser, or serve the repository with a static server:
+### Run locally
+
+Open `index.html` directly in a browser, or serve the repository root
+with a static HTTP server.
 
 ```sh
 python3 -m http.server
 ```
 
-Then visit <http://localhost:8000>. Forecast requests are made by the browser.
-A bundled forecast snapshot provides the initial display and an offline
-fallback.
+Visit <http://localhost:8000>. No build step is required to run the
+shipped app.
 
-The core forecast logic is separated from the UI and exported for Node tests.
-GitHub Actions run validation (syntax, version/changelog, baked-data
-freshness, static audit, 34 core tests) and a phone-width layout check;
-the local gate adds browser audits and a WebKit sweep (320-430 px). See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the development and release checklist.
+### Source and build
 
-Brand assets are in [`assets/`](assets/), including the icon set in
-[`assets/brand/`](assets/brand/). Release history is in
-[CHANGELOG.md](CHANGELOG.md).
+**Edit [`src/hourly-rain-odds.html`](src/hourly-rain-odds.html).**
+It is the readable source of truth. The shipped `index.html` is generated
+and minified during release. Hand edits to it will be overwritten.
+
+| File | Purpose |
+| --- | --- |
+| [`src/hourly-rain-odds.html`](src/hourly-rain-odds.html) | Readable application source |
+| [`index.html`](index.html) | Minified application deployed to GitHub Pages |
+| [`tools/build.js`](tools/build.js) | Generates the minified application |
+| [`tools/rebake.js`](tools/rebake.js) | Refreshes the bundled forecast snapshot |
+| [`tools/core-test.js`](tools/core-test.js) | Unit tests for the forecast logic |
+| [`tools/audit.js`](tools/audit.js) | Static application and repository checks |
+| [`sw.js`](sw.js) | Service worker for offline loading |
+| [`manifest.webmanifest`](manifest.webmanifest) | Installation metadata and icons |
+| [`assets/`](assets/) | Brand assets and screenshots |
+
+The application source contains three main parts.
+
+- **Bundled forecast (`#hro-baked`)** — A JSON snapshot used for the
+  initial display and as an offline fallback.
+- **Forecast core (`#hro-core`)** — DOM-independent logic that converts
+  provider responses into hourly rows, applies ensemble odds, and
+  generates the rain summary.
+- **Interface script** — Rendering, network requests, browser storage,
+  and application lifecycle.
+
+### Tests and continuous integration
+
+Run the core unit tests against the readable source with Node.js.
+
+```sh
+node tools/core-test.js src/hourly-rain-odds.html
+```
+
+Run the static audit with:
+
+```sh
+node tools/audit.js
+```
+
+GitHub Actions checks JavaScript syntax, version and changelog consistency,
+bundled forecast freshness, static audit results, and core unit tests.
+A separate layout workflow checks the shipped app at phone widths in
+headless Chrome.
+
+The maintainer's local release checks also cover browser behavior,
+WebKit layouts, and direct `file://` loading.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and
+release checklist.
+
+## Contributing
+
+Contributions are welcome. Please read the
+[contributing guide](CONTRIBUTING.md) before opening a pull request.
+
+Keep changes focused, preserve the Light / Med / Heavy breakdown, and
+check the layout on phone-sized screens.
+
+See the [changelog](CHANGELOG.md) for release history.
+
+## Security
+
+Please report vulnerabilities through
+[GitHub private vulnerability reporting](https://github.com/kp2828/hourly-rain-odds/security/advisories/new).
+Avoid including personal data in reports.
+
+See [SECURITY.md](SECURITY.md) for supported versions and reporting details.
 
 ## License
 
-[MIT](LICENSE).
+Hourly Rain Odds is released under the [MIT License](LICENSE).
+
+Weather and location data remain subject to their respective providers'
+licenses and terms.

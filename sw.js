@@ -1,7 +1,8 @@
 // Hourly Rain Odds service worker: network-first page, cache-first icons.
 // Live weather always comes from the network; this only makes the app
 // installable and lets the shell open offline with the baked forecast.
-const CACHE = "hro-v109";
+const PREFIX = "hourly-rain-odds-shell-";
+const CACHE = PREFIX + "v113";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "favicon.svg",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const STATIC = new Set(SHELL.map((p) => new URL(p, self.registration.scope).pathname));
@@ -10,7 +11,7 @@ self.addEventListener("install", (e) => {
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(
-    ks.filter((k) => k.startsWith("hourly-rain-odds-shell-") && k !== CACHE).map((k) => caches.delete(k))))
+    ks.filter((k) => k !== CACHE && (k.startsWith(PREFIX) || /^hro-v\d+$/.test(k))).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener("fetch", (e) => {
@@ -23,11 +24,11 @@ self.addEventListener("fetch", (e) => {
         e.waitUntil(caches.open(CACHE).then((c) => c.put("index.html", copy)).catch(() => {}));
       }
       return r;
-    }).catch(() => caches.match("index.html")));
+    }).catch(() => caches.open(CACHE).then((c) => c.match("index.html"))));
     return;
   }
   if (!STATIC.has(url.pathname)) return; // dynamic same-origin: network only
-  e.respondWith(caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
+  e.respondWith(caches.open(CACHE).then((c) => c.match(e.request)).then((hit) => hit || fetch(e.request).then((r) => {
     if (r.ok) {
       const copy = r.clone();
       e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}));

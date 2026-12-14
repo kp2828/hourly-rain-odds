@@ -24,12 +24,14 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const html = fs.readFileSync("index.html", "utf8");
+            for (const file of ["src/hourly-rain-odds.html", "index.html"]) {
+            const html = fs.readFileSync(file, "utf8");
             const blocks = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
               .filter(m => !/type="(application\/json|application\/ld\+json)"/.test(m[1]));
             if (!blocks.length) { console.error("no executable script blocks"); process.exit(1); }
             blocks.forEach((m, i) => fs.writeFileSync(`/tmp/check-${i}.js`, m[2]));
-            console.log("extracted", blocks.length, "executable script blocks");
+            console.log(file, "extracted", blocks.length, "executable script blocks");
+            }
           '
           for f in /tmp/check-*.js; do
             node --check "$f" || exit 1
@@ -39,7 +41,8 @@ jobs:
         run: |
           node -e '
             const fs = require("fs");
-            const html = fs.readFileSync("index.html", "utf8");
+            for (const file of ["src/hourly-rain-odds.html", "index.html"]) {
+            const html = fs.readFileSync(file, "utf8");
             const m = html.match(/Version (\d+) &middot; Built/);
             if (!m) { console.error("no version line in index.html"); process.exit(1); }
             const changelog = fs.readFileSync("CHANGELOG.md", "utf8");
@@ -49,7 +52,8 @@ jobs:
               console.error(`version mismatch: index.html says ${m[1]}, CHANGELOG top is ${top[1]}`);
               process.exit(1);
             }
-            console.log("version", m[1], "matches CHANGELOG");
+            console.log(file, "version", m[1], "matches CHANGELOG");
+            }
           '
 
       - name: Baked fallback data is current
@@ -63,7 +67,7 @@ jobs:
             const now = Math.floor(Date.now() / 1000);
             const first = b.rows[0][0], last = b.rows[b.rows.length - 1][0];
             if (b.rows.length < 40) { console.error("too few baked rows:", b.rows.length); process.exit(1); }
-            if (last < now - 6*3600) { console.error("baked data ended over 6 hours ago; last row", new Date(last * 1000).toISOString()); process.exit(1); }
+            if (last < now - 6*3600) { const msg = "baked data ended over 6 hours ago; last row " + new Date(last * 1000).toISOString(); if (process.env.GITHUB_EVENT_NAME === "pull_request") { console.warn("warning (release gate only):", msg); } else { console.error(msg); process.exit(1); } }
             if (first > now + 3600) { console.error("baked data starts in the future; first row", new Date(first * 1000).toISOString()); process.exit(1); }
             console.log("baked data current:", b.rows.length, "rows,", new Date(first * 1000).toISOString(), "to", new Date(last * 1000).toISOString());
           '

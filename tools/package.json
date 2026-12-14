@@ -1,0 +1,6 @@
+{
+  "name": "hourly-rain-odds-tools",
+  "private": true,
+  "description": "Release tooling: minify src/hourly-rain-odds.html into index.html",
+  "dependencies": { "html-minifier-terser": "^7.2.0" }
+}
