@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [103] - 2026 Dec 14
+
+- Header: toggle docked flush right, condition never truncates, centered grid labels, fluid sizing
+
 ## [102] - 2026 Dec 14
 
 - Optimizations: service worker, dns-prefetch, minified shipping build
