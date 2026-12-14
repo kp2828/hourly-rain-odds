@@ -14,6 +14,12 @@
 </p>
 
 <p align="center">
+  <img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/validate.yml/badge.svg" alt="Validate">
+  <img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/layout-check.yml/badge.svg" alt="Layout check">
+  <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license">
+</p>
+
+<p align="center">
   <img src="assets/screenshot-dark.png" alt="Hourly Rain Odds showing a 48-hour grid of Light, Med, and Heavy precipitation odds" width="320">
 </p>
 
@@ -90,7 +96,11 @@ down, the page falls through the chain above and says so in plain language.
 ## How it works
 
 `index.html` is the whole app: HTML, CSS, and JavaScript in one file, with
-no external fonts or scripts and no backend.
+no external fonts or scripts and no backend. The shipped file is minified
+(about 39 KB gzipped); the readable source is `src/hourly-rain-odds.html`,
+and releases minify it into `index.html`. A small service worker (`sw.js`)
+makes the Pages copy installable and lets the shell open offline; weather
+data always comes live from the network.
 
 - **Baked data block** (`#hro-baked`) — a JSON snapshot of a recent
   forecast, used as the first paint and the offline fallback.
