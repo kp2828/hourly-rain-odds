@@ -1,0 +1,2698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d10">
+<script>
+try {
+  var hroThemeChoice = JSON.parse(localStorage.getItem("hro.theme.v1") || "null");
+  var hroTheme = hroThemeChoice === "light" ? "light" : hroThemeChoice === "system" ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : "dark";
+  document.documentElement.setAttribute("data-theme", hroTheme);
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", hroTheme === "light" ? "#eef3f7" : "#0b0d10");
+  document.querySelector('meta[name="color-scheme"]').setAttribute("content", hroTheme);
+} catch (e) {}
+</script>
+<meta name="description" content="48-hour hourly rain odds by intensity (Light, Med, Heavy) from hourly ensemble forecast runs. No account, no key.">
+<meta property="og:title" content="Hourly Rain Odds">
+<meta property="og:description" content="48-hour hourly rain odds by intensity (Light, Med, Heavy) from ensemble forecasts. The link opens the same location.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kp2828.github.io/hourly-rain-odds/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://kp2828.github.io/hourly-rain-odds/assets/social-card.png">
+<meta name="twitter:card" content="summary">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Rain Odds">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAABmJLR0QA/wD/AP+gvaeTAAAOD0lEQVR4nO2deXRU1R3H71tm37PvJAQCMTGBhFWCCHGvVU4OBcUFXFpRK+hBrWCPx9qjRbSeural9rTaWrFYWw+lgktR2RXZZGkI2YRshJBkMpPMlpn+EQwJ5oaZ9+6be9/M73PuH1lmfu879/3md3/3vrtwmQXlCABGgqctAGAXEaEQbQ0Ao4jgGwAOEXwDwAE5B4AFnAPAAgkpgAUiB4AFeisAFogcABbIOQAsMM4BYIFmBcACzgFgEVEIGhZgZCByAFjAOQAs4BwAFnAOAIsYgoQUwACRA8ACzgFgAecAsMCDNwALRA4AC0z2AbBA5ACwgHMAWMQQtCsABogcABZwDgAL9FYALDAIBmCBZuU8HM9zPFTIeaAuzjPj7kemL32YtgqGEGkLYIXCaxcU3bAYIdRRf7xm60bacphAMNmTaWugT2rhpHmPrOV4ASGUVTar6dAed0cbbVH0EUy2eHcOU1La9b9cpzGaBn7lBCFnyuy67Zv9vW7a0igT7zmHoNFVPv6izpoQCqHBorcnVa56SdDqaaujTLw3K7MeeDKrvOL7fzc6kszJaY17ttIQxQpx7RzF85cUz1+C+68jt8Df526vPhRdUQwhmOxJtDXQIb1kWsVPn0bcaA1resn009X7XW1NUdTFEHGacxjsiRXLn0UcHxoVxPGzV6wxJqTQ1kuHeOyt8IIwd9Ur9qyx4bxY1BlSJk6q27oxFAwqL40tBGP8OUfZ7Q/lzrom/NcbE1IEra750G4lRbGIYLLFV86RVX751DsfQ4iL6F3JBSWd39Y4m+oV08Ui8eUcpqT0uatfE7Q6Ce9Nn3TZt7s/9rmdCuhilDhKSEWDZc5jL2lN1qHjXeEXjcF8+coX4mpkTDBZ4yVyXLfmb7bwklAceluizmJr3rednCimEUy2RNoaosGUux5PnzTCSGikJIy9pKe1sfvkCRKiWCcumpXkiWX5lQultSbfL+V3rTYlZdD+TNEg9hNSjufnrPqd1mwhZZAXtUkFpQ3bNoWC/aRssolgjHXnKLzp7qyp88jaNDhSEvOLG3b8h6xZ1ohx53DkFk5b9jQ36gMUaZhSsjwdrZ2N1cQts4NgtMZsQiro9LN/9prOmqCQ/bRJFfWf/TPQ16uQferEckJaeutKc1rO6I/W5IB4fubytbQ/pYLEbOTIKJtTfPMKpa9iSEh1NtX2xOiwemw6h86acNnK3wg6QxSulVw45eTODwOeGGxcBKNiTTI1OG7a/c/aciZG52qCVm/NGndy14ext3YwBiPH2MqFeVfdEkIoasWYkuXv6eqsP0L7oxNGMFhiyjlMyRnlD6zlxWgv1kqcWN6055MYe2YbW5GD48rvW2NOz6VwZUG0Zo87uXNT9C+tHDHlHGPmLsirXEjr6obEdE9XR3fjMVoCiBM7CakhMa38/ud5UUNRQ2LB5OYvNwf6XBQ1ECR2nGPyvc+Y0/PoauBFjSltTPOezXRlkCJGnCNz5g/yrr6NtgqEEDKlZPeePtXTFAsTPgSjRfXOoTFay+5/QdCxMoHPkV9yavvGoN9LW4hcBKPFQVuDXAoXPewYX0ZbxXkEnUE0GNu/2UFbiFxU/+DNmntJxqz5pGZ5kSqZs6vsecW060YugkHNzQrHC5Pu+7WOxSkpnCV7QtPOjao+CEvdzpFzxcKMmTfQVjEyOluSz9XpbDhKW4h0BINqcw6NxVH6k+d4UUtbCBZ7fknzzg/6fR7aQiQiGMxqdY7xVSvs+aW0VYwGL2oFraHj8E7aQiSi1shhSsubuHgV4iJb8hp9LNkT2g9s9bu6aAuRglq3mhxXtQLxAvVsL/NMa0bnRfYdzK9Y8MaG56OliCSqdA5HwRRH4XQWOgIzavbf+NWnF31Zy4SZm6p3RUURSdS39znHC/lVDzHgGAghFKaMJyzJH4m8P6CyRVAiI7UcPqlTrzOm56tLdpbz7B1FlW8c+Ii2kMhQWbPC8UJ25R0sNCgDhK9jGa99UxTUFTxUNnyeMu06fXI29dHxwRK+d6S6u5dcSnhVptKoKefgBTH7yiXshA2EUEQn5N3L6d5UVeahpsiRPOV6XUIm9WghLXIghNLc3UuLr1SwgkijmpyDE8TMytuZChsR5RwDLOM0fxE0nn6/QnrIwkdvdYe8klhayVrYiDRyIIRSep0Li+ZQr8wwi2oiR/qsH7EWNiLNOQZYqrO8pYwY4qjj0GHzmGJjdiF7viElmx/v7JiVV7q9/oAieoiijoQ0rWIR9RZk5CLp49yTXkC8ipRABc2KxprkKJrDYJuCJEUOhNAVXe1jEjIazzaT10MUFUSO1BlVAw9gWSySPpEYDN41bjrxiiKOiNj8Rg7CcY6ya4KsJkaSM7Yb/b6nEGI0HH4H65HDnFuqsaXSjxCYItlpk/tcFWMnE64s0rCeczhK5rH89ZKjrCo5f1vtPoJiiMO0c3C8YC2aS9A3MoOtRtQn00g9nxNAwrlfZGi7yuvWCKK/PyBTj3IwPc5hHjtZNDkIOseDvj+VB7+RaWSR/vUOzj7wsxxpdk/v3LFlW2r2yNSjHEznHLaiuYQ3hyTBMIPyTP4wcQwRSQohMhw4kDl/KuF8g4S1oS4h095lPi/L9c9u5NAmZGnsaWQjB5EbMTxyyDKZ2ufMT8ohIUoR2HUOU24p+Z4nCeQPgg1ldmaUtsSUALszwfSZExToxBIwOCzXkG1vksHG7C1gtyurTysg7htEDBLMORBClwQZ9QymnUObkMPo8NewyCFXYa6nh4AkZWB03YpgsHI6E5vaQoQi0ACmgM9htJ91s7iYltGcQ7SmsOkZFzYrJESOsWecdXcSMEQaRpsVQWdUok0JoUiPoh7JiPzBr+FYWD2rllHn4DQ6RSIHiR0biEcOiwacIxIIjnYPg4xzkO2vIH8wKN+IEjA6fB709jKpC6HvJu4P/iwfl6+PzbvAaEIa9PUqknOEQiRyDkRwEAwh5PT1snkXGG1Wgt5edfRWSBh0+Rg9Akxk8xYEXGcezV8r8nLVOQOWV+vuIyTqHGRzjn6Ob+5qZfMuMBo5Qv2BGfbd2eZWmXbavKmv1J53DkJPZUn2Vpr1Zi+rS2cZzTkQQnVnHfKd48L7R8Y7SFZZvaBl9hYw2ltBCJ1oMcwhMdWBeGIbQue72fJt1/X3M3sL2J3P8eVhEsFW4fkc8vnSeZqAFWVg1zk+23oqGCIgb/hMMELzOQhNLgty3LYmuROelYPdnOPMaefxrqyJjm9l2iGecxAMQtUG+5meM2RsKQC7kQMh9MX/5J/oQHwKKSIXONB2VgfOB2DaOTZskjvLIUQ6RSCbc7zfxPQh1oxO9hng6z0nj3dlFdhPyTEy9NtNaJrg0N6KdIu1etv+Jqa3rWU6ciCE3tuVLNNCMHS+EGGoQTkmN/h9ZAQpBk9/W7JRy1/XN3j6ZR23Q3YlARrePZZs0cOL79TuoF69oxfWI0drc/e7+wvlWFA2IZVq5F2tuc3ZTkSPcrDuHAihF3/f5A9KPYSc0HYaw03KNRjg+NdrVHCwqAqc42TD2fcOSQ8ew7/npAfBJBn8u9bW2Ckry44OzG/7hBBC6MnnGq590+LQSlniocBzN1l2ukXdr45+rIpqV0HkQAh1tPes3ThWwhtDSucckZtc4/O3u9gdFR0KTz8nDq+sW3f4YHuuhE/I1CDYAb3jz4e3UK/MMIs6IgdCKNgfvOdpT4/fGOkbST93k74FQ6+gebBubzAER2oowIljbSvfyov0XcTHOSQbXOXxHm+vISEhSrA+CHZB2fDOkbf3XRrRJ1S2WQnb5ts6+/qjW6hXYERFNUdqDJaHnzj2WUMEe4cTb1bOTQWLJB/dpXes3vc+9aqLtKipWRnA7wvctrzx65Zwk1NFm5VwLB7S2W/dv9Hj95K4eFRRn3MghNxu7+JHO2u70y7+0hDlQbBarWXxkU/cXnY34RgFleUcg+V0S9fVP3btvVj8CCmRc4Q9fH5IZ7/x6KftrtPUq0taUc04x/dLR0fP/GUt/62/SP6haFd2FHs7dI6bDmxsd52hXlGSi/oS0qHF1eO5+YHaP+wuGfVeRjvnCCHuj6J14Vcb3J4e6lUkp6gy5xiKzxN4dPXB216e2OU1j/R/Ig/YR7F4oU2XoF3m7lv11Xp/P+tzeS4Ku7PPI+Lf/zp6+HDKqz9PrcipveBfSmxJiLO5Q+d4qHpbY2cj4UtSQvWRY5CGE6dvWFpzy0vjW9zD5qyTn88x0kKpdtGw3NNftfvtmPGMmHKOAT78oHr6Hb0vf36p239uLyX50y8u4IJ2ys1rXuNN0w9tWX9sM8tHUEiA0VX2cnB29j75i4PP2wz33FmyYFa3ErsgD9i0BL11fT2Tj33R1XuW9DWYgDNaEmlrUBC90eDNmM2XLORsWQhx/8j47RXGapk2i+qeamlrDXU2aA6+5XV1EFLKIpzBIn9VmQrQpRZOn3dTVUr9oqRqEy+lH+EOand0JX/eEFj38REvw6ufCRIvzjGIRqOZUlRQnp8yPlEzztY/3tyTJrpGfGWL33LCbT7RLdR0+PeeaNt75HggwO6RW0oQd84xIlazyWQymg16hJCrz+N29zpdbtqi6APOAWCJkUEwQAnY3fYJoE6sDYIBBAHnALAwfegwQBeIHAAWcA4AC/RWACwQOQAsMAgGYIHIAWAB5wCwgHMAWERGjwQHGAAiB4AFnAPAAs4BYAHnALCoYx9SgAoQOQAs4BwAFkZPpAZYAB68AVigWQGwwGQfAAtEDgAL5BwAFogcABZwDgALjHMAWKC3AmCBhBTAAjkHgOX/rqE0k7KRZe4AAAAASUVORK5CYII=">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221024%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%231b2633%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2305070a%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22mb%22%20x1%3D%220%22%20y1%3D%22150%22%20x2%3D%220%22%20y2%3D%22880%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%237dd3fc%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%230b6bcb%22%2F%3E%3C%2FlinearGradient%3E%0A%3CclipPath%20id%3D%22mc%22%3E%3Cpath%20d%3D%22M512%20150%20C512%20150%20252%20452%20252%20620%20A260%20260%200%200%200%20772%20620%20C772%20452%20512%20150%20512%20150%20Z%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22225%22%20fill%3D%22url%28%23bg%29%22%2F%3E%3Cg%20transform%3D%22translate%2810.2%207.3%29%20scale%280.98%29%22%3E%3Cpath%20d%3D%22M512%20150%20C512%20150%20252%20452%20252%20620%20A260%20260%200%200%200%20772%20620%20C772%20452%20512%20150%20512%20150%20Z%22%20fill%3D%22url%28%23mb%29%22%2F%3E%3Cg%20clip-path%3D%22url%28%23mc%29%22%3E%3Crect%20x%3D%22252%22%20y%3D%22650%22%20width%3D%22160%22%20height%3D%22500%22%20fill%3D%22%23facc15%22%2F%3E%3Crect%20x%3D%22432%22%20y%3D%22540%22%20width%3D%22160%22%20height%3D%22500%22%20fill%3D%22%23fb923c%22%2F%3E%3Crect%20x%3D%22612%22%20y%3D%22420%22%20width%3D%22160%22%20height%3D%22500%22%20fill%3D%22%23f43f5e%22%2F%3E%3Cg%20fill%3D%22url%28%23mb%29%22%3E%3Crect%20x%3D%22423%22%20y%3D%22140%22%20width%3D%2218%22%20height%3D%22900%22%2F%3E%3Crect%20x%3D%22603%22%20y%3D%22140%22%20width%3D%2218%22%20height%3D%22900%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b0d10">
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://ensemble-api.open-meteo.com" crossorigin>
+<link rel="dns-prefetch" href="https://api.weather.gov">
+<link rel="dns-prefetch" href="https://api.met.no">
+<link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com">
+<link rel="dns-prefetch" href="https://api.bigdatacloud.net">
+<title>Hourly Rain Odds</title>
+<style>
+
+:root{
+  color-scheme:dark;
+  --bg:#050607; --panel:#121417; --ink:#eef4f8; --muted:#a8b8c4; --line:#23262b;
+  --blue:#0b6bcb; --sky:#101215; --now:#14181d; --now-line:#38bdf8;
+  --chip:#17191d; --phone:#0a0a0c; --phone-head:#0b0d10;
+  --snow-ink:#bae6fd;
+  --pct-track:rgba(255,255,255,.10);
+
+  --focus:#facc15;
+  --grid-cols:18% 8% 10% 9.5% 14% 13.5% 13.5% 13.5%;
+  --rain-light:#facc15; --rain-med-t:#fb923c; --rain-heavy-t:#f87171;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#dde4ea; --panel:#ffffff; --ink:#15222d; --muted:#5a6e7e; --line:#d3dce2;
+  --blue:#0b6bcb; --sky:#e4ecf2; --now:#e2edfa; --now-line:#0284c7;
+  --chip:#edf1f4; --phone:#f7f9fb; --phone-head:#eef3f7;
+  --snow-ink:#0369a1;
+  --pct-track:rgba(21,34,45,.12);
+  --focus:#b45309;
+  --rain-light:#a16207; --rain-med-t:#ea580c; --rain-heavy-t:#dc2626;
+}
+:root[data-theme="light"] .wrap{box-shadow:0 0 0 1px rgba(21,34,45,.08),0 20px 48px rgba(21,34,45,.16)}
+:root[data-theme="light"] .apphead{color:#15222d}
+:root[data-theme="light"] .apphead .sub{color:rgba(21,34,45,.72)}
+:root[data-theme="light"] .current-tag{color:#8a6d1a}
+:root[data-theme="light"] .ibtn{border-color:rgba(21,34,45,.3);background:rgba(21,34,45,.06);color:#15222d}
+:root[data-theme="light"] .ibtn:active{background:rgba(21,34,45,.14)}
+:root[data-theme="light"] .stripA{color:#15222d}
+:root[data-theme="light"] .achit{background:rgba(21,34,45,.05);border-color:rgba(21,34,45,.14)}
+:root[data-theme="light"] .atype{background:rgba(21,34,45,.08)}
+:root[data-theme="light"] .atype.snow{color:#075985}
+:root[data-theme="light"] .atype.sleet{color:#7c3aed}
+:root[data-theme="light"] .atype.rain{color:#0284c7}
+:root[data-theme="light"] .atype.thunderstorm{color:#b45309}
+:root[data-theme="light"] .atype.drizzle{color:#0ea5e9}
+:root[data-theme="light"] .arow{background:rgba(21,34,45,.08)}
+:root[data-theme="light"] .arow.pl,:root[data-theme="light"] .arow.pm,:root[data-theme="light"] .arow.ph{background:rgba(21,34,45,.08)}
+:root[data-theme="light"] .locbtn{background:#edf1f4;border-color:#c3ced6;color:#22303c}
+:root[data-theme="light"] .locbtn:active{background:#dde5ea}
+:root[data-theme="light"] .locbtn.on{background:#d3dde4;border-color:#a9bac6;color:#15222d}
+:root[data-theme="light"] .lp-set{background:#edf1f4;border-color:#c3ced6;color:#22303c}
+:root[data-theme="light"] .lp-set:active{background:#dde5ea}
+:root[data-theme="light"] .lp-sug:active,:root[data-theme="light"] .lp-sug.active{background:#dbe9f5}
+:root[data-theme="light"] .lp-addfav:active,:root[data-theme="light"] .favgo:active,:root[data-theme="light"] .favremove:active,:root[data-theme="light"] .currbtn:active{background:#dbe9f5}
+:root[data-theme="light"] .notice{color:#8a3c07}
+:root[data-theme="light"] .locstatus.err{color:#b91c1c}
+:root[data-theme="light"] .gday{color:#47617a}
+:root[data-theme="light"] .ghol{color:#71879a}
+:root[data-theme="light"] .gsun{color:#71879a}
+:root[data-theme="light"] .gsun-rise svg{color:#d97706}
+:root[data-theme="light"] .gsun-set svg{color:#ea580c}
+:root[data-theme="light"] .ghead-cell{color:rgba(21,34,45,.85)}
+:root[data-theme="light"] .gcell.c-hum,:root[data-theme="light"] .gcell.c-wind{color:#42586a}
+:root[data-theme="light"] .min15row{background:#eef2f5}
+:root[data-theme="light"] .m15-tag{color:#527186;background:rgba(21,34,45,.05)}
+:root[data-theme="light"] .zero{color:#5b7488}
+:root[data-theme="light"] .pct-meter{background:var(--pct-track)}
+:root[data-theme="light"] .stackbar{background:var(--pct-track)}
+:root[data-theme="light"] .credits{color:#66788a}
+:root[data-theme="light"] .credits a{color:#4a6b85}
+.lp-theme{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lp-theme .vtoggle{flex:0 0 auto}
+.lp-theme .vtoggle button{padding:0 9px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:clip;overscroll-behavior-x:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.35;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.vtoggle button:focus-visible,.chip:focus-visible,.locbtn:focus-visible,.lp-addfav:focus-visible,.favgo:focus-visible,.favremove:focus-visible{outline-offset:1px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:720px;margin:0 auto;background:var(--phone);min-height:100dvh;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+
+.apphead{background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+.stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
+.ghead{border-bottom:1px solid var(--line);background:var(--panel)}
+.datestick{background:var(--sky);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
+.datestick[hidden]{display:none}
+:root[data-theme="light"] .datestick{color:#47617a}
+.head-now{font-weight:800;color:#fff}
+.verdict{font-weight:700;color:inherit}
+.nowline{display:flex;align-items:baseline;gap:6px;margin-top:1px;flex:1;min-width:0}
+.nowrow{display:flex;align-items:center;gap:8px}
+.nowrow .vtoggle{flex:0 0 auto;margin-left:auto}
+.now-ic{display:inline-flex;width:30px;height:30px;flex:0 0 auto}
+.now-ic svg{width:100%;height:100%;display:block}
+.holcall{display:flex;align-items:center;gap:6px;width:fit-content;max-width:100%;font-size:11.5px;font-weight:700;line-height:1.3;padding:3px 10px;margin-top:4px;border-radius:999px;background:rgba(251,191,36,.13);color:#fcd34d;border:1px solid rgba(251,191,36,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.holcall[hidden]{display:none}
+:root[data-theme="light"] .holcall{background:rgba(180,83,9,.10);color:#92400e;border-color:rgba(180,83,9,.30)}
+.nowline:empty{display:none}
+.now-temp{font-size:27px;line-height:1;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.now-cond{font-size:14px;line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-rate{font-size:12px;line-height:1.2;font-weight:700;color:#7dd3fc;white-space:nowrap}
+.now-feels{font-size:11px;line-height:1.2;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap}
+.now-nice{font-size:11px;line-height:1.2;font-weight:700;color:#ffd60a;white-space:nowrap}
+:root[data-theme="light"] .now-nice{color:#b45309}
+.umb{color:#38bdf8;display:inline-flex;vertical-align:-2px}
+.umb svg{width:14px;height:14px}
+:root[data-theme="light"] .now-temp{color:#15222d}
+:root[data-theme="light"] .now-cond{color:rgba(21,34,45,.85)}
+:root[data-theme="light"] .now-rate{color:#0284c7}
+:root[data-theme="light"] .now-feels{color:rgba(21,34,45,.5)}
+/* One canonical precipitation-type palette (v56): the Now line
+   condition + rate and the sub verdict type use the same colors as
+   the grid caption (.hsub.pt-*), so a type reads the same color
+   everywhere it is named. */
+.now-cond.pt-snow,.now-rate.pt-snow,.vtype.pt-snow{color:#e0f2fe}.now-cond.pt-rain,.now-rate.pt-rain,.vtype.pt-rain{color:#38bdf8}.now-cond.pt-drizzle,.now-rate.pt-drizzle,.vtype.pt-drizzle{color:#7dd3fc}.now-cond.pt-sleet,.now-rate.pt-sleet,.vtype.pt-sleet{color:#a78bfa}.now-cond.pt-thunderstorm,.now-rate.pt-thunderstorm,.vtype.pt-thunderstorm{color:#fbbf24}
+:root[data-theme="light"] .now-cond.pt-snow,:root[data-theme="light"] .now-rate.pt-snow,:root[data-theme="light"] .vtype.pt-snow{color:#075985}:root[data-theme="light"] .now-cond.pt-rain,:root[data-theme="light"] .now-rate.pt-rain,:root[data-theme="light"] .vtype.pt-rain{color:#0284c7}:root[data-theme="light"] .now-cond.pt-drizzle,:root[data-theme="light"] .now-rate.pt-drizzle,:root[data-theme="light"] .vtype.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .now-cond.pt-sleet,:root[data-theme="light"] .now-rate.pt-sleet,:root[data-theme="light"] .vtype.pt-sleet{color:#7c3aed}:root[data-theme="light"] .now-cond.pt-thunderstorm,:root[data-theme="light"] .now-rate.pt-thunderstorm,:root[data-theme="light"] .vtype.pt-thunderstorm{color:#b45309}
+:root[data-theme="light"] .head-now{color:#15222d}
+.ahead-top{display:flex;align-items:center;gap:8px}
+.ahead-main{flex:1;min-width:0;padding-top:1px}
+.apphead h1{margin:0;font-size:clamp(18px,5.6vw,21px);line-height:1.05;letter-spacing:-.01em;font-weight:800;overflow-wrap:anywhere}
+.ahead-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
+.current-tag{font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:lowercase;color:#c9a227;line-height:1;white-space:nowrap}
+.apphead .sub{font-size:clamp(10.5px,3.2vw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line;text-wrap:balance}
+.apphead>.sub{margin-top:1px}
+.vseg{white-space:nowrap}
+.ibtn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto}
+.ibtn svg{display:block}
+.ibtn:active{background:rgba(255,255,255,.26)}
+.headside{display:flex;flex-direction:row;align-items:center;flex:0 1 auto;min-width:0}
+.btnrow{display:flex;gap:4px;align-items:center}
+.ibtn.oblong{flex:1 1 auto;width:auto;border-radius:999px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.01em}
+.headside .vtoggle{display:flex}
+.headside .vtoggle button{flex:1 1 0}
+.vtoggle{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
+.vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;color:var(--muted);height:30px;min-height:30px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+.vtoggle button.on{background:rgba(255,255,255,.16);color:#fff}
+:root[data-theme="light"] .vtoggle button.on{background:#fff;color:#15222d}
+/* Settings bottom sheet (v95) */
+:root{--sheet:#1c1e22;--sgroup:#26282d;--sline:#33363c;--sval:#8b98a5}
+:root[data-theme="light"]{--sheet:#f2f2f7;--sgroup:#ffffff;--sline:#e3e3e8;--sval:#8a8a8e}
+.sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s ease;z-index:60}
+.sheet-backdrop.show{opacity:1}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.55);max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet.show{transform:translateY(0)}
+.sheet-grab{padding:8px 0 2px;touch-action:none;cursor:grab}
+.grabber{width:36px;height:5px;border-radius:3px;background:#484b51;margin:0 auto}
+:root[data-theme="light"] .grabber{background:#c7c7cc}
+.sheet-head{display:flex;align-items:center;padding:6px 20px 2px}
+.sheet-title{font-size:17px;font-weight:700}
+.sheet-done{margin-left:auto;color:#4da3ff;font-size:15px;font-weight:600;background:none;border:0;padding:6px 0 6px 16px;cursor:pointer}
+.sheet-body{overflow:hidden;padding:2px 16px 22px;flex:1;min-height:0;display:flex}
+.sheet-sect{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sval);margin:16px 4px 6px}
+.sheet-group{background:var(--sgroup);border-radius:14px;overflow:hidden}
+.sheet-row{display:flex;align-items:center;gap:11px;min-height:50px;padding:6px 14px;width:100%}
+.sheet-row + .sheet-row{border-top:1px solid var(--sline)}
+.sheet-link{background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sheet-link:active{background:rgba(127,140,155,.16)}
+.sheet-lab{font-size:15px}
+.sheet-lab.red{color:#ff6961}
+:root[data-theme="light"] .sheet-lab.red{color:#ff3b30}
+.sheet-val{margin-left:auto;color:var(--sval);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-chev{color:var(--sval);font-size:18px;line-height:1}
+.sheet-row .vtoggle{margin-left:auto}
+.sheet-head{position:relative;min-height:38px}
+.sheet-back{color:#4da3ff;font-size:16px;font-weight:600;background:none;border:0;padding:6px 12px 6px 0;cursor:pointer;display:flex;align-items:center;gap:1px}
+.sheet-back[hidden]{display:none}
+.sheet-title{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.sheet-viewport{overflow:hidden;flex:1;min-height:0}
+.sheet-track{display:flex;height:100%;transition:transform .32s cubic-bezier(.32,.72,0,1)}
+.sheet-page{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:4px}
+.loc-intro{font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.85;margin:10px 4px 12px}
+.loc-note{font-size:13px;color:var(--sval);margin:10px 4px 0;line-height:1.5}
+.loc-row{display:flex;align-items:center;min-height:64px;padding:8px 8px 8px 14px;gap:12px;background:var(--sgroup);position:relative}
+.loc-row + .loc-row{border-top:1px solid var(--sline)}
+.loc-row.dragging{z-index:3;box-shadow:0 12px 28px rgba(0,0,0,.45);border-radius:12px}
+.loc-slot{width:26px;height:26px;border-radius:50%;background:#0a84ff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.loc-slot.empty{background:var(--sline);color:var(--sval)}
+.loc-name{font-size:17px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:38vw}
+.loc-name.empty{color:var(--sval);font-weight:500}
+.loc-defline{font-size:13px;color:#30d158;font-weight:600;margin-top:1px}
+.loc-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.loc-makedef{border:0;background:none;color:var(--sval);font-size:13px;font-weight:600;padding:10px 4px;cursor:pointer;white-space:nowrap}
+.loc-change{border:1px solid var(--sline);background:var(--sheet);color:#4da3ff;border-radius:999px;height:38px;padding:0 16px;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.loc-grip{color:var(--sval);font-size:18px;letter-spacing:-2px;padding:12px 8px;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none}
+.chg-q{font-size:15px;font-weight:600;margin:12px 4px 9px}
+.chg-input{width:100%;height:50px;border-radius:12px;border:1.5px solid #0a84ff;background:var(--sheet);color:var(--ink);padding:0 14px;font-size:17px}
+.chg-sug{display:flex;align-items:center;width:100%;min-height:56px;padding:8px 14px;gap:10px;background:none;border:0;color:inherit;font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.chg-sug + .chg-sug{border-top:1px solid var(--sline)}
+.chg-msg{font-size:14px;color:var(--sval);padding:14px;line-height:1.5}
+.chg-btns{display:flex;gap:10px;margin-top:14px}
+.chg-btns button{flex:1;height:48px;border-radius:12px;font-size:15px;font-weight:700;border:1px solid var(--sline);background:var(--sgroup);color:var(--ink);cursor:pointer}
+.chg-btns .remove{color:#ff6961}
+.chg-here{display:flex;align-items:center;gap:11px;width:100%;min-height:58px;padding:8px 14px;border-radius:14px;border:0;background:var(--sgroup);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.chg-here:disabled{opacity:.55}
+.chg-here .tile{background:#0a84ff}
+.chg-here-lab{font-size:16px;font-weight:600}
+.chg-here-sub{font-size:12.5px;color:var(--sval);margin-top:1px}
+.loc-msg{font-size:14px;font-weight:600;color:#30d158;margin:12px 4px 0}
+.loc-msg[hidden]{display:none}
+.chg-or{display:flex;align-items:center;gap:10px;color:var(--sval);font-size:12.5px;font-weight:600;margin:14px 2px 10px}
+.chg-or::before,.chg-or::after{content:"";flex:1;border-top:1px solid var(--sline)}
+.tile{width:29px;height:29px;border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;flex:0 0 auto}
+.tile svg{width:17px;height:17px}
+.t-temp{background:linear-gradient(180deg,#ff9f0a,#ff6a00)}
+.t-view{background:linear-gradient(180deg,#32ade6,#0a84ff)}
+.t-appr{background:linear-gradient(180deg,#bf5af2,#7d3ff2)}
+.t-cols{background:linear-gradient(180deg,#64d2ff,#0a84ff)}
+.t-loc{background:linear-gradient(180deg,#30d158,#0fae4e)}
+.t-about{background:linear-gradient(180deg,#8e8e93,#636366)}
+.t-reset{background:linear-gradient(180deg,#ffd60a,#ff9f0a)}
+.t-clear{background:linear-gradient(180deg,#ff6961,#ff3b30)}
+.colpills{display:flex;gap:5px;margin-left:auto}
+.colpill{height:26px;padding:0 11px;border-radius:999px;border:1px solid var(--sline);background:var(--chip);color:var(--sval);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.colpill.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+body.sheet-open{overflow:hidden}
+/* Optional columns (v95): setting-driven at every width, grid
+   redistributes the freed space. Sky/Temp/Light/Med/Heavy always on. */
+:root[data-cols="h"]{--grid-cols:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.34%}
+:root[data-cols="h"] .c-wind{display:none}
+:root[data-cols="w"]{--grid-cols:18% 8% 10% 0 14% 16.66% 16.66% 16.68%}
+:root[data-cols="w"] .c-hum{display:none}
+:root[data-cols="none"]{--grid-cols:19% 9% 12% 0 0 20% 20% 20%}
+:root[data-cols="none"] .c-hum,:root[data-cols="none"] .c-wind{display:none}
+
+.locrow{display:flex;align-items:center;gap:5px;padding:4px 12px 0}
+.chips{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;flex:1 1 auto;min-width:0}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 9px;font-size:11px;font-weight:700;height:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0;line-height:1}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.locbtns{display:flex;gap:5px;flex:0 0 auto;align-items:center}
+.locbtn{height:36px;flex:0 0 auto;border-radius:999px;border:1px solid #4d5865;background:#3b444f;color:#e6ecf1;display:inline-flex;align-items:center;justify-items:center;gap:4px;padding:0 9px;line-height:1;font-size:11px;font-weight:700;white-space:nowrap}
+.locbtn svg{display:block;flex:0 0 auto}
+.locbtn:active{background:#48525e}
+.locbtn.on{background:#4d5865;border-color:#6d7a88;color:#fff}
+.currbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 9px;border-radius:999px;border:1px solid rgba(56,189,248,.45);background:var(--chip);color:var(--ink);font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
+.currbtn svg{display:block;flex:0 0 auto;color:var(--now-line)}
+.currbtn:active{background:#2a3f52}
+.currbtn.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.currbtn.on svg{color:#fff}
+.currbtn.on:active{background:#0a5aa8}
+.currbtn.locating svg{animation:locpulse 1s ease-in-out infinite}
+.locstatus{padding:6px 12px 0;font-size:11px;line-height:1.4;color:var(--muted)}
+.locstatus.err{color:#fca5a5}
+@keyframes locpulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+.locpanel{padding:7px 12px 0}
+.lp-box{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:6px}
+.locpanel input{background:var(--phone);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:inherit;font-size:16px;height:36px;padding:6px 10px;width:100%;min-width:0;line-height:1}
+.locpanel input:focus{outline:3px solid var(--focus);outline-offset:0;border-color:var(--blue)}
+.lp-row{display:flex;gap:5px;align-items:center}
+.lp-done{align-self:flex-end;background:var(--blue);color:#fff;border:0;border-radius:999px;font-size:11px;font-weight:700;padding:0 16px;height:36px;min-height:36px;line-height:1}
+.lp-set{flex:0 0 auto;background:#3b444f;color:#e6ecf1;border:1px solid #4d5865;border-radius:8px;font-size:12px;font-weight:700;padding:0 14px;height:36px;line-height:1}
+.lp-set:active{background:#48525e}
+.lp-set[disabled]{opacity:.6;cursor:default}
+.lp-label{font-size:11px;font-weight:700;color:var(--muted)}
+.lp-suggest{display:flex;flex-direction:column;gap:2px}
+.lp-suggest[hidden]{display:none}
+.lp-sug{display:flex;align-items:center;width:100%;background:var(--phone);border:1px solid var(--line);color:var(--ink);border-radius:8px;font:inherit;font-size:13px;font-weight:600;padding:8px 10px;cursor:pointer;text-align:left;touch-action:manipulation}
+.lp-sug:active,.lp-sug.active{background:#2a3f52;border-color:var(--blue)}
+.lp-now{font-size:11px;color:var(--muted);line-height:1.4}
+.lp-now b{color:var(--ink)}
+.lp-addfav{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:12px;font-weight:700;min-height:34px;padding:6px 10px}
+.lp-addfav .favstar{display:grid;place-items:center;color:var(--muted);flex:0 0 auto}
+.lp-addfav.saved{border-color:var(--blue)}
+.lp-addfav.saved .favstar{color:#facc15}
+.lp-addfav:active{background:#2a3f52}
+.favlist{display:flex;flex-direction:column;gap:5px}
+.favrow{display:flex;gap:5px;align-items:stretch}
+.favgo{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px;background:var(--phone);border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:13px;font-weight:700;padding:0 10px;min-height:36px;text-align:left;line-height:1.2}
+.favgo .favstar{display:grid;place-items:center;color:#facc15;flex:0 0 auto}
+.favname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favgo.on{border-color:var(--blue);background:var(--sky)}
+.favgo:active{background:#2a3f52}
+.favremove{width:34px;flex:0 0 auto;border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:8px;font-size:15px;line-height:1;padding:0}
+.favremove:active{background:#2a3f52;color:#fff}
+.favempty{font-size:11px;color:var(--muted);line-height:1.4}
+.lp-msg{font-size:11px;color:var(--muted);line-height:1.4}
+.lp-msg:empty{display:none}
+
+.notice{margin:8px 12px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#f2c0a0;font-size:12px;line-height:1.45}
+.notice:empty{display:none}
+.notice p{margin:0}
+.notice p+p{margin-top:5px}
+
+[data-table]{width:100%;min-width:0;background:var(--panel)}
+.ggrid{width:100%;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);font-variant-numeric:tabular-nums}
+.grow,.gsuper{display:grid;grid-template-columns:var(--grid-cols)}
+.cell-hour{grid-column:1}.cell-sky{grid-column:2}.cell-temp{grid-column:3}.cell-hum{grid-column:4}.cell-wind{grid-column:5}.cell-pct-l{grid-column:6}.cell-pct-m{grid-column:7}.cell-pct-h{grid-column:8}
+.gday{background:var(--sky);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line);grid-column:1 / -1}
+.ghol{margin-left:9px;font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:#8fa4b5}
+.gsun{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#8fa4b5;letter-spacing:.01em;line-height:1.25;white-space:nowrap;min-width:0}
+.gsun svg{width:13px;height:13px;flex:0 0 13px;display:block}
+.gsun-rise svg{color:#fbbf24}
+.gsun-set svg{color:#fb923c}
+.ghead-cell{background:var(--phone-head);color:rgba(255,255,255,.92);text-align:left;font-size:11px;font-weight:700;letter-spacing:.03em;padding:6px 5px;white-space:nowrap;line-height:1.2;min-width:0}
+.stickwrap .locrow{padding-bottom:6px;background:var(--phone)}
+.gsuper-label{grid-column:6 / span 3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:5px 5px 0;white-space:nowrap}
+.gcell{padding:5px 5px;border-top:1px solid var(--line);white-space:nowrap;line-height:1.3;min-width:0;min-height:31px;display:flex;flex-direction:column;justify-content:center}
+.ghead-cell:first-child,.gcell:first-child{padding-left:12px}
+.ghead-cell:last-child,.gcell:last-child{padding-right:12px}
+.c-pct,.c-hum,.c-wind,.c-temp,.wx{text-align:center}
+.gcell.c-hum,.gcell.c-wind{color:#cbd8e2;font-weight:600}
+.min15row{background:#0e1113;padding:6px 12px;white-space:normal;grid-column:1 / -1}
+.m15{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:10.5px;line-height:1.45;color:var(--muted);font-variant-numeric:tabular-nums}
+.m15-tag{font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:11px;color:#9fb3c2;border:1px solid var(--line);border-radius:5px;padding:1px 5px;line-height:1.4;background:rgba(255,255,255,.04)}
+.m15-slot{white-space:nowrap;font-weight:600}
+.m15-slot b{font-weight:800;color:var(--ink)}
+.m15-slot.wet{color:var(--snow-ink)}
+.m15-slot.wet b{color:var(--now-line)}
+.m15-slot.first{font-weight:800;color:var(--ink)}
+.m15-slot.first b{color:var(--now-line)}
+.nowdetail{background:#0e1113;padding:6px 12px 7px;grid-column:1 / -1}
+.nd-bar{display:flex;height:3px;border-radius:999px;overflow:hidden;background:var(--pct-track);margin-bottom:5px}
+.nd-seg{display:block;height:100%}
+.nd-seg.l{background:var(--rain-light)}
+.nd-seg.m{background:var(--rain-med-t)}
+.nd-seg.h{background:var(--rain-heavy-t)}
+.nd-text{font-size:11px;line-height:1.4;color:var(--muted);white-space:normal}
+.nd-text b{color:var(--ink)}
+.nd-type{font-weight:800}
+.nd-type.pt-snow{color:#e0f2fe}.nd-type.pt-rain{color:#38bdf8}.nd-type.pt-drizzle{color:#7dd3fc}.nd-type.pt-sleet{color:#a78bfa}.nd-type.pt-thunderstorm{color:#fbbf24}
+:root[data-theme="light"] .nd-type.pt-snow{color:#075985}:root[data-theme="light"] .nd-type.pt-rain{color:#0284c7}:root[data-theme="light"] .nd-type.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .nd-type.pt-sleet{color:#7c3aed}:root[data-theme="light"] .nd-type.pt-thunderstorm{color:#b45309}
+.grow.now{background:var(--now);font-weight:700}
+.grow.now .gcell:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
+.hour{font-weight:700;letter-spacing:-.01em}
+.hour-stack{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;height:100%;line-height:1.25;min-width:0;max-width:100%}
+.hour-lab{font-weight:700;white-space:nowrap}
+.hsub{font-size:11px;font-weight:600;white-space:normal;word-break:normal;line-height:1.3;max-width:100%}
+.hsub.pt-snow{color:#e0f2fe}.hsub.pt-rain{color:#38bdf8}.hsub.pt-drizzle{color:#7dd3fc}.hsub.pt-sleet{color:#a78bfa}.hsub.pt-thunderstorm{color:#fbbf24}
+:root[data-theme="light"] .hsub.pt-snow{color:#075985}:root[data-theme="light"] .hsub.pt-rain{color:#0284c7}:root[data-theme="light"] .hsub.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .hsub.pt-sleet{color:#7c3aed}:root[data-theme="light"] .hsub.pt-thunderstorm{color:#b45309}
+.cell-center{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-width:0}
+.wind-stack{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;height:100%;line-height:1.25;min-width:0}
+.wind-gust{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
+.temp{font-weight:800}
+.wx-ic{width:20px;height:20px;line-height:1;display:inline-grid;place-items:center;vertical-align:middle}
+.wx-ic svg{width:100%;height:100%;display:block}
+.num{display:inline-block;font-weight:800;font-size:12px;white-space:nowrap;letter-spacing:-.01em}
+.num.l{color:var(--rain-light)}.num.m{color:var(--rain-med-t)}.num.h{color:var(--rain-heavy-t)}
+.zero{color:#7f95a6;font-weight:800;font-size:12px}
+.ghead-cell.h-light{color:var(--rain-light)}
+.ghead-cell.h-med{color:var(--rain-med-t)}
+.ghead-cell.h-heavy{color:var(--rain-heavy-t)}
+.pct-wrap{display:flex;flex-direction:column;align-items:stretch;gap:3px;line-height:1.2;min-width:0}
+.pct-wrap{height:100%;justify-content:center}
+.c-pct{vertical-align:middle}
+.pct-wrap .num,.pct-wrap .zero{align-self:center;height:15px;line-height:15px;display:inline-flex;align-items:center;justify-content:center}
+.pct-meter{display:block;width:calc(100% + 10px);height:3px;flex:0 0 3px;border-radius:0;background:var(--pct-track);margin-top:0;margin-left:-5px;margin-right:-5px;overflow:hidden}
+.cell-pct-l .pct-meter{border-radius:999px 0 0 999px}
+.cell-pct-h .pct-meter{width:calc(100% + 17px);margin-right:-12px;border-radius:0 999px 999px 0}
+.stackbar{display:flex;width:100%;height:4px;flex:0 0 4px;border-radius:999px;background:var(--pct-track);overflow:hidden}
+.stack-seg{display:block;height:100%}
+.stack-seg.l{background:var(--rain-light)}
+.stack-seg.m{background:var(--rain-med-t)}
+.stack-seg.h{background:var(--rain-heavy-t)}
+.stackchit{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%}
+.stackchit .stackbar{margin-top:0}
+.wind-num{font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+.ghead-cell.c-wind,.gcell.c-wind{padding-left:2px;padding-right:2px}
+.gmsg{color:var(--muted);font-size:12.5px;white-space:normal;line-height:1.5;padding:14px 12px;grid-column:1 / -1}
+.foot{padding:9px 16px 4px;font-size:10.5px;color:var(--muted);line-height:1.5;text-align:center}
+.credits{padding:0 16px 8px;font-size:10px;color:#728696;line-height:1.5;text-align:center}
+.srcdetails{padding:6px 16px 8px;text-align:center}
+.srcsum{display:inline-block;font-size:10.5px;font-weight:600;color:var(--muted);cursor:pointer;list-style:none;padding:4px 10px;border-radius:999px;touch-action:manipulation}
+.srcsum::-webkit-details-marker{display:none}
+.srcsum::after{content:" \25be";font-size:9px}
+.srcdetails[open] .srcsum::after{content:" \25b4"}
+.verline{padding:8px 16px 2px;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.5;text-align:center}
+.credits a{color:#93a7b8}
+
+.locrow.many .currbtn{width:28px;padding:0}.locrow.many .locbtn{width:28px;padding:0;justify-content:center}.locrow.many .currbtn-label,.locrow.many .locbtn-label{display:none}
+.locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
+@media (max-width:360px){
+  .wx-ic{width:18px;height:18px}
+  .num{font-size:11.5px}
+  .headside{min-width:136px}
+  .vtoggle button{padding:3px 7px}
+}
+@media (max-width:345px){
+  .apphead{padding:4px 10px 5px}.locrow{padding:3px 10px 0;gap:4px}.chips{gap:4px}.locpanel{padding:6px 10px 0}.notice{margin-left:10px;margin-right:10px}
+  .currbtn{width:28px;padding:0}.locbtn{width:28px;padding:0;justify-content:center}.currbtn-label,.locbtn-label{display:none}
+  .ghead-cell:first-child,.gcell:first-child{padding-left:10px}
+  .ghead-cell:last-child,.gcell:last-child{padding-right:10px}
+  .cell-pct-h .pct-meter{width:calc(100% + 15px);margin-right:-10px}
+  .gday{padding-left:10px;padding-right:10px}
+  .min15row{padding-left:10px;padding-right:10px}
+  .apphead h1{font-size:19px}
+  .apphead .sub{font-size:11px}
+}
+@media (max-width:320px){
+  .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
+  .locrow{gap:3px;padding-left:8px;padding-right:8px}.currbtn,.locbtn,.locrow.many .currbtn,.locrow.many .locbtn{width:26px;height:26px}.chips{gap:3px}.locbtns{gap:3px}
+  .locpanel{padding-left:8px;padding-right:8px}.notice{margin-left:8px;margin-right:8px}
+  .wx-ic{width:16px;height:16px}
+  .num{font-size:11px}
+  .ghead-cell{font-size:8.5px;padding-left:3px;padding-right:3px}
+  .pct-meter{width:calc(100% + 6px);margin-left:-3px;margin-right:-3px}
+  .cell-pct-h .pct-meter{width:calc(100% + 11px);margin-right:-8px}
+  .gcell{padding-left:3px;padding-right:3px}
+  .ghead-cell:first-child,.gcell:first-child{padding-left:8px}
+  .ghead-cell:last-child,.gcell:last-child{padding-right:8px}
+  .gday{padding-left:8px;padding-right:8px}
+  .min15row{padding-left:8px;padding-right:8px}
+  .headside{min-width:126px}
+  .ibtn.oblong{padding:0 8px;font-size:10.5px}
+  .vtoggle button{padding:0 6px;font-size:10.5px}
+  .foot{padding-left:10px;padding-right:10px}
+}
+
+.stripA{margin:8px 0 0;color:#fff}
+.agrid{display:flex;gap:4px;align-items:stretch}
+.achit{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 2px 5px;text-align:center;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px}
+.aday{width:100%;height:12px;line-height:12px;font-size:8.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.75;text-align:center;white-space:nowrap}
+.ah{width:100%;height:13px;line-height:13px;font-size:10.5px;font-weight:800;white-space:nowrap;text-align:center}
+.awx-slot{width:100%;height:26px;display:grid;place-items:center}
+.awx-slot svg{width:26px;height:26px;display:block}
+.at{width:100%;height:18px;line-height:18px;font-size:clamp(14px,4.4vw,16px);font-weight:800;text-align:center}
+.acond{width:100%;min-height:13px;line-height:1.3;font-size:clamp(9px,2.8vw,10px);font-weight:800;opacity:.85;white-space:normal;overflow-wrap:break-word;text-align:center}
+.atype{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:3px;width:100%;min-height:35px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 3px;font-size:clamp(9.5px,2.9vw,10.5px);font-weight:800;text-align:center;line-height:1.3}
+.atype-txt{white-space:normal;overflow-wrap:anywhere;min-width:0}
+.atype-ic{width:14px;min-width:14px;height:14px;display:grid;place-items:center;line-height:1;flex:0 0 auto}
+.atype-ic svg{width:14px;height:14px;display:block}
+.atype.snow{color:#e0f2fe}.atype.sleet{color:#a78bfa}.atype.rain{color:#38bdf8}
+.atype.thunderstorm{color:#fbbf24}.atype.drizzle{color:#7dd3fc}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;height:19px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 4px;font-size:clamp(10px,3vw,11px);font-weight:700;white-space:nowrap;line-height:1.3;overflow:hidden}
+.arow i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.85;width:10px;text-align:left;flex:0 0 10px}
+.arow span{text-align:right}
+.arow.pl span{color:var(--rain-light)}.arow.pm span{color:var(--rain-med-t)}.arow.ph span{color:var(--rain-heavy-t)}
+.arow.pl,.arow.pm,.arow.ph{background:rgba(255,255,255,.14)}
+.arow.z{opacity:.55}
+
+@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+<main class="wrap" id="wrap">
+  <div class="stickwrap" id="stickwrap">
+  <div class="apphead">
+    <div class="ahead-top">
+      <div class="ahead-main">
+        <div class="ahead-title-row"><h1 id="locName">Hoboken</h1><span class="current-tag" id="currentTag" hidden>current</span></div>
+      </div>
+      <div class="headside">
+        <div class="btnrow">
+          <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
+          <button class="ibtn" type="button" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="nowrow">
+      <div class="nowline" id="headNow"></div>
+      <div class="vtoggle" role="group" aria-label="View">
+        <button type="button" id="vtGrid" class="on" aria-pressed="true">Grid</button>
+        <button type="button" id="vtHourly" aria-pressed="false">Hourly</button>
+      </div>
+    </div>
+    <div class="holcall" id="headHol" hidden></div>
+    <div class="sub" id="headSub">Loading&hellip;</div>
+    <div class="stripA" id="headStrip" hidden><div data-strip id="stripBox"></div></div>
+  </div>
+  <div class="locrow">
+    <button type="button" class="currbtn" id="currentLocBtn" title="Use current location" aria-label="Use current location" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span class="currbtn-label">Current</span></button>
+    <div class="chips" id="favChips" role="group" aria-label="Favorite locations"></div>
+  </div>
+  <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp" id="tempHeadLabel">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
+  <div class="datestick" id="dateStick" hidden></div>
+  </div>
+
+  <div class="locstatus" id="locStatus" role="status" aria-live="polite" hidden></div>
+
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
+
+  <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
+  <div class="verline">Version 102 &middot; Built Dec 14, 2026, 10:11 AM ET</div>
+  <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
+  <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON and UK Met Office ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+    <div class="sheet-grab" id="sheetGrab"><div class="grabber"></div></div>
+    <div class="sheet-head"><button type="button" class="sheet-back" id="sheetBack" hidden>&#8249; <span id="sheetBackLab">Settings</span></button><span class="sheet-title" id="sheetTitle">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
+    <div class="sheet-body" id="sheetBody"><div class="sheet-viewport" id="sheetViewport"><div class="sheet-track" id="sheetTrack"><div class="sheet-page" id="sheetPage0">
+      <div class="sheet-sect">Display</div>
+      <div class="sheet-group">
+        <div class="sheet-row"><span class="tile t-temp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v9.3a4.5 4.5 0 1 1-4 0z"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">Temperature</span><div class="vtoggle" role="group" aria-label="Temperature"><button type="button" id="stTemp" class="on" aria-pressed="true">Temp</button><button type="button" id="stFeels" aria-pressed="false">Feels</button></div></div>
+        <div class="sheet-row"><span class="tile t-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v16M15 4v16"/></svg></span><span class="sheet-lab">View</span><div class="vtoggle" role="group" aria-label="View"><button type="button" id="stGrid" class="on" aria-pressed="true">Grid</button><button type="button" id="stHourly" aria-pressed="false">Hourly</button></div></div>
+        <div class="sheet-row"><span class="tile t-appr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">Appearance</span><div class="vtoggle" role="group" aria-label="Appearance"><button type="button" id="stSystem" aria-pressed="false">System</button><button type="button" id="stDark" class="on" aria-pressed="true">Dark</button><button type="button" id="stLight" aria-pressed="false">Light</button></div></div>
+        <div class="sheet-row"><span class="tile t-cols"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5v14M9.3 5v14M14.6 5v14M20 5v14"/></svg></span><span class="sheet-lab">Columns</span><div class="colpills" role="group" aria-label="Optional columns"><button type="button" class="colpill on" id="colHumBtn" aria-pressed="true">Hum</button><button type="button" class="colpill on" id="colWindBtn" aria-pressed="true">Wind</button></div></div>
+      </div>
+      <div class="sheet-sect">Location</div>
+      <div class="sheet-group">
+        <button type="button" class="sheet-row sheet-link" id="sheetLocRow"><span class="tile t-loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg></span><span class="sheet-lab">My locations</span><span class="sheet-val" id="sheetLocVal"></span><span class="sheet-chev" aria-hidden="true">&#8250;</span></button>
+      </div>
+      <div class="sheet-sect">General</div>
+      <div class="sheet-group">
+        <button type="button" class="sheet-row sheet-link" id="sheetAboutRow"><span class="tile t-about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/></svg></span><span class="sheet-lab">About &amp; sources</span><span class="sheet-val" id="sheetVerVal"></span><span class="sheet-chev" aria-hidden="true">&#8250;</span></button>
+        <button type="button" class="sheet-row sheet-link" id="sheetResetRow"><span class="tile t-reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v5h5"/></svg></span><span class="sheet-lab">Reset settings</span></button>
+        <button type="button" class="sheet-row sheet-link" id="sheetClearRow"><span class="tile t-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="sheet-lab red" id="sheetClearLab">Clear saved data</span></button>
+      </div>
+      </div>
+      <div class="sheet-page" id="sheetPage1">
+        <p class="loc-intro">These are your 3 places, in the order they appear at the top of the app. The app opens on the one marked <b>Default</b>.</p>
+        <div class="sheet-group" id="locRows"></div>
+        <p class="loc-msg" id="locMsg" role="status" aria-live="polite" hidden></p>
+        <p class="loc-note">Drag the handle on the right to reorder. Changes save as you go.</p>
+      </div>
+      <div class="sheet-page" id="sheetPage2">
+        <div class="chg-q" id="chgQ">Change location</div>
+        <button type="button" class="chg-here" id="chgHere"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span><span><span class="chg-here-lab" id="chgHereLab">Use my current location</span><div class="chg-here-sub">Save where you are now as this place</div></span></button>
+        <div class="chg-or">or type a city</div>
+        <input class="chg-input" id="chgInput" type="text" placeholder="Type a city or ZIP code" aria-label="Type a city or ZIP code" autocomplete="off" autocapitalize="words">
+        <div class="sheet-group" id="chgSug" style="margin-top:10px" hidden></div>
+        <div class="chg-btns"><button type="button" id="chgCancel">Cancel</button><button type="button" class="remove" id="chgRemove">Remove this place</button></div>
+        <p class="loc-note">Tap a suggested place and it takes this spot. Cancel leaves everything as it was.</p>
+      </div>
+    </div></div></div>
+  </div>
+</main>
+
+
+<!-- Baked last-resort copy (HRO.pack rows) -->
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797261001793,"src":"om","rows":[[1797260400,63.7,67,16,3,1,17,0.008,36,0,0,58,0,33.8,57.7],[1797264000,62.7,77,17.1,51,1,43,0,62,2,0,58,0,36.9,57.2],[1797267600,63.1,76,19.8,3,1,48,0.004,81,0,0,58,0,40.9,56.4],[1797271200,61.7,81,16,51,1,41,0,84,0,0,58,0,35.6,56.8],[1797274800,62.7,78,18.7,3,1,61,0,72,4,0,58,0,41.6,56.6],[1797278400,61.1,82,17.2,3,1,84,0.02,71,20,0,58,0,38.5,55.6],[1797282000,59.1,90,13.3,53,1,95,0.028,54,43,0,58,0,28.4,55.5],[1797285600,58.7,88,16.1,53,0,97,0.193,29,64,2,58,0,37.4,53.6],[1797289200,58.8,94,17.2,63,0,97,0.091,29,64,4,58,0,36.2,53.9],[1797292800,58.4,93,19.3,61,0,94,0.063,36,57,4,58,0,43,52.3],[1797296400,58.7,92,22.5,61,0,89,0.059,36,43,0,58,0,43.2,51.3],[1797300000,58.7,94,23.9,61,0,80,0.031,43,16,0,58,0,51,50.8],[1797303600,59.5,93,30.2,53,0,46,0.047,24,7,0,58,0,60.2,49.2],[1797307200,59.8,95,26.2,55,0,18,0,16,0,0,58,0,50.3,51.5],[1797310800,61.4,93,21.4,3,0,19,0,5,0,0,58,0,45,55.6],[1797314400,62.1,93,17.7,3,0,5,0,3,0,0,58,0,35.8,58],[1797318000,62.5,94,16.3,3,0,6,0,9,0,0,58,0,32.4,59.3],[1797321600,62.8,92,9.6,3,0,8,0,7,0,0,58,0,19.5,62.3],[1797325200,62.3,93,7.4,3,0,7,0,3,0,0,58,0,15.9,62.6],[1797328800,61.5,94,5.2,3,0,13,0,2,0,0,58,0,13,62.6],[1797332400,61.6,94,5.5,3,0,22,0,5,0,0,58,0,12.8,62.7],[1797336000,60.7,95,4.3,3,0,20,0,5,0,0,58,0,8.1,62],[1797339600,60.6,96,2.6,3,1,34,0.299,12,0,0,58,0,7.2,62.7],[1797343200,60.6,98,5.4,65,1,42,0.114,10,2,0,58,0,11.2,61.8],[1797346800,61.9,99,5.7,63,1,25,0,9,0,0,58,0,8.5,63.5],[1797350400,62.3,97,3.1,3,1,45,0.126,10,0,0,58,0,5.4,65],[1797354000,62.2,97,6.3,63,1,41,0.016,21,0,0,58,0,7.2,63.4],[1797357600,61.8,94,7.9,51,1,47,0.016,16,0,0,58,0,11.2,61.9],[1797361200,61.6,96,6.7,51,1,45,0.043,19,0,0,58,0,8.9,62.4],[1797364800,61.4,95,7.4,55,1,44,0,22,0,0,58,0,12.1,61.6],[1797368400,59,97,8.6,3,1,25,0.016,20,2,0,58,0,17.2,58.1],[1797372000,59.4,97,3.7,51,0,30,0.114,33,0,0,58,0,11,60.6],[1797375600,59.7,98,9,63,0,34,0.071,31,0,0,58,0,17,59],[1797379200,58.9,96,10.2,61,0,59,0,45,2,0,58,0,16.1,57.2],[1797382800,57.1,92,2.7,3,0,50,0.126,52,0,0,58,0,13.4,57.5],[1797386400,55.6,92,11.4,63,0,89,0.016,47,0,0,58,0,21.7,51.8],[1797390000,54.2,93,8.9,51,0,89,0.114,40,5,0,58,0,17.2,51.2],[1797393600,53.6,96,7.3,63,0,89,0.055,40,7,0,58,0,13.2,51.3],[1797397200,53.3,95,6.3,61,0,89,0,42,5,0,58,0,13.9,51.3],[1797400800,51.9,94,8.2,3,0,58,0,22,4,0,58,0,13.9,48.5],[1797404400,51,92,9,3,0,58,0,22,0,2,58,0,18.3,46.9],[1797408000,51,93,5.5,3,0,58,0,24,0,0,58,0,11.9,48.5],[1797411600,49.4,91,8.5,3,0,58,0.032,14,0,0,58,0,13.9,45],[1797415200,47.1,86,11.2,55,0,58,0,14,0,0,58,0,21.4,40.6],[1797418800,46.7,82,9.2,3,0,58,0,12,0,0,58,0,17.2,40.7],[1797422400,46.2,75,11.6,3,0,15,0,12,0,0,58,0,18.1,38.6],[1797426000,45.2,66,13.8,1,1,15,0,10,0,0,58,0,21.9,35.9],[1797429600,44.3,59,15.3,2,1,15,0,12,0,0,58,0,22.4,33.8]]}</script>
+
+<!-- ======================================================================
+     CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
+     ====================================================================== -->
+<script id="hro-core">
+(function () {
+var HRO = (function () {
+  "use strict";
+  var CFG = {
+    HOURS: 48,
+    FETCH_HOURS: 50,
+    LIGHT_MIN: 0.01,
+    MED_MIN: 0.1,
+    HEAVY_OVER: 0.3,
+    NEXT_RAIN_MIN: 20,
+    MIN15_WET: 0.005,
+    ENSEMBLE_MODELS: "icon_seamless,ukmo_global_ensemble_20km",
+    TTL_MS: 20 * 60 * 1000,
+    STALE_H: 6,
+    LRU_MAX: 8,
+    BREAKER_MS: 3 * 60 * 1000,
+    RETRY_MS: [5 * 60000, 10 * 60000, 20 * 60000]
+  };
+
+  function num(v) { return (v == null || typeof v !== "number" || !isFinite(v)) ? null : v; }
+  function r2(x) { return Math.round(x * 100) / 100; }
+  function pct(k, n) { return Math.round(k / n * 100); }
+  // Largest-remainder rounding for the three bands (audit L1): the
+  // three percentages sum to exactly 100, so 3/7, 2/7, 2/7 gives
+  // 43 + 29 + 28 = 100, not 43 + 29 + 29 = 101.
+  // Largest-remainder rounding (audit L1): the three percentages sum
+  // exactly to the ROUNDED TRUE TOTAL, not to 100. The old code forced
+  // the sum to 100, so a dry hour (0/0/0 of 58 members wet) returned
+  // [34, 33, 33] instead of [0, 0, 0], and a partly wet hour was
+  // inflated to 100%. 3/7, 2/7, 2/7 still gives 43 + 29 + 28 = 100.
+  function pct3(l, m, h, n) {
+    if (!n) return [0, 0, 0];
+    var raw = [l / n * 100, m / n * 100, h / n * 100];
+    var out = raw.map(function (v) { return Math.floor(v); });
+    var target = Math.round((l + m + h) / n * 100);
+    var rem = target - (out[0] + out[1] + out[2]);
+    var order = [0, 1, 2].sort(function (a, b) { return (raw[b] - out[b]) - (raw[a] - out[a]); });
+    for (var k = 0; k < rem; k++) out[order[k % 3]]++;
+    return out;
+  }
+
+  function validTz(tz) {
+    if (typeof tz !== "string" || !tz || tz.length > 64) return null;
+    try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return tz; } catch (e) { return null; }
+  }
+  function cleanName(s) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 80); }
+  function normLoc(o) {
+    if (!o || o.lat == null || o.lon == null || o.lat === "" || o.lon === "") return null;
+    var lat = +o.lat, lon = +o.lon;
+    if (!isFinite(lat) || !isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
+    var name = cleanName(o.name) || (lat.toFixed(2) + ", " + lon.toFixed(2));
+    var out = { name: name, short: cleanName(o.short) || name.split(",")[0], lat: r2(lat), lon: r2(lon) };
+    var tz = validTz(o.tz); if (tz) out.tz = tz;
+    if (typeof o.cc === "string" && /^[A-Za-z]{2}$/.test(o.cc)) out.cc = o.cc.toUpperCase();
+    return out;
+  }
+  function keyOf(loc) { return loc.lat.toFixed(2) + "," + loc.lon.toFixed(2); }
+  function sameLoc(a, b) { return !!a && !!b && keyOf(a) === keyOf(b); }
+  function parseQuery(search) {
+    try {
+      var q = new URLSearchParams(String(search || "").replace(/^[?#]/, ""));
+      if (!q.has("lat") || !q.has("lon")) return null;
+      return normLoc({ name: q.get("name") || "Shared location", lat: parseFloat(q.get("lat")), lon: parseFloat(q.get("lon")), tz: q.get("tz"), cc: q.get("cc") });
+    } catch (e) { return null; }
+  }
+
+  function buildQuery(loc) {
+    var q = new URLSearchParams();
+    q.set("lat", loc.lat.toFixed(2)); q.set("lon", loc.lon.toFixed(2));
+    if (loc.name) q.set("name", loc.name);
+    if (loc.tz) q.set("tz", loc.tz);
+    if (loc.cc) q.set("cc", loc.cc);
+    return "#" + q.toString();
+  }
+
+  function maybeUS(loc) {
+    if (loc.cc) return loc.cc === "US" || loc.cc === "PR" || loc.cc === "GU" || loc.cc === "VI";
+    return loc.lat > 17 && loc.lat < 72 && loc.lon > -180 && loc.lon < -64;
+  }
+
+  function ll(loc) { return "?latitude=" + loc.lat.toFixed(2) + "&longitude=" + loc.lon.toFixed(2); }
+  function forecastUrl(loc) {
+    return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
+      "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code,is_day&minutely_15=precipitation" +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day" +
+      "&daily=sunrise,sunset" +
+      "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=" + CFG.FETCH_HOURS;
+  }
+  function ensembleUrl(loc) {
+    return "https://ensemble-api.open-meteo.com/v1/ensemble" + ll(loc) +
+      "&hourly=precipitation&models=" + CFG.ENSEMBLE_MODELS +
+      "&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=" + CFG.FETCH_HOURS;
+  }
+  function nwsPointsUrl(loc) { return "https://api.weather.gov/points/" + loc.lat.toFixed(2) + "," + loc.lon.toFixed(2); }
+  function metUrl(loc) { return "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + loc.lat.toFixed(2) + "&lon=" + loc.lon.toFixed(2); }
+  function geocodeUrl(q) { return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=6&language=en&format=json"; }
+  function nominatimUrl(q) { return "https://nominatim.openstreetmap.org/search?q=" + encodeURIComponent(q) + "&format=json&limit=6&addressdetails=1"; }
+  function nominatimLoc(r) {
+    if (!r) return null;
+    var a = r.address || {};
+    var name = r.display_name || r.name || "";
+    return normLoc({ name: name, short: r.name || (name.split(",")[0] || ""), lat: parseFloat(r.lat), lon: parseFloat(r.lon), cc: a.country_code });
+  }
+  function minutelyUrl(loc) {
+    return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
+      "&minutely_15=precipitation&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_days=3";
+  }
+
+  function parseMinutely(j) {
+    var m = j && j.minutely_15;
+    if (!m || !Array.isArray(m.time) || !Array.isArray(m.precipitation)) return null;
+    var out = [];
+    for (var i = 0; i < m.time.length; i++) { var a = num(m.precipitation[i]); if (a != null) out.push({ ts: m.time[i], amt: a }); }
+    return out.length ? out : null;
+  }
+  function minuteOf(ts, tz) { return +partsAt(ts * 1000, tz, { minute: "numeric" }).minute; }
+
+  // minutely_15 precipitation is a "Preceding 15 minutes sum" per the
+  // Open-Meteo docs (https://open-meteo.com/en/docs, 15-Minutely
+  // Parameter Definition): the value at ts covers ts-900..ts. So the
+  // onset (when rain starts) is ts-900, and the -900 below is correct.
+  // Do not "fix" it to ts. (Hourly precipitation is likewise a
+  // "Preceding hour sum", which is why amt/prob are read at index i+1.)
+  function minutelyPack(slots, tz) {
+    if (!slots || !slots.length || !tz) return null;
+    var now = nowSec(), oi = -1;
+    for (var i = 0; i < slots.length; i++) {
+      if (slots[i].ts <= now) continue;
+      if (slots[i].amt >= CFG.MIN15_WET) { oi = i; break; }
+    }
+    if (oi < 0) return null;
+    var onsetStart = slots[oi].ts - 900;
+    if (onsetStart > now + CFG.HOURS * 3600) return null;
+    var start = oi;
+    while (start > 0 && minuteOf(slots[start].ts - 900, tz) !== 0) start--;
+    if (minuteOf(slots[start].ts - 900, tz) !== 0) start = oi;
+    var hourEnd = onsetStart - minuteOf(onsetStart, tz) * 60 + 3600;
+    var win = [];
+    for (var k = start; k < slots.length; k++) {
+      var ss = slots[k].ts - 900;
+      if (ss >= hourEnd) break;
+      win.push([ss, Math.round(slots[k].amt * 1000) / 1000]);
+    }
+    return { onset: onsetStart, slots: win };
+  }
+  function slotLabel(ts, tz) { var p = partsAt(ts * 1000, tz, O_HOUR); return p.hour + ":" + p.minute; }
+
+  function blankRow(ts) { return { ts: ts, temp: null, hum: null, wind: null, gust: null, code: null, day: null, prob: null, amt: null, l: null, m: null, h: null, n: 0, est: false, feels: null }; }
+
+  function rowsFromOpenMeteo(j) {
+    var h = j && j.hourly;
+    if (!h || !Array.isArray(h.time)) return { rows: [], tz: null };
+    var T = h.time, rows = [];
+    // Row time convention (audit M1): temp/hum/wind/gust/day/code are
+    // instant values at the hour START (index i, matching each other),
+    // while prob/amt are "preceding hour" sums read at index i+1 (the
+    // value at the hour END, covering the hour the row labels), and the
+    // ensemble L/M/H odds are likewise for that hour. Do not move code
+    // back to i+1 or temp/code will disagree by an hour at fronts.
+    for (var i = 0; i < T.length - 1; i++) {
+      var r = blankRow(T[i]), w = i + 1;
+      r.temp = num(h.temperature_2m && h.temperature_2m[i]);
+      r.feels = num(h.apparent_temperature && h.apparent_temperature[i]);
+      r.hum = num(h.relative_humidity_2m && h.relative_humidity_2m[i]);
+      r.wind = num(h.wind_speed_10m && h.wind_speed_10m[i]);
+      r.gust = num(h.wind_gusts_10m && h.wind_gusts_10m[i]);
+      r.day = num(h.is_day && h.is_day[i]);
+      r.code = num(h.weather_code && h.weather_code[i]);
+      r.prob = num(h.precipitation_probability && h.precipitation_probability[w]);
+      r.amt = num(h.precipitation && h.precipitation[w]);
+      rows.push(r);
+    }
+    // Real current conditions (v51): override the current hour row with
+    // j.current (observed right now), so the Now line and the current
+    // grid row show what is actually happening, not just the hourly
+    // forecast for that hour. Ensemble L/M/H odds are kept. amt is NOT
+    // overridden (audit M2): current.precipitation is a backward-looking
+    // trailing sum, not an instantaneous rate and not the total for the
+    // current clock hour, so labelling it "in/hr" can contradict the
+    // icon after a shower ends, and it is on a different window than
+    // the row's ensemble odds. The row keeps its forecast hourly amt.
+    var cur = j && j.current;
+    if (cur && rows.length) {
+      var nowS2 = nowSec(), curRow = null;
+      for (var ci = 0; ci < rows.length; ci++) { if (rows[ci].ts <= nowS2 && nowS2 < rows[ci].ts + 3600) { curRow = rows[ci]; break; } }
+      if (curRow) {
+        var v;
+        v = num(cur.temperature_2m); if (v != null) curRow.temp = v;
+        v = num(cur.apparent_temperature); if (v != null) curRow.feels = v;
+        v = num(cur.relative_humidity_2m); if (v != null) curRow.hum = v;
+        v = num(cur.wind_speed_10m); if (v != null) curRow.wind = v;
+        v = num(cur.wind_gusts_10m); if (v != null) curRow.gust = v;
+        v = num(cur.is_day); if (v != null) curRow.day = v;
+        v = num(cur.weather_code); if (v != null) curRow.code = v;
+      }
+    }
+    var sun = null, d = j.daily;
+    if (d && Array.isArray(d.time) && Array.isArray(d.sunrise) && Array.isArray(d.sunset)) {
+      sun = [];
+      for (var k = 0; k < d.time.length; k++) {
+        var rise = num(d.sunrise[k]), set = num(d.sunset[k]);
+        if (rise != null && set != null) sun.push([rise, set]);
+      }
+      if (!sun.length) sun = null;
+    }
+    // Minutely slots ride with the forecast (folded in, no separate
+    // request).
+    var m15 = parseMinutely(j);
+    return { rows: rows, tz: validTz(j.timezone), sun: sun, m15: m15 };
+  }
+
+  function bandCounts(values) {
+    var l = 0, m = 0, h = 0, n = 0;
+    for (var k = 0; k < values.length; k++) {
+      var v = values[k];
+      if (v == null || typeof v !== "number" || !isFinite(v)) continue;
+      n++;
+      if (v > CFG.HEAVY_OVER) h++; else if (v >= CFG.MED_MIN) m++; else if (v >= CFG.LIGHT_MIN) l++;
+    }
+    return { l: l, m: m, h: h, n: n };
+  }
+  function ensembleMembers(j) {
+    var h = j && j.hourly;
+    if (!h || !Array.isArray(h.time)) return null;
+    var keys = Object.keys(h).filter(function (k) { return k !== "time" && Array.isArray(h[k]); });
+    return keys.length ? { time: h.time, cols: keys.map(function (k) { return h[k]; }) } : null;
+  }
+
+  function applyEnsemble(rows, j) {
+    var E = ensembleMembers(j);
+    if (!E) return 0;
+    var idx = {};
+    for (var i = 0; i < E.time.length; i++) idx[E.time[i]] = i;
+    var filled = 0;
+    rows.forEach(function (r) {
+      var ei = idx[r.ts + 3600];
+      if (ei == null) return;
+      var vals = E.cols.map(function (c) { return c[ei]; });
+      var b = bandCounts(vals);
+      if (!b.n) return;
+      var p3 = pct3(b.l, b.m, b.h, b.n); r.l = p3[0]; r.m = p3[1]; r.h = p3[2]; r.n = b.n; r.est = false;
+      filled++;
+    });
+    return filled;
+  }
+
+  function rowsFromEnsemble(j) {
+    var E = ensembleMembers(j);
+    if (!E) return { rows: [], tz: null };
+    var rows = E.time.slice(0, -1).map(blankRow);
+    applyEnsemble(rows, j);
+    return { rows: rows, tz: validTz(j.timezone) };
+  }
+
+  function applyProbFallback(rows) {
+    var c = 0;
+    rows.forEach(function (r) {
+      if (r.l != null || r.prob == null) return;
+      r.l = 0; r.m = 0; r.h = 0; r.est = true; r.n = 0;
+      var a = r.amt || 0;
+      if (a > CFG.HEAVY_OVER) r.h = r.prob; else if (a >= CFG.MED_MIN) r.m = r.prob; else r.l = r.prob;
+      c++;
+    });
+    return c;
+  }
+
+  // Coverage decision, kept pure so it is unit-testable: completeness
+  // (every displayed hour has ensemble odds) is separate from cache
+  // policy (90% coverage is good enough to cache). Anything between
+  // none and complete is partial and must be disclosed, even at 44/48.
+  function oddsState(filled, total) {
+    if (!total || !filled) return { state: "none", cacheOk: false };
+    return {
+      state: filled >= total ? "complete" : "partial",
+      cacheOk: filled >= Math.ceil(total * 0.9)
+    };
+  }
+
+  function mergeBase(rows, savedRows) {
+    if (!savedRows) return rows;
+    var by = {};
+    savedRows.forEach(function (s) { by[s.ts] = s; });
+    rows.forEach(function (r) {
+      var s = by[r.ts];
+      if (!s) return;
+      ["temp", "hum", "wind", "code", "day", "prob", "amt"].forEach(function (f) { if (r[f] == null && s[f] != null) r[f] = s[f]; });
+    });
+    return rows;
+  }
+
+  var NWS_RULES = [
+    [/thunder|t-storm/, 95], [/freezing|sleet|ice pellets/, 66], [/heavy snow|blizzard/, 75], [/snow|flurr/, 71],
+    [/heavy rain/, 65], [/drizzle/, 51], [/light rain|chance rain|slight chance/, 61], [/rain|showers/, 63],
+    [/fog|haze|smoke|mist/, 45], [/mostly cloudy|cloudy|overcast/, 3], [/partly/, 2], [/mostly (sunny|clear)/, 1], [/sunny|clear|fair/, 0]
+  ];
+  function nwsCode(text) {
+    var s = String(text || "").toLowerCase();
+    for (var i = 0; i < NWS_RULES.length; i++) if (NWS_RULES[i][0].test(s)) return NWS_RULES[i][1];
+    return 3;
+  }
+  function parseWindMph(s) {
+    if (typeof s === "number") return s;
+    var m = String(s || "").match(/\d+(\.\d+)?/g);
+    if (!m) return null;
+    var v = Math.max.apply(null, m.map(Number));
+    return /km/i.test(s) ? v / 1.609344 : v;
+  }
+  function rowsFromNws(j, tz) {
+    var P = j && j.properties && j.properties.periods;
+    if (!Array.isArray(P)) return { rows: [], tz: null };
+    var rows = [];
+    P.forEach(function (p) {
+      var ts = Math.floor(Date.parse(p.startTime) / 1000);
+      if (!isFinite(ts)) return;
+      var r = blankRow(ts);
+      var t = num(p.temperature);
+      r.temp = t == null ? null : (p.temperatureUnit === "C" ? t * 9 / 5 + 32 : t);
+      r.hum = num(p.relativeHumidity && p.relativeHumidity.value);
+      r.wind = parseWindMph(p.windSpeed);
+      r.gust = p.windGust ? parseWindMph(p.windGust) : null;
+      r.day = p.isDaytime ? 1 : 0;
+      r.code = nwsCode(p.shortForecast);
+      r.prob = num(p.probabilityOfPrecipitation && p.probabilityOfPrecipitation.value);
+      rows.push(r);
+    });
+    return { rows: rows, tz: validTz(tz) };
+  }
+
+  var MET_SYM = { clearsky: 0, fair: 1, partlycloudy: 2, cloudy: 3, fog: 45,
+    lightrainshowers: 61, lightrain: 61, rainshowers: 63, rain: 63, heavyrainshowers: 65, heavyrain: 65,
+    lightsleet: 66, sleet: 66, heavysleet: 67, lightsleetshowers: 66, sleetshowers: 66, heavysleetshowers: 67,
+    lightsnowshowers: 71, lightsnow: 71, snowshowers: 73, snow: 73, heavysnowshowers: 75, heavysnow: 75 };
+  function metSymbol(sym) {
+    if (!sym) return { code: null, day: null };
+    var s = String(sym), day = null, m = s.match(/_(day|night|polartwilight)$/);
+    if (m) { day = m[1] === "night" ? 0 : 1; s = s.slice(0, -m[0].length); }
+    if (s.indexOf("thunder") >= 0) return { code: 95, day: day };
+    return { code: Object.prototype.hasOwnProperty.call(MET_SYM, s) ? MET_SYM[s] : 3, day: day };
+  }
+  function rowsFromMet(j, tz) {
+    var S = j && j.properties && j.properties.timeseries;
+    if (!Array.isArray(S)) return { rows: [], tz: null };
+    var rows = [];
+    S.forEach(function (e) {
+      var d = e.data || {}, n1 = d.next_1_hours;
+      if (!n1) return;
+      var ts = Math.floor(Date.parse(e.time) / 1000);
+      if (!isFinite(ts)) return;
+      var r = blankRow(ts), det = (d.instant && d.instant.details) || {};
+      r.temp = det.air_temperature == null ? null : det.air_temperature * 9 / 5 + 32;
+      r.hum = num(det.relative_humidity);
+      r.wind = det.wind_speed == null ? null : det.wind_speed * 2.236936;
+      r.gust = det.wind_speed_of_gust == null ? null : det.wind_speed_of_gust * 2.236936;
+      var sym = metSymbol(n1.summary && n1.summary.symbol_code);
+      r.code = sym.code; r.day = sym.day;
+      var mm = num(n1.details && n1.details.precipitation_amount);
+      r.amt = mm == null ? null : mm / 25.4;
+      r.prob = num(n1.details && n1.details.probability_of_precipitation);
+      rows.push(r);
+    });
+    return { rows: rows, tz: validTz(tz) };
+  }
+
+  function nowSec() { return Math.floor(Date.now() / 1000); }
+
+  function visibleRows(rows, now) {
+    now = now == null ? nowSec() : now;
+    return (rows || []).filter(function (r) { return r.ts + 3600 > now; }).slice(0, CFG.HOURS);
+  }
+  function isNowRow(r, now) { now = now == null ? nowSec() : now; return r.ts <= now && now < r.ts + 3600; }
+
+  var fmtCache = {};
+  function fmt(tz, opts) {
+    var k = tz + "|" + JSON.stringify(opts);
+    return fmtCache[k] || (fmtCache[k] = new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz }, opts)));
+  }
+  function partsAt(ms, tz, opts) {
+    var o = {};
+    fmt(tz, opts).formatToParts(new Date(ms)).forEach(function (p) { o[p.type] = p.value; });
+    return o;
+  }
+  var O_HOUR = { hour: "numeric", minute: "2-digit", hour12: true };
+  var O_DAY = { weekday: "short", month: "short", day: "numeric", year: "numeric" };
+  var O_FULL = { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true, timeZoneName: "short" };
+  function hourLabel(ts, tz) {
+    var p = partsAt(ts * 1000, tz, O_HOUR);
+    return p.hour + (p.minute !== "00" ? ":" + p.minute : "") + " " + p.dayPeriod;
+  }
+  function dayKey(ts, tz) { var p = partsAt(ts * 1000, tz, O_DAY); return p.year + "-" + p.month + "-" + p.day; }
+  function shortDay(ts, tz) { return partsAt(ts * 1000, tz, O_DAY).weekday; }
+  function localHour(ts, tz) { return +partsAt(ts * 1000, tz, { hour: "numeric", hourCycle: "h23" }).hour % 24; }
+  function fmtStamp(ms, tz) {
+    var p = partsAt(ms, tz, O_FULL);
+    return p.weekday + ", " + p.month + " " + p.day + " at " + p.hour + ":" + p.minute + " " + p.dayPeriod + " " + p.timeZoneName;
+  }
+  function amtLabel(a) {
+    if (a == null) return "—";
+    if (a < 0.005) return "0 in";
+    return (Math.round(a * 100) / 100) + " in";
+  }
+
+  function total(r) { return r.l == null ? null : r.l + r.m + r.h; }
+
+  function summarize(rows) {
+    var known = (rows || []).filter(function (r) { return r.l != null; });
+    if (!rows || !rows.length) return { kind: "none" };
+    if (!known.length) return { kind: "unknown" };
+    var next = null;
+    known.forEach(function (r) {
+      if (!next && total(r) >= CFG.NEXT_RAIN_MIN) next = r;
+    });
+    return {
+      kind: next ? "rain" : "dry", next: next,
+      partial: known.length < rows.length, est: known.some(function (r) { return r.est; })
+    };
+  }
+
+  var F = ["ts", "temp", "hum", "wind", "code", "day", "prob", "amt", "l", "m", "h", "n", "est", "gust", "feels"];
+  function rnd(v, d) { if (v == null) return null; var p = Math.pow(10, d); return Math.round(v * p) / p; }
+  function pack(rows) {
+    return rows.map(function (r) {
+      var a = [r.ts, rnd(r.temp, 1), rnd(r.hum, 0), rnd(r.wind, 1), r.code, r.day, r.prob, rnd(r.amt, 3), r.l, r.m, r.h, r.n || 0, r.est ? 1 : 0, rnd(r.gust, 1), rnd(r.feels, 1)];
+      while (a.length > 11 && (a[a.length - 1] === 0 || a[a.length - 1] == null)) a.pop();
+      return a;
+    });
+  }
+  function unpack(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(Array.isArray).map(function (a) {
+      var r = {};
+      F.forEach(function (f, i) { r[f] = typeof a[i] === "number" && isFinite(a[i]) ? a[i] : null; });
+      r.est = !!r.est; r.n = r.n || 0;
+      return r;
+    }).filter(function (r) { return r.ts != null; });
+  }
+
+  function storeNew() { return { v: 3, order: [], e: {} }; }
+  function storePut(st, key, entry, max) {
+    st.e[key] = entry;
+    st.order = [key].concat(st.order.filter(function (k) { return k !== key; })).slice(0, max || CFG.LRU_MAX);
+    Object.keys(st.e).forEach(function (k) { if (st.order.indexOf(k) < 0) delete st.e[k]; });
+    return st;
+  }
+  function storeValid(st) { return !!st && st.v === 3 && Array.isArray(st.order) && st.e && typeof st.e === "object"; }
+
+  return {
+    CFG: CFG, normLoc: normLoc, keyOf: keyOf, sameLoc: sameLoc, parseQuery: parseQuery, buildQuery: buildQuery, maybeUS: maybeUS, validTz: validTz,
+    forecastUrl: forecastUrl, ensembleUrl: ensembleUrl, nwsPointsUrl: nwsPointsUrl, metUrl: metUrl, geocodeUrl: geocodeUrl, nominatimUrl: nominatimUrl, nominatimLoc: nominatimLoc, minutelyUrl: minutelyUrl, parseMinutely: parseMinutely, minutelyPack: minutelyPack, slotLabel: slotLabel, minuteOf: minuteOf,
+    rowsFromOpenMeteo: rowsFromOpenMeteo, rowsFromEnsemble: rowsFromEnsemble, rowsFromNws: rowsFromNws, rowsFromMet: rowsFromMet,
+    bandCounts: bandCounts, applyEnsemble: applyEnsemble, applyProbFallback: applyProbFallback, oddsState: oddsState, mergeBase: mergeBase,
+    nwsCode: nwsCode, parseWindMph: parseWindMph, metSymbol: metSymbol,
+    nowSec: nowSec, visibleRows: visibleRows, isNowRow: isNowRow, hourLabel: hourLabel, dayKey: dayKey, shortDay: shortDay, localHour: localHour,
+    fmtStamp: fmtStamp, fmt: fmt, partsAt: partsAt, amtLabel: amtLabel, total: total, summarize: summarize,
+    pack: pack, unpack: unpack, storeNew: storeNew, storePut: storePut, storeValid: storeValid
+  };
+})();
+if (typeof module !== "undefined") module.exports = HRO;
+else {
+
+  var hroDebug = false;
+  try { hroDebug = /[?#&]debug=1(?:&|$)/.test(location.search + location.hash) || localStorage.getItem("hro.debug") === "1"; } catch (e) {}
+  if (hroDebug) window.HRO = HRO;
+  document.currentScript.__hro = HRO;
+}
+})();
+</script>
+
+<!-- ======================================================================
+     UI: DOM, network, storage, lifecycle.
+     ====================================================================== -->
+<script>
+(function () {
+  "use strict";
+  var coreEl = document.getElementById("hro-core");
+  var H = (coreEl && coreEl.__hro) || window.HRO, CFG = H.CFG;
+  if (coreEl) coreEl.__hro = null;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = {
+    name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), now: $("headNow"), hol: $("headHol"), chips: $("favChips"),
+    notice: $("notice"), tableBox: $("tableBox"), foot: $("footNote"),
+    strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
+  };
+
+  var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1", cols: "hro.cols.v1", def: "hro.default.v1" };
+  function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  lsDel("hro.lastGood.v2");
+
+  var MAX_FAVS = 3;
+  var DEFAULT_FAVS = [
+    { name: "Hoboken, New Jersey", short: "Hoboken", lat: 40.7433, lon: -74.0324, tz: "America/New_York", cc: "US" },
+    { name: "New York City, New York", short: "NYC", lat: 40.7128, lon: -74.006, tz: "America/New_York", cc: "US" },
+    { name: "San Francisco, California", short: "SF", lat: 37.7749, lon: -122.4194, tz: "America/Los_Angeles", cc: "US" }
+  ];
+  var FAVS = DEFAULT_FAVS.map(H.normLoc);
+  (function () {
+    var s = lsGet(LS.favs);
+    if (Array.isArray(s)) { FAVS = s.map(H.normLoc).filter(Boolean).slice(0, MAX_FAVS); return; }
+    var q = lsGet("hro.quick.v1");
+    if (Array.isArray(q) && q.length) { var m = q.map(H.normLoc).filter(Boolean).slice(0, MAX_FAVS); if (m.length) FAVS = m; }
+  })();
+  lsDel("hro.quick.v1");
+  function saveFavs() { lsSet(LS.favs, FAVS); }
+  function isFav(loc) { return FAVS.some(function (f) { return H.sameLoc(f, loc); }); }
+  function defaultLoc() {
+    var k = lsGet(LS.def);
+    for (var i = 0; i < FAVS.length; i++) if (H.keyOf(FAVS[i]) === k) return FAVS[i];
+    return FAVS[0] || null;
+  }
+
+  var store = lsGet(LS.data);
+  if (!H.storeValid(store)) store = H.storeNew();
+  function saveStore() {
+    while (!lsSet(LS.data, store) && store.order.length > 1) H.storePut(store, store.order[0], store.e[store.order[0]], store.order.length - 1);
+  }
+  function getEntry(loc) {
+    var e = store.e[H.keyOf(loc)];
+    if (!e) return null;
+
+    var now = Date.now();
+    var m15 = (e.m15 && now - e.at < CFG.TTL_MS && e.m15.onset * 1000 >= now - 15 * 60 * 1000 && Array.isArray(e.m15.slots) &&
+      e.m15.slots.every(function (s) { return Array.isArray(s) && typeof s[0] === "number" && typeof s[1] === "number"; })) ? e.m15 : null;
+    return { rows: H.unpack(e.rows), tz: e.tz, at: e.at, src: e.src, oddsOk: !!e.oddsOk, m15: m15, sun: Array.isArray(e.sun) ? e.sun : null };
+  }
+  function putEntry(loc, v) {
+    H.storePut(store, H.keyOf(loc), { rows: H.pack(v.rows), tz: v.tz, at: v.at, src: v.src, oddsOk: !!v.oddsOk, m15: v.m15 || null, sun: v.sun || null });
+    saveStore();
+  }
+  var nwsPoints = lsGet(LS.nws) || {};
+
+  var BAKED = null;
+  try { BAKED = JSON.parse($("hro-baked").textContent); } catch (e) {}
+  function bakedFor(loc) {
+    if (!BAKED || !BAKED.loc || !H.sameLoc(BAKED.loc, loc)) return null;
+    return { rows: H.unpack(BAKED.rows), tz: BAKED.tz, at: BAKED.at, src: BAKED.src, oddsOk: true, baked: true, m15: null, sun: null };
+  }
+
+  var tempMode = "temp", viewMode = "grid", themeChoice = "dark", colHum = true, colWind = true;
+  var currentLoc = FAVS[0] || H.normLoc(DEFAULT_FAVS[0]);
+  var savedLoc = H.normLoc(lsGet(LS.loc));
+  if (savedLoc) currentLoc = savedLoc;
+  var urlLoc = H.parseQuery(location.hash) || H.parseQuery(location.search);
+  if (urlLoc && !(savedLoc && H.sameLoc(savedLoc, urlLoc))) currentLoc = urlLoc;
+  var isCurrentMode = lsGet(LS.cur) === H.keyOf(currentLoc);
+  if (!urlLoc) { var dl = defaultLoc(); if (dl) { currentLoc = dl; isCurrentMode = false; } }
+
+  function settingsSuffix() {
+    var p = [];
+    if (tempMode === "feels") p.push("t=feels");
+    if (viewMode === "hourly") p.push("v=hourly");
+    if (themeChoice === "system" || themeChoice === "light") p.push("th=" + themeChoice);
+    if (!colHum || !colWind) { var c = (colHum ? "h" : "") + (colWind ? "w" : ""); p.push("cols=" + (c || "none")); }
+    return p.length ? "&" + p.join("&") : "";
+  }
+  function writeUrl(loc) { try { history.replaceState(null, "", H.buildQuery(isCurrentMode ? { lat: loc.lat, lon: loc.lon, tz: loc.tz } : loc) + settingsSuffix()); } catch (e) {} }
+  function writeSettingsUrl() { if (currentLoc) writeUrl(currentLoc); }
+  function rememberLoc(loc) {
+    lsSet(LS.loc, loc);
+    if (isCurrentMode) lsSet(LS.cur, H.keyOf(loc)); else lsDel(LS.cur);
+    writeUrl(loc);
+  }
+
+  var inflight = {}, breakers = {};
+  function mkErr(msg, extra) { var e = new Error(msg); for (var k in extra) e[k] = extra[k]; return e; }
+  function hostOf(url) { try { return new URL(url).host; } catch (e) { return url; } }
+  function svcName(host) {
+    if (host === "api.open-meteo.com") return "Open-Meteo forecast";
+    if (host === "ensemble-api.open-meteo.com") return "Open-Meteo ensemble";
+    if (host === "api.weather.gov") return "NWS";
+    if (host === "api.met.no") return "MET Norway";
+    if (host === "nominatim.openstreetmap.org") return "Nominatim";
+    return host || "weather service";
+  }
+  function svcCode(host) {
+    if (host === "api.open-meteo.com") return "OM";
+    if (host === "ensemble-api.open-meteo.com") return "ENS";
+    if (host === "api.weather.gov") return "NWS";
+    if (host === "api.met.no") return "MET";
+    if (host === "nominatim.openstreetmap.org") return "NOM";
+    return "SVC";
+  }
+  /* Error codes (one catalog; every error carries e.code). Plain
+     language goes in e.message for users; the code is for AI/agents
+     and for code. Notes also carry it as data-err in the DOM.
+       OM_<status>  Open-Meteo forecast HTTP error (OM_429 daily
+                    limit, OM_503 unavailable, OM_404, OM_500).
+       ENS_<status> Open-Meteo ensemble HTTP error (ENS_429, ...).
+       NWS_<status> NWS HTTP error (NWS_404 point/forecast not
+                    found, NWS_500).
+       MET_<status> MET Norway HTTP error.
+       <SVC>_TIMEOUT  Request timed out (OM_TIMEOUT, NWS_TIMEOUT).
+       <SVC>_NETWORK  Network error reaching it (OM_NETWORK).
+       <SVC>_OFFLINE  Device offline reaching it (OM_OFFLINE).
+       ABORTED      Request aborted; a newer load superseded it.
+       BREAKER      A service is paused after repeated failures
+                    (429/503); the stored code is reused when known,
+                    otherwise BREAKER.
+       NWS_NO_URL   NWS points had no forecast URL.
+       NWS_OUTSIDE  Location is outside NWS coverage.
+       EMPTY        Forecast returned no usable hours.
+       ENS_PARTIAL  Ensemble odds cover only part of the window;
+                    the rest are ~ estimates.
+       CACHED       Showing a saved forecast inside its 20-minute
+                    freshness window; note says when it was saved.
+       NOM_<status> Nominatim geocoding HTTP error (NOM_429, ...). */
+  function getJSON(url, o) {
+    o = o || {};
+    var host = hostOf(url), b = breakers[host];
+    if (!o.force && b && Date.now() < b.until) return Promise.reject(mkErr(b.reason + ", paused for a few minutes", { breaker: true, code: b.code || "BREAKER" }));
+    var key = url + (o.force ? "#force" : "");
+    if (inflight[key]) return inflight[key];
+    var ctl = new AbortController(), timedOut = false;
+    var timer = setTimeout(function () { timedOut = true; ctl.abort(); }, o.timeout || 12000);
+    var onOuter = function () { if (inflight[key] === p) delete inflight[key]; ctl.abort(); };
+    if (o.signal) { if (o.signal.aborted) ctl.abort(); else o.signal.addEventListener("abort", onOuter); }
+    var p = fetch(url, { cache: (o.force || o.noStore) ? "no-store" : "default", signal: ctl.signal, credentials: "omit" })
+      .then(function (r) {
+        if (r.ok) return r.json();
+        return r.json().catch(function () { return null; }).then(function (j) {
+          var why = j && (j.reason || j.detail) ? " — " + (j.reason || j.detail) : "";
+          var msg = svcName(host) + ": HTTP " + r.status + why;
+          var code = svcCode(host) + "_" + r.status;
+          if (r.status === 429 || r.status === 503) {
+            var ra = parseFloat(r.headers.get("Retry-After"));
+            breakers[host] = { until: Date.now() + (ra > 0 ? Math.min(ra * 1000, 15 * 60000) : CFG.BREAKER_MS), reason: msg, code: code };
+          }
+          throw mkErr(msg, { status: r.status, code: code });
+        });
+      })
+      .catch(function (e) {
+        if (o.signal && o.signal.aborted) throw mkErr("Request aborted", { aborted: true, code: "ABORTED" });
+        if (timedOut) throw mkErr(svcName(host) + ": timed out", { timeout: true, code: svcCode(host) + "_TIMEOUT" });
+        if (e && e.status) throw e;
+        var off = navigator.onLine === false;
+        throw mkErr(svcName(host) + ": " + (off ? "offline" : "network error"), { network: true, code: svcCode(host) + "_" + (off ? "OFFLINE" : "NETWORK") });
+      })
+      .then(function (v) { cleanup(); return v; }, function (e) { cleanup(); throw e; });
+    function cleanup() {
+      clearTimeout(timer);
+      if (o.signal) o.signal.removeEventListener("abort", onOuter);
+      if (inflight[key] === p) delete inflight[key];
+    }
+    inflight[key] = p;
+    return p;
+  }
+  function getWithRetry(url, o) {
+    return getJSON(url, o).catch(function (e) {
+      if (e.aborted || e.breaker || e.status === 429 || e.status === 503 || (e.status >= 400 && e.status < 500)) throw e;
+      return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJSON(url, o); });
+    });
+  }
+
+  function saveNwsPoints() {
+    var now = Date.now(), week = 7 * 864e5;
+    Object.keys(nwsPoints).forEach(function (k) { if (now - (nwsPoints[k].at || 0) > week) delete nwsPoints[k]; });
+    Object.keys(nwsPoints).sort(function (a, b) { return (nwsPoints[b].at || 0) - (nwsPoints[a].at || 0); }).slice(16)
+      .forEach(function (k) { delete nwsPoints[k]; });
+    lsSet(LS.nws, nwsPoints);
+  }
+  function nwsBase(loc, o) {
+    var k = H.keyOf(loc), pt = nwsPoints[k], week = 7 * 864e5, cc = loc.cc || "";
+
+    var noneFresh = !!(pt && pt.none && pt.cc === cc && Date.now() - pt.at < (cc ? week : 3600000));
+    var pointP = ((pt && !pt.none && Date.now() - pt.at < week && typeof pt.url === "string" && pt.url.indexOf("https://api.weather.gov/") === 0) || noneFresh) ? Promise.resolve(pt) :
+      getJSON(H.nwsPointsUrl(loc), Object.assign({}, o, { noStore: true })).then(function (j) {
+        var p = j && j.properties;
+
+        if (!p || typeof p.forecastHourly !== "string" || p.forecastHourly.indexOf("https://api.weather.gov/") !== 0) throw mkErr("NWS: no forecast URL for this point", { code: "NWS_NO_URL" });
+        var v = { url: p.forecastHourly, tz: p.timeZone, at: Date.now() };
+        nwsPoints[k] = v; saveNwsPoints(); return v;
+      }, function (e) {
+        if (e.status === 404) { nwsPoints[k] = { none: true, cc: cc, at: Date.now() }; saveNwsPoints(); }
+        throw e;
+      });
+    return pointP.then(function (v) {
+      if (v.none) throw mkErr("NWS: outside coverage area", { code: "NWS_OUTSIDE" });
+      return getJSON(v.url, o).then(function (j) { return H.rowsFromNws(j, v.tz); });
+    });
+  }
+
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function wxKind(r, isDay) {
+    var c = r.code;
+    if (c == null) {
+      var a = r.amt || 0;
+      return a > CFG.HEAVY_OVER ? ["heavy", "Heavy rain"] : a >= CFG.MED_MIN ? ["rain", "Rain"] : a >= CFG.LIGHT_MIN ? ["drizzle", "Light rain"] : ["cloud", "No condition data"];
+    }
+    if (c <= 1) return [isDay ? "sun" : "moon", c ? "Mainly clear" : "Clear"];
+    if (c === 2) return [isDay ? "psun" : "pmoon", "Partly cloudy"];
+    if (c === 3) return ["cloud", "Overcast"];
+    if (c === 45 || c === 48) return ["fog", "Fog"];
+    if (c >= 51 && c <= 55) return ["drizzle", "Drizzle"];
+    if (c === 56 || c === 57 || c === 66 || c === 67) return ["ice", "Freezing rain or sleet"];
+    if (c === 61 || c === 80) return ["rain", "Light rain"];
+    if (c === 63 || c === 81) return ["rain", "Rain"];
+    if (c === 65 || c === 82) return ["heavy", "Heavy rain"];
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ["snow", "Snow"];
+    if (c >= 95) return ["thunder", "Thunderstorm"];
+    return ["cloud", "Cloudy"];
+  }
+
+  var ICON = (function () {
+    var cl = '<path d="M7 18h9.2a3.8 3.8 0 0 0 .7-7.5A5.5 5.5 0 0 0 6.2 12 3.2 3.2 0 0 0 7 18z" fill="#8e9aa3"/>';
+    var cs = '<path d="M9 19h8a3.2 3.2 0 0 0 .6-6.3A4.8 4.8 0 0 0 8.6 14 2.8 2.8 0 0 0 9 19z" fill="#8e9aa3"/>';
+    var drops = function (c, w) { return '<g stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"><line x1="9" y1="19.6" x2="8" y2="22"/><line x1="13" y1="19.6" x2="12" y2="22"/><line x1="17" y1="19.6" x2="16" y2="22"/></g>'; };
+    return {
+      sun: '<circle cx="12" cy="12" r="4.2" fill="#f7ce46"/><g stroke="#f7ce46" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.2v2.2M12 19.6v2.2M2.2 12h2.2M19.6 12h2.2M5 5l1.6 1.6M17.4 17.4 19 19M5 19l1.6-1.6M17.4 6.6 19 5"/></g>',
+      moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z" fill="#d7dee6"/>',
+      psun: '<circle cx="8" cy="8" r="3" fill="#f7ce46"/><g stroke="#f7ce46" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.8v1.6M1.8 8h1.6M3.6 3.6l1.1 1.1"/></g>' + cs,
+      pmoon: '<path d="M13.5 3.2A5.2 5.2 0 1 1 7 10.5a4.2 4.2 0 0 0 6.5-7.3z" fill="#d7dee6"/>' + cs,
+      cloud: cl,
+      fog: '<path d="M7 14h9.2a3.6 3.6 0 0 0 .7-7.1A5.3 5.3 0 0 0 6.2 8.6 3 3 0 0 0 7 14z" fill="#8e9aa3"/><g stroke="#b9c2c9" stroke-width="1.7" stroke-linecap="round"><path d="M5 17.5h14M7 20.5h10"/></g>',
+      drizzle: cl + '<g stroke="#a5d8ff" stroke-width="1.8" stroke-linecap="round"><path d="M9 20l-.6 1.8M13 20l-.6 1.8M17 20l-.6 1.8"/></g>',
+      rain: cl + drops("#38bdf8", 1.9),
+      heavy: '<path d="M7 16h9.2a3.8 3.8 0 0 0 .7-7.5A5.5 5.5 0 0 0 6.2 10 3.2 3.2 0 0 0 7 16z" fill="#6f7d88"/><g stroke="#4aa3e8" stroke-width="2" stroke-linecap="round"><path d="M7.5 18l-1.2 3M11.5 18l-1.2 3M15.5 18l-1.2 3M19 18l-1.2 3"/></g>',
+      ice: cl + '<g fill="#cfe8f7"><circle cx="9" cy="20.6" r="1.1"/></g>' + '<g stroke="#6db3f2" stroke-width="1.8" stroke-linecap="round"><path d="M13 19.6l-1 2.4M17 19.6l-1 2.4"/></g>',
+      snow: cl + '<g fill="#cfe8f7"><circle cx="9" cy="20.6" r="1.15"/><circle cx="13" cy="20.6" r="1.15"/><circle cx="17" cy="20.6" r="1.15"/></g>',
+      thunder: '<path d="M7 15h9.2a3.8 3.8 0 0 0 .7-7.5A5.5 5.5 0 0 0 6.2 9 3.2 3.2 0 0 0 7 15z" fill="#8e9aa3"/><path d="M12.6 15.2 9.8 19h2l-1 3.2 3.4-4.4h-2.1l1-2.6z" fill="#f7ce46"/>'
+    };
+  })();
+  function wxInfo(r, tz) {
+    var h24 = H.localHour(r.ts, tz);
+    var isDay = r.day != null ? !!r.day : (h24 >= 6 && h24 < 18);
+    var k = wxKind(r, isDay), kind = k[0];
+    if (kind === "rain" && (r.amt || 0) >= CFG.MED_MIN) kind = "heavy";
+    var cond = kind === "sun" ? "Sunny" : kind === "moon" ? "Clear" : (kind === "psun" || kind === "pmoon") ? "Cloudy" : k[1];
+    return { kind: kind, label: k[1], cond: cond };
+  }
+  function precipType(r) {
+    var tot = (r.l || 0) + (r.m || 0) + (r.h || 0);
+    if (tot <= 0 && !(r.amt && r.amt >= CFG.LIGHT_MIN)) return null;
+    var c = r.code;
+    if (c == null) return "Rain";
+    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "Snow";
+    if (c >= 95) return "Thunderstorm";
+    if (c === 56 || c === 57 || c === 66 || c === 67) return "Sleet";
+    if (c >= 51 && c <= 55) return "Drizzle";
+    return "Rain";
+  }
+  // Map a precipitation label to its pt-* class suffix, for the
+  // sub verdict type (v56). The header condition/rate uses AMT_CLS.
+  function typeCls(label) {
+    if (!label) return "rain";
+    if (label === "Drizzle") return "drizzle";
+    if (label === "Snow") return "snow";
+    if (label === "Sleet") return "sleet";
+    if (label === "Thunderstorm") return "thunderstorm";
+    return "rain";
+  }
+  // Precipitation label with intensity: wxInfo gives the condition
+  // with intensity ("Light rain", "Heavy rain", "Drizzle"), while
+  // precipType gives only the type ("Rain"). Use the condition label
+  // so the sub, grid caption, and chit agree with the Now line.
+  // "Freezing rain or sleet" is shortened to "Sleet" for the small labels.
+  function precipLabel(r, tz) {
+    var wl = wxInfo(r, tz).label;
+    if (wl === "Freezing rain or sleet") return "Sleet";
+    if (wl === "Light rain" || wl === "Rain" || wl === "Heavy rain" || wl === "Drizzle" || wl === "Snow" || wl === "Thunderstorm") return wl;
+    return precipType(r) || "Rain";
+  }
+  function wxImgTag(kind) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[kind] || ICON.cloud) + "</svg>";
+  }
+
+  // First dry hour after a timestamp: total < 20% and amt < 0.01.
+  // Null when the rain does not end within the 48h window.
+  function firstDryAfter(rows, ts) {
+    var out = null;
+    (rows || []).forEach(function (r) {
+      if (out != null || r.ts <= ts) return;
+      var t = H.total(r);
+      if ((t == null || t < CFG.NEXT_RAIN_MIN) && (r.amt == null || r.amt < CFG.LIGHT_MIN)) out = r.ts;
+    });
+    return out;
+  }
+  function onsetInfo(rows, tz) {
+
+    // If it is raining right now, say so. The m15/hourly onset below is
+    // for the NEXT rain; reporting it while it is already raining
+    // contradicts the Now line (e.g. "Drizzle starts 2:15 AM" while
+    // Light rain is falling at 1:40 AM). A wet current hour is
+    // amt >= 0.01 in/hr or L/M/H total >= 20%.
+    var nowS = H.nowSec(), curRow = null;
+    (rows || []).forEach(function (r) { if (H.isNowRow(r, nowS)) curRow = r; });
+    if (curRow && ((curRow.amt != null && curRow.amt >= CFG.LIGHT_MIN) || (H.total(curRow) != null && H.total(curRow) >= CFG.NEXT_RAIN_MIN))) {
+      return { type: precipLabel(curRow, tz), now: true, ts: curRow.ts, ends: firstDryAfter(rows, curRow.ts) };
+    }
+    if (view && view.m15 && view.m15.onset) {
+      var ots = view.m15.onset, orow = null;
+      rows.forEach(function (r) { if (ots >= r.ts && ots < r.ts + 3600) orow = r; });
+      var type = (orow && precipLabel(orow, tz)) || "Rain";
+      var mins = Math.round((ots * 1000 - Date.now()) / 60000);
+      if (mins >= -14) {
+        return { type: type, start: ots, ends: firstDryAfter(rows, ots), ts: ots };
+      }
+    }
+    var s = H.summarize(rows);
+    if (s.kind === "rain" && s.next) {
+      var t2 = precipLabel(s.next, tz) || "Rain";
+      return { type: t2, start: s.next.ts, ends: firstDryAfter(rows, s.next.ts), ts: s.next.ts };
+    }
+    if (s.kind === "dry") return { dry: true };
+    return null;
+  }
+
+  var busy = false;
+  function renderHead(rows, tz, now, nowRow) {
+    // Header shows the actual city name (e.g. "San Francisco"), not
+    // the abbreviated chip label (e.g. "SF"). The chip is the bubble;
+    // the header is the title.
+    var cityName = (view.loc.name || view.loc.short).split(",")[0];
+    el.name.textContent = cityName;
+    el.currentTag.hidden = !isCurrentMode || isPlaceholder(view.loc.name);
+    document.title = "Rain odds · " + cityName;
+
+    var p = H.partsAt(Date.now(), tz, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
+    var nowTxt = (p.weekday + ", " + p.month + " " + p.day + " · " + p.hour + ":" + p.minute + " " + p.dayPeriod).replace(/ /g, "\u00a0");
+    var parts = ['<span class="head-now">' + esc(nowTxt) + "</span>"];
+    // Prominent Now line (v50): big temp + condition + rate when wet.
+    // Lives in #headNow next to the controls, so the left column
+    // (title + Now) matches the right column (buttons + toggle) and
+    // there is no blank space. The sub below keeps date/time + verdict.
+    // now/nowRow come from render() so the header, grid, and chits all
+    // use the same 'now'; callers that do not pass them recompute.
+    if (rows && rows.length) {
+      var nowS = now == null ? H.nowSec() : now;
+      if (!nowRow) {
+        for (var ni = 0; ni < rows.length; ni++) { if (H.isNowRow(rows[ni], nowS)) { nowRow = rows[ni]; break; } }
+      }
+      if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null)) {
+        var wi = wxInfo(nowRow, tz);
+        var wetNow = nowRow.amt != null && nowRow.amt >= CFG.LIGHT_MIN;
+        var nowPt = precipType(nowRow);
+        var nowPtCls = nowPt ? " pt-" + (AMT_CLS[nowPt] || "rain") : "";
+        var nh = '<span class="now-ic">' + wxImgTag(wi.kind) + "</span>";
+        var swapFeels = tempMode === "feels" && nowRow.feels != null;
+        var bigTemp = swapFeels ? nowRow.feels : nowRow.temp;
+        if (bigTemp != null) {
+          var tc = tempColor(bigTemp);
+          nh += tc ? '<span class="now-temp" style="color:' + tc + '">' + esc(Math.round(bigTemp) + "\u00b0") + "</span>" : '<span class="now-temp">' + esc(Math.round(bigTemp) + "\u00b0") + "</span>";
+        }
+        if (bigTemp != null && Math.round(bigTemp) === 69) nh += '<span class="now-nice">Nice.</span>';
+        var condLabel = wi.label;
+        if (wetNow && nowPt === "Rain" && H.localHour(nowRow.ts, tz) === 0) condLabel = "Midnight rain";
+        nh += '<span class="now-cond' + nowPtCls + '">' + esc(condLabel) + "</span>";
+        if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) nh += '<span class="now-feels">' + (swapFeels ? "Real " + esc(Math.round(nowRow.temp) + "\u00b0") : "Feels " + esc(Math.round(nowRow.feels) + "\u00b0")) + "</span>";
+        if (wetNow) nh += '<span class="now-rate' + nowPtCls + '">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
+        el.now.innerHTML = nh;
+      } else { el.now.innerHTML = ""; }
+    } else { el.now.innerHTML = ""; }
+    // Holiday / event callout (v52): show today's holiday or event at
+    // the displayed location as a small festive pill. If today has no
+    // mark, look ahead in the 48h window (audit L8) and show the first
+    // one with a qualifier ("tomorrow" or the weekday). Hidden when
+    // there is no mark in the window.
+    var isUS = !!(view && view.loc && H.maybeUS(view.loc));
+    var holMark = null, holWhen = "";
+    var todayMarks = dayMarks(Math.floor(Date.now() / 1000), tz, isUS);
+    if (todayMarks && todayMarks.length) { holMark = todayMarks[0]; }
+    else {
+      var nowS = Math.floor(Date.now() / 1000), seenDay = {};
+      seenDay[H.dayKey(nowS, tz)] = true;
+      var tomKey = H.dayKey(nowS + 86400, tz);
+      for (var hh = 1; hh <= 48 && !holMark; hh++) {
+        var ts2 = nowS + hh * 3600, dk2 = H.dayKey(ts2, tz);
+        if (seenDay[dk2]) continue;
+        seenDay[dk2] = true;
+        var mk2 = dayMarks(ts2, tz, isUS);
+        if (mk2 && mk2.length) { holMark = mk2[0]; holWhen = (dk2 === tomKey) ? " tomorrow" : " " + H.shortDay(ts2, tz); }
+      }
+    }
+    if (holMark) {
+      el.hol.hidden = false;
+      el.hol.innerHTML = "<span>" + esc(holMark[1]) + "</span><span>" + esc(holMark[0]) + esc(holWhen) + "</span>";
+    } else { el.hol.hidden = true; el.hol.innerHTML = ""; }
+    var cond = "";
+    var umb = (nowRow && nowRow.l != null && nowRow.l > 80)
+      ? '<span class="umb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/></svg></span> '
+      : "";
+    if (rows && rows.length) {
+      var oi = onsetInfo(rows, tz);
+      if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
+      else if (oi && oi.now) {
+        cond = String(oi.type || "rain").toLowerCase();
+        var nowSeg = '<span class="vseg"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc("\u00a0now") + "</span>";
+        if (oi.ends != null) {
+          var firstD = H.dayKey(rows[0].ts, tz);
+          var endLbl = (H.dayKey(oi.ends, tz) !== firstD ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
+          parts.push('<span class="verdict">' + umb + nowSeg + ' · <span class="vseg">' + esc(("until " + endLbl).replace(/ /g, "\u00a0")) + "</span></span>");
+        } else { parts.push('<span class="verdict">' + umb + nowSeg + "</span>"); }
+      }
+      else if (oi) {
+        cond = String(oi.type || "rain").toLowerCase();
+        var firstD2 = H.dayKey(rows[0].ts, tz);
+        var startLbl = (H.dayKey(oi.start, tz) !== firstD2 ? H.shortDay(oi.start, tz) + " " : "") + H.hourLabel(oi.start, tz);
+        if (oi.ends != null) {
+          var endLbl = (H.dayKey(oi.ends, tz) !== H.dayKey(oi.start, tz) ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
+          parts.push('<span class="verdict">' + umb + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0" + startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
+        } else { parts.push('<span class="verdict">' + umb + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
+      }
+    }
+    if (busy) parts.push("Updating…");
+    el.sub.innerHTML = parts.join(" · ");
+  }
+
+  function n0(v, suf) { return v == null ? "&mdash;" : Math.round(v) + suf; }
+  function isLightTheme() { return document.documentElement.getAttribute("data-theme") === "light"; }
+  function tempColor(v) {
+    if (v == null) return null;
+    var t = Math.round(v), light = isLightTheme();
+    if (t <= 32) return light ? "#2563eb" : "#60a5fa";
+    if (t <= 50) return light ? "#0284c7" : "#38bdf8";
+    if (t <= 65) return light ? "#059669" : "#34d399";
+    if (t <= 80) return light ? "#d97706" : "#fbbf24";
+    return light ? "#dc2626" : "#f87171";
+  }
+  function windColor(v) {
+    if (v == null) return null;
+    var w = Math.round(v), light = isLightTheme();
+    if (w <= 10) return light ? "#16a34a" : "#4ade80";
+    if (w <= 20) return light ? "#ea580c" : "#fb923c";
+    return light ? "#dc2626" : "#f87171";
+  }
+  function tempHtml(v) {
+    if (v == null) return "&mdash;";
+    var c = tempColor(v);
+    return '<span style="color:' + c + '">' + Math.round(v) + "&deg;</span>";
+  }
+  function windCell(r) {
+    var v = r.wind;
+    if (v == null) return '<span class="cell-center">&mdash;</span>';
+    var c = windColor(v);
+    var main = '<span class="wind-num" style="color:' + c + '">' + Math.round(v) + " mph</span>";
+    if (r.gust == null) return '<span class="wind-stack">' + main + "</span>";
+    return '<span class="wind-stack">' + main + '<span class="wind-gust">gust ' + Math.round(r.gust) + "</span></span>";
+  }
+  function cumMeterBg(l, m, h, idx) {
+    if (l == null || m == null || h == null) return "";
+    l = Math.max(0, Math.min(100, l)); m = Math.max(0, Math.min(100, m)); h = Math.max(0, Math.min(100, h));
+    var cellStart = idx * 100 / 3, cellEnd = (idx + 1) * 100 / 3;
+    var segs = [
+      { from: 0, to: l, color: "var(--rain-light)" },
+      { from: l, to: l + m, color: "var(--rain-med-t)" },
+      { from: l + m, to: l + m + h, color: "var(--rain-heavy-t)" }
+    ];
+    var parts = [];
+    segs.forEach(function (sg) {
+      var a = Math.max(sg.from, cellStart), b = Math.min(sg.to, cellEnd);
+      if (b > a) parts.push({ a: (a - cellStart) / (cellEnd - cellStart) * 100, b: (b - cellStart) / (cellEnd - cellStart) * 100, color: sg.color });
+    });
+    if (!parts.length) return "";
+    var stops = [], pos = 0;
+    parts.forEach(function (p) {
+      var a = Math.round(p.a * 10) / 10, b = Math.round(p.b * 10) / 10;
+      if (a > pos) stops.push("var(--pct-track) " + pos + "% " + a + "%");
+      stops.push(p.color + " " + a + "% " + b + "%");
+      pos = b;
+    });
+    if (pos < 100) stops.push("var(--pct-track) " + pos + "% 100%");
+    return "linear-gradient(90deg, " + stops.join(", ") + ")";
+  }
+  function cumPctCell(r, idx) {
+    var v = idx === 0 ? r.l : idx === 1 ? r.m : r.h;
+    var cls = idx === 0 ? "l" : idx === 1 ? "m" : "h";
+    if (v == null) return '<span class="pct-wrap"><span class="zero">&mdash;</span><span class="pct-meter"></span></span>';
+    var numHtml = v === 0 ? '<span class="zero">0%</span>' : '<span class="num ' + cls + '">' + (r.est ? "~" : "") + v + "%</span>";
+    var bg = cumMeterBg(r.l, r.m, r.h, idx);
+    var meter = bg ? '<span class="pct-meter" aria-hidden="true" style="background:' + bg + '"></span>' : '<span class="pct-meter" aria-hidden="true"></span>';
+    return '<span class="pct-wrap">' + numHtml + meter + "</span>";
+  }
+  function stackChit(r) {
+    if (r.l == null || r.m == null || r.h == null) return "";
+    return '<div class="stackchit"><span class="stackbar" aria-hidden="true">' +
+      '<span class="stack-seg l" style="width:' + Math.min(100, Math.max(0, r.l)) + '%"></span>' +
+      '<span class="stack-seg m" style="width:' + Math.min(100, Math.max(0, r.m)) + '%"></span>' +
+      '<span class="stack-seg h" style="width:' + Math.min(100, Math.max(0, r.h)) + '%"></span></span></div>';
+  }
+  function lockGridHeader() {
+    updateDateBar();
+  }
+  var dateBarPending = false;
+  function scheduleDateBar() {
+    if (dateBarPending) return;
+    dateBarPending = true;
+    requestAnimationFrame(function () { dateBarPending = false; updateDateBar(); });
+  }
+  function updateDateBar() {
+    var bar = document.getElementById("dateStick");
+    if (!bar) return;
+    var headGrid = document.getElementById("headGrid");
+    var ref = headGrid ? headGrid.getBoundingClientRect().bottom : 0;
+    var days = el.tableBox.querySelectorAll(".gday");
+    var current = null, nearTop = false, i, r;
+    for (i = 0; i < days.length; i++) {
+      r = days[i].getBoundingClientRect();
+      if (r.top <= ref + 2) current = days[i];
+      if (r.top > ref - 2 && r.top < ref + 40) nearTop = true;
+    }
+    if (nearTop || !current) { bar.hidden = true; return; }
+    var label = current.firstChild ? (current.firstChild.textContent || "") : "";
+    bar.textContent = label;
+    var marks = current.querySelectorAll(".ghol");
+    for (var j = 0; j < marks.length; j++) bar.appendChild(marks[j].cloneNode(true));
+    bar.hidden = false;
+  }
+  function partsOf(ts, tz, weekday) { return H.partsAt(ts * 1000, tz, { weekday: weekday, month: "short", day: "numeric" }); }
+  function dayHeadLabel(ts, tz) {
+    var p = partsOf(ts, tz, "long");
+    return p.weekday + " — " + p.month + " " + p.day;
+  }
+  var HOL_WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  function usHoliday(ts, tz) {
+    var p = H.partsAt(ts * 1000, tz, { month: "numeric", day: "numeric", weekday: "short" });
+    var mo = +p.month, d = +p.day, wd = HOL_WD[p.weekday];
+    if (!mo || !d || wd == null) return null;
+    if (mo === 1 && d === 1) return ["New Year's Day", "🎉"];
+    if (mo === 6 && d === 19) return ["Juneteenth", "⭐"];
+    if (mo === 7 && d === 4) return ["Independence Day", "🎆"];
+    if (mo === 11 && d === 11) return ["Veterans Day", "🎖️"];
+    if (mo === 12 && d === 25) return ["Christmas Day", "🎄"];
+    if (wd === 1) {
+      if (mo === 1 && d >= 15 && d <= 21) return ["Martin Luther King Jr. Day", "🕊️"];
+      if (mo === 2 && d >= 15 && d <= 21) return ["Presidents Day", "🏛️"];
+      if (mo === 5 && d >= 25) return ["Memorial Day", "🇺🇸"];
+      if (mo === 9 && d <= 7) return ["Labor Day", "🛠️"];
+      if (mo === 10 && d >= 8 && d <= 14) return ["Columbus Day", "⛵"];
+    }
+    if (wd === 4 && mo === 11 && d >= 22 && d <= 28) return ["Thanksgiving", "🦃"];
+    return null;
+  }
+  // Actual Super Bowl dates, pulled from the NFL's announced schedule (via NBC Sports / FB Schedules) and cached here; refresh once a year when the next date is announced. Not computed from a rule.
+  var SUPER_BOWL = { 2025: [2, 9], 2026: [2, 8], 2027: [2, 14], 2028: [2, 13], 2029: [2, 11], 2030: [2, 10] };
+  function dayMarks(ts, tz, isUS) {
+    var p = H.partsAt(ts * 1000, tz, { year: "numeric", month: "numeric", day: "numeric", weekday: "short" });
+    var y = +p.year, mo = +p.month, d = +p.day, wd = HOL_WD[p.weekday];
+    var out = [];
+    if (!y || !mo || !d || wd == null) return out;
+    var hol = isUS ? usHoliday(ts, tz) : null;
+    if (hol) out.push(hol);
+    if (isUS) {
+      var sb = SUPER_BOWL[y];
+      if (sb && mo === sb[0] && d === sb[1]) out.push(["Super Bowl Sunday", "🏈"]);
+      if (mo === 3 && wd === 0 && d >= 8 && d <= 14) out.push(["Clocks forward", "🕐"]);
+      if (mo === 11 && wd === 0 && d <= 7) out.push(["Clocks back", "🕐"]);
+    }
+    // Season starts are fixed approximations (audit L9): equinoxes and
+    // solstices move by a day in some years (e.g. the December solstice
+    // occasionally falls on Dec 22). Correct for 2026-2027; decorative
+    // marks only, do not let them block anything.
+    if (mo === 3 && d === 20) out.push(["Spring begins", "🌱"]);
+    if (mo === 6 && d === 21) out.push(["Summer begins", "☀️"]);
+    if (mo === 9 && d === 22) out.push(["Fall begins", "🍂"]);
+    if (mo === 12 && d === 21) out.push(["Winter begins", "❄️"]);
+    return out;
+  }
+  var SUN_UP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V3"/><path d="m8.5 6.5 3.5-3.5 3.5 3.5"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0Z" fill="currentColor" stroke="none"/><path d="M3 19h18"/><path d="M5 22h14"/></svg>';
+  var SUN_DOWN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v7"/><path d="m8.5 6.5 3.5 3.5 3.5-3.5"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0Z" fill="currentColor" stroke="none"/><path d="M3 19h18"/><path d="M5 22h14"/></svg>';
+  function sunMark(ts, tz) {
+    var p = H.partsAt(ts * 1000, tz, { hour: "numeric", minute: "2-digit", hour12: true });
+    var h = String(p.hour).replace(/^0/, ""), m = p.minute;
+    return h + ":" + m + (p.dayPeriod === "PM" ? "p" : "a");
+  }
+  var gridHtmlCache = {};
+  var GRID_OPEN = '<div class="ggrid" role="table" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
+  // Update only the grid blocks whose HTML changed. A block is one
+  // hour row plus its day row (when the day changes) and its 15-minute
+  // row (when it is the rain-onset hour), keyed by the hour timestamp.
+  // Unchanged blocks keep their DOM nodes (no flicker, no lost state);
+  // new blocks are inserted, dropped blocks removed. Falls back to a
+  // full rebuild when the grid does not exist yet.
+  function applyGridBlocks(blocks) {
+    var grid = el.tableBox.querySelector(".ggrid");
+    if (!grid) {
+      el.tableBox.innerHTML = GRID_OPEN + blocks.map(function (b) { return b.html; }).join("") + "</div>";
+      gridHtmlCache = {};
+      blocks.forEach(function (b) { gridHtmlCache[b.ts] = b.html; });
+      return;
+    }
+    Array.prototype.slice.call(grid.children).forEach(function (node) {
+      if (node.getAttribute("data-ts") == null) grid.removeChild(node);
+    });
+    var existing = {};
+    var order = [];
+    Array.prototype.forEach.call(grid.children, function (node) {
+      var ts = node.getAttribute("data-ts");
+      if (ts == null) return;
+      if (!existing[ts]) { existing[ts] = []; order.push(ts); }
+      existing[ts].push(node);
+    });
+    var cursor = null;
+    var seen = {};
+    blocks.forEach(function (b) {
+      var key = String(b.ts);
+      seen[key] = true;
+      var nodes = existing[key];
+      if (nodes && gridHtmlCache[key] === b.html) {
+        nodes.forEach(function (node) {
+          var ref = cursor ? cursor.nextSibling : grid.firstChild;
+          if (node !== ref) grid.insertBefore(node, ref);
+          cursor = node;
+        });
+      } else {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = b.html;
+        var newNodes = Array.prototype.slice.call(tmp.childNodes);
+        // Remove the old nodes FIRST, then compute ref. ref was
+        // cursor.nextSibling (or grid.firstChild); when the block
+        // being replaced sits right after the cursor, ref IS one of
+        // the old nodes, so computing it before the removal leaves
+        // insertBefore with a ref that is no longer a child of grid
+        // and throws NotFoundError ("The object can not be found
+        // here."), which broke the Hourly chits. Computing ref
+        // after the removal guarantees a live child (or null).
+        if (nodes) nodes.forEach(function (node) { grid.removeChild(node); });
+        var ref = cursor ? cursor.nextSibling : grid.firstChild;
+        newNodes.forEach(function (node) {
+          grid.insertBefore(node, ref);
+          cursor = node;
+        });
+        gridHtmlCache[key] = b.html;
+      }
+    });
+    order.forEach(function (key) {
+      if (!seen[key]) {
+        existing[key].forEach(function (node) { if (node.parentNode === grid) grid.removeChild(node); });
+        delete gridHtmlCache[key];
+      }
+    });
+  }
+  // Current-hour precipitation detail strip. Only when precipitation
+  // is expected in the current hour above a nominal amount
+  // (amt >= 0.01 in/hr or L/M/H total >= 20%, the page's wet
+  // definition). No "NOW" label: the top line and the correct time
+  // already say it is now. One thin strip: a stacked Light/Med/Heavy
+  // bar, then intensity + amount + next-15-min + easing/ending.
+  function nowDetailHtml(r, rows, tz, now) {
+    var amt = r.amt;
+    var tot = H.total(r);
+    var wet = (amt != null && amt >= CFG.LIGHT_MIN) || (tot != null && tot >= CFG.NEXT_RAIN_MIN);
+    if (!wet) return "";
+    var band = amt == null ? null : amt > CFG.HEAVY_OVER ? "Heavy" : amt >= CFG.MED_MIN ? "Medium" : amt >= CFG.LIGHT_MIN ? "Light" : null;
+    var label = precipLabel(r, tz);
+    // The amount band (Light/Medium/Heavy) is the authority for rain
+    // intensity. precipLabel comes from the weather code, which can
+    // say "Light rain" while the amount (e.g. 0.23 in/hr) is in the
+    // Medium band. For rain, use the band so the label and the amount
+    // agree. Other types (Snow, Thunderstorm, Sleet, Drizzle) keep
+    // the precipLabel.
+    if (precipType(r) === "Rain" && band) label = band + " rain";
+    var cls = typeCls(label);
+    var p = [r.l || 0, r.m || 0, r.h || 0]; // already percentages: the ensemble sets them via pct3
+    var bar = '<div class="nd-bar">' +
+      '<span class="nd-seg l" style="width:' + p[0] + '%"></span>' +
+      '<span class="nd-seg m" style="width:' + p[1] + '%"></span>' +
+      '<span class="nd-seg h" style="width:' + p[2] + '%"></span></div>';
+    var bandRank = { Light: 1, Medium: 2, Heavy: 3 };
+    var curRank = band ? bandRank[band] : 0;
+    var endsTs = firstDryAfter(rows, r.ts);
+    var easeTs = null, easeBand = null;
+    if (curRank > 1) {
+      (rows || []).forEach(function (f) {
+        if (easeTs != null || f.ts <= r.ts) return;
+        var fb = f.amt == null ? null : f.amt > CFG.HEAVY_OVER ? "Heavy" : f.amt >= CFG.MED_MIN ? "Medium" : f.amt >= CFG.LIGHT_MIN ? "Light" : null;
+        if (fb && bandRank[fb] < curRank) { easeTs = f.ts; easeBand = fb; }
+      });
+    }
+    var ease = "";
+    if (easeTs != null && (endsTs == null || easeTs < endsTs)) ease = "easing to " + easeBand + " by " + H.hourLabel(easeTs, tz);
+    else if (endsTs != null) ease = "ends " + H.hourLabel(endsTs, tz);
+    var m15 = "";
+    if (view && view.m15 && view.m15.slots) {
+      var nowS = now == null ? H.nowSec() : now;
+      view.m15.slots.forEach(function (sl) {
+        if (sl[0] <= nowS && nowS < sl[0] + 900 && sl[1] >= H.CFG.MIN15_WET) m15 = "next 15 min " + sl[1].toFixed(2) + " in";
+      });
+    }
+    var parts = ['<b class="nd-type pt-' + cls + '">' + esc(label) + "</b>"];
+    if (amt != null) parts.push("<b>" + esc(H.amtLabel(amt)) + "/hr</b>");
+    if (m15) parts.push(esc(m15));
+    if (ease) parts.push(esc(ease));
+    return '<div class="nowdetail" data-ts="' + r.ts + '">' + bar + '<div class="nd-text">' + parts.join(" · ") + "</div></div>";
+  }
+  function renderGrid(rows, tz, now, nowRow) {
+    if (!rows.length) {
+      el.tableBox.innerHTML = '<div class="ggrid"><div class="gmsg">' + esc(view.emptyMsg || "No forecast hours to show yet.") + "</div></div>";
+      updateDateBar();
+      return;
+    }
+    var firstTs = rows[0].ts;
+    var isToday = H.dayKey(firstTs, tz) === H.dayKey(now, tz);
+    var lh = H.localHour(firstTs, tz);
+    var lead = isToday ? (lh >= 17 || lh < 5 ? "Tonight" : "Today") : H.shortDay(firstTs, tz);
+    var p0 = partsOf(firstTs, tz, "short");
+    var firstLabel = (lead + " — " + p0.weekday + " " + p0.month + " " + p0.day).toUpperCase();
+
+    var onsetTs = view.m15 && view.m15.onset;
+    var rainingNow = false;
+    rows.forEach(function (r) { if (H.isNowRow(r, now) && ((r.amt != null && r.amt >= CFG.LIGHT_MIN) || (H.total(r) != null && H.total(r) >= CFG.NEXT_RAIN_MIN))) rainingNow = true; });
+    var onsetHourTs = null;
+    if (onsetTs) rows.forEach(function (r) { if (onsetTs >= r.ts && onsetTs < r.ts + 3600) onsetHourTs = r.ts; });
+    var m15Ok = false;
+    if (onsetHourTs != null) rows.forEach(function (r) {
+      if (r.ts < onsetHourTs) return;
+      var t = H.total(r);
+      if ((t != null && t >= CFG.NEXT_RAIN_MIN) || (r.amt != null && r.amt >= 0.01)) m15Ok = true;
+    });
+
+    var sunByHour = {};
+    if (view && Array.isArray(view.sun)) view.sun.forEach(function (pair) {
+      if (!Array.isArray(pair)) return;
+      rows.forEach(function (r) {
+        if (pair[0] >= r.ts && pair[0] < r.ts + 3600) sunByHour[r.ts] = '<span class="gsun gsun-rise">' + sunMark(pair[0], tz) + SUN_UP_SVG + "</span>";
+        if (pair[1] >= r.ts && pair[1] < r.ts + 3600) sunByHour[r.ts] = '<span class="gsun gsun-set">' + sunMark(pair[1], tz) + SUN_DOWN_SVG + "</span>";
+      });
+    });
+    var blocks = [];
+    var prev = null;
+    rows.forEach(function (r) {
+      var blockHtml = "";
+      var dk = H.dayKey(r.ts, tz);
+      if (dk !== prev) {
+        var dayLbl = prev === null ? firstLabel : dayHeadLabel(r.ts, tz);
+        var marks = dayMarks(r.ts, tz, !!(view && view.loc && H.maybeUS(view.loc)));
+        var marksHtml = marks.map(function (mk) { return '<span class="ghol">' + mk[1] + " " + esc(mk[0]) + "</span>"; }).join("");
+        blockHtml += '<div class="gdayrow" data-ts="' + r.ts + '"><div class="gday">' + esc(dayLbl) + marksHtml + "</div></div>";
+        prev = dk;
+      }
+      var info = wxInfo(r, tz);
+      var now1 = nowRow ? (r.ts === nowRow.ts) : H.isNowRow(r, now);
+      var pt = precipType(r);
+
+      var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
+      var hsub = sub ? '<span class="hsub pt-' + (AMT_CLS[pt] || "rain") + '">' + esc(sub) + "</span>" : "";
+      blockHtml += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '" role="row">' +
+        '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
+        '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
+        '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
+        '<div class="gcell c-pct cell-pct-l">' + cumPctCell(r, 0) + '</div><div class="gcell c-pct cell-pct-m">' + cumPctCell(r, 1) + '</div><div class="gcell c-pct cell-pct-h">' + cumPctCell(r, 2) + "</div></div>";
+      if (now1) {
+        var nd = nowDetailHtml(r, rows, tz, now);
+        if (nd) blockHtml += nd;
+      }
+      if (m15Ok && onsetHourTs === r.ts && view.m15 && view.m15.slots && view.m15.slots.length) {
+        var slots = "", firstWet = true;
+        view.m15.slots.forEach(function (s) {
+          if (s[0] < onsetHourTs || s[0] >= onsetHourTs + 3600) return;
+          var wet = s[1] >= H.CFG.MIN15_WET;
+          slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && firstWet ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + (wet && firstWet ? (rainingNow ? " resumes" : " start") : "") + "</span>";
+          if (wet) firstWet = false;
+        });
+        blockHtml += '<div class="min15row" data-ts="' + r.ts + '"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></div>";
+      }
+      blocks.push({ ts: r.ts, html: blockHtml });
+    });
+    applyGridBlocks(blocks);
+    lockGridHeader();
+    var hasSnow = rows.some(function (r) { return ["Snow", "Sleet"].indexOf(precipType(r)) >= 0; });
+    el.foot.textContent = hasSnow ? "Light / Med / Heavy = chance of that intensity in the hour. The bar under them is one bar: total filled = chance of rain. Snow = chance of snow." : "Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.";
+  }
+
+  var CHIT_CLS = { Snow: "snow", Sleet: "sleet", Thunderstorm: "thunderstorm", Drizzle: "drizzle" };
+  var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", Thunderstorm: "thunderstorm" };
+  var CHIT_IC = { Snow: "snow", Sleet: "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
+  function arow(label, v, cls, est) {
+    if (v == null) return '<div class="arow ' + cls + ' z"><i>' + label + '</i><span>&mdash;</span></div>';
+    return '<div class="arow ' + cls + (v === 0 ? " z" : "") + '" style="--p:' + v + '%"><i>' + label + "</i><span>" + (est && v !== 0 ? "~" : "") + v + "%</span></div>";
+  }
+  // No NOW badge: the first chit is always the current hour, so the
+  // badge is redundant (Kevin, Dec 7, 2026). The Grid's current-row
+  // highlight is unchanged.
+  function chitTop(r, tz, info) {
+    return '<div class="aday">' + H.shortDay(r.ts, tz) + '</div><span class="ah">' + H.hourLabel(r.ts, tz) + "</span>" +
+      '<div class="awx-slot">' + wxImgTag(info.kind) + '</div><div class="at">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + "</div>";
+  }
+  function renderStrip(rows, tz, now, nowRow) {
+    if (viewMode !== "hourly" || !rows.length) return;
+    // The current chit is the shared nowRow (the same row the header
+    // and grid use). rows[0] is the current hour when it is present;
+    // if the current hour is missing from the data, no chit is marked
+    // current rather than marking a future hour as now.
+    if (!nowRow) {
+      var nowS2 = now == null ? H.nowSec() : now;
+      for (var k0 = 0; k0 < rows.length; k0++) { if (H.isNowRow(rows[k0], nowS2)) { nowRow = rows[k0]; break; } }
+    }
+    var h = '<div class="agrid">';
+    for (var k = 0; k < Math.min(4, rows.length); k++) {
+      var r = rows[k], info = wxInfo(r, tz), t = H.total(r);
+      var isNow = !!(nowRow && r.ts === nowRow.ts);
+      var curAttr = isNow ? ' aria-current="time"' : "";
+      var curCls = isNow ? " now" : "";
+      if (t != null && t >= CFG.NEXT_RAIN_MIN) {
+        var pt = precipType(r) || "Rain";
+        var pl = precipLabel(r, tz);
+        var lbl = (pt === "Snow" || pt === "Sleet") ? pl + " " + t + "%" : pl;
+        if (r.amt != null && r.amt >= 0.01) lbl += " · " + H.amtLabel(r.amt);
+        h += '<div class="achit wetc' + curCls + '"' + curAttr + ' style="flex:84 1 0">' + chitTop(r, tz, info) + arow("L", r.l, "pl", r.est) + arow("M", r.m, "pm", r.est) + arow("H", r.h, "ph", r.est) + stackChit(r) +
+          '<div class="atype ' + (CHIT_CLS[pt] || "rain") + '"><span class="atype-ic">' + wxImgTag(CHIT_IC[pt] || "rain") + '</span><span class="atype-txt">' + lbl + "</span></div></div>";
+      } else {
+        h += '<div class="achit dryc' + curCls + '"' + curAttr + ' style="flex:' + Math.max(64, Math.ceil(info.cond.length * 6.9) + 26) + ' 1 0">' + chitTop(r, tz, info) + '<div class="acond">' + esc(info.cond) + "</div></div>";
+      }
+    }
+    h += "</div>";
+    if (el.strip.innerHTML !== h) el.strip.innerHTML = h;
+  }
+
+  var view = null;
+  function render() {
+    if (!view) return;
+    var tz = view.tz, now = H.nowSec(), rows = H.visibleRows(view.rows, now);
+    if (!rows.length && view.rows && view.rows.length && view.saved) {
+      // Expired saved/baked copy (audit H2): show the most recent rows
+      // anyway, with the "hours old" warning from the note, rather
+      // than an empty grid.
+      rows = view.rows.slice(-CFG.HOURS);
+    }
+    // One current row for the whole render, so the header, grid,
+    // and chits cannot disagree about which hour is 'now'.
+    var nowRow = null;
+    for (var ni0 = 0; ni0 < rows.length; ni0++) { if (H.isNowRow(rows[ni0], now)) { nowRow = rows[ni0]; break; } }
+    renderHead(rows, tz, now, nowRow);
+    renderGrid(rows, tz, now, nowRow);
+    renderStrip(rows, tz, now, nowRow);
+    syncLocRow();
+  }
+  var notes = {};
+  var noteCodes = {};
+  function setNote(k, text, code) { notes[k] = text || ""; noteCodes[k] = code || ""; drawNotes(); }
+  // Plain-language reason for an error, for the visible note. The
+  // structured code stays in data-err for machines/agents; the user
+  // sees this, not the code.
+  function plainWhy(e) {
+    var code = (e && e.code) || "";
+    if (navigator.onLine === false || /OFFLINE/.test(code)) return "no internet connection";
+    if (/429/.test(code)) return "the weather service is busy right now (too many requests)";
+    if (/TIMEOUT/.test(code)) return "the weather service timed out";
+    if (/503/.test(code)) return "the weather service is temporarily down";
+    if (/404/.test(code)) return "the weather service could not find this place";
+    if (/NETWORK/.test(code)) return "a network error";
+    if (code === "EMPTY" || /no data/i.test((e && e.message) || "")) return "no forecast data came back";
+    if (code === "BREAKER") return "the weather service is paused after repeated failures";
+    return (e && e.message) || "an error";
+  }
+  function offlineNow() { return navigator.onLine === false; }
+  function drawNotes() {
+    var order = ["saved", "source", "odds"], html = "";
+    order.forEach(function (k) { if (notes[k]) html += noteCodes[k] ? "<p data-err=\"" + esc(noteCodes[k]) + "\">" + esc(notes[k]) + "</p>" : "<p>" + esc(notes[k]) + "</p>"; });
+    if (el.notice.innerHTML !== html) el.notice.innerHTML = html;
+  }
+  function setBusy(b) { busy = b; if (view) renderHead(H.visibleRows(view.rows), view.tz); }
+
+  var currentBtn = $("currentLocBtn");
+  function syncLocRow() {
+    Array.prototype.forEach.call(el.chips.children, function (b, i) {
+      var on = !isCurrentMode && FAVS[i] && H.sameLoc(FAVS[i], currentLoc);
+      b.classList.toggle("on", !!on);
+      if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+      if (on && el.chips.scrollWidth > el.chips.clientWidth) {
+        var cr = el.chips.getBoundingClientRect(), br = b.getBoundingClientRect();
+        if (br.left < cr.left || br.right > cr.right) el.chips.scrollLeft += br.left - cr.left - 4;
+      }
+    });
+    currentBtn.classList.toggle("on", isCurrentMode);
+    currentBtn.setAttribute("aria-pressed", String(isCurrentMode));
+  }
+  function renderChips() {
+    el.chips.textContent = "";
+    el.chips.parentNode.classList.remove("many");
+    FAVS.forEach(function (loc) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = loc.short;
+      b.addEventListener("click", function () {
+        if (!H.sameLoc(loc, currentLoc) || isCurrentMode || !view || view.saved) goTo(loc); else load(currentLoc, { force: true });
+      });
+      el.chips.appendChild(b);
+    });
+    syncLocRow();
+  }
+
+  var loadSeq = 0, loadCtl = null, retryTimer = null, retryN = 0;
+  function clearRetry() { clearTimeout(retryTimer); retryTimer = null; }
+
+  function breakerWait() {
+    var now = Date.now(), wait = 0;
+    for (var h in breakers) if (breakers[h].until > now) wait = Math.max(wait, breakers[h].until - now);
+    return wait;
+  }
+  function scheduleRetry() {
+    if (retryTimer || retryN >= CFG.RETRY_MS.length) return;
+
+    var delay = Math.max(CFG.RETRY_MS[retryN], breakerWait());
+    retryTimer = setTimeout(function () {
+      retryTimer = null;
+      if (breakerWait() > 0) { scheduleRetry(); return; }
+      retryN++; load(currentLoc, { auto: true });
+    }, delay);
+  }
+
+  function tzFor(loc, a, b) { return H.validTz(a) || H.validTz(b) || loc.tz || "UTC"; }
+
+  function savedView(loc, s) { return { loc: loc, rows: s.rows, tz: tzFor(loc, s.tz), at: s.at, src: s.src, oddsOk: s.oddsOk, saved: true, m15: s.m15 || null, sun: s.sun || null }; }
+
+  function showSaved(loc, err) {
+    var why = plainWhy(err);
+    var code = (err && err.code) || "";
+    var s = getEntry(loc) || bakedFor(loc);
+    var tail = retryN < CFG.RETRY_MS.length ? " Trying again automatically in a few minutes, or tap Refresh." : " Automatic retries have stopped; tap Refresh to try again.";
+    var lead = offlineNow() ? "You're offline." : "The weather services are down (" + why + ").";
+    if (s && H.visibleRows(s.rows).length) {
+      view = savedView(loc, s);
+      var ageH = (Date.now() - s.at) / 36e5;
+      setNote("saved", lead + " Showing the saved forecast from " + H.fmtStamp(s.at, view.tz) + "." +
+        (ageH > CFG.STALE_H ? " It is " + Math.floor(ageH) + " hours old, so treat it as a rough guide." : "") + tail, code);
+    } else {
+      view = { loc: loc, rows: [], tz: tzFor(loc), at: s ? s.at : 0, emptyMsg: "No live forecast and no usable saved copy for this place yet.", m15: null };
+      setNote("saved", lead + " There's no saved forecast for this place yet." + tail, code);
+    }
+    setNote("source", ""); setNote("odds", "");
+    render();
+    scheduleRetry();
+  }
+
+  function load(loc, opts) {
+    opts = opts || {};
+    var seq = ++loadSeq;
+    if (loadCtl) loadCtl.abort();
+    var ctl = loadCtl = new AbortController(), sig = ctl.signal, force = !!opts.force;
+    var saved = getEntry(loc);
+    currentLoc = loc;
+    if (!loc.tz && saved && H.validTz(saved.tz)) learnTz(loc, saved.tz);
+
+    var pre = saved || bakedFor(loc);
+    if (pre && H.visibleRows(pre.rows).length) view = savedView(loc, pre);
+    else view = { loc: loc, rows: [], tz: tzFor(loc), at: 0, emptyMsg: "Loading live weather…", m15: null };
+    if (!opts.auto || !view.saved) { notes = {}; }
+    render(); drawNotes();
+
+    // No cache-hit shortcut and no "saved at X" message (Kevin,
+    // Dec 11, 2026): paint the saved copy instantly, then always
+    // fetch live in the background and update in place.
+
+    setBusy(true);
+    var o = { signal: sig, force: force };
+    var ensP = getWithRetry(H.ensembleUrl(loc), Object.assign({ timeout: 30000 }, o)).then(function (j) { return { j: j }; }, function (e) { return { e: e }; });
+
+    var m15Wanted = false, m15Fresh = false;
+    function rainNear(rows) {
+      if (!rows || !rows.length) return false;
+      var now = H.nowSec(), horizon = now + 6 * 3600;
+      return rows.some(function (r) {
+        if (r.ts + 3600 <= now || r.ts > horizon) return false;
+        var t = H.total(r);
+        if (t != null) return t >= CFG.NEXT_RAIN_MIN;
+        if (r.prob != null) return r.prob >= CFG.NEXT_RAIN_MIN;
+        return r.amt != null && r.amt >= CFG.LIGHT_MIN;
+      });
+    }
+    function maybeMinutely(rows) {
+      if (m15Wanted || !rainNear(rows)) return;
+      if (view && view.m15) return; // already have minutely (folded in)
+      m15Wanted = true;
+
+      getWithRetry(H.minutelyUrl(loc), o).then(function (j) { return H.parseMinutely(j); }, function () { return null; })
+        .then(function (slots) {
+          if (stale() || !slots || !view || view.loc !== loc) return;
+          var pack = H.minutelyPack(slots, view.tz);
+          if (pack) { m15Fresh = true; view.m15 = pack; if (view.oddsOk) putEntry(loc, view); render(); }
+        });
+    }
+    if (saved) maybeMinutely(saved.rows);
+    var baseErr = null, src = "om";
+    // A provider that answers with zero usable hours counts as failed:
+    // validate inside each attempt so the chain continues to the next
+    // service instead of giving up (dual-model audit, Dec 11, 2026).
+    function needRows(b) {
+      if (!b || !H.visibleRows(b.rows).length) throw mkErr("Forecast returned no usable hours", { code: "EMPTY" });
+      return b;
+    }
+    var baseP = getWithRetry(H.forecastUrl(loc), o).then(H.rowsFromOpenMeteo).then(needRows)
+      .catch(function (e) {
+        if (e.aborted) throw e;
+        baseErr = e;
+        var next = H.maybeUS(loc) ? nwsBase(loc, o).then(needRows).then(function (b) { src = "nws"; return b; }) : Promise.reject(e);
+        return next.catch(function (e2) {
+          if (e2.aborted) throw e2;
+          src = "met";
+          return getWithRetry(H.metUrl(loc), Object.assign({ timeout: 15000 }, o)).then(function (j) { return H.rowsFromMet(j, loc.tz); }).then(needRows);
+        });
+      })
+      .catch(function (e) { if (e.aborted) throw e; if (!baseErr) baseErr = e; return null; });
+
+    function stale() { return seq !== loadSeq; }
+    function paint(base, ens) {
+      var rows = H.visibleRows(base.rows).map(function (r) { return Object.assign({}, r); });
+      var filled = (ens && ens.j) ? H.applyEnsemble(rows, ens.j) : 0;
+      var oddsOk = H.oddsState(filled, rows.length).cacheOk;
+      var tz = tzFor(loc, base.tz, ens && ens.j && ens.j.timezone);
+      var tzKnown = !!(H.validTz(base.tz) || (ens && ens.j && H.validTz(ens.j.timezone)) || H.validTz(loc.tz));
+      // Folded-in minutely: pack the slots from the forecast response
+      // so the onset and detail strip are precise without a second call.
+      var foldedM15 = null;
+      if (base.m15) { foldedM15 = H.minutelyPack(base.m15, tz); if (foldedM15) m15Fresh = true; }
+      view = { loc: loc, rows: rows, tz: tz, at: Date.now(), src: src, oddsOk: oddsOk, oddsFilled: filled, oddsTotal: rows.length, m15: foldedM15 || (m15Fresh && view && view.m15) || null, sun: base.sun || (view && view.sun) || null };
+      if (!loc.tz && tzKnown) learnTz(loc, tz);
+      setNote("saved", "");
+      var why = baseErr ? plainWhy(baseErr) : "";
+      var srcNote = src === "om" ? "" : "Open-Meteo’s forecast is unavailable (" + why + "), so temperature, humidity" +
+        (src === "nws" ? " and wind are from the US National Weather Service" : ", wind and rain amounts are from MET Norway") + ". Rain odds still come from the ensemble.";
+      if (!tzKnown) srcNote = (srcNote ? srcNote + " " : "") + "This place's time zone is unknown, so times are shown in UTC.";
+      setNote("source", srcNote, baseErr && baseErr.code);
+      return { rows: rows, oddsOk: oddsOk, filled: filled, total: rows.length };
+    }
+
+    var ensSettled = null;
+    ensP.then(function (r) { ensSettled = r; });
+    var main = baseP.then(function (base) {
+      if (stale()) return;
+      if (!base) return ensP.then(function (ens) {
+        if (stale()) return;
+        if (ens.j) {
+          var sk = H.rowsFromEnsemble(ens.j);
+          sk.rows = H.visibleRows(sk.rows);
+          var filledE = sk.rows.filter(function (r) { return r.l != null; }).length;
+          if (sk.rows.length && filledE) {
+            H.mergeBase(sk.rows, saved && saved.rows);
+            var osE = H.oddsState(filledE, sk.rows.length);
+            var estE = osE.state === "partial" ? H.applyProbFallback(sk.rows) : 0;
+            view = { loc: loc, rows: sk.rows, tz: tzFor(loc, sk.tz), at: Date.now(), src: "ens", oddsOk: osE.cacheOk, oddsFilled: filledE, oddsTotal: sk.rows.length, m15: (m15Fresh && view && view.m15) || null, sun: (view && view.sun) || null };
+            setNote("saved", ""); setNote("source", "The forecast services are down (" + plainWhy(baseErr) + "), but rain odds are live. Temperature, humidity and wind are from the saved copy where available.", baseErr && baseErr.code);
+            setNote("odds", osE.state === "partial" ? "Rain odds are live for " + filledE + " of " + sk.rows.length + " hours. " + (estE ? "Hours marked ~ are estimates from the forecast rain chance." : "Hours without odds show —.") : "", osE.state === "partial" ? "ENS_PARTIAL" : "");
+            putEntry(loc, view); render(); maybeMinutely(view.rows); scheduleRetry(); return;
+          }
+        }
+        showSaved(loc, baseErr || ens.e || "network error");
+      });
+
+      paint(base, ensSettled);
+      render();
+      maybeMinutely(view.rows);
+      var ensDone = ensSettled ? Promise.resolve(ensSettled) : ensP.then(function (ens) {
+        if (!stale()) { try { paint(base, ens); } catch (pe) { setNote("odds", "Rain odds couldn't be shown because " + plainWhy(pe) + ".", pe && pe.code); } }
+        return ens;
+      });
+      return ensDone.then(function (ens) {
+        if (stale() || !ens) return;
+        var filledN = view.oddsFilled || 0, totalN = view.oddsTotal || view.rows.length;
+        var osN = H.oddsState(filledN, totalN);
+        if (osN.state === "none") {
+          var n = H.applyProbFallback(view.rows);
+          setNote("odds", "The ensemble rain odds didn't load (" + plainWhy(ens.e) + "). " +
+            (n ? "Odds marked ~ are estimates from the forecast rain chance." : "No estimate is available, so hours with no odds show —."), ens.e && ens.e.code);
+        } else if (osN.state === "partial") {
+          var estN = H.applyProbFallback(view.rows);
+          setNote("odds", "Rain odds are live for " + filledN + " of " + totalN + " hours. " +
+            (estN ? "Hours marked ~ are estimates from the forecast rain chance." : "Hours without odds show —."), "ENS_PARTIAL");
+        } else setNote("odds", "");
+        try { putEntry(loc, view); } catch (pe) { /* save failure is non-fatal */ }
+        render();
+        maybeMinutely(view.rows);
+        clearRetry(); retryN = 0;
+      });
+    }).catch(function (e) {
+      if (e && e.aborted) return;
+      if (stale()) return;
+      // paint() may already have shown live data (e.g. the NWS fallback
+      // after an Open-Meteo 429). A later error (ensemble, save, minutely)
+      // must not wipe that live view out and revert to the stale saved
+      // copy. Only fall back when there is no live view yet. Do not set
+      // an odds note here: the ensemble-specific note is already set in
+      // ensDone.then when the ensemble actually fails, and a generic
+      // post-paint error (save, render) is not an odds failure.
+      if (view && view.rows && view.rows.length && !view.saved) return;
+      showSaved(loc, e || "error");
+    }).then(function () { if (!stale()) setBusy(false); });
+
+    return main;
+  }
+
+  function learnTz(loc, tz) {
+    loc.tz = tz;
+    if (loc === currentLoc) rememberLoc(loc);
+    var changed = false;
+    FAVS.forEach(function (f) { if (!f.tz && H.sameLoc(f, loc)) { f.tz = tz; changed = true; } });
+    if (changed) saveFavs();
+  }
+  function goTo(loc) { isCurrentMode = false; setLocation(loc); }
+  function setLocation(loc) {
+    clearRetry(); retryN = 0;
+    rememberLoc(loc);
+    load(loc);
+  }
+
+  function placeName(r) {
+    var p = [r.name];
+    if (r.admin1 && r.admin1 !== r.name) p.push(r.admin1);
+    if (r.country && r.country_code !== "US") p.push(r.country);
+    return p.join(", ");
+  }
+  function geocode(q) {
+    // Open-Meteo geocoding first; fall back to Nominatim
+    // (OpenStreetMap) if it fails, so place search still works when
+    // the primary geocoder is down or rate-limited. Nominatim gives
+    // no timezone; the forecast uses timezone=auto from coordinates.
+    return getJSON(H.geocodeUrl(q), { timeout: 10000 }).then(function (j) {
+      return (j && j.results || []).map(function (r) {
+        return H.normLoc({ name: placeName(r), short: r.name, lat: r.latitude, lon: r.longitude, tz: r.timezone, cc: r.country_code });
+      }).filter(Boolean);
+    }).catch(function (e) {
+      return getJSON(H.nominatimUrl(q), { timeout: 10000 }).then(function (arr) {
+        return (arr || []).map(H.nominatimLoc).filter(Boolean);
+      }).catch(function () { throw e; });
+    });
+  }
+
+  var locStatus = $("locStatus"), locating = false, locStatusTimer = null;
+  function setLocStatus(msg, isErr, sticky) {
+    if (locStatusTimer) { clearTimeout(locStatusTimer); locStatusTimer = null; }
+    if (!msg) { locStatus.hidden = true; locStatus.textContent = ""; locStatus.classList.remove("err"); return; }
+    locStatus.hidden = false;
+    locStatus.textContent = msg;
+    locStatus.classList.toggle("err", !!isErr);
+    if (!sticky) locStatusTimer = setTimeout(function () { setLocStatus(""); }, 5000);
+  }
+  function setLocating(on) {
+    locating = on;
+    currentBtn.classList.toggle("locating", on);
+    if (on) currentBtn.setAttribute("aria-busy", "true"); else currentBtn.removeAttribute("aria-busy");
+  }
+  function locatingFailed(msg) { setLocating(false); setLocStatus(msg, true, true); }
+  function applyCurrentLoc(loc) {
+    setLocating(false);
+    if (!loc) { locatingFailed("Could not get your location. Pick a city above instead."); return; }
+    isCurrentMode = true;
+    setLocation(loc);
+    nameCoordsLoc(loc);
+    setLocStatus("Showing weather for your current location.");
+  }
+
+  function coordsLoc(lat, lon) {
+    return H.normLoc({ name: "Current location", short: "Current location", lat: lat, lon: lon });
+  }
+
+  function reverseName(lat, lon) {
+    var url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat.toFixed(2) + "&longitude=" + lon.toFixed(2) + "&localityLanguage=en";
+    return getJSON(url, { timeout: 8000, noStore: true }).then(function (j) {
+      if (!j) return null;
+      var city = typeof j.city === "string" && j.city ? j.city : (typeof j.locality === "string" ? j.locality : "");
+      var state = typeof j.principalSubdivision === "string" ? j.principalSubdivision : "";
+      var cc = /^[A-Za-z]{2}$/.test(j.countryCode || "") ? j.countryCode.toUpperCase() : "";
+      if (!city && !state) return null;
+      var parts = [];
+      if (city) parts.push(city);
+      if (state && state !== city) parts.push(state);
+      if (cc !== "US" && j.countryName && parts.indexOf(j.countryName) < 0) parts.push(j.countryName);
+      return H.normLoc({ name: parts.join(", "), short: city || state, lat: lat, lon: lon, cc: cc || undefined });
+    });
+  }
+
+  function isPlaceholder(name) { return name === "Current location" || /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(name); }
+  function nameCoordsLoc(loc) {
+    reverseName(loc.lat, loc.lon).catch(function () { return null; }).then(function (named) {
+      if (!named) return;
+      function apply(o) { o.name = named.name; o.short = named.short; if (named.cc) o.cc = named.cc; }
+      if (H.sameLoc(currentLoc, loc)) {
+        apply(currentLoc);
+        if (view && view.loc && view.loc !== currentLoc) apply(view.loc);
+        rememberLoc(currentLoc);
+      }
+      var favChanged = false;
+      FAVS.forEach(function (f) { if (H.sameLoc(f, loc) && f.name !== named.name && isPlaceholder(f.name)) { apply(f); favChanged = true; } });
+      if (favChanged) { saveFavs(); renderChips(); if (sheetOpen && sheetPage === 1) renderLocPage(); syncSheetMeta(); }
+      render();
+    }, function () {});
+  }
+  currentBtn.addEventListener("click", function () {
+    if (locating) return;
+    setLocating(true);
+    setLocStatus("Locating…", false, true);
+    if (!("geolocation" in navigator)) { locatingFailed("Location is not available in this browser. Pick a city above instead."); return; }
+    var settled = false;
+    var watchdog = setTimeout(function () {
+      if (settled) return;
+      settled = true;
+      locatingFailed("Looking up your location timed out. Try again, or pick a city above.");
+    }, 12000);
+    function done() { settled = true; clearTimeout(watchdog); }
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (settled) return;
+        done();
+        applyCurrentLoc(coordsLoc(pos.coords.latitude, pos.coords.longitude));
+      }, function (err) {
+        if (settled) return;
+        done();
+        var emsg = "Could not get your location. Pick a city above instead.";
+        if (err && err.code === 1) emsg = "Location permission was denied. Allow location access in your browser settings, or pick a city above.";
+        else if (err && err.code === 2) emsg = "Your location is unavailable right now (GPS or network). Try again, or pick a city above.";
+        else if (err && err.code === 3) emsg = "Looking up your location timed out. Try again, or pick a city above.";
+        locatingFailed(emsg);
+      }, { timeout: 10000, maximumAge: 60000 });
+    } catch (e) {
+      if (!settled) { done(); locatingFailed("Could not get your location. Pick a city above instead."); }
+    }
+  });
+
+  var vtG = $("vtGrid"), vtH = $("vtHourly");
+  function setViewMode(m) {
+    viewMode = m;
+    [[vtG, "grid"], [vtH, "hourly"], [$("stGrid"), "grid"], [$("stHourly"), "hourly"]].forEach(function (b) { if (!b[0]) return; b[0].classList.toggle("on", m === b[1]); b[0].setAttribute("aria-pressed", String(m === b[1])); });
+    el.headStrip.hidden = m !== "hourly";
+    lsSet(LS.view, m);
+    writeSettingsUrl();
+    if (view) render();
+  }
+  vtG.addEventListener("click", function () { setViewMode("grid"); });
+  vtH.addEventListener("click", function () { setViewMode("hourly"); });
+  $("stGrid").addEventListener("click", function () { setViewMode("grid"); });
+  $("stHourly").addEventListener("click", function () { setViewMode("hourly"); });
+
+  var stTemp = $("stTemp"), stFeels = $("stFeels"), tempHeadLabel = $("tempHeadLabel");
+  function syncTempToggle() {
+    var feels = tempMode === "feels";
+    [[stTemp, !feels], [stFeels, feels]].forEach(function (b) {
+      b[0].classList.toggle("on", b[1]);
+      b[0].setAttribute("aria-pressed", String(b[1]));
+    });
+    tempHeadLabel.textContent = feels ? "Feels" : "Temp";
+  }
+  function setTempMode(m) {
+    tempMode = m === "feels" ? "feels" : "temp";
+    lsSet(LS.temp, tempMode);
+    syncTempToggle();
+    writeSettingsUrl();
+    if (view) render();
+  }
+  stTemp.addEventListener("click", function () { setTempMode("temp"); });
+  stFeels.addEventListener("click", function () { setTempMode("feels"); });
+
+  var colHumBtn = $("colHumBtn"), colWindBtn = $("colWindBtn");
+  function applyCols() {
+    var c = (colHum ? "h" : "") + (colWind ? "w" : "");
+    document.documentElement.setAttribute("data-cols", c || "none");
+    [[colHumBtn, colHum], [colWindBtn, colWind]].forEach(function (b) {
+      b[0].classList.toggle("on", b[1]);
+      b[0].setAttribute("aria-pressed", String(b[1]));
+    });
+    lsSet(LS.cols, { h: colHum ? 1 : 0, w: colWind ? 1 : 0 });
+    writeSettingsUrl();
+    lockGridHeader();
+  }
+  colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); if (view) render(); });
+  colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); if (view) render(); });
+
+  // Settings bottom sheet: slide up over a dimmed page; close via
+  // Done, backdrop tap, Escape, or swipe down on the grabber/head.
+  var sheet = $("settingsSheet"), backdrop = $("sheetBackdrop"), sheetOpen = false, clearArmed = false;
+  function syncSheetMeta() {
+    var dl = defaultLoc(); $("sheetLocVal").textContent = dl ? String(dl.name || dl.short || "").split(",")[0] : "";
+    var vm = document.querySelector(".verline");
+    var m = vm && vm.textContent.match(/Version\s+(\d+)/);
+    $("sheetVerVal").textContent = m ? "v" + m[1] : "";
+  }
+  var sheetPage = 0;
+  var PAGE_TITLES = ["Settings", "My locations", "Change location"];
+  var PAGE_BACK = ["", "Settings", "My locations"];
+  function showSheetPage(i) {
+    sheetPage = i;
+    $("sheetTrack").style.transform = "translateX(" + (-100 * i) + "%)";
+    $("sheetTitle").textContent = PAGE_TITLES[i];
+    $("sheetBack").hidden = i === 0;
+    $("sheetBackLab").textContent = PAGE_BACK[i];
+    $("sheetPage" + i).scrollTop = 0;
+  }
+  function openSheet() {
+    syncSheetMeta();
+    showSheetPage(0);
+    clearArmed = false;
+    $("sheetClearLab").textContent = "Clear saved data";
+    sheet.hidden = false; backdrop.hidden = false;
+    sheet.style.height = "";
+    void sheet.offsetHeight;
+    sheet.style.height = Math.min(sheet.offsetHeight, Math.round(window.innerHeight * 0.92)) + "px";
+    sheet.classList.add("show"); backdrop.classList.add("show");
+    document.body.classList.add("sheet-open");
+    sheetOpen = true;
+    $("sheetDone").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheet.style.transform = "";
+    setTimeout(function () { if (!sheetOpen) sheet.style.height = ""; }, 360);
+    sheet.classList.remove("show"); backdrop.classList.remove("show");
+    document.body.classList.remove("sheet-open");
+    setTimeout(function () { if (!sheetOpen) { sheet.hidden = true; backdrop.hidden = true; showSheetPage(0); } }, 360);
+    $("settingsBtn").focus({ preventScroll: true });
+  }
+  $("settingsBtn").addEventListener("click", openSheet);
+  $("sheetDone").addEventListener("click", closeSheet);
+  backdrop.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetOpen) { if (sheetPage > 0) showSheetPage(sheetPage - 1); else closeSheet(); } });
+  (function () {
+    var startY = null, dy = 0;
+    var grab = $("sheetGrab"), head = sheet.querySelector(".sheet-head");
+    function onStart(e) { startY = e.touches[0].clientY; dy = 0; sheet.style.transition = "none"; }
+    function onMove(e) {
+      if (startY == null) return;
+      dy = Math.max(0, e.touches[0].clientY - startY);
+      sheet.style.transform = "translateY(" + dy + "px)";
+      backdrop.style.opacity = String(Math.max(0, 1 - dy / 320));
+    }
+    function onEnd() {
+      if (startY == null) return;
+      startY = null;
+      sheet.style.transition = ""; backdrop.style.opacity = "";
+      if (dy > 90) closeSheet(); else sheet.style.transform = "";
+    }
+    [grab, head].forEach(function (elm) {
+      elm.addEventListener("touchstart", onStart, { passive: true });
+      elm.addEventListener("touchmove", onMove, { passive: true });
+      elm.addEventListener("touchend", onEnd);
+      elm.addEventListener("touchcancel", onEnd);
+    });
+  })();
+  $("sheetBack").addEventListener("click", function () { if (sheetPage > 0) showSheetPage(sheetPage - 1); });
+  $("sheetLocRow").addEventListener("click", function () { renderLocPage(); showSheetPage(1); });
+
+  // My locations page: 3 slots, checkmark default, drag to
+  // reorder, Change opens a search page. Grandma rules: every
+  // action is a labeled button, nothing hides behind a gesture.
+  var chgSlot = 0, chgTimer = null, chgToken = 0;
+  function locCity(loc) { return String(loc.name || loc.short || "").split(",")[0]; }
+  function renderLocPage() {
+    var box = $("locRows");
+    box.textContent = "";
+    var dl = defaultLoc();
+    for (var i = 0; i < 3; i++) {
+      (function (i) {
+        var loc = FAVS[i] || null;
+        var row = document.createElement("div");
+        row.className = "loc-row";
+        row.setAttribute("data-slot", String(i));
+        var isDef = !!(loc && dl && H.sameLoc(loc, dl));
+        var html = '<span class="loc-slot' + (loc ? "" : " empty") + '">' + (i + 1) + "</span>" +
+          '<span><span class="loc-name' + (loc ? "" : " empty") + '">' + esc(loc ? locCity(loc) : "Empty spot") + "</span>" +
+          (isDef ? '<div class="loc-defline">&#10003; Default</div>' : "") + "</span>" +
+          '<span class="loc-actions">' +
+          (loc && !isDef ? '<button type="button" class="loc-makedef">Make default</button>' : "") +
+          '<button type="button" class="loc-change">' + (loc ? "Change" : "Add") + "</button>" +
+          (loc ? '<span class="loc-grip" aria-hidden="true">&#8801;</span>' : "") +
+          "</span>";
+        row.innerHTML = html;
+        var md = row.querySelector(".loc-makedef");
+        if (md) md.addEventListener("click", function () {
+          lsSet(LS.def, H.keyOf(loc));
+          renderLocPage(); syncSheetMeta();
+        });
+        row.querySelector(".loc-change").addEventListener("click", function () { openChange(i); });
+        var grip = row.querySelector(".loc-grip");
+        if (grip) grip.addEventListener("pointerdown", function (e) { startDrag(e, row, i); });
+        box.appendChild(row);
+      })(i);
+    }
+  }
+  function startDrag(e, row, fromIdx) {
+    e.preventDefault();
+    var box = $("locRows");
+    var rows = Array.prototype.slice.call(box.children);
+    var tops = rows.map(function (r) { return r.offsetTop; });
+    var startY = e.clientY, toIdx = fromIdx;
+    row.classList.add("dragging");
+    row.style.transition = "none";
+    rows.forEach(function (r) { if (r !== row) r.style.transition = "transform .18s ease"; });
+    function move(ev) {
+      var dy = ev.clientY - startY;
+      row.style.transform = "translateY(" + dy + "px) scale(1.02)";
+      var center = tops[fromIdx] + row.offsetHeight / 2 + dy;
+      toIdx = fromIdx;
+      rows.forEach(function (r, j) {
+        if (j === fromIdx) return;
+        var mid = tops[j] + r.offsetHeight / 2;
+        if (j < fromIdx && center < mid) toIdx = Math.min(toIdx, j);
+        if (j > fromIdx && center > mid) toIdx = Math.max(toIdx, j);
+      });
+      rows.forEach(function (r, j) {
+        if (j === fromIdx) return;
+        var shift = 0;
+        if (fromIdx < toIdx && j > fromIdx && j <= toIdx) shift = -row.offsetHeight;
+        if (fromIdx > toIdx && j < fromIdx && j >= toIdx) shift = row.offsetHeight;
+        r.style.transform = shift ? "translateY(" + shift + "px)" : "";
+      });
+    }
+    function up() {
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", up);
+      if (toIdx !== fromIdx && FAVS[fromIdx]) {
+        var moved = FAVS.splice(fromIdx, 1)[0];
+        FAVS.splice(toIdx, 0, moved);
+        saveFavs(); renderChips();
+      }
+      renderLocPage();
+    }
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", up);
+  }
+  function openChange(i) {
+    chgSlot = i;
+    var loc = FAVS[i] || null;
+    $("chgQ").textContent = loc ? "Replace " + locCity(loc) + " with:" : "Add a place:";
+    $("chgRemove").hidden = !loc;
+    $("chgInput").value = "";
+    $("chgSug").hidden = true;
+    $("chgSug").textContent = "";
+    showSheetPage(2);
+    setTimeout(function () { $("chgInput").focus({ preventScroll: true }); }, 340);
+  }
+  function chgMsg(m) {
+    var box = $("chgSug");
+    box.hidden = false;
+    box.innerHTML = '<div class="chg-msg">' + esc(m) + "</div>";
+  }
+  $("chgInput").addEventListener("input", function () {
+    var q = $("chgInput").value.trim();
+    clearTimeout(chgTimer);
+    if (q.length < 2) { $("chgSug").hidden = true; return; }
+    var token = ++chgToken;
+    chgTimer = setTimeout(function () {
+      geocode(q).then(function (list) {
+        if (token !== chgToken) return;
+        if (!list.length) { chgMsg("No place found for \u201c" + q + "\u201d. Try a city and state, or a ZIP code."); return; }
+        var box = $("chgSug");
+        box.hidden = false;
+        box.textContent = "";
+        list.slice(0, 6).forEach(function (loc) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chg-sug";
+          b.innerHTML = '<span aria-hidden="true">&#128205;</span><span>' + esc(loc.name) + "</span>";
+          b.addEventListener("click", function () { pickPlace(loc); });
+          box.appendChild(b);
+        });
+      }, function (e) {
+        if (token !== chgToken) return;
+        chgMsg("Place search failed (" + plainWhy(e) + "). Check your connection and try again.");
+      });
+    }, 250);
+  });
+  var locMsgTimer = null;
+  function showLocMsg(m) {
+    var el = $("locMsg");
+    el.textContent = m; el.hidden = false;
+    clearTimeout(locMsgTimer);
+    locMsgTimer = setTimeout(function () { el.hidden = true; }, 6000);
+  }
+  function pickPlace(loc) {
+    var old = FAVS[chgSlot] || null;
+    var dup = -1;
+    FAVS.forEach(function (f, j) { if (j !== chgSlot && H.sameLoc(f, loc)) dup = j; });
+    if (dup >= 0) FAVS.splice(dup, 1);
+    if (chgSlot >= FAVS.length) FAVS.push(loc); else FAVS[chgSlot] = loc;
+    if (old && lsGet(LS.def) === H.keyOf(old)) lsSet(LS.def, H.keyOf(loc));
+    saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
+    showSheetPage(1);
+    showLocMsg("\u2713 Saved. " + locCity(loc) + " is now place " + (chgSlot + 1) + ".");
+    if (old && H.sameLoc(old, currentLoc) && !isCurrentMode) goTo(loc);
+  }
+  $("chgHere").addEventListener("click", function () {
+    var btn = $("chgHere"), lab = $("chgHereLab");
+    if (!("geolocation" in navigator)) { chgMsg("Location is not available in this browser. Type a city instead."); return; }
+    btn.disabled = true; lab.textContent = "Finding you\u2026";
+    var settled = false;
+    var watchdog = setTimeout(function () {
+      if (settled) return; settled = true;
+      btn.disabled = false; lab.textContent = "Use my current location";
+      chgMsg("Location did not answer. Check location permission for this app, or type a city instead.");
+    }, 12000);
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (settled) return; settled = true; clearTimeout(watchdog);
+      btn.disabled = false; lab.textContent = "Use my current location";
+      var loc = H.normLoc({ name: "Current location", short: "Here", lat: pos.coords.latitude, lon: pos.coords.longitude });
+      if (!loc) { chgMsg("Could not read your location. Type a city instead."); return; }
+      pickPlace(loc);
+      nameCoordsLoc(loc);
+    }, function () {
+      if (settled) return; settled = true; clearTimeout(watchdog);
+      btn.disabled = false; lab.textContent = "Use my current location";
+      chgMsg("Could not get your location. Check location permission for this app, or type a city instead.");
+    }, { timeout: 12000, maximumAge: 300000 });
+  });
+  $("chgCancel").addEventListener("click", function () { showSheetPage(1); });
+  $("chgRemove").addEventListener("click", function () {
+    var old = FAVS[chgSlot] || null;
+    if (!old) { showSheetPage(1); return; }
+    FAVS.splice(chgSlot, 1);
+    if (lsGet(LS.def) === H.keyOf(old)) lsDel(LS.def);
+    saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
+    showSheetPage(1);
+  });
+  $("sheetAboutRow").addEventListener("click", function () {
+    closeSheet();
+    var d = document.querySelector(".srcdetails");
+    if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+  });
+  $("sheetResetRow").addEventListener("click", function () {
+    setTempMode("temp");
+    setViewMode("grid");
+    setTheme("dark");
+    colHum = true; colWind = true; applyCols();
+    if (view) render();
+  });
+  $("sheetClearRow").addEventListener("click", function () {
+    if (!clearArmed) {
+      clearArmed = true;
+      $("sheetClearLab").textContent = "Tap again to clear everything";
+      return;
+    }
+    Object.keys(LS).forEach(function (k) { lsDel(LS[k]); });
+    try { localStorage.removeItem("hro.debug"); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    location.reload();
+  });
+
+  themeChoice = lsGet(LS.theme);
+  if (themeChoice !== "light" && themeChoice !== "system") themeChoice = "dark";
+  var themeMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
+  function resolvedTheme() {
+    if (themeChoice === "light") return "light";
+    if (themeChoice === "system") return themeMq && themeMq.matches ? "light" : "dark";
+    return "dark";
+  }
+  var thBtns = {};
+  var stThBtns = { dark: $("stDark"), system: $("stSystem"), light: $("stLight") };
+  function applyTheme() {
+    var r = resolvedTheme();
+    document.documentElement.setAttribute("data-theme", r);
+    var tm = document.querySelector('meta[name="theme-color"]');
+    if (tm) tm.setAttribute("content", r === "light" ? "#eef3f7" : "#0b0d10");
+    var cm = document.querySelector('meta[name="color-scheme"]');
+    if (cm) cm.setAttribute("content", r);
+    [thBtns, stThBtns].forEach(function (set) {
+      Object.keys(set).forEach(function (k) {
+        var b = set[k];
+        if (!b) return;
+        var on = themeChoice === k;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    });
+  }
+  function setTheme(k) {
+    themeChoice = k;
+    lsSet(LS.theme, k);
+    applyTheme();
+    writeSettingsUrl();
+    if (view) render();
+  }
+  [thBtns, stThBtns].forEach(function (set) {
+    Object.keys(set).forEach(function (k) {
+      if (set[k]) set[k].addEventListener("click", function () { setTheme(k); });
+    });
+  });
+  if (themeMq) {
+    var onThemeMq = function () { if (themeChoice === "system") { applyTheme(); if (view) render(); } };
+    if (themeMq.addEventListener) themeMq.addEventListener("change", onThemeMq);
+    else if (themeMq.addListener) themeMq.addListener(onThemeMq);
+  }
+  applyTheme();
+
+  $("refreshBtn").addEventListener("click", function () { clearRetry(); retryN = 0; load(currentLoc, { force: true }); });
+
+  var tick = null;
+  function scheduleTick() {
+    clearTimeout(tick);
+    var ms = 3600000 - (Date.now() % 3600000) + 2000;
+    tick = setTimeout(function () { onWake(); scheduleTick(); }, Math.min(ms, 15 * 60000));
+  }
+  function onWake() {
+    if (document.visibilityState === "hidden") return;
+    render();
+    var e = getEntry(currentLoc);
+    if (!busy && (!e || Date.now() - e.at > CFG.TTL_MS || !e.oddsOk)) load(currentLoc, { auto: true });
+  }
+  window.addEventListener("pageshow", function (e) { if (e.persisted) onWake(); });
+  window.addEventListener("online", function () { if (view && view.saved) { retryN = 0; load(currentLoc, { auto: true }); } });
+  window.addEventListener("offline", function () { if (view) setNote("saved", "You're offline. Showing the saved forecast; it will refresh when your connection returns.", "OFFLINE"); });
+  if ("ResizeObserver" in window) new ResizeObserver(lockGridHeader).observe(el.wrap);
+  else window.addEventListener("resize", lockGridHeader);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockGridHeader);
+  window.addEventListener("scroll", scheduleDateBar, { passive: true });
+
+  (function initSettings() {
+    var savedCols = lsGet(LS.cols);
+    if (savedCols && typeof savedCols === "object") { colHum = savedCols.h !== 0; colWind = savedCols.w !== 0; }
+    if (lsGet(LS.temp) === "feels") tempMode = "feels";
+    var q = null;
+    try { q = new URLSearchParams(String(location.hash || "").replace(/^#/, "")); } catch (e) {}
+    if (q) {
+      if (q.get("t") === "feels") tempMode = "feels"; else if (q.get("t") === "temp") tempMode = "temp";
+      if (q.has("cols")) { var c = q.get("cols") || ""; colHum = c.indexOf("h") >= 0; colWind = c.indexOf("w") >= 0; }
+      var th = q.get("th");
+      if (th === "system" || th === "light" || th === "dark") { themeChoice = th; lsSet(LS.theme, th); applyTheme(); }
+    }
+    lsSet(LS.temp, tempMode);
+    applyCols();
+    syncTempToggle();
+    if ((q && q.get("v") === "hourly") || lsGet(LS.view) === "hourly") setViewMode("hourly");
+    else if (q && q.get("v") === "grid") setViewMode("grid");
+  })();
+  renderChips();
+  rememberLoc(currentLoc);
+  load(currentLoc);
+
+  if (isPlaceholder(currentLoc.name)) nameCoordsLoc(currentLoc);
+  scheduleTick();
+
+  var clockTimer = null;
+  // Full render (not just the header) so the grid, chits, and
+  // header all move to the new hour together when the hour rolls
+  // over. render() is cheap via the changed-rows-only diff.
+  function clockTick() { if (view) render(); }
+  function startClock() { if (clockTimer == null && document.visibilityState !== "hidden") clockTimer = setInterval(clockTick, 30000); }
+  function stopClock() { if (clockTimer != null) { clearInterval(clockTimer); clockTimer = null; } }
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") stopClock(); else { startClock(); onWake(); } });
+  startClock();
+})();
+
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname.endsWith("github.io")) {
+  addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>
