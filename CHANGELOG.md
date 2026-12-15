@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [114] - 2026 Dec 15
+
+- Open on current location by default, Default place as fallback
+
 ## [113] - 2026 Dec 14
 
 - Astra fixes, README redo, cloud brand
