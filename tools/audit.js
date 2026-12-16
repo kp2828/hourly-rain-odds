@@ -27,7 +27,7 @@ out.push("PWA manifest name=" + man.name + " display=" + man.display + " icons="
 for (const f of ["sw.js", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"])
   out.push("PWA file " + f + " " + (fs.existsSync(path.join(repo, f)) ? kb(fs.statSync(path.join(repo, f)).size) : "MISSING"));
 const sw = fs.readFileSync(path.join(repo, "sw.js"), "utf8");
-out.push("SW cache name " + (sw.match(/hro-v\d+/) || [])[0] + " (bump on shell changes)");
+out.push("SW cache name " + (sw.match(/PREFIX \+ "v\d+"/) || [])[0] + " (bump on shell changes)");
 // repo hygiene
 for (const f of ["README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", ".gitignore", ".github/workflows/validate.yml", ".github/workflows/layout-check.yml", ".github/dependabot.yml"])
   out.push("REPO " + f + " " + (fs.existsSync(path.join(repo, f)) ? "ok" : "MISSING"));
