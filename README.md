@@ -33,13 +33,13 @@
 
 <table align="center">
   <tr>
-    <td align="center"><img src="assets/demo.gif" alt="Animated tour: grid view, hourly cards, scrolling the 48-hour forecast, and settings" width="300"><br><sub>Grid, hourly cards, settings</sub></td>
+    <td align="center"><img src="assets/demo.gif" alt="Live demo: scrolling 48 hours, hourly cards, settings" width="300"><br><sub>Grid, hourly cards, settings</sub></td>
     <td align="center"><img src="assets/screenshot-dark.png" alt="Hourly Rain Odds in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="300"><br><sub>48 hours at a glance</sub></td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="assets/demo.mp4">Watch the demo video</a>
+  <a href="assets/demo.mp4">Watch the demo video</a> · <a href="assets/promo.mp4">Promo video</a>
 </p>
 
 ## How hard is it going to rain?
