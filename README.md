@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <strong>48 hours</strong> · <strong>3 intensity bands</strong> · <strong>two forecast ensembles</strong> · <strong>no account, no tracking</strong>
+  <strong>48 hours</strong> · <strong>3 intensity bands</strong> · <strong>four forecast ensembles</strong> · <strong>no account, no tracking</strong>
 </p>
 
 <p align="center">
@@ -67,8 +67,8 @@ each of the next 48 hours, so you can pick the better time to head outside.
 
 ## How the odds work
 
-Each hour, forecast members from two weather ensembles (DWD ICON and
-UK Met Office, via Open-Meteo) are counted into three intensity bands:
+Each hour, forecast members from four weather ensembles (DWD ICON,
+UK Met Office, ECMWF, and NOAA GFS, via Open-Meteo) are counted into three intensity bands:
 
 | Band | Precipitation rate |
 | --- | --- |

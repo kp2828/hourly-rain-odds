@@ -5,7 +5,7 @@ Written Dec 15, 2026 against web Version 115. Goal: a native port that never dis
 ## Parity contract
 
 - `docs/swift-parity-vectors.json`: golden vectors generated from the web core (config constants, band counting incl. edges, location normalization and coordinate rounding, exact API URLs, odds completeness states, timezone hour labels). Swift unit tests must reproduce every vector exactly before any UI work is judged.
-- Bands: Light 0.01 to under 0.1 in/hr, Med 0.1 to 0.3, Heavy over 0.3, liquid-equivalent including snow. Pooled ICON + UKMO ensemble members, equal weight, denominator valid members, whole-percent rounding.
+- Bands: Light 0.01 to under 0.1 in/hr, Med 0.1 to 0.3, Heavy over 0.3, liquid-equivalent including snow. Pooled ICON + UKMO + ECMWF + GFS ensemble members (v116, Dec 16, 2026), equal weight, denominator valid members, whole-percent rounding.
 - Coordinates rounded to 2 decimals before storage and every request. Precise GPS never stored or sent. This is a privacy invariant, not an implementation detail.
 - Fallback chain Open-Meteo, then NWS, then MET Norway. Empty responses continue the chain. Partial ensemble disclosed. Cache 20 min TTL, LRU 8, per-host breaker, retry 5/10/20 min.
 - Location behavior: open on current location, saved Default as instant placeholder and fallback, denied permission stops auto-asking until manual tap, user pick beats late GPS fix, shared-link place wins.
@@ -32,7 +32,7 @@ Written Dec 15, 2026 against web Version 115. Goal: a native port that never dis
 
 ## Risks and mitigations
 
-- Ensemble member counts change upstream (ICON 40, UKMO 18 measured Dec 15, 2026): never hardcode counts; denominator is always valid members received. Parity vectors pin the math, not the counts.
+- Ensemble member counts change upstream (ICON 40, UKMO 18, ECMWF 51, GFS 31 incl. controls, measured Dec 16, 2026): never hardcode counts; denominator is always valid members received. Parity vectors pin the math, not the counts.
 - Open-Meteo free tier terms: no key, attribution required. Keep About and sources screen identical to web.
 - Background refresh limits on iOS: widget timeline reloads are budgeted; design widget to show data age honestly rather than pretend live.
 - Location permission denial path must be tested on device; it is the v114 behavior most likely to regress in a port.
