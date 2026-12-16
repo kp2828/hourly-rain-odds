@@ -29,10 +29,13 @@ const WIDTHS = [320, 360, 375, 390, 414, 430];
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 async function main() {
   const chromeBin = ["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(b=>{try{require("child_process").execFileSync("which",[b],{stdio:"ignore"});return true}catch(e){return false}}) || "google-chrome";
-  const chrome = execFile(chromeBin, ["--headless=new", "--disable-gpu", "--no-sandbox",
+  const chrome = execFile(chromeBin, ["--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--no-first-run", "--user-data-dir=/tmp/hro-chrome-profile",
     `--remote-debugging-port=${PORT}`, "--window-size=390,844", "--hide-scrollbars", "about:blank"], () => {});
-  await sleep(2500);
-  const targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json();
+  let targets = null;
+  for (let i = 0; i < 30 && !targets; i++) {
+    try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch (e) { await sleep(500); }
+  }
+  if (!targets) throw new Error("Chrome CDP did not start on port " + PORT + " (binary: " + chromeBin + ")");
   const page = targets.find((t) => t.type === "page");
   const ws = new WebSocket(page.webSocketDebuggerUrl);
   let id = 0; const pending = new Map();
