@@ -20,7 +20,7 @@
 <p align="center">
   <a href="https://github.com/kp2828/hourly-rain-odds/actions/workflows/validate.yml"><img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
   <a href="https://github.com/kp2828/hourly-rain-odds/actions/workflows/layout-check.yml"><img src="https://github.com/kp2828/hourly-rain-odds/actions/workflows/layout-check.yml/badge.svg" alt="Layout check"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-proprietary-red.svg" alt="Proprietary license"></a>
 </p>
 
 <p align="center">
@@ -313,7 +313,7 @@ See [SECURITY.md](SECURITY.md) for supported versions and reporting details.
 
 ## License
 
-Hourly Rain Odds is released under the [MIT License](LICENSE).
+Hourly Rain Odds is proprietary software. Copyright (c) 2026 Kevin Pastorello, all rights reserved. No license is granted to use, copy, modify, or distribute the code; see [LICENSE](LICENSE).
 
 Weather and location data remain subject to their respective providers'
 licenses and terms.
