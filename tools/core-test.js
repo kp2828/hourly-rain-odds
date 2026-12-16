@@ -125,6 +125,17 @@ eq("oddsState empty window", H.oddsState(0, 0), { state: "none", cacheOk: false 
   ok("date line day differs", H.dayKey(Date.UTC(2026,0,1,11,0)/1000, "Pacific/Auckland") !== H.dayKey(Date.UTC(2026,0,1,11,0)/1000, "America/New_York"));
 }
 
+/* --- band edges + member-count changes (Dec 15, 2026 post-production) --- */
+eq("bandCounts edges 0.009/0.01/0.099/0.1/0.3/0.301", H.bandCounts([0.009,0.01,0.099,0.1,0.3,0.301]), {l:2,m:2,h:1,n:6});
+eq("bandCounts skips null/NaN/Infinity", H.bandCounts([null,NaN,Infinity,0.05]), {l:1,m:0,h:0,n:1});
+eq("bandCounts empty", H.bandCounts([]), {l:0,m:0,h:0,n:0});
+eq("bandCounts 58 members pooled", H.bandCounts(Array(40).fill(0.05).concat(Array(18).fill(0.2))), {l:40,m:18,h:0,n:58});
+{
+  const t = Date.UTC(2026,0,1,0,0)/1000;
+  eq("half-hour zone label", H.hourLabel(t, "Asia/Kolkata"), "5:30 AM");
+  ok("UTC+14 day ahead", H.dayKey(t, "Pacific/Kiritimati") !== H.dayKey(t, "Pacific/Niue"));
+}
+
 console.log(fail ? "CORE TESTS FAILED (" + fail + " of " + (pass + fail) + ")" : "CORE TESTS PASS (" + pass + ")");
 process.exit(fail ? 1 : 0);
 

@@ -57,8 +57,9 @@ choose a location, and read across each hour. No account or API key required.
   conditions, and actual or feels-like temperature.
 - **Weather at a glance.** Compare precipitation bars, temperature,
   humidity, wind, and gusts alongside the odds.
-- **Saved places.** Use your current location or search by city or ZIP
-  code. Save favorite places, reorder them, and choose a default.
+- **Saved places.** The app opens on your current location; your
+  chosen default place is the fallback when location is unavailable.
+  Search by city or ZIP code, save favorite places, and reorder them.
 - **Display preferences.** Choose light, dark, or system appearance and
   customize the forecast view and optional weather columns.
 - **Time markers.** See sunrise, sunset, daylight-saving changes, season

@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [115] - 2026 Dec 15
+
+- Post-production batch: CSP lockdown, CI layout fix, release invariants, security pass
+
 ## [114] - 2026 Dec 15
 
 - Open on current location by default, Default place as fallback
