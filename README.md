@@ -11,10 +11,7 @@
 
 <p align="center">
   <a href="https://kp2828.github.io/hourly-rain-odds/"><strong>Open Hourly Rain Odds</strong></a>
-  ·
-  <a href="CHANGELOG.md">Changelog</a>
-  ·
-  <a href="CONTRIBUTING.md">Contributing</a>
+
 </p>
 
 <p align="center">
@@ -24,7 +21,7 @@
 </p>
 
 <p align="center">
-  <strong>48 hours</strong> · <strong>3 intensity bands</strong> · <strong>two forecast ensembles</strong> · <strong>no account, no tracking</strong> · <strong>installable, works offline</strong>
+  <strong>48 hours</strong> · <strong>3 intensity bands</strong> · <strong>two forecast ensembles</strong> · <strong>no account, no tracking</strong>
 </p>
 
 <p align="center">
