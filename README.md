@@ -39,7 +39,7 @@
 </table>
 
 <p align="center">
-  <a href="assets/demo.mp4">Watch the demo video</a> · <a href="assets/promo.mp4">Promo video</a>
+  <a href="assets/demo.mp4">Watch the demo video</a>
 </p>
 
 ## How hard is it going to rain?
