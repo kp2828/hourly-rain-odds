@@ -55,7 +55,7 @@ async function main() {
       const gr = firstRow ? firstRow.getBoundingClientRect() : null;
       const headGrid = document.getElementById("headGrid");
       const hr = headGrid ? headGrid.getBoundingClientRect() : null;
-      const setBtn = [...document.querySelectorAll('.locbtn,.favchip,.chip')].find(e => e.textContent.trim().startsWith('Set'));
+      const setBtn = document.getElementById("settingsBtn");
       const sr = setBtn ? setBtn.getBoundingClientRect() : null;
       let pctGap = -1, pctLast = -1;
       if (firstRow) {
