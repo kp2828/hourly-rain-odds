@@ -10,7 +10,7 @@
     "HEAVY_OVER": 0.3,
     "NEXT_RAIN_MIN": 20,
     "MIN15_WET": 0.005,
-    "ENSEMBLE_MODELS": "icon_seamless,ukmo_global_ensemble_20km",
+    "ENSEMBLE_MODELS": "icon_seamless,ukmo_global_ensemble_20km,ecmwf_ifs025,gfs025",
     "TTL_MS": 1200000,
     "STALE_H": 6,
     "LRU_MAX": 8,
@@ -161,7 +161,7 @@
   ],
   "urls": {
     "forecast": "https://api.open-meteo.com/v1/forecast?latitude=40.71&longitude=-74.01&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code,is_day&minutely_15=precipitation&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=50",
-    "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=40.71&longitude=-74.01&hourly=precipitation&models=icon_seamless,ukmo_global_ensemble_20km&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=50",
+    "ensemble": "https://ensemble-api.open-meteo.com/v1/ensemble?latitude=40.71&longitude=-74.01&hourly=precipitation&models=icon_seamless,ukmo_global_ensemble_20km,ecmwf_ifs025,gfs025&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=50",
     "nwsPoints": "https://api.weather.gov/points/40.71,-74.01",
     "met": "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=40.71&lon=-74.01"
   },
