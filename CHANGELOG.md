@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [117] - 2026 Dec 16
+
+- Holiday name and icon prominent in grid date header
+
 ## [116] - 2026 Dec 16
 
 - Four ensembles (ICON, UKMO, ECMWF, GFS); Tonight label fix
