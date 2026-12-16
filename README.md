@@ -24,6 +24,10 @@
 </p>
 
 <p align="center">
+  <strong>48 hours</strong> · <strong>3 intensity bands</strong> · <strong>two forecast ensembles</strong> · <strong>no account, no tracking</strong> · <strong>installable, works offline</strong>
+</p>
+
+<p align="center">
   <img src="assets/screenshot-dark.png" alt="Hourly Rain Odds in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="320">
 </p>
 
@@ -148,15 +152,17 @@ in your browser and has no application backend or database.
 
 ### What leaves your browser
 
-- **Forecast requests** send the selected location's coordinates to the
-  relevant weather services.
+- **Forecast requests** send the selected location's coordinates,
+  rounded to 2 decimal places (about 1.1 km), to the relevant weather
+  services. Precise GPS coordinates are never stored or sent.
 - **Place searches** send your search text to Open-Meteo's geocoding
   service, with Nominatim as a fallback.
 - **Current location** requires browser permission. The app also sends
   your coordinates to BigDataCloud to obtain a place name.
 
 Requests omit credentials. Third-party providers may log requests under
-their own privacy policies.
+their own privacy policies. A Content-Security-Policy restricts the page
+to connecting only to the weather and geocoding hosts listed above.
 
 ### What stays on your device
 
@@ -255,7 +261,26 @@ The maintainer's local release checks also cover browser behavior,
 WebKit layouts, and direct `file://` loading.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the development workflow and
-release checklist.
+release checklist. A native iOS port is planned; the parity contract and
+golden test vectors live in
+[`docs/swift-transition.md`](docs/swift-transition.md) and
+[`docs/swift-parity-vectors.json`](docs/swift-parity-vectors.json), and
+brand rules in [`BRAND.md`](BRAND.md).
+
+## Questions
+
+**Why do Light, Med, and Heavy not add up to the chance of rain?**
+They are mutually exclusive bands. Members predicting dry or trace
+conditions fall in none of them, so the sum is the share of members
+predicting at least 0.01 in/hr, which can differ from another forecast's
+overall precipitation probability.
+
+**Does it work outside the US?** Yes. Forecasts and ensembles are
+global; the US National Weather Service is only one of the fallbacks.
+
+**Is my location tracked?** No. There is no backend, account, or
+analytics. Coordinates are rounded before storage and every request, and
+saved places live only in your browser.
 
 ## Contributing
 
