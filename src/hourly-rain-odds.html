@@ -461,7 +461,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 118 &middot; Built Dec 18, 2026, 8:52 AM ET</div>
+  <div class="verline">Version 119 &middot; Built Dec 18, 2026, 9:10 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -1128,10 +1128,29 @@ else {
     var key = url + (o.force ? "#force" : "");
     if (inflight[key]) return inflight[key];
     var ctl = new AbortController(), timedOut = false;
-    var timer = setTimeout(function () { timedOut = true; ctl.abort(); }, o.timeout || 12000);
-    var onOuter = function () { if (inflight[key] === p) delete inflight[key]; ctl.abort(); };
+    /* Hard deadline: reject at the timeout even if aborting does not
+       settle the fetch. Some desktop webviews blackhole the connection
+       and never answer the abort, which used to leave the load pending
+       forever ("Loading live weather…" with nothing populating). The
+       race below guarantees every request settles. */
+    var rejectHard = null;
+    var hard = new Promise(function (res, rej) { rejectHard = rej; });
+    var timer = setTimeout(function () {
+      timedOut = true; ctl.abort();
+      rejectHard(mkErr(svcName(host) + ": timed out", { timeout: true, code: svcCode(host) + "_TIMEOUT" }));
+    }, o.timeout || 8000);
+    var onOuter = function () {
+      if (inflight[key] === p) delete inflight[key];
+      ctl.abort();
+      rejectHard(mkErr("Request aborted", { aborted: true, code: "ABORTED" }));
+    };
     if (o.signal) { if (o.signal.aborted) ctl.abort(); else o.signal.addEventListener("abort", onOuter); }
-    var p = fetch(url, { cache: (o.force || o.noStore) ? "no-store" : "default", signal: ctl.signal, credentials: "omit" })
+    /* Deferred call: a synchronous fetch() throw (some sandboxed
+       webviews) must become a rejection the fallback chain can
+       handle, not an exception that kills the load mid-startup. */
+    var fp = Promise.resolve().then(function () {
+      return fetch(url, { cache: (o.force || o.noStore) ? "no-store" : "default", signal: ctl.signal, credentials: "omit" });
+    })
       .then(function (r) {
         if (r.ok) return r.json();
         return r.json().catch(function () { return null; }).then(function (j) {
@@ -1152,7 +1171,7 @@ else {
         var off = navigator.onLine === false;
         throw mkErr(svcName(host) + ": " + (off ? "offline" : "network error"), { network: true, code: svcCode(host) + "_" + (off ? "OFFLINE" : "NETWORK") });
       })
-      .then(function (v) { cleanup(); return v; }, function (e) { cleanup(); throw e; });
+    var p = Promise.race([fp, hard]).then(function (v) { cleanup(); return v; }, function (e) { cleanup(); throw e; });
     function cleanup() {
       clearTimeout(timer);
       if (o.signal) o.signal.removeEventListener("abort", onOuter);
@@ -1163,7 +1182,10 @@ else {
   }
   function getWithRetry(url, o) {
     return getJSON(url, o).catch(function (e) {
-      if (e.aborted || e.breaker || e.status === 429 || e.status === 503 || (e.status >= 400 && e.status < 500)) throw e;
+      /* No retry after a timeout: the service (or the path to it) is
+         hanging, and a second attempt just doubles the stall before
+         the fallback chain can paint. */
+      if (e.aborted || e.breaker || e.timeout || e.status === 429 || e.status === 503 || (e.status >= 400 && e.status < 500)) throw e;
       return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJSON(url, o); });
     });
   }
@@ -1952,14 +1974,28 @@ else {
     else view = { loc: loc, rows: [], tz: tzFor(loc), at: 0, emptyMsg: "Loading live weather…", m15: null };
     if (!opts.auto || !view.saved) { notes = {}; }
     render(); drawNotes();
+    /* Saved rows paint instantly, but never as if current: label them
+       with their save time until live data replaces them (paint()
+       clears this note; showSaved() overwrites it on failure). */
+    if (view.saved && view.at) setNote("saved", "Showing the saved forecast from " + H.fmtStamp(view.at, view.tz) + " while live weather updates…", "CACHED");
 
     // No cache-hit shortcut and no "saved at X" message (Kevin,
     // Dec 11, 2026): paint the saved copy instantly, then always
     // fetch live in the background and update in place.
 
     setBusy(true);
+    /* Watchdog: if nothing has painted within 20s, surface the saved
+       copy / error state instead of leaving "Loading live weather…"
+       up indefinitely. The load keeps running; if it later succeeds
+       it paints over this and clears the retry. */
+    var watchdog = setTimeout(function () {
+      if (stale()) return;
+      if (view && view.rows && view.rows.length) return;
+      showSaved(loc, mkErr("Open-Meteo forecast: timed out", { timeout: true, code: "OM_TIMEOUT" }));
+      setBusy(false);
+    }, 20000);
     var o = { signal: sig, force: force };
-    var ensP = getWithRetry(H.ensembleUrl(loc), Object.assign({ timeout: 30000 }, o)).then(function (j) { return { j: j }; }, function (e) { return { e: e }; });
+    var ensP = getWithRetry(H.ensembleUrl(loc), Object.assign({ timeout: 15000 }, o)).then(function (j) { return { j: j }; }, function (e) { return { e: e }; });
 
     var m15Wanted = false, m15Fresh = false;
     function rainNear(rows) {
@@ -2002,7 +2038,7 @@ else {
         return next.catch(function (e2) {
           if (e2.aborted) throw e2;
           src = "met";
-          return getWithRetry(H.metUrl(loc), Object.assign({ timeout: 15000 }, o)).then(function (j) { return H.rowsFromMet(j, loc.tz); }).then(needRows);
+          return getWithRetry(H.metUrl(loc), Object.assign({ timeout: 10000 }, o)).then(function (j) { return H.rowsFromMet(j, loc.tz); }).then(needRows);
         });
       })
       .catch(function (e) { if (e.aborted) throw e; if (!baseErr) baseErr = e; return null; });
@@ -2089,7 +2125,7 @@ else {
       // post-paint error (save, render) is not an odds failure.
       if (view && view.rows && view.rows.length && !view.saved) return;
       showSaved(loc, e || "error");
-    }).then(function () { if (!stale()) setBusy(false); });
+    }).then(function () { clearTimeout(watchdog); if (!stale()) setBusy(false); });
 
     return main;
   }
