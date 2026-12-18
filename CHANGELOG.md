@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [120] - 2026 Dec 18
+
+- IP approximate location fallback, online recovery
+
 ## [119] - 2026 Dec 18
 
 - Hard fetch deadlines, XHR fallback, labeled saved rows

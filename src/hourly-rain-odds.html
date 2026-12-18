@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://kp2828.github.io; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://nominatim.openstreetmap.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://kp2828.github.io; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://nominatim.openstreetmap.org https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
@@ -461,7 +461,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 119 &middot; Built Dec 18, 2026, 9:10 AM ET</div>
+  <div class="verline">Version 120 &middot; Built Dec 18, 2026, 10:48 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -2227,16 +2227,28 @@ else {
       render();
     }, function () {});
   }
+  function ipFallback(auto) {
+    getJSON("https://ipwho.is/", { timeout: 3000, noStore: true, svc: "IP location" }).then(function (d) {
+      setLocating(false);
+      if (!d || d.success === false || typeof d.latitude !== "number" || typeof d.longitude !== "number") { if (!auto) locatingFailed("Location is blocked here and IP lookup could not place you. Pick a city above."); return; }
+      if (auto && userPicked) return;
+      var loc = coordsLoc(d.latitude, d.longitude);
+      if (d.city) loc.name = d.city;
+      loc.approx = true;
+      applyCurrentLoc(loc, auto);
+      setLocStatus("Approximate location from your IP address (city-level): " + (d.city || "nearby"), false, true);
+    }, function () { setLocating(false); if (!auto) locatingFailed("Location is blocked here and IP lookup could not place you. Pick a city above."); });
+  }
   function locate(auto) {
     if (locating) return;
     setLocating(true);
     if (!auto) setLocStatus("Locating…", false, true);
-    if (!("geolocation" in navigator)) { if (auto) setLocating(false); else locatingFailed("Location is not available in this browser. Pick a city above instead."); return; }
+    if (!("geolocation" in navigator)) { ipFallback(auto); return; }
     var settled = false;
     var watchdog = setTimeout(function () {
       if (settled) return;
       settled = true;
-      if (auto) setLocating(false); else locatingFailed("Looking up your location timed out. Try again, or pick a city above.");
+      ipFallback(auto);
     }, 12000);
     function done() { settled = true; clearTimeout(watchdog); }
     try {
@@ -2249,15 +2261,11 @@ else {
       }, function (err) {
         if (settled) return;
         done();
-        if (auto) { setLocating(false); if (err && err.code === 1) lsSet(LS.geoOff, true); return; }
-        var emsg = "Could not get your location. Pick a city above instead.";
-        if (err && err.code === 1) emsg = "Location permission was denied. Allow location access in your browser settings, or pick a city above.";
-        else if (err && err.code === 2) emsg = "Your location is unavailable right now (GPS or network). Try again, or pick a city above.";
-        else if (err && err.code === 3) emsg = "Looking up your location timed out. Try again, or pick a city above.";
-        locatingFailed(emsg);
+        if (err && err.code === 1) lsSet(LS.geoOff, true);
+        ipFallback(auto);
       }, { timeout: 10000, maximumAge: 60000 });
     } catch (e) {
-      if (!settled) { done(); if (auto) setLocating(false); else locatingFailed("Could not get your location. Pick a city above instead."); }
+      if (!settled) { done(); ipFallback(auto); }
     }
   }
   currentBtn.addEventListener("click", function () { locate(false); });
@@ -2654,7 +2662,7 @@ else {
     if (!busy && (!e || Date.now() - e.at > CFG.TTL_MS || !e.oddsOk)) load(currentLoc, { auto: true });
   }
   window.addEventListener("pageshow", function (e) { if (e.persisted) onWake(); });
-  window.addEventListener("online", function () { if (view && view.saved) { retryN = 0; load(currentLoc, { auto: true }); } });
+  window.addEventListener("online", function () { if (!busy && (!view || view.saved || !view.rows.length || !view.oddsOk)) { retryN = 0; load(currentLoc, { auto: true }); } });
   window.addEventListener("offline", function () { if (view) setNote("saved", "You're offline. Showing the saved forecast; it will refresh when your connection returns.", "OFFLINE"); });
   if ("ResizeObserver" in window) new ResizeObserver(lockGridHeader).observe(el.wrap);
   else window.addEventListener("resize", lockGridHeader);
