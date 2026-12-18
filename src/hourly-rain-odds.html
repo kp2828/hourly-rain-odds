@@ -461,7 +461,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 120 &middot; Built Dec 18, 2026, 10:48 AM ET</div>
+  <div class="verline">Version 121 &middot; Built Dec 18, 2026, 10:58 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -2236,7 +2236,7 @@ else {
       if (d.city) loc.name = d.city;
       loc.approx = true;
       applyCurrentLoc(loc, auto);
-      setLocStatus("Approximate location from your IP address (city-level): " + (d.city || "nearby"), false, true);
+      setLocStatus("Current location: " + (d.city || "nearby"), false, true);
     }, function () { setLocating(false); if (!auto) locatingFailed("Location is blocked here and IP lookup could not place you. Pick a city above."); });
   }
   function locate(auto) {

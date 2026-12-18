@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [121] - 2026 Dec 18
+
+- Current location label for IP fallback
+
 ## [120] - 2026 Dec 18
 
 - IP approximate location fallback, online recovery
