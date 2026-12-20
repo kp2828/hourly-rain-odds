@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [125] - 2026 Dec 20
+
+- Seasonal effects toggle, default off
+
 ## [124] - 2026 Dec 19
 
 - Accessibility: sheet focus trap, chip touch targets; Swift vectors refresh
