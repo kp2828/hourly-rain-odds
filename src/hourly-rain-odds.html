@@ -424,6 +424,7 @@ body.sheet-open{overflow:hidden}
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 #fxCanvas{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:-1}
 #fxMark{font-size:17px;pointer-events:none;transform-origin:50% 80%;animation:sway 6s ease-in-out infinite alternate}
+#fxMark.slot{flex:0 0 30px;height:28px;animation:none}
 @keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 </style>
 </head>
@@ -471,7 +472,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 136 &middot; Built Dec 20, 2026, 11:04 AM ET</div>
+  <div class="verline">Version 137 &middot; Built Dec 20, 2026, 11:42 AM ET</div>
   <div class="foot" id="footNote">Each percentage counts the share of available ensemble members in that band. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Conditions and amounts come from a separate forecast. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 
@@ -518,7 +519,7 @@ body.sheet-open{overflow:hidden}
     </div></div></div>
   </div>
 <!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797782667375,"src":"om","rows":[[1797782400,36.3,48,9.7,1,1,0,0,0,0,0,140,0,20.6,26.8],[1797786000,39.6,44,11.4,0,1,0,0,0,0,0,140,0,19.2,29.4],[1797789600,41,45,11.1,0,1,0,0,0,0,0,140,0,18.1,31.1],[1797793200,42.5,48,11.5,0,1,0,0,0,0,0,140,0,16.8,32.7],[1797796800,42.9,50,9.7,0,1,0,0,0,0,0,140,0,13.9,34.1],[1797800400,41.3,54,7,0,1,1,0,0,0,0,139,0,14.3,33.7],[1797804000,37.6,64,6.2,3,0,1,0,0,0,0,139,0,16.6,30.4],[1797807600,37,70,7.3,3,0,2,0,0,0,0,139,0,17,29.5],[1797811200,37.3,74,8.4,3,0,2,0,0,0,0,140,0,15.4,29.6],[1797814800,38.1,73,7.4,3,0,3,0,0,0,0,140,0,19.2,30.9],[1797818400,38.2,79,6.5,3,0,6,0,0,0,0,140,0,22.6,31.7],[1797822000,38.4,83,8.7,3,0,6,0,2,0,0,140,0,24.4,31.2],[1797825600,38,83,10.2,3,0,8,0,4,0,0,140,0,24.4,30],[1797829200,38.7,81,9.9,3,0,13,0,3,0,0,140,0,21.7,30.9],[1797832800,38.3,83,8.9,3,0,9,0,5,0,0,140,0,17.2,31],[1797836400,38.1,85,6.8,3,0,8,0,5,0,0,140,0,19.7,31.8],[1797840000,38,85,7.3,3,0,6,0,5,0,0,140,0,24.4,31.4],[1797843600,37.2,86,7.9,3,0,5,0,0,0,0,139,0,17.9,30.3],[1797847200,36.9,87,7.8,3,0,2,0,0,0,0,139,0,21,30],[1797850800,36.9,83,10.2,3,0,1,0,0,0,0,139,0,20.1,28.7],[1797854400,37.2,79,10.7,3,0,0,0,0,0,0,139,0,23.9,28.8],[1797858000,38.8,80,11.2,0,1,16,0,0,0,0,139,0,27.7,30.4],[1797861600,42.6,80,11.2,0,1,0,0,0,0,0,139,0,26.2,34.9],[1797865200,46.1,71,12.1,1,1,0,0,0,0,0,139,0,26.8,38.1],[1797868800,47.5,57,14.3,0,1,0,0,0,0,0,139,0,31.1,37.8],[1797872400,48.8,49,16.8,0,1,0,0,0,0,0,139,0,28.4,37.6],[1797876000,49.7,41,16.7,1,1,0,0,0,0,0,140,0,36,38.1],[1797879600,49.7,35,16.4,0,1,0,0,0,0,0,140,0,36.5,37.7],[1797883200,49.4,29,16.8,0,1,0,0,0,0,0,140,0,31.1,36.8],[1797886800,47.1,30,14.6,0,1,0,0,0,0,0,139,0,23.3,35.4],[1797890400,43.2,35,8.5,0,0,0,0,0,0,0,139,0,17.7,34],[1797894000,39.8,43,5.7,0,0,0,0,0,0,0,139,0,16.8,31.9],[1797897600,37.4,47,4.9,0,0,0,0,0,0,0,139,0,14.3,29.9],[1797901200,36.4,49,6.7,0,0,0,0,0,0,0,139,0,22.4,28.2],[1797904800,35.8,54,8.8,0,0,0,0,0,0,0,139,0,17.7,26.8],[1797908400,34.4,61,6.9,0,0,0,0,0,0,0,139,0,17.2,26.4],[1797912000,33,65,5.9,0,0,0,0,0,0,0,139,0,12.5,25.5],[1797915600,31.7,70,6,0,0,0,0,0,0,0,139,0,14.1,24.2],[1797919200,31.6,74,6.9,0,0,0,0,0,0,0,139,0,14.5,23.8],[1797922800,31.5,77,6,1,0,0,0,0,0,0,139,0,13.9,24.2],[1797926400,31.6,78,5.5,3,0,0,0,0,0,0,139,0,14.8,24.5],[1797930000,31.7,78,7,3,0,0,0,0,0,0,140,0,14.1,24],[1797933600,33.5,73,5.9,3,0,0,0,0,0,0,140,0,11.2,26.3],[1797937200,34.9,68,4,3,0,0,0,0,0,0,140,0,8.2,28.4],[1797940800,35.5,63,4.2,3,0,0,0,0,0,0,140,0,7.2,28.8],[1797944400,36.4,60,3.7,0,1,0,0,0,0,0,140,0,6.3,29.9],[1797948000,37.5,58,3.2,1,1,0,0,0,0,0,140,0,4.9,31.3],[1797951600,39,54,3,0,1,0,0,0,0,0,139,0,4.3,32.8]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797784844446,"src":"nws","rows":[[1797782400,37,54,8,0,1,0,null,0,0,0,140,0],[1797786000,39,52,9,0,1,0,null,0,0,0,140,0],[1797789600,42,51,10,0,1,0,null,0,0,0,140,0],[1797793200,43,49,10,0,1,0,null,0,0,0,140,0],[1797796800,43,51,9,0,1,0,null,0,0,0,140,0],[1797800400,44,51,8,0,1,0,null,0,0,0,139,0],[1797804000,42,57,8,1,1,0,null,0,0,0,139,0],[1797807600,41,62,8,3,0,0,null,0,0,0,139,0],[1797811200,41,62,8,3,0,7,null,0,0,0,140,0],[1797814800,41,62,8,3,0,7,null,0,0,0,140,0],[1797818400,41,62,7,3,0,7,null,0,0,0,140,0],[1797822000,41,62,7,61,0,23,null,2,0,0,140,0],[1797825600,41,65,7,61,0,23,null,4,0,0,140,0],[1797829200,41,65,7,61,0,23,null,3,0,0,140,0],[1797832800,41,65,8,3,0,8,null,5,0,0,140,0],[1797836400,41,67,9,3,0,8,null,5,0,0,140,0],[1797840000,41,67,10,3,0,8,null,5,0,0,140,0],[1797843600,41,67,12,2,0,9,null,0,0,0,139,0],[1797847200,42,65,13,2,0,9,null,0,0,0,139,0],[1797850800,42,67,13,1,1,9,null,0,0,0,139,0],[1797854400,43,65,14,1,1,4,null,0,0,0,139,0],[1797858000,43,65,14,1,1,4,null,0,0,0,139,0],[1797861600,45,60,15,1,1,4,null,0,0,0,139,0],[1797865200,46,56,15,0,1,0,null,0,0,0,139,0],[1797868800,48,49,15,0,1,0,null,0,0,0,139,0],[1797872400,48,47,15,0,1,0,null,0,0,0,139,0],[1797876000,49,44,15,1,1,0,null,0,0,0,140,0],[1797879600,50,39,14,0,1,0,null,0,0,0,140,0],[1797883200,48,42,13,0,1,0,null,0,0,0,140,0],[1797886800,48,42,12,1,1,0,null,0,0,0,139,0],[1797890400,46,43,10,0,1,0,null,0,0,0,139,0],[1797894000,44,49,9,1,0,0,null,0,0,0,139,0],[1797897600,43,49,8,1,0,0,null,0,0,0,139,0],[1797901200,43,49,8,0,0,0,null,0,0,0,139,0],[1797904800,42,51,7,0,0,0,null,0,0,0,139,0],[1797908400,41,50,7,1,0,0,null,0,0,0,139,0],[1797912000,40,52,7,1,0,0,null,0,0,0,139,0],[1797915600,40,52,6,1,0,0,null,0,0,0,139,0],[1797919200,39,54,6,1,0,0,null,0,0,0,139,0],[1797922800,38,57,6,1,0,0,null,0,0,0,139,0],[1797926400,37,59,5,1,0,0,null,0,0,0,139,0],[1797930000,37,59,5,1,0,0,null,0,0,0,140,0],[1797933600,36,61,5,1,0,0,null,0,0,0,140,0],[1797937200,35,64,3,0,1,0,null,0,0,0,140,0],[1797940800,35,66,3,0,1,0,null,0,0,0,140,0],[1797944400,36,67,3,0,1,0,null,0,0,0,140,0],[1797948000,38,64,2,0,1,0,null,0,0,0,140,0],[1797951600,40,62,2,0,1,0,null,0,0,0,139,0]]}</script>
 
 <!-- ======================================================================
      CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
@@ -602,7 +603,7 @@ var HRO = (function () {
   function forecastUrl(loc) {
     return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
       "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code,is_day&minutely_15=precipitation" +
-      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day" +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day,direct_normal_irradiance_instant" +
       "&daily=sunrise,sunset" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=" + CFG.FETCH_HOURS;
   }
@@ -691,6 +692,9 @@ var HRO = (function () {
         v = num(cur.wind_speed_10m); if (v != null) curRow.wind = v;
         v = num(cur.is_day); if (v != null) curRow.day = v;
         curRow.currentCode = num(cur.weather_code);
+        // Open-Meteo's sunshine threshold (direct normal irradiance in W/m²).
+        // Daylight or a shower code alone doesn't imply visible sunshine.
+        curRow.sunny = num(cur.direct_normal_irradiance_instant) > 120;
       }
     }
     var sun = null, d = j.daily;
@@ -1203,8 +1207,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   function condition(codes, icon, label, fx, type) {
     codes.forEach(function (c) { weather[c] = { icon: icon, label: label, fx: fx, type: type }; });
   }
-  condition([3], "cloud", "Overcast", "overcast");
-  condition([45, 48], "fog", "Fog", "fog");
+  condition([3], "cloud", "Overcast");
+  condition([45, 48], "fog", "Fog");
   condition([51, 53, 55], "drizzle", "Drizzle", "drizzle", "Drizzle");
   condition([56, 57], "ice", "Freezing drizzle", "freezing", "Freezing drizzle");
   condition([66, 67], "ice", "Freezing rain or sleet", "freezing", "Sleet");
@@ -2089,14 +2093,120 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   var fxOn = lsGet(LS.fx) === true, fxRow = null, fxScene = null;
   var fxMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
   var fxHead = document.querySelector(".apphead"), fxMark = $("fxMark");
-  var FX_DATES = { "1-1": "🎉", "2-14": "💗", "2-29": "🐸", "3-17": "☘️", "4-1": "🙃",
-    "10-31": "🎃", "12-25": "🎄", "12-31": "🎊" };
-  function calendarMark(tz, loc) {
-    var now = Date.now(), p = H.partsAt(now, tz, { month: "numeric", day: "numeric" });
-    var special = FX_DATES[p.month + "-" + p.day];
-    if (special) return special;
-    var marks = dayMarks(Math.floor(now / 1000), tz, loc);
-    return marks.length ? marks[0][1] : "";
+  // Gregorian Easter (Meeus/Jones/Butcher), evaluated in the forecast calendar.
+  function isEaster(y, month, day) {
+    var floor = Math.floor, a = y % 19, b = floor(y / 100), c = y % 100;
+    var f = floor((b + 8) / 25), g = floor((b - f + 1) / 3);
+    var h = (19 * a + b - floor(b / 4) - g + 15) % 30;
+    var l = (32 + 2 * (b % 4) + 2 * floor(c / 4) - h - c % 4) % 7;
+    var n = h + l - 7 * floor((a + 11 * h + 22 * l) / 451) + 114;
+    return month === floor(n / 31) && day === n % 31 + 1;
+  }
+  var FX_DATES = { "2-2": "groundhog", "2-14": "hearts", "2-29": "frog", "3-14": "pi",
+    "3-17": "shamrocks", "10-31": "bats", "12-25": "lights" };
+  function calendarFx(now, tz, loc, night) {
+    var p = H.partsAt(now * 1000, tz, { year: "numeric", month: "numeric", day: "numeric", weekday: "short" });
+    var date = p.month + "-" + p.day;
+    if (night) {
+      var evening = H.localHour(now, tz) >= 12;
+      if (date === (evening ? "12-31" : "1-1")) return "newYear";
+      if (evening && date === "7-4" && H.maybeUS(loc)) return "july4";
+    }
+    if (+p.day === 13 && p.weekday === "Fri") return "cat";
+    if (isEaster(+p.year, +p.month, +p.day)) return "easter";
+    return FX_DATES[date];
+  }
+
+  var DEG = Math.PI / 180;
+  // Fred Espenak, NASA GSFC, https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html
+  // UTC date -> reference TT hour, delta T (s), tan f1, polynomials for x, y, d, l1, mu.
+  var ECLIPSES = {
+    "2024-04-08": [18, 70.6, 0.0046683, [-0.318157,0.5117105,0.0000326,-0.0000085], [0.219747,0.2709586,-0.0000594,-0.0000047], [7.5862,0.014844,-0.000002], [0.535813,0.0000618,-0.0000128], [89.59122,15.004084]],
+    "2025-03-29": [11, 71, 0.0046823, [-0.402783,0.50941,0.0000416,-0.0000084], [0.965641,0.2788346,-0.0000723,-0.0000048], [3.56602,0.015538,-0.000001], [0.535765,-0.0000533,-0.0000129], [343.83157,15.004364]],
+    "2025-09-21": [20, 71.1, 0.0046583, [-0.390002,0.4531641,0.0000024,-0.0000064], [-1.001816,-0.2521622,0.0000456,0.0000032], [0.36472,-0.0156,0], [0.562492,0.0000909,-0.0000102], [121.78191,15.004772]],
+    "2026-02-17": [12, 71.2, 0.0047320, [0.322033,0.4827116,-0.0000336,-0.0000049], [-0.926964,0.2355386,0.0001168,-0.0000033], [-11.8793,0.014049,0.000002], [0.557719,-0.0001181,-0.0000111], [356.51443,15.001985]],
+    "2026-08-12": [18, 71.4, 0.0046141, [0.475593,0.5189288,-0.0000773,-0.0000088], [0.771161,-0.2301664,-0.0001245,0.0000037], [14.79667,-0.012065,-0.000003], [0.537954,0.000094,-0.0000121], [88.74776,15.003093]],
+    "2027-02-06": [16, 71.6, 0.0047426, [0.111743,0.4664823,-0.0000325,-0.0000032], [-0.273277,0.203184,0.0001025,-0.0000025], [-15.54794,0.012383,0.000004], [0.571927,-0.0000653,-0.0000101], [56.49306,15.000512]],
+    "2027-08-02": [10, 71.7, 0.0046064, [-0.019645,0.5447105,-0.0000444,-0.0000091], [0.160063,-0.2111569,-0.0001217,0.0000037], [17.76247,-0.010181,-0.000004], [0.530596,0.0000138,-0.0000128], [328.42249,15.002093]],
+    "2028-01-26": [15, 71.9, 0.0047501, [-0.205226,0.4742711,-0.0000377,-0.000007], [0.340278,0.1738579,0.0000968,-0.000002], [-18.72825,0.010073,0.000005], [0.574116,0.000042,-0.0000099], [41.8912,14.998972]],
+    "2028-07-22": [3, 72.1, 0.0046016, [-0.1543,0.5449941,-0.0000226,-0.0000095], [-0.58638,-0.1746077,-0.0001022,0.0000029], [20.18231,-0.007974,-0.000005], [0.535236,-0.0000859,-0.0000123], [223.37866,15.001018]],
+    "2029-01-14": [17, 72.2, 0.0047541, [-0.407345,0.5081627,-0.0000396,-0.0000077], [0.981051,0.1455276,0.0000923,-0.000002], [-21.16301,0.00724,0.000006], [0.562665,0.0001189,-0.0000108], [72.69289,14.997629]],
+    "2029-06-12": [4, 72.3, 0.0046048, [-0.010734,0.5247594,0.0000101,-0.0000067], [1.295406,-0.0176371,-0.0002058,4e-7], [23.15931,0.00259,-0.000005], [0.556661,-0.0001027,-0.0000104], [240.03554,14.999201]],
+    "2029-07-11": [16, 72.4, 0.0045994, [-0.137212,0.525257,-0.0000092,-0.0000066], [-1.427119,-0.1280404,-0.0000767,0.0000019], [22.00245,-0.005424,-0.000006], [0.548755,-0.0001269,-0.000011], [58.60257,15.000009]],
+    "2029-12-05": [15, 72.5, 0.0047446, [-0.063748,0.5766308,-0.0000036,-0.0000092], [-1.059709,-0.0140158,0.0002296,0], [-22.44545,-0.005054,0.000006], [0.540641,0.0000699,-0.0000129], [47.30986,14.997174]],
+    "2030-06-01": [6, 76.9, 0.0046120, [-0.269346,0.5056356,0.0000191,-0.0000058], [0.551976,0.0210146,-0.0001586,-1e-7], [22.0613,0.005582,-0.000006], [0.566149,-0.000013,-0.0000097], [270.53992,14.999707]],
+    "2030-11-25": [7, 77.3, 0.0047361, [0.0442,0.5787731,0.0000157,-0.0000099], [-0.392726,-0.0551896,0.0001744,8e-7], [-20.761,-0.007989,0.000005], [0.538213,-0.0000379,-0.000013], [288.27457,14.99836]]
+  };
+  function localEclipse(now, loc) {
+    var utc = new Date(now * 1000).toISOString().slice(0, 10);
+    var e = ECLIPSES[utc];
+    if (!e) return false;
+    var t = (now % 86400 + e[1]) / 3600 - e[0];
+    if (Math.abs(t) > 4) return false;
+    function value(a) { return a.reduceRight(function (v, c) { return v * t + c; }, 0); }
+    // Project the observer onto the plane of the penumbra. A global
+    // eclipse date alone doesn't tell us whether this city is inside it.
+    var u = Math.atan(0.99664719 * Math.tan(loc.lat * DEG));
+    var s = 0.99664719 * Math.sin(u), c = Math.cos(u);
+    var d = value(e[5]) * DEG, hour = (value(e[7]) + loc.lon - e[1] / 239.346) * DEG;
+    var x = c * Math.sin(hour), y = s * Math.cos(d) - c * Math.cos(hour) * Math.sin(d);
+    var z = s * Math.sin(d) + c * Math.cos(hour) * Math.cos(d);
+    return z > 0 && Math.hypot(value(e[3]) - x, value(e[4]) - y) < value(e[6]) - z * e[2];
+  }
+
+  // USNO https://aa.usno.navy.mil/faq/sun_approx and /faq/GAST
+  // Use the actual rise/set pair for daylight and the horizon crossing.
+  // The Sun's altitude sets the length of twilight at this latitude.
+  function skyAt(now, row, loc, sun) {
+    var days = now / 86400 - 10957.5, anomaly = (357.529 + 0.98560028 * days) * DEG;
+    var longitude = 280.459 + 0.98564736 * days + 1.915 * Math.sin(anomaly) + 0.020 * Math.sin(2 * anomaly);
+    var lat = loc.lat * DEG, decl = Math.asin(Math.sin(23.439 * DEG) * Math.sin(longitude * DEG));
+    var sky = { day: row.day, phase: null, meteor: false };
+    var nearest = Infinity;
+    (sun || []).forEach(function (pair) {
+      var rise = pair[0], set = pair[1];
+      if (!(rise > 0 && set > rise && set - rise < 86400)) return;
+      var morning = now < (rise + set) / 2, delta = now - (morning ? rise : set);
+      if (Math.abs(delta) >= nearest || Math.abs(delta) > 43200) return;
+      nearest = Math.abs(delta);
+      sky.day = +(now >= rise && now < set);
+      // At either horizon crossing the Sun's center is about 0.833° below
+      // the horizon. Use the measured day length for the hour angle there.
+      var angle = Math.PI * (set - rise) / 86400;
+      var offset = (morning ? -1 : 1) * delta * Math.PI / 43200;
+      var altitude = Math.asin(Math.sin(-0.833 * DEG) + Math.cos(lat) * Math.cos(decl) *
+        (Math.cos(angle + offset) - Math.cos(angle))) / DEG;
+      // Give the horizon motif five minutes on each side of the event.
+      sky.phase = nearest <= 300 ? (morning ? "sunrise" : "sunset") :
+        altitude >= -4 && altitude <= 6 ? "goldenHour" : altitude >= -8 && altitude < -4 ? "blueHour" : null;
+    });
+    if (sky.day === 0 && !sky.phase && row.code <= 1) {
+      // IMO shower maxima (J2000 solar longitude, radiant RA/Dec in degrees).
+      // https://www.imo.net/files/meteor-shower/cal2027.pdf table 5.
+      var solar = (longitude - 0.00003824 * days) % 360;
+      var sidereal = (18.697375 + 24.065709824279 * days) * 15 + loc.lon;
+      sky.meteor = [[283.15,230,49], [140,48,58], [208,95,16], [235.27,152,22], [262.2,112,33], [270.7,217,76]]
+        .some(function (peak) {
+          if (Math.abs(solar - peak[0]) > 0.5) return false;
+          var dec = peak[2] * DEG;
+          return Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos((sidereal - peak[1]) * DEG) > 0;
+        });
+    }
+    return sky;
+  }
+  function effectKind(row, now) {
+    // Match the high wind band in windColor. Never infer wind from snow.
+    var code = row.code, windy = Math.round(row.wind) > 20;
+    if (code === 0 || code === 1 || code === 2) {
+      var sky = skyAt(now, row, view.loc, view.sun);
+      if (sky.day === 1 && localEclipse(now, view.loc)) return "eclipse";
+      return calendarFx(now, view.tz, view.loc, sky.day === 0) || sky.phase ||
+        (sky.meteor ? "meteor" : windy ? "wind" : null);
+    }
+    var kind = weather[code] && weather[code].fx;
+    if (kind === "blizzard" && !windy) return "snow";
+    if (code >= 80 && code <= 82 && row.sunny && skyAt(now, row, view.loc, view.sun).day === 1) return "sunShower";
+    return kind;
   }
   function stopFx() {
     if (!fxScene) return;
@@ -2106,22 +2216,29 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   function syncFx() {
     var active = fxOn && fxRow && !document.hidden && document.visibilityState !== "hidden" && !(fxMotion && fxMotion.matches);
-    var code = active ? fxRow.code : null, wx = weather[code];
-    // Calm days get a single calendar accent, never simulated precipitation.
-    var mark = code === 0 || code === 1 || code === 2 ? calendarMark(view.tz, view.loc) : "";
+    var now = H.nowSec(), code = active ? fxRow.code : null;
+    var kind = active && effectKind(fxRow, now);
+    var slot = ["sunShower", "sunrise", "sunset", "goldenHour", "blueHour", "eclipse",
+      "cat", "frog", "groundhog", "pi"].indexOf(kind) >= 0;
+    var mark = "";
+    if (!kind && (code === 0 || code === 1 || code === 2)) {
+      var p = H.partsAt(now * 1000, view.tz, { month: "numeric", day: "numeric" });
+      var marks = dayMarks(now, view.tz, view.loc);
+      mark = { "1-1": "🎉", "4-1": "🙃", "12-31": "🎊" }[p.month + "-" + p.day] || (marks.length ? marks[0][1] : "");
+    }
     if (fxMark.textContent !== mark) fxMark.textContent = mark;
-    fxMark.hidden = !mark;
-    if (!wx) { stopFx(); return; }
+    fxMark.classList.toggle("slot", slot);
+    fxMark.hidden = !mark && !slot;
+    if (!kind) { stopFx(); return; }
 
-    var kind = wx.fx, haze = kind === "fog" || kind === "overcast";
     var w = fxHead.clientWidth, h = el.sub.offsetTop;
     var temp = el.now.querySelector(".now-temp");
     var cut = temp && [temp.offsetLeft - 3, temp.offsetTop - 2, temp.offsetWidth + 6, temp.offsetHeight + 4];
-    var dpr = window.devicePixelRatio || 1;
-    if (!haze) dpr = Math.min(1.5, dpr);
-    var nightRain = kind === "rain" && H.localHour(H.nowSec(), view.tz) === 0;
+    var cx = fxMark.offsetLeft + fxMark.offsetWidth / 2, cy = fxMark.offsetTop + fxMark.offsetHeight / 2;
+    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    var nightRain = kind === "rain" && H.localHour(now, view.tz) === 0;
     var light = isLightTheme();
-    var key = [code, w, h, cut, dpr, light, nightRain].join("|");
+    var key = [kind, code, w, h, cx, cy, cut, dpr, light, nightRain].join("|");
     if (fxScene && fxScene.key === key) return;
     stopFx();
     if (!w || !h) return;
@@ -2146,28 +2263,213 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     ctx.strokeStyle = ctx.fillStyle = color;
     ctx.lineCap = "round";
     var drops = [], random = Math.random;
-    var count = haze ? 0 : Math.min(60, Math.ceil(w / (heavy ? 7 : fine ? 16 : 11)));
+    var precip = weather[code] && weather[code].type;
+    var count = precip ? Math.min(60, Math.ceil(w / (heavy ? 7 : fine ? 16 : 11))) : 0;
     var speed = snow ? (heavy ? 38 : 18) : fine ? 42 : hail ? 135 : heavy ? 185 : 110;
     for (var i = 0; i < count; i++) {
       drops.push({ x: random() * w, y: random() * h, scale: 0.55 + random() * 0.7 });
     }
 
-    // Soft, overlapping banks at native resolution. Fog is low and
-    // elongated, cloud cover rolls across the top at different depths.
-    function clouds(t) {
-      var fog = kind === "fog";
-      for (var i = 0; i < 3; i++) {
+    var tau = Math.PI * 2, gold = light ? "#c27808" : "#ffcf61", skyBlue = light ? "#3362ac" : "#95caff";
+    function dot(x, y, r, ink) {
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, tau);
+      ctx.fill();
+    }
+    function line(x, y, x2, y2) {
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+    }
+    // The small foreground motifs use the existing mark's space beside the
+    // controls. Reserve it in layout so a long location never runs under one.
+    function sunlight(t) {
+      var horizon = kind === "sunrise" || kind === "sunset";
+      var ink = kind === "sunset" ? (light ? "#db5537" : "#ff9972") : gold;
+      if (kind === "blueHour") {
+        ctx.strokeStyle = skyBlue;
+        for (var i = 0; i < 3; i++) {
+          ctx.globalAlpha = 0.6 + 0.3 * Math.sin(i * 2 + t);
+          line(-11 + i * 3, 4 + i * 3, 11 - i * 3, 4 + i * 3);
+          dot(i * 8 - 8, i === 1 ? -8 : -3, i === 1 ? 1.8 : 1.1, skyBlue);
+        }
+        return;
+      }
+      if (horizon) {
+        ctx.strokeStyle = ink;
+        line(-12, 6, 12, 6);
+        line(-6, 9, 6, 9);
+        ctx.beginPath();
+        ctx.rect(-15, -14, 30, 19);
+        ctx.clip();
+        var phase = t % 9 / 9;
+        ctx.globalAlpha = Math.min(1, 8 * phase, 8 * (1 - phase));
+        ctx.translate(0, 8 - 10 * (kind === "sunrise" ? phase : 1 - phase));
+      }
+      var eclipse = kind === "eclipse";
+      dot(0, 0, eclipse ? 9 : 6, ink);
+      if (eclipse) {
+        dot(2 + 1.4 * Math.sin(t / 4), -1, 8.6, "#192335");
+        return;
+      }
+      ctx.rotate(t / 10);
+      ctx.strokeStyle = ink;
+      for (var j = 0; j < 8; j++) {
+        ctx.rotate(tau / 8);
+        line(8.5, 0, 11 + Math.sin(t + j), 0);
+      }
+    }
+    function character(t) {
+      var frog = kind === "frog", cat = kind === "cat";
+      var ink = frog ? "#65bc72" : cat ? (light ? "#232536" : "#7782a2") : "#bc8056";
+      var hop = Math.max(0, Math.sin(t * 2));
+      if (cat) ctx.rotate(0.12 * Math.sin(t));
+      if (frog) ctx.translate(0, 4 - 9 * hop * hop);
+      if (kind === "groundhog") {
+        ctx.strokeStyle = ink;
+        line(-13, 9, 13, 9);
+        ctx.beginPath();
+        ctx.rect(-14, -14, 28, 22);
+        ctx.clip();
+        ctx.translate(0, 8 - 8 * Math.sin(t));
+      }
+      for (var side = -1; side <= 1; side += 2) {
+        if (cat) {
+          ctx.fillStyle = ink;
+          ctx.beginPath();
+          ctx.moveTo(side * 9, 0);
+          ctx.lineTo(side * 9, -11);
+          ctx.lineTo(side, -5);
+          ctx.fill();
+        } else dot(side * 6, -5, 4, ink);
+      }
+      ctx.fillStyle = ink;
+      ctx.beginPath();
+      ctx.ellipse(0, 1, 10, 7.5, 0, 0, tau);
+      ctx.fill();
+      var eyeY = frog ? -5 : 0;
+      for (var k = -1; k <= 1; k += 2) {
+        var x = k * (frog ? 6 : 4);
+        if (frog || cat) dot(x, eyeY, 2.4, cat ? "#ffdc76" : "#fff");
+        dot(x, eyeY, 1.3, "#162030");
+      }
+      if (frog) {
+        ctx.strokeStyle = "#235638";
+        ctx.beginPath();
+        ctx.arc(0, 0, 5, 0.5, Math.PI - 0.5);
+        ctx.stroke();
+      } else {
+        if (!cat) {
+          dot(0, 5, 3.8, "#f4cca3");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(-1.5, 6, 3, 2.5);
+        }
+        dot(0, 3, 1.5, cat ? "#ffb1af" : "#432e25");
+      }
+    }
+    function fireworks(t) {
+      var p = t % 3.6 / 2;
+      if (p >= 1) return;
+      var colors = kind === "july4" ? ["#ef585e", light ? "#566380" : "#fff", "#548ffa"] :
+        [gold, "#d38afa", skyBlue];
+      ctx.translate(w * (0.32 + (Math.floor(t / 3.6) * 0.17) % 0.35), h * 0.32);
+      ctx.globalAlpha = 0.5 * Math.sin(p * Math.PI);
+      var radius = 21 * (1 - (1 - p) * (1 - p));
+      for (var i = 0; i < 15; i++) {
+        var a = i * tau / 15, r = radius * (i % 2 ? 0.7 : 1);
+        ctx.strokeStyle = colors[i % 3];
+        line(Math.cos(a) * r, Math.sin(a) * r + 8 * p * p, Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78 + 8 * p * p);
+      }
+    }
+    function lights(t) {
+      var bulbs = Math.min(18, Math.ceil(w / 30)), colors = ["#ef6060", gold, "#38b987", skyBlue];
+      ctx.strokeStyle = light ? "#658a78" : "#598676";
+      ctx.globalAlpha = 0.55;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(w / 2, 11, w, 0);
+      ctx.stroke();
+      for (var i = 0; i < bulbs; i++) {
+        var f = (i + 0.5) / bulbs;
+        ctx.globalAlpha = 0.65 + 0.25 * Math.sin(t * 1.5 + i);
+        dot(w * f, 22 * f * (1 - f) + 2, 2.2, colors[i % 4]);
+      }
+    }
+    var shapes = {
+      hearts: "M0 5C-12 -3 -4 -8 0 -4C4 -8 12 -3 0 5",
+      shamrocks: "M0 0C-10 7 -9 -6 -2 -2C-7 -10 7 -10 2 -2C9 -6 10 7 1 0L3 6H1Z",
+      bats: "M-10 -5Q-6 -6 -2 -2L-2 -5L0 -3L2 -5L2 -2Q6 -6 10 -5Q7 -3 8 1Q3 -1 0 5Q-3 -1 -8 1Q-7 -3 -10 -5",
+      easter: "M0 -7C5 -7 9 6 0 6C-9 6 -5 -7 0 -7"
+    };
+    var shape = shapes[kind] && new Path2D(shapes[kind]);
+    function garland(t) {
+      var bats = kind === "bats", n = Math.min(7, Math.ceil(w / 72));
+      for (var i = 0; i < n; i++) {
+        var phase = (t / 12 + i * 0.618) % 1;
         ctx.save();
-        ctx.translate(w * (0.15 + 0.35 * i + 0.13 * Math.sin(t / (6000 + i * 3000) + i)), h * (fog ? 0.3 + i * 0.21 : 0.16 * (i % 2)));
-        ctx.scale(w * 0.55, h * (fog ? 0.42 : 0.95));
-        var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
-        g.addColorStop(0, light ? "#526b84" : fog ? "#d9e7f3" : "#8499b3");
-        g.addColorStop(1, "transparent");
-        ctx.fillStyle = g;
-        ctx.globalAlpha = fog ? 0.16 : 0.13;
-        ctx.fillRect(-1, -1, 2, 2);
+        ctx.globalAlpha = 0.38 * Math.sin(phase * Math.PI);
+        ctx.translate(bats ? w * phase : w * (i + 0.5) / n + 7 * Math.sin(t + i),
+          bats ? 14 + 8 * Math.sin(t * 2 + i) + i * 5 : h * (1 - phase));
+        ctx.rotate(0.24 * Math.sin(i + t));
+        if (bats) ctx.scale(1, 0.75 + 0.35 * Math.sin(t * 8 + i));
+        ctx.fillStyle = bats ? (light ? "#382a55" : "#bea4ff") : kind === "hearts" ? "#f54c83" :
+          kind === "shamrocks" ? "#22b574" : ["#ed7fb0", skyBlue, gold][i % 3];
+        ctx.fill(shape);
+        if (kind === "easter") {
+          ctx.strokeStyle = light ? "#584980" : "#fff";
+          line(-4, 0, 4, 0);
+          line(-3, 3, 3, 3);
+        }
         ctx.restore();
       }
+    }
+    function trails(t) {
+      var meteor = kind === "meteor";
+      ctx.strokeStyle = skyBlue;
+      for (var i = 0; i < 3; i++) {
+        var p = (t / (meteor ? 10 : 6) + i / 3) % 1;
+        if (meteor) {
+          if (p > 0.1) continue;
+          p *= 10;
+          var x = w * (0.4 + 0.19 * i) - 80 * p, y = h * 0.8 * p;
+          ctx.globalAlpha = 0.6 * Math.sin(p * Math.PI);
+          line(x, y, x + 24, y - h * 0.24);
+          dot(x, y, 1.8, skyBlue);
+        } else {
+          ctx.globalAlpha = 0.35 * Math.sin(p * Math.PI);
+          ctx.save();
+          ctx.translate(w * (1 - p), 12 + i * 17);
+          ctx.beginPath();
+          ctx.moveTo(42, 0);
+          ctx.lineTo(0, 0);
+          ctx.arc(0, -5, 5, Math.PI / 2, Math.PI * 2);
+          ctx.stroke();
+          line(12, 5, 30, 5);
+          ctx.restore();
+        }
+      }
+    }
+    function accent(t) {
+      ctx.save();
+      ctx.globalAlpha = 0.88;
+      ctx.lineWidth = 1.4;
+      if (slot) {
+        ctx.translate(cx, cy);
+        if (kind === "pi") {
+          ctx.rotate(0.13 * Math.sin(t));
+          ctx.font = "bold 25px serif";
+          ctx.fillStyle = skyBlue;
+          ctx.textAlign = "center";
+          ctx.fillText("π", 0, 6);
+        } else if (kind === "frog" || kind === "cat" || kind === "groundhog") character(t);
+        else sunlight(t);
+      } else if (shape) garland(t);
+      else if (kind === "newYear" || kind === "july4") fireworks(t);
+      else if (kind === "lights") lights(t);
+      else if (kind === "wind" || kind === "meteor") trails(t);
+      ctx.restore();
     }
     var strike = 0, boltX;
     function lightning(t) {
@@ -2178,6 +2480,10 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       var fade = (strike - t) / 420;
       if (fade > 1) return;
       ctx.save();
+      // One low-contrast pulse with the existing infrequent bolt.
+      ctx.globalAlpha = 0.08 * Math.sin(Math.PI * fade);
+      ctx.fillStyle = light ? "#7563ba" : "#d7e7ff";
+      ctx.fillRect(0, 0, w, h);
       ctx.strokeStyle = light ? "#7358bd" : "#ffedaa";
       ctx.lineWidth = 1.6;
       ctx.globalAlpha = 0.7 * Math.sin(Math.PI * fade);
@@ -2189,19 +2495,21 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       ctx.stroke();
       ctx.restore();
     }
-    var last = 0;
+    var last = 0, start = performance.now();
+    var interval = precip ? 1000 / 30 : 1000 / 20;
     function frame(t) {
       if (scene !== fxScene) return;
       scene.raf = requestAnimationFrame(frame);
-      if (t - last < (haze ? 100 : 33)) return;
+      if (t - last < interval) return;
       var dt = Math.min(t - last, 80) / 1000;
       last = t;
       ctx.clearRect(0, 0, w, h);
-      if (haze) clouds(t);
+      if (!precip || slot) accent((t - start) / 1000);
+      var drift = kind === "blizzard" ? 2.6 + 1.2 * Math.sin(t / 750) : heavy ? 0.8 : 0;
       for (var j = 0; j < drops.length; j++) {
         var q = drops[j], step = speed * q.scale * dt;
         q.y += step;
-        q.x += snow ? step * (Math.sin(t / 850 + j) * 0.5 - (heavy ? 0.8 : 0)) : -step * 0.18;
+        q.x += snow ? step * (Math.sin(t / 850 + j) * 0.5 - drift) : -step * 0.18;
         if (q.y > h) { q.y = -8; q.x = random() * w; }
         if (q.x < 0) q.x += w;
         if (q.x > w) q.x -= w;
@@ -2218,7 +2526,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
           ctx.stroke();
         }
       }
-      if (kind === "thunder") lightning(t);
+      if (kind === "thunder" || hail) lightning(t);
+      if (cut) ctx.clearRect(cut[0], cut[1], cut[2], cut[3]);
     }
     scene.raf = requestAnimationFrame(frame);
   }
