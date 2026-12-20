@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [128] - 2026 Dec 20
+
+- Astra audit fixes: effects sync, mappings, lightning, fog/overcast, focus trap
+
 ## [127] - 2026 Dec 20
 
 - Effects default off: ignore test-saved On

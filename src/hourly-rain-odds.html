@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:720px;margin:0 auto;background:var(--phone);min-height:100dvh;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 
-.apphead{background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
+.apphead{position:relative;isolation:isolate;background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
 .ghead{border-bottom:1px solid var(--line);background:var(--panel)}
 .datestick{background:var(--sky);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px;height:28px;line-height:28px;border-top:1px solid var(--line)}
@@ -129,7 +129,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :root[data-theme="light"] .holcall{background:rgba(180,83,9,.10);color:#92400e;border-color:rgba(180,83,9,.30)}
 .nowline:empty{display:none}
 .now-temp{font-size:clamp(23px,6.8vw,27px);line-height:1;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap}
-.now-cond{font-size:clamp(13px,3.8vw,14.5px);line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);white-space:nowrap;flex:0 0 auto}
+.now-cond{font-size:clamp(13px,3.8vw,14.5px);line-height:1.2;font-weight:700;color:rgba(255,255,255,.92);min-width:0;overflow-wrap:anywhere}
 .now-rate{font-size:12px;line-height:1.2;font-weight:700;color:#7dd3fc;white-space:nowrap}
 .now-feels{font-size:11px;line-height:1.2;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap}
 .now-nice{font-size:11px;line-height:1.2;font-weight:700;color:#ffd60a;white-space:nowrap}
@@ -173,6 +173,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .sheet-backdrop.show{opacity:1}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.55);max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
 .sheet.show{transform:translateY(0)}
+.sheet[hidden]{display:none}
+.sheet[inert],.sheet-page[inert]{pointer-events:none}
+.sheet-group button:focus-visible{outline-offset:-3px}
 .sheet-grab{padding:8px 0 2px;touch-action:none;cursor:grab}
 .grabber{width:36px;height:5px;border-radius:3px;background:#484b51;margin:0 auto}
 :root[data-theme="light"] .grabber{background:#c7c7cc}
@@ -196,13 +199,14 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .sheet-back{color:#4da3ff;font-size:16px;font-weight:600;background:none;border:0;padding:6px 12px 6px 0;cursor:pointer;display:flex;align-items:center;gap:1px}
 .sheet-back[hidden]{display:none}
 .sheet-title{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
-.sheet-viewport{overflow:hidden;flex:1;min-height:0}
+.sheet-viewport{overflow:hidden;overflow:clip;flex:1;min-width:0;min-height:0}
 .sheet-track{display:flex;height:100%;transition:transform .32s cubic-bezier(.32,.72,0,1)}
 .sheet-page{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:4px}
 .loc-intro{font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.85;margin:10px 4px 12px}
 .loc-note{font-size:13px;color:var(--sval);margin:10px 4px 0;line-height:1.5}
 .loc-row{display:flex;align-items:center;min-height:64px;padding:8px 8px 8px 14px;gap:12px;background:var(--sgroup);position:relative}
 .loc-row + .loc-row{border-top:1px solid var(--sline)}
+.loc-row>span:nth-child(2){min-width:0}
 .loc-row.dragging{z-index:3;box-shadow:0 12px 28px rgba(0,0,0,.45);border-radius:12px}
 .loc-slot{width:26px;height:26px;border-radius:50%;background:#0a84ff;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .loc-slot.empty{background:var(--sline);color:var(--sval)}
@@ -318,7 +322,7 @@ body.sheet-open{overflow:hidden}
 .hour{font-weight:700;letter-spacing:-.01em}
 .hour-stack{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;height:100%;line-height:1.25;min-width:0;max-width:100%}
 .hour-lab{font-weight:700;white-space:nowrap}
-.hsub{font-size:11px;font-weight:600;white-space:normal;word-break:normal;line-height:1.3;max-width:100%}
+.hsub{font-size:11px;font-weight:600;white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
 .hsub.pt-snow{color:#e0f2fe}.hsub.pt-rain{color:#38bdf8}.hsub.pt-drizzle{color:#7dd3fc}.hsub.pt-sleet{color:#a78bfa}.hsub.pt-thunderstorm{color:#fbbf24}
 :root[data-theme="light"] .hsub.pt-snow{color:#075985}:root[data-theme="light"] .hsub.pt-rain{color:#0284c7}:root[data-theme="light"] .hsub.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .hsub.pt-sleet{color:#7c3aed}:root[data-theme="light"] .hsub.pt-thunderstorm{color:#b45309}
 .cell-center{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-width:0}
@@ -361,10 +365,17 @@ body.sheet-open{overflow:hidden}
 .credits a{color:#93a7b8}
 
 .locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
+@media (max-width:430px){
+  .sheet-back:not([hidden])~.sheet-done{margin-left:0}
+  .sheet-back:not([hidden])~.sheet-title{position:static;margin:auto;font-size:15px}
+  .loc-row{flex-wrap:wrap;gap:4px 10px}
+  .loc-actions{flex-wrap:wrap;justify-content:flex-end}
+  .sheet-row{flex-wrap:wrap;gap:6px}
+  .sheet-link{flex-wrap:nowrap}
+}
 @media (max-width:360px){
   .wx-ic{width:18px;height:18px}
   .num{font-size:11.5px}
-  .headside{min-width:136px}
   .vtoggle button{padding:3px 7px}
 }
 @media (max-width:345px){
@@ -388,7 +399,6 @@ body.sheet-open{overflow:hidden}
   .ghead-cell:last-child,.gcell:last-child{padding-right:8px}
   .gday{padding-left:8px;padding-right:8px}
   .min15row{padding-left:8px;padding-right:8px}
-  .headside{min-width:126px}
   .vtoggle button{padding:0 6px;font-size:10.5px}
   .foot{padding-left:10px;padding-right:10px}
 }
@@ -416,7 +426,9 @@ body.sheet-open{overflow:hidden}
 .arow.z{opacity:.55}
 
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
-#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;opacity:.55}
+#fxCanvas{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:-1}
+#fxMark{font-size:17px;pointer-events:none;transform-origin:50% 80%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 </style>
 </head>
 <body>
@@ -427,6 +439,7 @@ body.sheet-open{overflow:hidden}
       <div class="ahead-main">
         <div class="ahead-title-row"><h1 id="locName">Hoboken</h1><span class="current-tag" id="currentTag" hidden>current</span></div>
       </div>
+      <span id="fxMark" aria-hidden="true" hidden></span>
       <div class="headside">
         <div class="btnrow">
           <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
@@ -462,12 +475,13 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 127 &middot; Built Dec 20, 2026, 9:55 AM ET</div>
+  <div class="verline">Version 128 &middot; Built Dec 20, 2026, 10:13 AM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
+</main>
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-label="Settings" hidden>
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden inert>
     <div class="sheet-grab" id="sheetGrab"><div class="grabber"></div></div>
     <div class="sheet-head"><button type="button" class="sheet-back" id="sheetBack" hidden>&#8249; <span id="sheetBackLab">Settings</span></button><span class="sheet-title" id="sheetTitle">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
     <div class="sheet-body" id="sheetBody"><div class="sheet-viewport" id="sheetViewport"><div class="sheet-track" id="sheetTrack"><div class="sheet-page" id="sheetPage0">
@@ -490,13 +504,13 @@ body.sheet-open{overflow:hidden}
         <button type="button" class="sheet-row sheet-link" id="sheetClearRow"><span class="tile t-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span><span class="sheet-lab red" id="sheetClearLab">Clear saved data</span></button>
       </div>
       </div>
-      <div class="sheet-page" id="sheetPage1">
+      <div class="sheet-page" id="sheetPage1" inert>
         <p class="loc-intro">These are your 3 places, in the order they appear at the top of the app. The app opens on your current location. The one marked <b>Default</b> is used when location is unavailable.</p>
         <div class="sheet-group" id="locRows"></div>
         <p class="loc-msg" id="locMsg" role="status" aria-live="polite" hidden></p>
         <p class="loc-note">Drag the handle on the right to reorder. Changes save as you go.</p>
       </div>
-      <div class="sheet-page" id="sheetPage2">
+      <div class="sheet-page" id="sheetPage2" inert>
         <div class="chg-q" id="chgQ">Change location</div>
         <button type="button" class="chg-here" id="chgHere"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span><span><span class="chg-here-lab" id="chgHereLab">Use my current location</span><div class="chg-here-sub">Save where you are now as this place</div></span></button>
         <div class="chg-or">or type a city</div>
@@ -507,11 +521,8 @@ body.sheet-open{overflow:hidden}
       </div>
     </div></div></div>
   </div>
-</main>
-
-
 <!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797778507831,"src":"om","rows":[[1797775200,33.7,55,5.2,0,1,0,0,0,0,0,140,0,7.6,26.1],[1797778800,34.4,52,5.8,0,1,0,0,0,0,0,140,0,8.9,26.5],[1797782400,37.2,47,9.8,0,1,0,0,0,0,0,140,0,21.3,27.7],[1797786000,39.5,46,11,0,1,0,0,0,0,0,140,0,20.1,29.5],[1797789600,40.8,47,11.5,0,1,0,0,0,0,0,140,0,19.7,30.9],[1797793200,42.4,48,10.8,0,1,0,0,0,0,0,140,0,20.6,32.9],[1797796800,42.9,50,9.4,0,1,0,0,0,0,0,140,0,17.2,34.2],[1797800400,41.5,54,6.4,0,1,1,0,0,0,0,140,0,14.3,34.1],[1797804000,37.9,63,6.5,3,0,1,0,0,0,0,140,0,15.2,30.5],[1797807600,37.3,69,7,3,0,2,0,0,0,0,140,0,13.6,30],[1797811200,36.7,76,7.2,3,0,2,0,0,0,0,140,0,13,29.5],[1797814800,37.5,77,7.8,3,0,3,0,0,0,0,140,0,17,30.2],[1797818400,38.1,81,8,3,0,6,0,0,0,0,140,0,16.6,31],[1797822000,38.2,83,9.6,3,0,6,0,4,0,0,140,0,23.9,30.6],[1797825600,38.5,83,9.7,3,0,8,0,5,0,0,140,0,24.2,30.8],[1797829200,38.4,83,8.8,3,0,13,0,4,0,0,140,0,21.3,31.1],[1797832800,38.4,85,5.6,3,0,9,0,4,0,0,140,0,16.8,32.6],[1797836400,38.2,85,5.5,3,0,8,0,4,0,0,140,0,18.3,32.4],[1797840000,38.4,83,6.8,3,0,6,0,4,0,0,140,0,18.6,32],[1797843600,37.2,86,7.9,3,0,5,0,0,0,0,140,0,24.4,30.3],[1797847200,36.9,87,7.8,3,0,2,0,0,0,0,140,0,17.9,30],[1797850800,36.9,83,10.2,3,0,1,0,0,0,0,140,0,21,28.7],[1797854400,37.2,79,10.7,3,0,0,0,0,0,0,140,0,20.1,28.8],[1797858000,38.8,80,11.2,0,1,16,0,0,0,0,140,0,23.9,30.4],[1797861600,42.6,80,11.2,0,1,0,0,0,0,0,140,0,27.7,34.9],[1797865200,46.1,71,12.1,1,1,0,0,0,0,0,140,0,26.2,38.1],[1797868800,47.5,57,14.3,0,1,0,0,0,0,0,140,0,26.8,37.8],[1797872400,48.8,49,16.8,0,1,0,0,0,0,0,140,0,31.1,37.6],[1797876000,49.7,41,16.7,1,1,0,0,0,0,0,140,0,28.4,38.1],[1797879600,49.7,35,16.4,0,1,0,0,0,0,0,140,0,36,37.7],[1797883200,49.4,29,16.8,0,1,0,0,0,0,0,140,0,36.5,36.8],[1797886800,47.1,30,14.6,0,1,0,0,0,0,0,140,0,31.1,35.4],[1797890400,43.2,35,8.5,0,0,0,0,0,0,0,140,0,23.3,34],[1797894000,39.8,43,5.7,0,0,0,0,0,0,0,140,0,17.7,31.9],[1797897600,37.4,47,4.9,0,0,0,0,0,0,0,140,0,16.8,29.9],[1797901200,36.4,49,6.7,0,0,0,0,0,0,0,140,0,14.3,28.2],[1797904800,35.8,54,8.8,0,0,0,0,0,0,0,140,0,22.4,26.8],[1797908400,34.4,61,6.9,0,0,0,0,0,0,0,140,0,17.7,26.4],[1797912000,33,65,5.9,0,0,0,0,0,0,0,140,0,17.2,25.5],[1797915600,31.7,70,6,0,0,0,0,0,0,0,140,0,12.5,24.2],[1797919200,31.6,74,6.9,0,0,0,0,0,0,0,140,0,14.1,23.8],[1797922800,31.5,77,6,1,0,0,0,0,0,0,140,0,14.5,24.2],[1797926400,31.6,78,5.5,3,0,0,0,0,0,0,140,0,13.9,24.5],[1797930000,31.7,78,7,3,0,0,0,0,0,0,140,0,14.8,24],[1797933600,33.5,73,5.9,3,0,0,0,0,0,0,140,0,14.1,26.3],[1797937200,34.9,68,4,3,0,0,0,0,0,0,140,0,11.2,28.4],[1797940800,35.5,63,4.2,3,0,0,0,0,0,0,140,0,8.2,28.8],[1797944400,36.4,60,3.7,0,1,0,0,0,0,0,140,0,7.2,29.9]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797779580303,"src":"om","rows":[[1797778800,34.4,52,5.8,0,1,0,0,0,0,0,140,0,8.9,26.5],[1797782400,37.2,47,9.8,0,1,0,0,0,0,0,140,0,21.3,27.7],[1797786000,39.5,46,11,0,1,0,0,0,0,0,140,0,20.1,29.5],[1797789600,40.8,47,11.5,0,1,0,0,0,0,0,140,0,19.7,30.9],[1797793200,42.4,48,10.8,0,1,0,0,0,0,0,140,0,20.6,32.9],[1797796800,42.9,50,9.4,0,1,0,0,0,0,0,140,0,17.2,34.2],[1797800400,41.5,54,6.4,0,1,1,0,0,0,0,140,0,14.3,34.1],[1797804000,37.9,63,6.5,3,0,1,0,0,0,0,140,0,15.2,30.5],[1797807600,37.3,69,7,3,0,2,0,0,0,0,140,0,13.6,30],[1797811200,36.7,76,7.2,3,0,2,0,0,0,0,140,0,13,29.5],[1797814800,37.5,77,7.8,3,0,3,0,0,0,0,140,0,17,30.2],[1797818400,38.1,81,8,3,0,6,0,0,0,0,140,0,16.6,31],[1797822000,38.2,83,9.6,3,0,6,0,2,0,0,140,0,23.9,30.6],[1797825600,38.5,83,9.7,3,0,8,0,4,0,0,140,0,24.2,30.8],[1797829200,38.4,83,8.8,3,0,13,0,3,0,0,140,0,21.3,31.1],[1797832800,38.4,85,5.6,3,0,9,0,5,0,0,140,0,16.8,32.6],[1797836400,38.2,85,5.5,3,0,8,0,5,0,0,140,0,18.3,32.4],[1797840000,38.4,83,6.8,3,0,6,0,5,0,0,140,0,18.6,32],[1797843600,37.2,86,7.9,3,0,5,0,0,0,0,140,0,24.4,30.3],[1797847200,36.9,87,7.8,3,0,2,0,0,0,0,140,0,17.9,30],[1797850800,36.9,83,10.2,3,0,1,0,0,0,0,140,0,21,28.7],[1797854400,37.2,79,10.7,3,0,0,0,0,0,0,140,0,20.1,28.8],[1797858000,38.8,80,11.2,0,1,16,0,0,0,0,140,0,23.9,30.4],[1797861600,42.6,80,11.2,0,1,0,0,0,0,0,140,0,27.7,34.9],[1797865200,46.1,71,12.1,1,1,0,0,0,0,0,140,0,26.2,38.1],[1797868800,47.5,57,14.3,0,1,0,0,0,0,0,140,0,26.8,37.8],[1797872400,48.8,49,16.8,0,1,0,0,0,0,0,140,0,31.1,37.6],[1797876000,49.7,41,16.7,1,1,0,0,0,0,0,140,0,28.4,38.1],[1797879600,49.7,35,16.4,0,1,0,0,0,0,0,140,0,36,37.7],[1797883200,49.4,29,16.8,0,1,0,0,0,0,0,140,0,36.5,36.8],[1797886800,47.1,30,14.6,0,1,0,0,0,0,0,140,0,31.1,35.4],[1797890400,43.2,35,8.5,0,0,0,0,0,0,0,140,0,23.3,34],[1797894000,39.8,43,5.7,0,0,0,0,0,0,0,140,0,17.7,31.9],[1797897600,37.4,47,4.9,0,0,0,0,0,0,0,140,0,16.8,29.9],[1797901200,36.4,49,6.7,0,0,0,0,0,0,0,140,0,14.3,28.2],[1797904800,35.8,54,8.8,0,0,0,0,0,0,0,140,0,22.4,26.8],[1797908400,34.4,61,6.9,0,0,0,0,0,0,0,140,0,17.7,26.4],[1797912000,33,65,5.9,0,0,0,0,0,0,0,140,0,17.2,25.5],[1797915600,31.7,70,6,0,0,0,0,0,0,0,140,0,12.5,24.2],[1797919200,31.6,74,6.9,0,0,0,0,0,0,0,140,0,14.1,23.8],[1797922800,31.5,77,6,1,0,0,0,0,0,0,140,0,14.5,24.2],[1797926400,31.6,78,5.5,3,0,0,0,0,0,0,140,0,13.9,24.5],[1797930000,31.7,78,7,3,0,0,0,0,0,0,140,0,14.8,24],[1797933600,33.5,73,5.9,3,0,0,0,0,0,0,140,0,14.1,26.3],[1797937200,34.9,68,4,3,0,0,0,0,0,0,140,0,11.2,28.4],[1797940800,35.5,63,4.2,3,0,0,0,0,0,0,140,0,8.2,28.8],[1797944400,36.4,60,3.7,0,1,0,0,0,0,0,140,0,7.2,29.9],[1797948000,37.5,58,3.2,1,1,0,0,0,0,0,140,0,6.3,31.3]]}</script>
 
 <!-- ======================================================================
      CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
@@ -808,7 +819,8 @@ var HRO = (function () {
   }
 
   var NWS_RULES = [
-    [/thunder|t-storm/, 95], [/freezing|sleet|ice pellets/, 66], [/heavy snow|blizzard/, 75], [/snow|flurr/, 71],
+    [/heavy hail/, 99], [/hail/, 96], [/heavy thunder|severe thunder/, 97], [/thunder|t-storm/, 95],
+    [/freezing drizzle/, 56], [/freezing|sleet|ice pellets/, 66], [/heavy snow|blizzard/, 75], [/snow|flurr/, 71],
     [/heavy rain/, 65], [/drizzle/, 51], [/light rain|chance rain|slight chance/, 61], [/rain|showers/, 63],
     [/fog|haze|smoke|mist/, 45], [/mostly cloudy|cloudy|overcast/, 3], [/partly/, 2], [/mostly (sunny|clear)/, 1], [/sunny|clear|fair/, 0]
   ];
@@ -1221,24 +1233,35 @@ else {
   }
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  // A single classification for the header, precipitation captions and effects.
+  var weather = Object.create(null);
+  function condition(codes, icon, label, fx, type) {
+    codes.forEach(function (c) { weather[c] = { icon: icon, label: label, fx: fx, type: type }; });
+  }
+  condition([3], "cloud", "Overcast", "overcast");
+  condition([45, 48], "fog", "Fog", "fog");
+  condition([51, 53, 55], "drizzle", "Drizzle", "drizzle", "Drizzle");
+  condition([56, 57], "ice", "Freezing drizzle", "freezing", "Freezing drizzle");
+  condition([66, 67], "ice", "Freezing rain or sleet", "freezing", "Sleet");
+  condition([61, 80], "rain", "Light rain", "rain", "Rain");
+  condition([63, 81], "rain", "Rain", "rain", "Rain");
+  condition([65, 82], "heavy", "Heavy rain", "rain", "Rain");
+  condition([71, 73, 85], "snow", "Snow", "snow", "Snow");
+  condition([77], "snow", "Snow grains", "snow", "Snow");
+  condition([75, 86], "snow", "Heavy snow", "blizzard", "Snow");
+  condition([95, 98], "thunder", "Thunderstorm", "thunder", "Thunderstorm");
+  condition([97], "thunder", "Heavy thunderstorm", "thunder", "Thunderstorm");
+  condition([96, 99], "thunder", "Thunderstorm with hail", "hail", "Thunderstorm");
+
   function wxKind(r, isDay) {
     var c = r.code;
     if (c == null) {
       var a = r.amt || 0;
       return a > CFG.HEAVY_OVER ? ["heavy", "Heavy rain"] : a >= CFG.MED_MIN ? ["rain", "Rain"] : a >= CFG.LIGHT_MIN ? ["drizzle", "Light rain"] : ["cloud", "No condition data"];
     }
-    if (c <= 1) return [isDay ? "sun" : "moon", c ? "Mainly clear" : "Clear"];
+    if (c === 0 || c === 1) return [isDay ? "sun" : "moon", c ? "Mainly clear" : "Clear"];
     if (c === 2) return [isDay ? "psun" : "pmoon", "Partly cloudy"];
-    if (c === 3) return ["cloud", "Overcast"];
-    if (c === 45 || c === 48) return ["fog", "Fog"];
-    if (c >= 51 && c <= 55) return ["drizzle", "Drizzle"];
-    if (c === 56 || c === 57 || c === 66 || c === 67) return ["ice", "Freezing rain or sleet"];
-    if (c === 61 || c === 80) return ["rain", "Light rain"];
-    if (c === 63 || c === 81) return ["rain", "Rain"];
-    if (c === 65 || c === 82) return ["heavy", "Heavy rain"];
-    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ["snow", "Snow"];
-    if (c >= 95) return ["thunder", "Thunderstorm"];
-    return ["cloud", "Cloudy"];
+    return weather[c] ? [weather[c].icon, weather[c].label] : ["cloud", "Cloudy"];
   }
 
   var ICON = (function () {
@@ -1271,22 +1294,16 @@ else {
   function precipType(r) {
     var tot = (r.l || 0) + (r.m || 0) + (r.h || 0);
     if (tot <= 0 && !(r.amt && r.amt >= CFG.LIGHT_MIN)) return null;
-    var c = r.code;
-    if (c == null) return "Rain";
-    if ((c >= 71 && c <= 77) || c === 85 || c === 86) return "Snow";
-    if (c >= 95) return "Thunderstorm";
-    if (c === 56 || c === 57 || c === 66 || c === 67) return "Sleet";
-    if (c >= 51 && c <= 55) return "Drizzle";
-    return "Rain";
+    return (weather[r.code] && weather[r.code].type) || "Rain";
   }
   // Map a precipitation label to its pt-* class suffix, for the
   // sub verdict type (v56). The header condition/rate uses AMT_CLS.
   function typeCls(label) {
     if (!label) return "rain";
     if (label === "Drizzle") return "drizzle";
-    if (label === "Snow") return "snow";
-    if (label === "Sleet") return "sleet";
-    if (label === "Thunderstorm") return "thunderstorm";
+    if (label === "Snow" || label === "Heavy snow" || label === "Snow grains") return "snow";
+    if (label === "Sleet" || label === "Freezing drizzle") return "sleet";
+    if (/thunderstorm/i.test(label)) return "thunderstorm";
     return "rain";
   }
   // Precipitation label with intensity: wxInfo gives the condition
@@ -1297,7 +1314,7 @@ else {
   function precipLabel(r, tz) {
     var wl = wxInfo(r, tz).label;
     if (wl === "Freezing rain or sleet") return "Sleet";
-    if (wl === "Light rain" || wl === "Rain" || wl === "Heavy rain" || wl === "Drizzle" || wl === "Snow" || wl === "Thunderstorm") return wl;
+    if ((weather[r.code] && weather[r.code].type) || (r.code == null && r.amt >= CFG.LIGHT_MIN)) return wl;
     return precipType(r) || "Rain";
   }
   function wxImgTag(kind) {
@@ -1383,7 +1400,7 @@ else {
         }
         if (bigTemp != null && Math.round(bigTemp) === 69) nh += '<span class="now-nice">Nice.</span>';
         var condLabel = wi.label;
-        if (wetNow && nowPt === "Rain" && H.localHour(nowRow.ts, tz) === 0) condLabel = "Midnight rain";
+        if (wetNow && wi.kind === "rain" && H.localHour(nowS, tz) === 0) condLabel = "Midnight rain";
         nh += '<span class="now-cond' + nowPtCls + '">' + esc(condLabel) + "</span>";
         var subLead = "";
         if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) subLead += '<span class="now-feels">' + (swapFeels ? "Real " + esc(Math.round(nowRow.temp) + "\u00b0") : "Feels " + esc(Math.round(nowRow.feels) + "\u00b0")) + "</span>";
@@ -1424,7 +1441,7 @@ else {
       if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
       else if (oi && oi.now) {
         cond = String(oi.type || "rain").toLowerCase();
-        if (!/rain|drizzle/i.test(oi.type || "")) umb = "";
+        if (!nowRow || !(nowRow.l > 80) || !/rain|drizzle/i.test(oi.type)) umb = "";
         var nowSeg = '<span class="vseg"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc("\u00a0now") + "</span>";
         if (oi.ends != null) {
           var firstD = H.dayKey(rows[0].ts, tz);
@@ -1438,12 +1455,14 @@ else {
         var startLbl = (H.dayKey(oi.start, tz) !== firstD2 ? H.shortDay(oi.start, tz) + " " : "") + H.hourLabel(oi.start, tz);
         if (oi.ends != null) {
           var endLbl = (H.dayKey(oi.ends, tz) !== H.dayKey(oi.start, tz) ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
-          parts.push('<span class="verdict">' + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0" + startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
-        } else { parts.push('<span class="verdict">' + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc(("\u00a0starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
+          parts.push('<span class="verdict">' + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span> " + esc((startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
+        } else { parts.push('<span class="verdict">' + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span> " + esc(("starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
       }
     }
     if (busy) parts.push("Updating…");
     el.sub.innerHTML = parts.join(" · ");
+    fxRow = nowRow || null;
+    syncFx();
   }
 
   function n0(v, suf) { return v == null ? "&mdash;" : Math.round(v) + suf; }
@@ -1801,9 +1820,8 @@ else {
     el.foot.textContent = hasSnow ? "Light / Med / Heavy = chance of that intensity in the hour. The bar under them is one bar: total filled = chance of rain. Snow = chance of snow." : "Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.";
   }
 
-  var CHIT_CLS = { Snow: "snow", Sleet: "sleet", Thunderstorm: "thunderstorm", Drizzle: "drizzle" };
-  var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", Thunderstorm: "thunderstorm" };
-  var CHIT_IC = { Snow: "snow", Sleet: "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
+  var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", "Freezing drizzle": "sleet", Thunderstorm: "thunderstorm" };
+  var CHIT_IC = { Snow: "snow", Sleet: "ice", "Freezing drizzle": "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
   function arow(label, v, cls, est) {
     if (v == null) return '<div class="arow ' + cls + ' z"><i>' + label + '</i><span>&mdash;</span></div>';
     return '<div class="arow ' + cls + (v === 0 ? " z" : "") + '" style="--p:' + v + '%"><i>' + label + "</i><span>" + (est && v !== 0 ? "~" : "") + v + "%</span></div>";
@@ -1837,7 +1855,7 @@ else {
         var lbl = (pt === "Snow" || pt === "Sleet") ? pl + " " + t + "%" : pl;
         if (r.amt != null && r.amt >= 0.01) lbl += " · " + H.amtLabel(r.amt);
         h += '<div class="achit wetc' + curCls + '"' + curAttr + ' style="flex:84 1 0">' + chitTop(r, tz, info) + arow("L", r.l, "pl", r.est) + arow("M", r.m, "pm", r.est) + arow("H", r.h, "ph", r.est) + stackChit(r) +
-          '<div class="atype ' + (CHIT_CLS[pt] || "rain") + '"><span class="atype-ic">' + wxImgTag(CHIT_IC[pt] || "rain") + '</span><span class="atype-txt">' + lbl + "</span></div></div>";
+          '<div class="atype ' + (AMT_CLS[pt] || "rain") + '"><span class="atype-ic">' + wxImgTag(CHIT_IC[pt] || "rain") + '</span><span class="atype-txt">' + lbl + "</span></div></div>";
       } else {
         h += '<div class="achit dryc' + curCls + '"' + curAttr + ' style="flex:' + Math.max(64, Math.ceil(info.cond.length * 6.9) + 26) + ' 1 0">' + chitTop(r, tz, info) + '<div class="acond">' + esc(info.cond) + "</div></div>";
       }
@@ -2322,79 +2340,167 @@ else {
   }
   colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); if (view) render(); });
   colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); if (view) render(); });
-  $("stFxOff").addEventListener("click", function () { fxOn = false; applyFx(); });
-  $("stFxOn").addEventListener("click", function () { fxOn = true; applyFx(); });
-
-  // Settings bottom sheet: slide up over a dimmed page; close via
-  // Done, backdrop tap, Escape, or swipe down on the grabber/head.
-
-  /* Seasonal effects (v125): peripheral canvas drift, default OFF.
-     Condition from actual forecast code + season/holiday. One canvas,
-     particle cap 60, DPR cap 1.5, pauses when hidden, reduced-motion
-     forces off. Nothing over the numbers: pointer-events none, low
-     opacity, header-weighted density. */
-  var fxOn = lsGet(LS.fx) === true;
-  var fxCanvas = null, fxCtx = null, fxParts = [], fxKind = "clear", fxRaf = 0;
-  function fxKindFor(code, date) {
-    var m = date.getMonth(), d = date.getDate();
-    if (m === 11 && d === 25) return "christmas";
-    if (m === 9 && d === 31) return "halloween";
-    if (m === 6 && d === 4) return "july4";
-    if (m === 0 && d === 1) return "newyear";
-    if (m === 1 && d === 14) return "valentine";
-    if (m === 2 && d === 17) return "stpatrick";
-    if (code >= 95) return code >= 96 ? "hail" : "thunder";
-    if (code >= 71 && code <= 77 || code === 85 || code === 86) return code >= 75 ? "blizzard" : "snow";
-    if (code === 66 || code === 67) return "freezing";
-    if (code >= 51 && code <= 55) return "drizzle";
-    if (code >= 61 && code <= 65 || code >= 80 && code <= 82) return "rain";
-    if (code === 45 || code === 48) return "fog";
-    if (code === 3) return "overcast";
-    if (m >= 2 && m <= 4) return "petals";
-    if (m >= 8 && m <= 10) return "leaves";
-    if (m === 11 || m <= 1) return "snowcover";
-    return "clear";
+  // Only the header animates. renderHead supplies the same current row it
+  // displays, including null while switching places or missing this hour.
+  var fxOn = lsGet(LS.fx) === true, fxRow = null, fxScene = null;
+  var fxMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fxHead = document.querySelector(".apphead"), fxMark = $("fxMark");
+  var FX_DATES = { "1-1": "🎉", "2-14": "💗", "2-29": "🐸", "3-17": "☘️", "4-1": "🙃",
+    "10-31": "🎃", "12-25": "🎄", "12-31": "🎊" };
+  function calendarMark(tz, loc) {
+    var now = Date.now(), p = H.partsAt(now, tz, { month: "numeric", day: "numeric" });
+    var special = FX_DATES[p.month + "-" + p.day];
+    if (special) return special;
+    var holiday = H.maybeUS(loc) && usHoliday(Math.floor(now / 1000), tz);
+    if (holiday) return holiday[1];
+    var season = Math.floor(+p.month / 3) + (loc.lat < 0 ? 2 : 0);
+    return ["🌲", "🌸", "🌻", "🍂"][season % 4];
   }
-  var FX_STYLE = { snow:["#fff",2,0.4], blizzard:["#fff",2.4,1.6], rain:["#7db8e8",1.4,2.2], drizzle:["#9fc8ee",1,1], freezing:["#bfe3ff",1.6,1.4], thunder:["#ffd94d",2,2.4], hail:["#dff2ff",2.6,2.8], fog:["#aab4c0",14,0.15], overcast:["#8a94a3",16,0.1], petals:["#f4b8c8",3,0.5], leaves:["#e08a3c",3,0.7], christmas:["#fff",2,0.4], halloween:["#f28c38",3,0.6], july4:["#ffd94d",2.4,1.2], newyear:["#ffd94d",2.4,1], valentine:["#f2789f",3,0.5], stpatrick:["#4cc38a",3,0.6], snowcover:["#eef4fb",1.6,0.3], clear:["#ffe9a8",1.4,0.2] };
-  function fxStop() { if (fxRaf) cancelAnimationFrame(fxRaf); fxRaf = 0; if (fxCanvas) { fxCanvas.remove(); fxCanvas = null; } fxParts = []; }
-  function fxStart() {
-    fxStop();
-    if (!fxOn || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var code = view && view.rows && view.rows[0] ? view.rows[0].code : 0;
-    fxKind = fxKindFor(code || 0, new Date());
-    var st = FX_STYLE[fxKind] || FX_STYLE.clear;
-    fxCanvas = document.createElement("canvas"); fxCanvas.id = "fxCanvas"; fxCanvas.setAttribute("aria-hidden", "true");
-    document.body.appendChild(fxCanvas);
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    fxCanvas.width = innerWidth * dpr; fxCanvas.height = innerHeight * dpr;
-    fxCtx = fxCanvas.getContext("2d"); fxCtx.scale(dpr, dpr);
-    var N = Math.min(60, Math.round(innerWidth / 8));
-    for (var i = 0; i < N; i++) fxParts.push({ x: Math.random() * innerWidth, y: Math.random() * innerHeight * 0.5, r: st[1] * (0.6 + Math.random() * 0.8), v: st[2] * (0.6 + Math.random()), ph: Math.random() * 6.28 });
+  function stopFx() {
+    if (!fxScene) return;
+    cancelAnimationFrame(fxScene.raf);
+    fxScene.canvas.remove();
+    fxScene = null;
+  }
+  function syncFx() {
+    var active = fxOn && fxRow && !document.hidden && document.visibilityState !== "hidden" && !(fxMotion && fxMotion.matches);
+    var code = active ? fxRow.code : null, wx = weather[code];
+    // Calm days get a single calendar accent, never simulated precipitation.
+    var mark = code === 0 || code === 1 || code === 2 ? calendarMark(view.tz, view.loc) : "";
+    if (fxMark.textContent !== mark) fxMark.textContent = mark;
+    fxMark.hidden = !mark;
+    if (!wx) { stopFx(); return; }
+
+    var kind = wx.fx, haze = kind === "fog" || kind === "overcast";
+    var w = fxHead.clientWidth, h = el.sub.offsetTop;
+    var temp = el.now.querySelector(".now-temp");
+    var cut = temp && [temp.offsetLeft - 3, temp.offsetTop - 2, temp.offsetWidth + 6, temp.offsetHeight + 4];
+    var dpr = window.devicePixelRatio || 1;
+    if (!haze) dpr = Math.min(1.5, dpr);
+    var nightRain = kind === "rain" && H.localHour(H.nowSec(), view.tz) === 0;
+    var light = isLightTheme();
+    var key = [code, w, h, cut, dpr, light, nightRain].join("|");
+    if (fxScene && fxScene.key === key) return;
+    stopFx();
+    if (!w || !h) return;
+    var canvas = document.createElement("canvas");
+    canvas.id = "fxCanvas";
+    canvas.setAttribute("aria-hidden", "true");
+    canvas.dataset.kind = kind;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    canvas.style.height = h + "px";
+    var ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(canvas.width / w, canvas.height / h);
+    fxHead.appendChild(canvas);
+    var scene = fxScene = { key: key, canvas: canvas, raf: 0 };
+    var snow = kind === "snow" || kind === "blizzard", hail = kind === "hail";
+    var heavy = [65, 75, 82, 86, 97, 99].indexOf(code) >= 0;
+    var fine = kind === "drizzle" || code === 56 || code === 57;
+    var ice = snow || hail || kind === "freezing";
+    var color = light ? (ice ? "#506990" : "#0369a1") :
+      ice ? "#eefaff" : nightRain ? "#b7adff" : "#8bceff";
+    ctx.strokeStyle = ctx.fillStyle = color;
+    ctx.lineCap = "round";
+    var drops = [], random = Math.random;
+    var count = haze ? 0 : Math.min(60, Math.ceil(w / (heavy ? 7 : fine ? 16 : 11)));
+    var speed = snow ? (heavy ? 38 : 18) : fine ? 42 : hail ? 135 : heavy ? 185 : 110;
+    for (var i = 0; i < count; i++) {
+      drops.push({ x: random() * w, y: random() * h, scale: 0.55 + random() * 0.7 });
+    }
+
+    // Soft, overlapping banks at native resolution. Fog is low and
+    // elongated, cloud cover rolls across the top at different depths.
+    function clouds(t) {
+      var fog = kind === "fog";
+      for (var i = 0; i < 3; i++) {
+        ctx.save();
+        ctx.translate(w * (0.15 + 0.35 * i + 0.13 * Math.sin(t / (6000 + i * 3000) + i)), h * (fog ? 0.3 + i * 0.21 : 0.16 * (i % 2)));
+        ctx.scale(w * 0.55, h * (fog ? 0.42 : 0.95));
+        var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        g.addColorStop(0, light ? "#526b84" : fog ? "#d9e7f3" : "#8499b3");
+        g.addColorStop(1, "transparent");
+        ctx.fillStyle = g;
+        ctx.globalAlpha = fog ? 0.24 : 0.35;
+        ctx.fillRect(-1, -1, 2, 2);
+        ctx.restore();
+      }
+    }
+    var strike = 0, boltX;
+    function lightning(t) {
+      if (t >= strike) {
+        strike = t + 8000 + random() * 17000;
+        boltX = w * (0.4 + random() * 0.35);
+      }
+      var fade = (strike - t) / 420;
+      if (fade > 1) return;
+      ctx.save();
+      ctx.strokeStyle = light ? "#7358bd" : "#ffedaa";
+      ctx.lineWidth = 1.6;
+      ctx.globalAlpha = 0.7 * Math.sin(Math.PI * fade);
+      ctx.beginPath();
+      ctx.moveTo(boltX, 0);
+      ctx.lineTo(boltX - 11, 18);
+      ctx.lineTo(boltX - 3, 16);
+      ctx.lineTo(boltX - 15, 34);
+      ctx.stroke();
+      ctx.restore();
+    }
     var last = 0;
     function frame(t) {
-      if (!fxCanvas) return;
-      fxRaf = requestAnimationFrame(frame);
-      if (document.hidden || t - last < 33) return;
+      if (scene !== fxScene) return;
+      scene.raf = requestAnimationFrame(frame);
+      if (t - last < (haze ? 100 : 33)) return;
+      var dt = Math.min(t - last, 80) / 1000;
       last = t;
-      fxCtx.clearRect(0, 0, innerWidth, innerHeight);
-      fxCtx.fillStyle = st[0];
-      for (var j = 0; j < fxParts.length; j++) {
-        var q = fxParts[j];
-        q.y += q.v; q.x += Math.sin(t / 900 + q.ph) * 0.4;
-        if (q.y > innerHeight) { q.y = -4; q.x = Math.random() * innerWidth; }
-        fxCtx.globalAlpha = 0.25 + 0.45 * Math.max(0, 1 - q.y / innerHeight);
-        fxCtx.beginPath(); fxCtx.arc(q.x, q.y, q.r, 0, 6.29); fxCtx.fill();
+      ctx.clearRect(0, 0, w, h);
+      if (haze) clouds(t);
+      for (var j = 0; j < drops.length; j++) {
+        var q = drops[j], step = speed * q.scale * dt;
+        q.y += step;
+        q.x += snow ? step * (Math.sin(t / 850 + j) * 0.5 - (heavy ? 0.8 : 0)) : -step * 0.18;
+        if (q.y > h) { q.y = -8; q.x = random() * w; }
+        if (q.x < 0) q.x += w;
+        if (q.x > w) q.x -= w;
+        ctx.globalAlpha = 0.66 * (1 - Math.max(0, q.y) / h);
+        ctx.beginPath();
+        if (snow || hail) {
+          ctx.arc(q.x, q.y, q.scale * (hail ? 2.3 : code === 77 ? 0.8 : 1.6), 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          var len = (fine ? 3 : heavy ? 10 : 6) * q.scale;
+          ctx.lineWidth = q.scale * (ice ? 1.6 : 1.1);
+          ctx.moveTo(q.x, q.y);
+          ctx.lineTo(q.x - len * 0.18, q.y + len);
+          ctx.stroke();
+        }
       }
-      fxCtx.globalAlpha = 1;
+      if (kind === "thunder") lightning(t);
+      if (cut) ctx.clearRect.apply(ctx, cut);
     }
-    fxRaf = requestAnimationFrame(frame);
+    scene.raf = requestAnimationFrame(frame);
   }
-  function applyFx() {
-    [["stFxOff", !fxOn], ["stFxOn", fxOn]].forEach(function (b) { var el = $(b[0]); if (el) { el.classList.toggle("on", b[1]); el.setAttribute("aria-pressed", String(b[1])); } });
-    lsSet(LS.fx, fxOn);
-    fxStart();
+  function applyFx(on) {
+    fxOn = on;
+    [["stFxOff", !on], ["stFxOn", on]].forEach(function (b) {
+      $(b[0]).classList.toggle("on", b[1]);
+      $(b[0]).setAttribute("aria-pressed", String(b[1]));
+    });
+    lsSet(LS.fx, on);
+    syncFx();
   }
-  applyFx();
+  $("stFxOff").addEventListener("click", function () { applyFx(false); });
+  $("stFxOn").addEventListener("click", function () { applyFx(true); });
+  if (fxMotion) {
+    if (fxMotion.addEventListener) fxMotion.addEventListener("change", syncFx);
+    else if (fxMotion.addListener) fxMotion.addListener(syncFx);
+  }
+  window.addEventListener("resize", syncFx);
+  if ("ResizeObserver" in window) new ResizeObserver(syncFx).observe(fxHead);
+  applyFx(fxOn);
+
+  // Settings bottom sheet
   var sheet = $("settingsSheet"), backdrop = $("sheetBackdrop"), sheetOpen = false, clearArmed = false;
   function syncSheetMeta() {
     var dl = defaultLoc(); $("sheetLocVal").textContent = dl ? String(dl.name || dl.short || "").split(",")[0] : "";
@@ -2406,18 +2512,28 @@ else {
   var PAGE_TITLES = ["Settings", "My locations", "Change location"];
   var PAGE_BACK = ["", "Settings", "My locations"];
   function showSheetPage(i) {
+    if (sheetPage === 2) cancelChange();
+    disarmClear();
     sheetPage = i;
+    PAGE_TITLES.forEach(function (_, j) {
+      $("sheetPage" + j).toggleAttribute("inert", j !== i);
+    });
     $("sheetTrack").style.transform = "translateX(" + (-100 * i) + "%)";
     $("sheetTitle").textContent = PAGE_TITLES[i];
     $("sheetBack").hidden = i === 0;
     $("sheetBackLab").textContent = PAGE_BACK[i];
     $("sheetPage" + i).scrollTop = 0;
+    if (sheetOpen) $(i === 2 ? "chgInput" : i ? "sheetBack" : "sheetDone").focus({ preventScroll: true });
+  }
+  function disarmClear() {
+    clearArmed = false;
+    $("sheetClearLab").textContent = "Clear saved data";
   }
   function openSheet() {
     syncSheetMeta();
     showSheetPage(0);
-    clearArmed = false;
-    $("sheetClearLab").textContent = "Clear saved data";
+    el.wrap.setAttribute("inert", "");
+    sheet.removeAttribute("inert");
     sheet.hidden = false; backdrop.hidden = false;
     sheet.style.height = "";
     void sheet.offsetHeight;
@@ -2430,6 +2546,9 @@ else {
   function closeSheet() {
     if (!sheetOpen) return;
     sheetOpen = false;
+    if (sheetPage === 2) cancelChange();
+    sheet.setAttribute("inert", "");
+    el.wrap.removeAttribute("inert");
     sheet.style.transform = "";
     setTimeout(function () { if (!sheetOpen) sheet.style.height = ""; }, 360);
     sheet.classList.remove("show"); backdrop.classList.remove("show");
@@ -2438,18 +2557,21 @@ else {
     $("settingsBtn").focus({ preventScroll: true });
   }
   $("settingsBtn").addEventListener("click", openSheet);
+  $("sheetClearRow").addEventListener("blur", disarmClear);
   $("sheetDone").addEventListener("click", closeSheet);
   backdrop.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {
     if (!sheetOpen) return;
     if (e.key === "Escape") { if (sheetPage > 0) showSheetPage(sheetPage - 1); else closeSheet(); return; }
     if (e.key !== "Tab") return;
-    var f = sheet.querySelectorAll("button:not([disabled]), input:not([disabled]), [tabindex]");
-    var vis = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
-    if (!vis.length) return;
-    var first = vis[0], last = vis[vis.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    // Translated pages still have an offsetParent. Only tab through this page and its header.
+    var controls = sheet.querySelectorAll(".sheet-head button, #sheetPage" + sheetPage + " :is(button,input)");
+    var tabs = Array.prototype.filter.call(controls, function (b) {
+      return !b.disabled && b.tabIndex >= 0 && b.offsetParent !== null;
+    });
+    e.preventDefault();
+    var at = tabs.indexOf(document.activeElement);
+    if (tabs.length) tabs[at < 0 ? 0 : (at + (e.shiftKey ? -1 : 1) + tabs.length) % tabs.length].focus();
   });
   (function () {
     var startY = null, dy = 0;
@@ -2481,9 +2603,16 @@ else {
   // reorder, Change opens a search page. Grandma rules: every
   // action is a labeled button, nothing hides behind a gesture.
   var chgSlot = 0, chgTimer = null, chgToken = 0;
+  var cancelLocate = null;
+  function cancelChange() {
+    clearTimeout(chgTimer);
+    chgToken++;
+    if (cancelLocate) cancelLocate();
+  }
   function locCity(loc) { return String(loc.name || loc.short || "").split(",")[0]; }
   function renderLocPage() {
     var box = $("locRows");
+    if (box.contains(document.activeElement)) $("sheetBack").focus({ preventScroll: true });
     box.textContent = "";
     var dl = defaultLoc();
     for (var i = 0; i < 3; i++) {
@@ -2579,7 +2708,6 @@ else {
     $("chgSug").hidden = true;
     $("chgSug").textContent = "";
     showSheetPage(2);
-    setTimeout(function () { $("chgInput").focus({ preventScroll: true }); }, 340);
   }
   function chgMsg(m) {
     var box = $("chgSug");
@@ -2588,9 +2716,10 @@ else {
   }
   $("chgInput").addEventListener("input", function () {
     var q = $("chgInput").value.trim();
-    clearTimeout(chgTimer);
-    if (q.length < 2) { $("chgSug").hidden = true; return; }
-    var token = ++chgToken;
+    cancelChange();
+    $("chgSug").hidden = true;
+    if (q.length < 2) return;
+    var token = chgToken;
     chgTimer = setTimeout(function () {
       geocode(q).then(function (list) {
         if (token !== chgToken) return;
@@ -2622,34 +2751,47 @@ else {
     var old = FAVS[chgSlot] || null;
     var dup = -1;
     FAVS.forEach(function (f, j) { if (j !== chgSlot && H.sameLoc(f, loc)) dup = j; });
-    if (dup >= 0) FAVS.splice(dup, 1);
-    if (chgSlot >= FAVS.length) FAVS.push(loc); else FAVS[chgSlot] = loc;
+    // Move an existing favorite by swapping slots. Splicing first can
+    // shift a different city into the slot about to be replaced.
+    if (dup >= 0 && !old) {
+      chgMsg(locCity(loc) + " is already saved as place " + (dup + 1) + ".");
+      return;
+    }
+    if (dup >= 0) FAVS[dup] = old;
+    chgSlot = Math.min(chgSlot, FAVS.length);
+    FAVS[chgSlot] = loc;
     if (old && lsGet(LS.def) === H.keyOf(old)) lsSet(LS.def, H.keyOf(loc));
     saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
     showSheetPage(1);
-    showLocMsg("\u2713 Saved. " + locCity(loc) + " is now place " + (chgSlot + 1) + ".");
+    showLocMsg("\u2713 " + (dup >= 0 ? "Swapped places. " : "Saved. ") + locCity(loc) + " is now place " + (chgSlot + 1) + ".");
     if (old && H.sameLoc(old, currentLoc) && !isCurrentMode) goTo(loc);
   }
   $("chgHere").addEventListener("click", function () {
     var btn = $("chgHere"), lab = $("chgHereLab");
+    cancelChange();
+    $("chgSug").hidden = true;
     if (!("geolocation" in navigator)) { chgMsg("Location is not available in this browser. Type a city instead."); return; }
     btn.disabled = true; lab.textContent = "Finding you\u2026";
     var settled = false;
-    var watchdog = setTimeout(function () {
-      if (settled) return; settled = true;
+    function finish() {
+      if (settled) return false;
+      settled = true; clearTimeout(watchdog); cancelLocate = null;
       btn.disabled = false; lab.textContent = "Use my current location";
+      return true;
+    }
+    cancelLocate = finish;
+    var watchdog = setTimeout(function () {
+      if (!finish()) return;
       chgMsg("Location did not answer. Check location permission for this app, or type a city instead.");
     }, 12000);
     navigator.geolocation.getCurrentPosition(function (pos) {
-      if (settled) return; settled = true; clearTimeout(watchdog);
-      btn.disabled = false; lab.textContent = "Use my current location";
+      if (!finish()) return;
       var loc = H.normLoc({ name: "Current location", short: "Here", lat: pos.coords.latitude, lon: pos.coords.longitude });
       if (!loc) { chgMsg("Could not read your location. Type a city instead."); return; }
       pickPlace(loc);
       nameCoordsLoc(loc);
     }, function () {
-      if (settled) return; settled = true; clearTimeout(watchdog);
-      btn.disabled = false; lab.textContent = "Use my current location";
+      if (!finish()) return;
       chgMsg("Could not get your location. Check location permission for this app, or type a city instead.");
     }, { timeout: 12000, maximumAge: 300000 });
   });
@@ -2668,6 +2810,7 @@ else {
     if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
   });
   $("sheetResetRow").addEventListener("click", function () {
+    applyFx(false);
     setTempMode("temp");
     setViewMode("grid");
     setTheme("dark");
@@ -2787,7 +2930,7 @@ else {
   function clockTick() { if (view) render(); }
   function startClock() { if (clockTimer == null && document.visibilityState !== "hidden") clockTimer = setInterval(clockTick, 30000); }
   function stopClock() { if (clockTimer != null) { clearInterval(clockTimer); clockTimer = null; } }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") stopClock(); else { startClock(); onWake(); } });
+  document.addEventListener("visibilitychange", function () { if (document.hidden || document.visibilityState === "hidden") { stopClock(); syncFx(); } else { startClock(); onWake(); } });
   startClock();
 })();
 
