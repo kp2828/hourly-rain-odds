@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [127] - 2026 Dec 20
+
+- Effects default off: ignore test-saved On
+
 ## [126] - 2026 Dec 20
 
 - Fix effects saved-on ordering bug
