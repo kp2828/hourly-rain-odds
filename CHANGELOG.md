@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [131] - 2026 Dec 20
+
+- Fix sticky date bar showing future day at top
+
 ## [130] - 2026 Dec 20
 
 - Current location shows city name (reverse geocode restored)
