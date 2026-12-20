@@ -461,7 +461,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 122 &middot; Built Dec 18, 2026, 12:23 PM ET</div>
+  <div class="verline">Version 123 &middot; Built Dec 19, 2026, 8:51 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -1070,7 +1070,7 @@ else {
     if (!colHum || !colWind) { var c = (colHum ? "h" : "") + (colWind ? "w" : ""); p.push("cols=" + (c || "none")); }
     return p.length ? "&" + p.join("&") : "";
   }
-  function writeUrl(loc) { try { history.replaceState(null, "", H.buildQuery(isCurrentMode ? { lat: loc.lat, lon: loc.lon, tz: loc.tz } : loc) + settingsSuffix()); } catch (e) {} }
+  function writeUrl(loc) { try { history.replaceState(null, "", H.buildQuery(isCurrentMode ? { lat: loc.lat, lon: loc.lon, tz: loc.tz } : loc) + (isCurrentMode ? "&cur=1" : "") + settingsSuffix()); } catch (e) {} }
   function writeSettingsUrl() { if (currentLoc) writeUrl(currentLoc); }
   function rememberLoc(loc) {
     lsSet(LS.loc, loc);
@@ -1921,8 +1921,9 @@ else {
   function clearRetry() { clearTimeout(retryTimer); retryTimer = null; }
 
   function breakerWait() {
+    var WEATHER_HOSTS = { "api.open-meteo.com": 1, "ensemble-api.open-meteo.com": 1, "api.weather.gov": 1, "api.met.no": 1 };
     var now = Date.now(), wait = 0;
-    for (var h in breakers) if (breakers[h].until > now) wait = Math.max(wait, breakers[h].until - now);
+    for (var h in breakers) if (WEATHER_HOSTS[h] && breakers[h].until > now) wait = Math.max(wait, breakers[h].until - now);
     return wait;
   }
   function scheduleRetry() {
@@ -1967,7 +1968,7 @@ else {
     var ctl = loadCtl = new AbortController(), sig = ctl.signal, force = !!opts.force;
     var saved = getEntry(loc);
     currentLoc = loc;
-    if (!loc.tz && saved && H.validTz(saved.tz)) learnTz(loc, saved.tz);
+    if (!loc.tz && saved && saved.tz && saved.tz !== "UTC" && H.validTz(saved.tz)) learnTz(loc, saved.tz);
 
     var pre = saved || bakedFor(loc);
     if (pre && H.visibleRows(pre.rows).length) view = savedView(loc, pre);
@@ -1992,6 +1993,7 @@ else {
       if (stale()) return;
       if (view && view.rows && view.rows.length) return;
       showSaved(loc, mkErr("Open-Meteo forecast: timed out", { timeout: true, code: "OM_TIMEOUT" }));
+      loadSeq++; if (loadCtl) loadCtl.abort();
       setBusy(false);
     }, 20000);
     var o = { signal: sig, force: force };
@@ -2137,8 +2139,8 @@ else {
     FAVS.forEach(function (f) { if (!f.tz && H.sameLoc(f, loc)) { f.tz = tz; changed = true; } });
     if (changed) saveFavs();
   }
-  var userPicked = false;
-  function goTo(loc) { userPicked = true; isCurrentMode = false; setLocation(loc); }
+  var userPicked = false, locGen = 0;
+  function goTo(loc) { userPicked = true; locGen++; isCurrentMode = false; setLocation(loc); }
   function setLocation(loc) {
     clearRetry(); retryN = 0;
     rememberLoc(loc);
@@ -2241,6 +2243,7 @@ else {
   }
   function locate(auto) {
     if (locating) return;
+    var gen = ++locGen;
     setLocating(true);
     if (!auto) setLocStatus("Locating…", false, true);
     if (!("geolocation" in navigator)) { ipFallback(auto); return; }
@@ -2253,7 +2256,7 @@ else {
     function done() { settled = true; clearTimeout(watchdog); }
     try {
       navigator.geolocation.getCurrentPosition(function (pos) {
-        if (settled) return;
+        if (settled || gen !== locGen) { setLocating(false); return; }
         done();
         lsDel(LS.geoOff);
         if (auto && userPicked) { setLocating(false); return; }
@@ -2690,7 +2693,7 @@ else {
   renderChips();
   rememberLoc(currentLoc);
   load(currentLoc);
-  if (!urlLoc && !lsGet(LS.geoOff)) locate(true);
+  if ((!urlLoc || /[?#&]cur=1(?:&|$)/.test(location.hash + location.search)) && !lsGet(LS.geoOff)) locate(true);
 
   if (isPlaceholder(currentLoc.name)) nameCoordsLoc(currentLoc);
   scheduleTick();
