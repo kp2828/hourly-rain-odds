@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: https://kp2828.github.io; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://nominatim.openstreetmap.org https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
@@ -35,13 +35,11 @@ try {
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x2%3D%22.48%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%231683C7%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23123650%22%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D%22mist%22%20x2%3D%22.48%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23FFFFFF%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23CEE4F2%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Cg%20transform%3D%22translate%2832%2020%29%20scale%280.92%29%20translate%28-32%20-20%29%22%3E%3Cpath%20d%3D%22M16%2032c-4.8%200-7.7-2.8-7.7-6.7%200-4.2%203.8-7.5%208.4-6.9%202.2-4.6%206.6-6.9%2011.6-5.6C31%208.9%2034.7%207%2039%207c7%200%2012.6%205.1%2013%2012.1%204.1%201%206.2%203.6%206.2%206.7%200%204-3.3%206.2-7.3%206.2Z%22%20fill%3D%22url%28%23mist%29%22%2F%3E%3C%2Fg%3E%3Cg%20stroke-linecap%3D%22round%22%20stroke-width%3D%225.2%22%3E%3Cpath%20d%3D%22M22%2038l-3.6%205.4%22%20stroke%3D%22%23F4C542%22%2F%3E%3Cpath%20d%3D%22M35%2038l-6.3%209.9%22%20stroke%3D%22%23F28C38%22%2F%3E%3Cpath%20d%3D%22M48%2038l-9%2014.4%22%20stroke%3D%22%23E54B64%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#123650">
 <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
 <link rel="preconnect" href="https://ensemble-api.open-meteo.com" crossorigin>
 <link rel="dns-prefetch" href="https://api.weather.gov">
 <link rel="dns-prefetch" href="https://api.met.no">
 <link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com">
-<link rel="dns-prefetch" href="https://api.bigdatacloud.net">
 <title>Hourly Rain Odds</title>
 <style>
 
@@ -65,7 +63,7 @@ try {
   --snow-ink:#0369a1;
   --pct-track:rgba(21,34,45,.12);
   --focus:#b45309;
-  --rain-light:#a16207; --rain-med-t:#ea580c; --rain-heavy-t:#dc2626;
+  --rain-light:#854d0e; --rain-med-t:#ae4309; --rain-heavy-t:#bc2039;
 }
 :root[data-theme="light"] .wrap{box-shadow:0 0 0 1px rgba(21,34,45,.08),0 20px 48px rgba(21,34,45,.16)}
 :root[data-theme="light"] .apphead{color:#15222d}
@@ -76,13 +74,7 @@ try {
 :root[data-theme="light"] .stripA{color:#15222d}
 :root[data-theme="light"] .achit{background:rgba(21,34,45,.05);border-color:rgba(21,34,45,.14)}
 :root[data-theme="light"] .atype{background:rgba(21,34,45,.08)}
-:root[data-theme="light"] .atype.snow{color:#075985}
-:root[data-theme="light"] .atype.sleet{color:#7c3aed}
-:root[data-theme="light"] .atype.rain{color:#0284c7}
-:root[data-theme="light"] .atype.thunderstorm{color:#b45309}
-:root[data-theme="light"] .atype.drizzle{color:#0ea5e9}
 :root[data-theme="light"] .arow{background:rgba(21,34,45,.08)}
-:root[data-theme="light"] .arow.pl,:root[data-theme="light"] .arow.pm,:root[data-theme="light"] .arow.ph{background:rgba(21,34,45,.08)}
 :root[data-theme="light"] .notice{color:#8a3c07}
 :root[data-theme="light"] .locstatus.err{color:#b91c1c}
 :root[data-theme="light"] .gday{color:#47617a}
@@ -94,7 +86,7 @@ try {
 :root[data-theme="light"] .gcell.c-hum,:root[data-theme="light"] .gcell.c-wind{color:#42586a}
 :root[data-theme="light"] .min15row{background:#eef2f5}
 :root[data-theme="light"] .m15-tag{color:#527186;background:rgba(21,34,45,.05)}
-:root[data-theme="light"] .zero{color:#5b7488}
+:root[data-theme="light"] .zero{color:#496174}
 :root[data-theme="light"] .pct-meter{background:var(--pct-track)}
 :root[data-theme="light"] .stackbar{background:var(--pct-track)}
 :root[data-theme="light"] .credits{color:#66788a}
@@ -102,7 +94,7 @@ try {
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;overflow-x:clip;overscroll-behavior-x:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.35;touch-action:pan-y pinch-zoom;-webkit-touch-callout:none;overscroll-behavior:none}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.35;touch-action:pan-y;-webkit-touch-callout:none;overscroll-behavior:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -134,18 +126,19 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .now-feels{font-size:11px;line-height:1.2;font-weight:600;color:rgba(255,255,255,.55);white-space:nowrap}
 .now-nice{font-size:11px;line-height:1.2;font-weight:700;color:#ffd60a;white-space:nowrap}
 :root[data-theme="light"] .now-nice{color:#b45309}
-.umb{color:#38bdf8;display:inline-flex;vertical-align:-2px}
-.umb svg{width:14px;height:14px}
 :root[data-theme="light"] .now-temp{color:#15222d}
 :root[data-theme="light"] .now-cond{color:rgba(21,34,45,.85)}
 :root[data-theme="light"] .now-rate{color:#0284c7}
-:root[data-theme="light"] .now-feels{color:rgba(21,34,45,.5)}
-/* One canonical precipitation-type palette (v56): the Now line
-   condition + rate and the sub verdict type use the same colors as
-   the grid caption (.hsub.pt-*), so a type reads the same color
-   everywhere it is named. */
-.now-cond.pt-snow,.now-rate.pt-snow,.vtype.pt-snow{color:#e0f2fe}.now-cond.pt-rain,.now-rate.pt-rain,.vtype.pt-rain{color:#38bdf8}.now-cond.pt-drizzle,.now-rate.pt-drizzle,.vtype.pt-drizzle{color:#7dd3fc}.now-cond.pt-sleet,.now-rate.pt-sleet,.vtype.pt-sleet{color:#a78bfa}.now-cond.pt-thunderstorm,.now-rate.pt-thunderstorm,.vtype.pt-thunderstorm{color:#fbbf24}
-:root[data-theme="light"] .now-cond.pt-snow,:root[data-theme="light"] .now-rate.pt-snow,:root[data-theme="light"] .vtype.pt-snow{color:#075985}:root[data-theme="light"] .now-cond.pt-rain,:root[data-theme="light"] .now-rate.pt-rain,:root[data-theme="light"] .vtype.pt-rain{color:#0284c7}:root[data-theme="light"] .now-cond.pt-drizzle,:root[data-theme="light"] .now-rate.pt-drizzle,:root[data-theme="light"] .vtype.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .now-cond.pt-sleet,:root[data-theme="light"] .now-rate.pt-sleet,:root[data-theme="light"] .vtype.pt-sleet{color:#7c3aed}:root[data-theme="light"] .now-cond.pt-thunderstorm,:root[data-theme="light"] .now-rate.pt-thunderstorm,:root[data-theme="light"] .vtype.pt-thunderstorm{color:#b45309}
+:root[data-theme="light"] .now-feels{color:#496174}
+/* One palette for condition, outlook, captions and cards. */
+.pt-snow{color:#e0f2fe}
+.pt-rain{color:#38bdf8}
+.pt-drizzle{color:#7dd3fc}
+.pt-sleet{color:#b7a3ff}
+.pt-thunderstorm{color:#fbbf24}
+:root[data-theme="light"] :is(.pt-snow,.pt-rain,.pt-drizzle){color:#075985}
+:root[data-theme="light"] .pt-sleet{color:#6d28d9}
+:root[data-theme="light"] .pt-thunderstorm{color:#92400e}
 :root[data-theme="light"] .head-now{color:#15222d}
 .ahead-top{display:flex;align-items:center;gap:8px}
 .ahead-main{flex:1;min-width:0;padding-top:1px}
@@ -153,22 +146,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .ahead-title-row{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0}
 .current-tag{font-size:11px;font-weight:600;letter-spacing:.01em;text-transform:lowercase;color:#c9a227;line-height:1;white-space:nowrap}
 .apphead .sub{font-size:clamp(10.5px,3.2vw,11.5px);color:rgba(255,255,255,.82);line-height:1.45;white-space:pre-line;text-wrap:balance}
-.apphead>.sub{margin-top:1px}
-.vseg{white-space:nowrap}
 .ibtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.10);color:#fff;font-size:13px;display:grid;place-items:center;padding:0;line-height:1;flex:0 0 auto}
 .ibtn svg{display:block}
 .ibtn:active{background:rgba(255,255,255,.26)}
 .headside{display:flex;flex-direction:row;align-items:center;flex:0 1 auto;min-width:0}
 .btnrow{display:flex;gap:4px;align-items:center}
-.headside .vtoggle{display:flex}
-.headside .vtoggle button{flex:1 1 0}
 .vtoggle{display:inline-flex;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:2px;gap:2px;flex:0 0 auto}
 .vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;color:var(--muted);height:30px;min-height:30px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .vtoggle button.on{background:rgba(255,255,255,.16);color:#fff}
 :root[data-theme="light"] .vtoggle button.on{background:#fff;color:#15222d}
 /* Settings bottom sheet (v95) */
 :root{--sheet:#1c1e22;--sgroup:#26282d;--sline:#33363c;--sval:#8b98a5}
-:root[data-theme="light"]{--sheet:#f2f2f7;--sgroup:#ffffff;--sline:#e3e3e8;--sval:#8a8a8e}
+:root[data-theme="light"]{--sheet:#f2f2f7;--sgroup:#ffffff;--sline:#e3e3e8;--sval:#53657a}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s ease;z-index:60}
 .sheet-backdrop.show{opacity:1}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--sheet);color:var(--ink);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.55);max-width:560px;margin:0 auto;transform:translateY(105%);transition:transform .34s cubic-bezier(.32,.72,0,1);display:flex;flex-direction:column;max-height:92dvh;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -191,7 +180,9 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .sheet-link:active{background:rgba(127,140,155,.16)}
 .sheet-lab{font-size:15px}
 .sheet-lab.red{color:#ff6961}
-:root[data-theme="light"] .sheet-lab.red{color:#ff3b30}
+:root[data-theme="light"] :is(.sheet-lab.red,.chg-btns .remove){color:#bb212b}
+:root[data-theme="light"] :is(.sheet-back,.sheet-done,.loc-change){color:#075da8}
+:root[data-theme="light"] :is(.loc-msg,.loc-defline){color:#167340}
 .sheet-val{margin-left:auto;color:var(--sval);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet-chev{color:var(--sval);font-size:18px;line-height:1}
 .sheet-row .vtoggle{margin-left:auto}
@@ -201,7 +192,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .sheet-title{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
 .sheet-viewport{overflow:hidden;overflow:clip;flex:1;min-width:0;min-height:0}
 .sheet-track{display:flex;height:100%;transition:transform .32s cubic-bezier(.32,.72,0,1)}
-.sheet-page{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:4px}
+.sheet-page{overflow-wrap:anywhere;flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:4px}
 .loc-intro{font-size:14.5px;line-height:1.5;color:var(--ink);opacity:.85;margin:10px 4px 12px}
 .loc-note{font-size:13px;color:var(--sval);margin:10px 4px 0;line-height:1.5}
 .loc-row{display:flex;align-items:center;min-height:64px;padding:8px 8px 8px 14px;gap:12px;background:var(--sgroup);position:relative}
@@ -246,7 +237,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .t-clear{background:linear-gradient(180deg,#ff6961,#ff3b30)}
 .colpills{display:flex;gap:5px;margin-left:auto}
 .colpill{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--sline);background:var(--chip);color:var(--sval);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.colpill.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
+.colpill.on{background:var(--blue);border-color:var(--blue);color:#fff}
 body.sheet-open{overflow:hidden}
 /* Optional columns (v95): setting-driven at every width, grid
    redistributes the freed space. Sky/Temp/Light/Med/Heavy always on. */
@@ -259,7 +250,7 @@ body.sheet-open{overflow:hidden}
 
 .locrow{display:flex;align-items:center;gap:5px;padding:4px 12px 0}
 .chips{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;flex:1 1 auto;min-width:0}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 9px;font-size:11px;font-weight:700;height:36px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0;line-height:1}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 9px;font-size:11px;font-weight:700;height:36px;min-height:36px;display:block;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0;line-height:1}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .currbtn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:36px;padding:0 9px;border-radius:999px;border:1px solid rgba(56,189,248,.45);background:var(--chip);color:var(--ink);font-size:11px;font-weight:700;line-height:1;white-space:nowrap}
 .currbtn svg{display:block;flex:0 0 auto;color:var(--now-line)}
@@ -273,7 +264,7 @@ body.sheet-open{overflow:hidden}
 @keyframes locpulse{0%,100%{opacity:1}50%{opacity:.3}}
 
 
-.notice{margin:8px 12px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#f2c0a0;font-size:12px;line-height:1.45}
+.notice{overflow-wrap:anywhere;margin:8px 12px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#f2c0a0;font-size:12px;line-height:1.45}
 .notice:empty{display:none}
 .notice p{margin:0}
 .notice p+p{margin-top:5px}
@@ -290,7 +281,7 @@ body.sheet-open{overflow:hidden}
 .gsun-set svg{color:#fb923c}
 .ghead-cell{background:var(--phone-head);color:rgba(255,255,255,.92);text-align:center;font-size:11px;font-weight:700;letter-spacing:.03em;padding:6px 5px;white-space:nowrap;line-height:1.2;min-width:0}
 .stickwrap .locrow{padding-bottom:6px;background:var(--phone)}
-.gsuper-label{grid-column:6 / span 3;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center;padding:5px 5px 0;white-space:nowrap}
+.gsuper-label{grid-column:6 / span 3;font-size:clamp(9px,2.8vw,11px);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:center;padding-top:5px}
 .gcell{padding:5px 5px;border-top:1px solid var(--line);white-space:nowrap;line-height:1.3;min-width:0;min-height:31px;display:flex;flex-direction:column;justify-content:center}
 .ghead-cell.cell-hour{text-align:left}
 .ghead-cell:first-child,.gcell:first-child{padding-left:12px}
@@ -306,25 +297,15 @@ body.sheet-open{overflow:hidden}
 .m15-slot.wet b{color:var(--now-line)}
 .m15-slot.first{font-weight:800;color:var(--ink)}
 .m15-slot.first b{color:var(--now-line)}
-.nowdetail{background:#0e1113;padding:6px 12px 7px;grid-column:1 / -1}
-.nd-bar{display:flex;height:3px;border-radius:999px;overflow:hidden;background:var(--pct-track);margin-bottom:5px}
-.nd-seg{display:block;height:100%}
-.nd-seg.l{background:var(--rain-light)}
-.nd-seg.m{background:var(--rain-med-t)}
-.nd-seg.h{background:var(--rain-heavy-t)}
+.nowdetail{background:var(--sky);padding:6px 12px 7px;grid-column:1 / -1}
 .nd-text{font-size:11px;line-height:1.4;color:var(--muted);white-space:normal}
-.nd-text b{color:var(--ink)}
 .nd-type{font-weight:800}
-.nd-type.pt-snow{color:#e0f2fe}.nd-type.pt-rain{color:#38bdf8}.nd-type.pt-drizzle{color:#7dd3fc}.nd-type.pt-sleet{color:#a78bfa}.nd-type.pt-thunderstorm{color:#fbbf24}
-:root[data-theme="light"] .nd-type.pt-snow{color:#075985}:root[data-theme="light"] .nd-type.pt-rain{color:#0284c7}:root[data-theme="light"] .nd-type.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .nd-type.pt-sleet{color:#7c3aed}:root[data-theme="light"] .nd-type.pt-thunderstorm{color:#b45309}
 .grow.now{background:var(--now);font-weight:700}
 .grow.now .gcell:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
 .hour{font-weight:700;letter-spacing:-.01em}
 .hour-stack{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;height:100%;line-height:1.25;min-width:0;max-width:100%}
-.hour-lab{font-weight:700;white-space:nowrap}
+.hour-lab{font-weight:700;white-space:normal}
 .hsub{font-size:11px;font-weight:600;white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
-.hsub.pt-snow{color:#e0f2fe}.hsub.pt-rain{color:#38bdf8}.hsub.pt-drizzle{color:#7dd3fc}.hsub.pt-sleet{color:#a78bfa}.hsub.pt-thunderstorm{color:#fbbf24}
-:root[data-theme="light"] .hsub.pt-snow{color:#075985}:root[data-theme="light"] .hsub.pt-rain{color:#0284c7}:root[data-theme="light"] .hsub.pt-drizzle{color:#0ea5e9}:root[data-theme="light"] .hsub.pt-sleet{color:#7c3aed}:root[data-theme="light"] .hsub.pt-thunderstorm{color:#b45309}
 .cell-center{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-width:0}
 .wind-stack{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;height:100%;line-height:1.25;min-width:0}
 .wind-gust{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
@@ -364,16 +345,29 @@ body.sheet-open{overflow:hidden}
 .verline{padding:8px 16px 2px;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.5;text-align:center}
 .credits a{color:#93a7b8}
 
-.locrow.many .chips{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}.locrow.many .chips::-webkit-scrollbar{display:none}.locrow.many .chip{flex:0 0 auto}
 @media (max-width:430px){
   .sheet-back:not([hidden])~.sheet-done{margin-left:0}
+  .sheet-head{padding-inline:12px}
+  .ghead-cell{padding-inline:1px;font-size:clamp(9px,2.8vw,11px)}
+  .wind-num{font-size:clamp(9.5px,2.9vw,12px)}
+  .gcell.cell-hour{padding-right:1px}
+  .gsun{font-size:10px;gap:1px}
+  .gcell.c-temp,.gcell.c-hum,.gcell.wx{padding-inline:0}
+  .ghead-cell.cell-pct-h{padding-right:4px}
+  .chip{padding-inline:4px}
+  .chip:focus-visible{outline-offset:-3px}
   .sheet-back:not([hidden])~.sheet-title{position:static;margin:auto;font-size:15px}
   .loc-row{flex-wrap:wrap;gap:4px 10px}
   .loc-actions{flex-wrap:wrap;justify-content:flex-end}
   .sheet-row{flex-wrap:wrap;gap:6px}
   .sheet-link{flex-wrap:nowrap}
 }
+@media (max-height:560px){.stickwrap{position:static}.datestick{display:none}}
 @media (max-width:360px){
+  .sheet-back span{position:absolute;clip-path:inset(50%)}
+  .sheet-back{font-size:22px;min-width:38px}
+  .apphead h1{font-size:18px}
+  .gcell .wind-gust{font-size:9px}
   .wx-ic{width:18px;height:18px}
   .num{font-size:11.5px}
   .vtoggle button{padding:3px 7px}
@@ -384,7 +378,6 @@ body.sheet-open{overflow:hidden}
   .cell-pct-h .pct-meter{width:calc(100% + 15px);margin-right:-10px}
   .gday{padding-left:10px;padding-right:10px}
   .min15row{padding-left:10px;padding-right:10px}
-  .apphead h1{font-size:19px}
   .apphead .sub{font-size:11px}
 }
 @media (max-width:320px){
@@ -405,7 +398,7 @@ body.sheet-open{overflow:hidden}
 
 .stripA{margin:8px 0 0;color:#fff}
 .agrid{display:flex;gap:4px;align-items:stretch}
-.achit{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 2px 5px;text-align:center;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px}
+.achit{flex:1 1 0;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 2px 5px;text-align:center;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px}
 .aday{width:100%;height:12px;line-height:12px;font-size:8.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;opacity:.75;text-align:center;white-space:nowrap}
 .ah{width:100%;height:13px;line-height:13px;font-size:10.5px;font-weight:800;white-space:nowrap;text-align:center}
 .awx-slot{width:100%;height:26px;display:grid;place-items:center}
@@ -414,16 +407,12 @@ body.sheet-open{overflow:hidden}
 .acond{width:100%;min-height:13px;line-height:1.3;font-size:clamp(9px,2.8vw,10px);font-weight:800;opacity:.85;white-space:normal;overflow-wrap:break-word;text-align:center}
 .atype{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;align-content:center;gap:3px;width:100%;min-height:35px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 3px;font-size:clamp(9.5px,2.9vw,10.5px);font-weight:800;text-align:center;line-height:1.3}
 .atype-txt{white-space:normal;overflow-wrap:anywhere;min-width:0}
-.atype-ic{width:14px;min-width:14px;height:14px;display:grid;place-items:center;line-height:1;flex:0 0 auto}
-.atype-ic svg{width:14px;height:14px;display:block}
-.atype.snow{color:#e0f2fe}.atype.sleet{color:#a78bfa}.atype.rain{color:#38bdf8}
-.atype.thunderstorm{color:#fbbf24}.atype.drizzle{color:#7dd3fc}
 .arow{display:flex;justify-content:space-between;align-items:center;gap:2px;width:100%;height:19px;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 4px;font-size:clamp(10px,3vw,11px);font-weight:700;white-space:nowrap;line-height:1.3;overflow:hidden}
 .arow i{font-style:normal;font-size:9px;font-weight:800;letter-spacing:.04em;opacity:.85;width:10px;text-align:left;flex:0 0 10px}
 .arow span{text-align:right}
 .arow.pl span{color:var(--rain-light)}.arow.pm span{color:var(--rain-med-t)}.arow.ph span{color:var(--rain-heavy-t)}
-.arow.pl,.arow.pm,.arow.ph{background:rgba(255,255,255,.14)}
-.arow.z{opacity:.55}
+.arow.z{color:var(--muted)}
+.arow.z span{color:inherit}
 
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 #fxCanvas{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:-1}
@@ -442,7 +431,7 @@ body.sheet-open{overflow:hidden}
       <span id="fxMark" aria-hidden="true" hidden></span>
       <div class="headside">
         <div class="btnrow">
-          <button class="ibtn" type="button" id="refreshBtn" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
+          <button class="ibtn" type="button" id="refreshBtn" aria-controls="tableBox" title="Refresh" aria-label="Refresh"><span aria-hidden="true">&#8635;</span></button>
           <button class="ibtn" type="button" id="settingsBtn" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
@@ -465,25 +454,26 @@ body.sheet-open{overflow:hidden}
     <div class="chips" id="favChips" role="group" aria-label="Favorite locations"></div>
   </div>
   <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp" id="tempHeadLabel">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
-  <div class="datestick" id="dateStick" hidden></div>
+  <div class="datestick" id="dateStick" aria-hidden="true" hidden></div>
   </div>
 
   <div class="locstatus" id="locStatus" role="status" aria-live="polite" hidden></div>
 
-  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+  <div class="notice" id="notice" aria-atomic="true" role="status" aria-live="polite"></div>
 
+  <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 128 &middot; Built Dec 20, 2026, 10:13 AM ET</div>
-  <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
-  <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
+  <div class="verline">Version 129 &middot; Built Dec 20, 2026, 10:27 AM ET</div>
+  <div class="foot" id="footNote">Each percentage counts the share of available ensemble members in that band. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Conditions and amounts come from a separate forecast. Quarter-hour timing is approximate. Temperatures are in °F.</div>
+  <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 
 </main>
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
   <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden inert>
     <div class="sheet-grab" id="sheetGrab"><div class="grabber"></div></div>
-    <div class="sheet-head"><button type="button" class="sheet-back" id="sheetBack" hidden>&#8249; <span id="sheetBackLab">Settings</span></button><span class="sheet-title" id="sheetTitle">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
+    <div class="sheet-head"><button type="button" class="sheet-back" id="sheetBack" aria-label="Back" hidden>&#8249; <span id="sheetBackLab">Settings</span></button><span class="sheet-title" id="sheetTitle" aria-live="polite">Settings</span><button type="button" class="sheet-done" id="sheetDone">Done</button></div>
     <div class="sheet-body" id="sheetBody"><div class="sheet-viewport" id="sheetViewport"><div class="sheet-track" id="sheetTrack"><div class="sheet-page" id="sheetPage0">
       <div class="sheet-sect">Display</div>
       <div class="sheet-group">
@@ -514,15 +504,15 @@ body.sheet-open{overflow:hidden}
         <div class="chg-q" id="chgQ">Change location</div>
         <button type="button" class="chg-here" id="chgHere"><span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span><span><span class="chg-here-lab" id="chgHereLab">Use my current location</span><div class="chg-here-sub">Save where you are now as this place</div></span></button>
         <div class="chg-or">or type a city</div>
-        <input class="chg-input" id="chgInput" type="text" placeholder="Type a city or ZIP code" aria-label="Type a city or ZIP code" autocomplete="off" autocapitalize="words">
-        <div class="sheet-group" id="chgSug" style="margin-top:10px" hidden></div>
+        <input class="chg-input" id="chgInput" type="text" maxlength="100" aria-controls="chgSug" placeholder="Type a city or ZIP code" aria-label="Type a city or ZIP code" autocomplete="off" autocapitalize="words">
+        <div class="sheet-group" id="chgSug" aria-live="polite" style="margin-top:10px" hidden></div>
         <div class="chg-btns"><button type="button" id="chgCancel">Cancel</button><button type="button" class="remove" id="chgRemove">Remove this place</button></div>
         <p class="loc-note">Tap a suggested place and it takes this spot. Cancel leaves everything as it was.</p>
       </div>
     </div></div></div>
   </div>
 <!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797779580303,"src":"om","rows":[[1797778800,34.4,52,5.8,0,1,0,0,0,0,0,140,0,8.9,26.5],[1797782400,37.2,47,9.8,0,1,0,0,0,0,0,140,0,21.3,27.7],[1797786000,39.5,46,11,0,1,0,0,0,0,0,140,0,20.1,29.5],[1797789600,40.8,47,11.5,0,1,0,0,0,0,0,140,0,19.7,30.9],[1797793200,42.4,48,10.8,0,1,0,0,0,0,0,140,0,20.6,32.9],[1797796800,42.9,50,9.4,0,1,0,0,0,0,0,140,0,17.2,34.2],[1797800400,41.5,54,6.4,0,1,1,0,0,0,0,140,0,14.3,34.1],[1797804000,37.9,63,6.5,3,0,1,0,0,0,0,140,0,15.2,30.5],[1797807600,37.3,69,7,3,0,2,0,0,0,0,140,0,13.6,30],[1797811200,36.7,76,7.2,3,0,2,0,0,0,0,140,0,13,29.5],[1797814800,37.5,77,7.8,3,0,3,0,0,0,0,140,0,17,30.2],[1797818400,38.1,81,8,3,0,6,0,0,0,0,140,0,16.6,31],[1797822000,38.2,83,9.6,3,0,6,0,2,0,0,140,0,23.9,30.6],[1797825600,38.5,83,9.7,3,0,8,0,4,0,0,140,0,24.2,30.8],[1797829200,38.4,83,8.8,3,0,13,0,3,0,0,140,0,21.3,31.1],[1797832800,38.4,85,5.6,3,0,9,0,5,0,0,140,0,16.8,32.6],[1797836400,38.2,85,5.5,3,0,8,0,5,0,0,140,0,18.3,32.4],[1797840000,38.4,83,6.8,3,0,6,0,5,0,0,140,0,18.6,32],[1797843600,37.2,86,7.9,3,0,5,0,0,0,0,140,0,24.4,30.3],[1797847200,36.9,87,7.8,3,0,2,0,0,0,0,140,0,17.9,30],[1797850800,36.9,83,10.2,3,0,1,0,0,0,0,140,0,21,28.7],[1797854400,37.2,79,10.7,3,0,0,0,0,0,0,140,0,20.1,28.8],[1797858000,38.8,80,11.2,0,1,16,0,0,0,0,140,0,23.9,30.4],[1797861600,42.6,80,11.2,0,1,0,0,0,0,0,140,0,27.7,34.9],[1797865200,46.1,71,12.1,1,1,0,0,0,0,0,140,0,26.2,38.1],[1797868800,47.5,57,14.3,0,1,0,0,0,0,0,140,0,26.8,37.8],[1797872400,48.8,49,16.8,0,1,0,0,0,0,0,140,0,31.1,37.6],[1797876000,49.7,41,16.7,1,1,0,0,0,0,0,140,0,28.4,38.1],[1797879600,49.7,35,16.4,0,1,0,0,0,0,0,140,0,36,37.7],[1797883200,49.4,29,16.8,0,1,0,0,0,0,0,140,0,36.5,36.8],[1797886800,47.1,30,14.6,0,1,0,0,0,0,0,140,0,31.1,35.4],[1797890400,43.2,35,8.5,0,0,0,0,0,0,0,140,0,23.3,34],[1797894000,39.8,43,5.7,0,0,0,0,0,0,0,140,0,17.7,31.9],[1797897600,37.4,47,4.9,0,0,0,0,0,0,0,140,0,16.8,29.9],[1797901200,36.4,49,6.7,0,0,0,0,0,0,0,140,0,14.3,28.2],[1797904800,35.8,54,8.8,0,0,0,0,0,0,0,140,0,22.4,26.8],[1797908400,34.4,61,6.9,0,0,0,0,0,0,0,140,0,17.7,26.4],[1797912000,33,65,5.9,0,0,0,0,0,0,0,140,0,17.2,25.5],[1797915600,31.7,70,6,0,0,0,0,0,0,0,140,0,12.5,24.2],[1797919200,31.6,74,6.9,0,0,0,0,0,0,0,140,0,14.1,23.8],[1797922800,31.5,77,6,1,0,0,0,0,0,0,140,0,14.5,24.2],[1797926400,31.6,78,5.5,3,0,0,0,0,0,0,140,0,13.9,24.5],[1797930000,31.7,78,7,3,0,0,0,0,0,0,140,0,14.8,24],[1797933600,33.5,73,5.9,3,0,0,0,0,0,0,140,0,14.1,26.3],[1797937200,34.9,68,4,3,0,0,0,0,0,0,140,0,11.2,28.4],[1797940800,35.5,63,4.2,3,0,0,0,0,0,0,140,0,8.2,28.8],[1797944400,36.4,60,3.7,0,1,0,0,0,0,0,140,0,7.2,29.9],[1797948000,37.5,58,3.2,1,1,0,0,0,0,0,140,0,6.3,31.3]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797780461856,"src":"om","rows":[[1797778800,35.3,50,5.6,0,1,0,0,0,0,0,140,0,13.2,27.4],[1797782400,37.2,47,9.8,0,1,0,0,0,0,0,140,0,21.3,27.7],[1797786000,39.5,46,11,0,1,0,0,0,0,0,140,0,20.1,29.5],[1797789600,40.8,47,11.5,0,1,0,0,0,0,0,140,0,19.7,30.9],[1797793200,42.4,48,10.8,0,1,0,0,0,0,0,140,0,20.6,32.9],[1797796800,42.9,50,9.4,0,1,0,0,0,0,0,140,0,17.2,34.2],[1797800400,41.5,54,6.4,0,1,1,0,0,0,0,140,0,14.3,34.1],[1797804000,37.9,63,6.5,3,0,1,0,0,0,0,140,0,15.2,30.5],[1797807600,37.3,69,7,3,0,2,0,0,0,0,140,0,13.6,30],[1797811200,36.7,76,7.2,3,0,2,0,0,0,0,140,0,13,29.5],[1797814800,37.5,77,7.8,3,0,3,0,0,0,0,140,0,17,30.2],[1797818400,38.1,81,8,3,0,6,0,0,0,0,140,0,16.6,31],[1797822000,38.2,83,9.6,3,0,6,0,2,0,0,140,0,23.9,30.6],[1797825600,38.5,83,9.7,3,0,8,0,4,0,0,140,0,24.2,30.8],[1797829200,38.4,83,8.8,3,0,13,0,3,0,0,140,0,21.3,31.1],[1797832800,38.4,85,5.6,3,0,9,0,5,0,0,140,0,16.8,32.6],[1797836400,38.2,85,5.5,3,0,8,0,5,0,0,140,0,18.3,32.4],[1797840000,38.4,83,6.8,3,0,6,0,5,0,0,140,0,18.6,32],[1797843600,37.2,86,7.9,3,0,5,0,0,0,0,140,0,24.4,30.3],[1797847200,36.9,87,7.8,3,0,2,0,0,0,0,140,0,17.9,30],[1797850800,36.9,83,10.2,3,0,1,0,0,0,0,140,0,21,28.7],[1797854400,37.2,79,10.7,3,0,0,0,0,0,0,140,0,20.1,28.8],[1797858000,38.8,80,11.2,0,1,16,0,0,0,0,140,0,23.9,30.4],[1797861600,42.6,80,11.2,0,1,0,0,0,0,0,140,0,27.7,34.9],[1797865200,46.1,71,12.1,1,1,0,0,0,0,0,140,0,26.2,38.1],[1797868800,47.5,57,14.3,0,1,0,0,0,0,0,140,0,26.8,37.8],[1797872400,48.8,49,16.8,0,1,0,0,0,0,0,140,0,31.1,37.6],[1797876000,49.7,41,16.7,1,1,0,0,0,0,0,140,0,28.4,38.1],[1797879600,49.7,35,16.4,0,1,0,0,0,0,0,140,0,36,37.7],[1797883200,49.4,29,16.8,0,1,0,0,0,0,0,140,0,36.5,36.8],[1797886800,47.1,30,14.6,0,1,0,0,0,0,0,140,0,31.1,35.4],[1797890400,43.2,35,8.5,0,0,0,0,0,0,0,140,0,23.3,34],[1797894000,39.8,43,5.7,0,0,0,0,0,0,0,140,0,17.7,31.9],[1797897600,37.4,47,4.9,0,0,0,0,0,0,0,140,0,16.8,29.9],[1797901200,36.4,49,6.7,0,0,0,0,0,0,0,140,0,14.3,28.2],[1797904800,35.8,54,8.8,0,0,0,0,0,0,0,140,0,22.4,26.8],[1797908400,34.4,61,6.9,0,0,0,0,0,0,0,140,0,17.7,26.4],[1797912000,33,65,5.9,0,0,0,0,0,0,0,140,0,17.2,25.5],[1797915600,31.7,70,6,0,0,0,0,0,0,0,140,0,12.5,24.2],[1797919200,31.6,74,6.9,0,0,0,0,0,0,0,140,0,14.1,23.8],[1797922800,31.5,77,6,1,0,0,0,0,0,0,140,0,14.5,24.2],[1797926400,31.6,78,5.5,3,0,0,0,0,0,0,140,0,13.9,24.5],[1797930000,31.7,78,7,3,0,0,0,0,0,0,140,0,14.8,24],[1797933600,33.5,73,5.9,3,0,0,0,0,0,0,140,0,14.1,26.3],[1797937200,34.9,68,4,3,0,0,0,0,0,0,140,0,11.2,28.4],[1797940800,35.5,63,4.2,3,0,0,0,0,0,0,140,0,8.2,28.8],[1797944400,36.4,60,3.7,0,1,0,0,0,0,0,140,0,7.2,29.9],[1797948000,37.5,58,3.2,1,1,0,0,0,0,0,140,0,6.3,31.3]]}</script>
 
 <!-- ======================================================================
      CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
@@ -549,20 +539,12 @@ var HRO = (function () {
 
   function num(v) { return (v == null || typeof v !== "number" || !isFinite(v)) ? null : v; }
   function r2(x) { return Math.round(x * 100) / 100; }
-  function pct(k, n) { return Math.round(k / n * 100); }
-  // Largest-remainder rounding for the three bands (audit L1): the
-  // three percentages sum to exactly 100, so 3/7, 2/7, 2/7 gives
-  // 43 + 29 + 28 = 100, not 43 + 29 + 29 = 101.
-  // Largest-remainder rounding (audit L1): the three percentages sum
-  // exactly to the ROUNDED TRUE TOTAL, not to 100. The old code forced
-  // the sum to 100, so a dry hour (0/0/0 of 58 members wet) returned
-  // [34, 33, 33] instead of [0, 0, 0], and a partly wet hour was
-  // inflated to 100%. 3/7, 2/7, 2/7 still gives 43 + 29 + 28 = 100.
+  // Largest remainders keep the three shares equal to the rounded wet total.
   function pct3(l, m, h, n) {
     if (!n) return [0, 0, 0];
     var raw = [l / n * 100, m / n * 100, h / n * 100];
     var out = raw.map(function (v) { return Math.floor(v); });
-    var target = Math.round((l + m + h) / n * 100);
+    var target = Math.round((l + m + h) * 100 / n);
     var rem = target - (out[0] + out[1] + out[2]);
     var order = [0, 1, 2].sort(function (a, b) { return (raw[b] - out[b]) - (raw[a] - out[a]); });
     for (var k = 0; k < rem; k++) out[order[k % 3]]++;
@@ -573,9 +555,11 @@ var HRO = (function () {
     if (typeof tz !== "string" || !tz || tz.length > 64) return null;
     try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return tz; } catch (e) { return null; }
   }
-  function cleanName(s) { return String(s == null ? "" : s).replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 80); }
+  function cleanName(s) { return (typeof s === "string" ? s : "").replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069<>]/g, "").trim().slice(0, 80); }
   function normLoc(o) {
-    if (!o || o.lat == null || o.lon == null || o.lat === "" || o.lon === "") return null;
+    if (!o || ![o.lat, o.lon].every(function (x) {
+      return typeof x === "number" || (typeof x === "string" && /^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(x.trim()));
+    })) return null;
     var lat = +o.lat, lon = +o.lon;
     if (!isFinite(lat) || !isFinite(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) return null;
     var name = cleanName(o.name) || (lat.toFixed(2) + ", " + lon.toFixed(2));
@@ -590,7 +574,7 @@ var HRO = (function () {
     try {
       var q = new URLSearchParams(String(search || "").replace(/^[?#]/, ""));
       if (!q.has("lat") || !q.has("lon")) return null;
-      return normLoc({ name: q.get("name") || "Shared location", lat: parseFloat(q.get("lat")), lon: parseFloat(q.get("lon")), tz: q.get("tz"), cc: q.get("cc") });
+      return normLoc({ name: q.get("name") || "Shared location", lat: q.get("lat"), lon: q.get("lon"), tz: q.get("tz"), cc: q.get("cc") });
     } catch (e) { return null; }
   }
 
@@ -624,24 +608,12 @@ var HRO = (function () {
   function nwsPointsUrl(loc) { return "https://api.weather.gov/points/" + loc.lat.toFixed(2) + "," + loc.lon.toFixed(2); }
   function metUrl(loc) { return "https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + loc.lat.toFixed(2) + "&lon=" + loc.lon.toFixed(2); }
   function geocodeUrl(q) { return "https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=6&language=en&format=json"; }
-  function nominatimUrl(q) { return "https://nominatim.openstreetmap.org/search?q=" + encodeURIComponent(q) + "&format=json&limit=6&addressdetails=1"; }
-  function nominatimLoc(r) {
-    if (!r) return null;
-    var a = r.address || {};
-    var name = r.display_name || r.name || "";
-    return normLoc({ name: name, short: r.name || (name.split(",")[0] || ""), lat: parseFloat(r.lat), lon: parseFloat(r.lon), cc: a.country_code });
-  }
-  function minutelyUrl(loc) {
-    return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
-      "&minutely_15=precipitation&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_days=3";
-  }
-
   function parseMinutely(j) {
     var m = j && j.minutely_15;
     if (!m || !Array.isArray(m.time) || !Array.isArray(m.precipitation)) return null;
     var out = [];
-    for (var i = 0; i < m.time.length; i++) { var a = num(m.precipitation[i]); if (a != null) out.push({ ts: m.time[i], amt: a }); }
-    return out.length ? out : null;
+    for (var i = 0; i < m.time.length; i++) { var a = num(m.precipitation[i]); if (a != null && a >= 0 && Number.isSafeInteger(m.time[i])) out.push({ ts: m.time[i], amt: a }); }
+    return out.length ? out.sort(function (a, b) { return a.ts - b.ts; }) : null;
   }
   function minuteOf(ts, tz) { return +partsAt(ts * 1000, tz, { minute: "numeric" }).minute; }
 
@@ -651,7 +623,7 @@ var HRO = (function () {
   // onset (when rain starts) is ts-900, and the -900 below is correct.
   // Do not "fix" it to ts. (Hourly precipitation is likewise a
   // "Preceding hour sum", which is why amt/prob are read at index i+1.)
-  function minutelyPack(slots, tz) {
+  function minutelyPack(slots, tz, rows) {
     if (!slots || !slots.length || !tz) return null;
     var now = nowSec(), oi = -1;
     for (var i = 0; i < slots.length; i++) {
@@ -661,16 +633,12 @@ var HRO = (function () {
     if (oi < 0) return null;
     var onsetStart = slots[oi].ts - 900;
     if (onsetStart > now + CFG.HOURS * 3600) return null;
-    var start = oi;
-    while (start > 0 && minuteOf(slots[start].ts - 900, tz) !== 0) start--;
-    if (minuteOf(slots[start].ts - 900, tz) !== 0) start = oi;
-    var hourEnd = onsetStart - minuteOf(onsetStart, tz) * 60 + 3600;
-    var win = [];
-    for (var k = start; k < slots.length; k++) {
-      var ss = slots[k].ts - 900;
-      if (ss >= hourEnd) break;
-      win.push([ss, Math.round(slots[k].amt * 1000) / 1000]);
-    }
+    // Match the provider's actual hourly interval in fractional-offset zones.
+    var row = rows && rows.find(function (r) { return isNowRow(r, onsetStart); });
+    if (rows && !row) return null;
+    var start = row ? row.ts : onsetStart - minuteOf(onsetStart, tz) * 60;
+    var win = slots.filter(function (s) { return s.ts > start && s.ts <= start + 3600; })
+      .map(function (s) { return [s.ts - 900, Math.round(s.amt * 1000) / 1000]; });
     return { onset: onsetStart, slots: win };
   }
   function slotLabel(ts, tz) { var p = partsAt(ts * 1000, tz, O_HOUR); return p.hour + ":" + p.minute; }
@@ -681,36 +649,32 @@ var HRO = (function () {
     var h = j && j.hourly;
     if (!h || !Array.isArray(h.time)) return { rows: [], tz: null };
     var T = h.time, rows = [];
-    // Row time convention (audit M1): temp/hum/wind/gust/day/code are
-    // instant values at the hour START (index i, matching each other),
-    // while prob/amt are "preceding hour" sums read at index i+1 (the
-    // value at the hour END, covering the hour the row labels), and the
-    // ensemble L/M/H odds are likewise for that hour. Do not move code
-    // back to i+1 or temp/code will disagree by an hour at fronts.
+    // Instantaneous fields describe the row start. Open-Meteo assigns
+    // gust maxima, precipitation codes and totals to the interval end.
     for (var i = 0; i < T.length - 1; i++) {
+      if (!Number.isSafeInteger(T[i])) continue;
       var r = blankRow(T[i]), w = i + 1;
+      var adjacent = T[w] === r.ts + 3600;
       r.temp = num(h.temperature_2m && h.temperature_2m[i]);
       r.feels = num(h.apparent_temperature && h.apparent_temperature[i]);
       r.hum = num(h.relative_humidity_2m && h.relative_humidity_2m[i]);
       r.wind = num(h.wind_speed_10m && h.wind_speed_10m[i]);
-      r.gust = num(h.wind_gusts_10m && h.wind_gusts_10m[i]);
+      r.gust = adjacent ? num(h.wind_gusts_10m && h.wind_gusts_10m[w]) : null;
       r.day = num(h.is_day && h.is_day[i]);
-      r.code = num(h.weather_code && h.weather_code[i]);
-      r.prob = num(h.precipitation_probability && h.precipitation_probability[w]);
-      r.amt = num(h.precipitation && h.precipitation[w]);
+      var startCode = num(h.weather_code && h.weather_code[i]);
+      var endCode = adjacent ? num(h.weather_code && h.weather_code[w]) : null;
+      r.code = endCode >= 51 || startCode >= 51 ? endCode : startCode;
+      if (adjacent) {
+        r.prob = num(h.precipitation_probability && h.precipitation_probability[w]);
+        r.amt = num(h.precipitation && h.precipitation[w]);
+        if (r.amt < 0) r.amt = null;
+      }
       rows.push(r);
     }
-    // Real current conditions (v51): override the current hour row with
-    // j.current (observed right now), so the Now line and the current
-    // grid row show what is actually happening, not just the hourly
-    // forecast for that hour. Ensemble L/M/H odds are kept. amt is NOT
-    // overridden (audit M2): current.precipitation is a backward-looking
-    // trailing sum, not an instantaneous rate and not the total for the
-    // current clock hour, so labelling it "in/hr" can contradict the
-    // icon after a shower ends, and it is on a different window than
-    // the row's ensemble odds. The row keeps its forecast hourly amt.
-    var cur = j && j.current;
-    if (cur && rows.length) {
+    // Current conditions are modeled. Keep the hourly amounts, gusts
+    // and condition code together even when the current sky differs.
+    var cur = j.current;
+    if (cur && Number.isSafeInteger(cur.time) && cur.time <= nowSec() && nowSec() - cur.time < 1800) {
       var nowS2 = nowSec(), curRow = null;
       for (var ci = 0; ci < rows.length; ci++) { if (rows[ci].ts <= nowS2 && nowS2 < rows[ci].ts + 3600) { curRow = rows[ci]; break; } }
       if (curRow) {
@@ -719,9 +683,8 @@ var HRO = (function () {
         v = num(cur.apparent_temperature); if (v != null) curRow.feels = v;
         v = num(cur.relative_humidity_2m); if (v != null) curRow.hum = v;
         v = num(cur.wind_speed_10m); if (v != null) curRow.wind = v;
-        v = num(cur.wind_gusts_10m); if (v != null) curRow.gust = v;
         v = num(cur.is_day); if (v != null) curRow.day = v;
-        v = num(cur.weather_code); if (v != null) curRow.code = v;
+        curRow.currentCode = num(cur.weather_code);
       }
     }
     var sun = null, d = j.daily;
@@ -743,7 +706,7 @@ var HRO = (function () {
     var l = 0, m = 0, h = 0, n = 0;
     for (var k = 0; k < values.length; k++) {
       var v = values[k];
-      if (v == null || typeof v !== "number" || !isFinite(v)) continue;
+      if (num(v) == null || v < 0) continue;
       n++;
       if (v > CFG.HEAVY_OVER) h++; else if (v >= CFG.MED_MIN) m++; else if (v >= CFG.LIGHT_MIN) l++;
     }
@@ -752,46 +715,52 @@ var HRO = (function () {
   function ensembleMembers(j) {
     var h = j && j.hourly;
     if (!h || !Array.isArray(h.time)) return null;
-    var keys = Object.keys(h).filter(function (k) { return k !== "time" && Array.isArray(h[k]); });
-    return keys.length ? { time: h.time, cols: keys.map(function (k) { return h[k]; }) } : null;
+    // Only precipitation members from the requested models. Member zero
+    // (control) normally has no member suffix. Ignore summary variables.
+    var models = CFG.ENSEMBLE_MODELS.split(","), cols = new Map();
+    Object.keys(h).forEach(function (key) {
+      if (!Array.isArray(h[key])) return;
+      var m = /^precipitation(?:_member(\d+))?(?:_(.+))?$/.exec(key);
+      if (!m) return;
+      var model = m[2] || "", member = m[1];
+      var suffix = /^(.+)_member(\d+)$/.exec(model);
+      if (suffix && !member) { model = suffix[1]; member = suffix[2]; }
+      if (model && models.indexOf(model) < 0) return;
+      var unit = j.hourly_units && j.hourly_units[key];
+      if (unit && unit !== "inch" && unit !== "in") return;
+      cols.set(model + ":" + Number(member || 0), h[key]);
+    });
+    // An isolated unqualified precipitation column could be deterministic.
+    if (h.precipitation && !Array.from(cols.keys()).some(function (id) { return id.startsWith(":") && id !== ":0"; })) cols.delete(":0");
+    return cols.size ? { time: h.time, cols: Array.from(cols.values()) } : null;
   }
 
   function applyEnsemble(rows, j) {
     var E = ensembleMembers(j);
+    // Reapplying an incomplete forecast must also clear prior odds.
+    rows.forEach(function (r) { r.l = r.m = r.h = null; r.n = 0; r.est = false; });
     if (!E) return 0;
-    var idx = {};
-    for (var i = 0; i < E.time.length; i++) idx[E.time[i]] = i;
+    var idx = new Map();
+    E.time.forEach(function (ts, i) { if (Number.isSafeInteger(ts)) idx.set(ts, i); });
     var filled = 0;
     rows.forEach(function (r) {
-      var ei = idx[r.ts + 3600];
+      var ei = idx.get(r.ts + 3600);
       if (ei == null) return;
-      var vals = E.cols.map(function (c) { return c[ei]; });
-      var b = bandCounts(vals);
+      var b = bandCounts(E.cols.map(function (c) { return c[ei]; }));
       if (!b.n) return;
-      var p3 = pct3(b.l, b.m, b.h, b.n); r.l = p3[0]; r.m = p3[1]; r.h = p3[2]; r.n = b.n; r.est = false;
+      var p = pct3(b.l, b.m, b.h, b.n);
+      r.l = p[0]; r.m = p[1]; r.h = p[2]; r.n = b.n;
       filled++;
     });
     return filled;
   }
 
   function rowsFromEnsemble(j) {
-    var E = ensembleMembers(j);
-    if (!E) return { rows: [], tz: null };
-    var rows = E.time.slice(0, -1).map(blankRow);
+    var times = j && j.hourly && j.hourly.time;
+    if (!Array.isArray(times)) return { rows: [], tz: null };
+    var rows = times.filter(Number.isSafeInteger).map(function (ts) { return blankRow(ts - 3600); });
     applyEnsemble(rows, j);
     return { rows: rows, tz: validTz(j.timezone) };
-  }
-
-  function applyProbFallback(rows) {
-    var c = 0;
-    rows.forEach(function (r) {
-      if (r.l != null || r.prob == null) return;
-      r.l = 0; r.m = 0; r.h = 0; r.est = true; r.n = 0;
-      var a = r.amt || 0;
-      if (a > CFG.HEAVY_OVER) r.h = r.prob; else if (a >= CFG.MED_MIN) r.m = r.prob; else r.l = r.prob;
-      c++;
-    });
-    return c;
   }
 
   // Coverage decision, kept pure so it is unit-testable: completeness
@@ -806,28 +775,16 @@ var HRO = (function () {
     };
   }
 
-  function mergeBase(rows, savedRows) {
-    if (!savedRows) return rows;
-    var by = {};
-    savedRows.forEach(function (s) { by[s.ts] = s; });
-    rows.forEach(function (r) {
-      var s = by[r.ts];
-      if (!s) return;
-      ["temp", "hum", "wind", "code", "day", "prob", "amt"].forEach(function (f) { if (r[f] == null && s[f] != null) r[f] = s[f]; });
-    });
-    return rows;
-  }
-
   var NWS_RULES = [
     [/heavy hail/, 99], [/hail/, 96], [/heavy thunder|severe thunder/, 97], [/thunder|t-storm/, 95],
     [/freezing drizzle/, 56], [/freezing|sleet|ice pellets/, 66], [/heavy snow|blizzard/, 75], [/snow|flurr/, 71],
-    [/heavy rain/, 65], [/drizzle/, 51], [/light rain|chance rain|slight chance/, 61], [/rain|showers/, 63],
-    [/fog|haze|smoke|mist/, 45], [/mostly cloudy|cloudy|overcast/, 3], [/partly/, 2], [/mostly (sunny|clear)/, 1], [/sunny|clear|fair/, 0]
+    [/heavy rain/, 65], [/drizzle/, 51], [/light rain|chance rain/, 61], [/rain|showers/, 63],
+    [/fog|haze|smoke|mist/, 45], [/partly/, 2], [/cloudy|overcast/, 3], [/mostly (sunny|clear)/, 1], [/sunny|clear|fair/, 0]
   ];
   function nwsCode(text) {
     var s = String(text || "").toLowerCase();
     for (var i = 0; i < NWS_RULES.length; i++) if (NWS_RULES[i][0].test(s)) return NWS_RULES[i][1];
-    return 3;
+    return null;
   }
   function parseWindMph(s) {
     if (typeof s === "number") return s;
@@ -841,6 +798,7 @@ var HRO = (function () {
     if (!Array.isArray(P)) return { rows: [], tz: null };
     var rows = [];
     P.forEach(function (p) {
+      if (!p) return;
       var ts = Math.floor(Date.parse(p.startTime) / 1000);
       if (!isFinite(ts)) return;
       var r = blankRow(ts);
@@ -849,7 +807,7 @@ var HRO = (function () {
       r.hum = num(p.relativeHumidity && p.relativeHumidity.value);
       r.wind = parseWindMph(p.windSpeed);
       r.gust = p.windGust ? parseWindMph(p.windGust) : null;
-      r.day = p.isDaytime ? 1 : 0;
+      r.day = p.isDaytime == null ? null : +!!p.isDaytime;
       r.code = nwsCode(p.shortForecast);
       r.prob = num(p.probabilityOfPrecipitation && p.probabilityOfPrecipitation.value);
       rows.push(r);
@@ -866,26 +824,27 @@ var HRO = (function () {
     var s = String(sym), day = null, m = s.match(/_(day|night|polartwilight)$/);
     if (m) { day = m[1] === "night" ? 0 : 1; s = s.slice(0, -m[0].length); }
     if (s.indexOf("thunder") >= 0) return { code: 95, day: day };
-    return { code: Object.prototype.hasOwnProperty.call(MET_SYM, s) ? MET_SYM[s] : 3, day: day };
+    return { code: Object.prototype.hasOwnProperty.call(MET_SYM, s) ? MET_SYM[s] : null, day: day };
   }
   function rowsFromMet(j, tz) {
     var S = j && j.properties && j.properties.timeseries;
     if (!Array.isArray(S)) return { rows: [], tz: null };
     var rows = [];
     S.forEach(function (e) {
+      if (!e) return;
       var d = e.data || {}, n1 = d.next_1_hours;
       if (!n1) return;
       var ts = Math.floor(Date.parse(e.time) / 1000);
       if (!isFinite(ts)) return;
       var r = blankRow(ts), det = (d.instant && d.instant.details) || {};
-      r.temp = det.air_temperature == null ? null : det.air_temperature * 9 / 5 + 32;
+      r.temp = num(det.air_temperature) == null ? null : det.air_temperature * 9 / 5 + 32;
       r.hum = num(det.relative_humidity);
-      r.wind = det.wind_speed == null ? null : det.wind_speed * 2.236936;
-      r.gust = det.wind_speed_of_gust == null ? null : det.wind_speed_of_gust * 2.236936;
+      r.wind = num(det.wind_speed) == null ? null : det.wind_speed * 2.236936;
+      r.gust = num(det.wind_speed_of_gust) == null ? null : det.wind_speed_of_gust * 2.236936;
       var sym = metSymbol(n1.summary && n1.summary.symbol_code);
       r.code = sym.code; r.day = sym.day;
       var mm = num(n1.details && n1.details.precipitation_amount);
-      r.amt = mm == null ? null : mm / 25.4;
+      r.amt = mm == null || mm < 0 ? null : mm / 25.4;
       r.prob = num(n1.details && n1.details.probability_of_precipitation);
       rows.push(r);
     });
@@ -896,7 +855,12 @@ var HRO = (function () {
 
   function visibleRows(rows, now) {
     now = now == null ? nowSec() : now;
-    return (rows || []).filter(function (r) { return r.ts + 3600 > now; }).slice(0, CFG.HOURS);
+    var seen = new Set();
+    return (rows || []).filter(function (r) {
+      if (!Number.isSafeInteger(r.ts) || r.ts + 3600 <= now || r.ts >= now + CFG.HOURS * 3600 || seen.has(r.ts)) return false;
+      seen.add(r.ts);
+      return true;
+    }).sort(function (a, b) { return a.ts - b.ts; }).slice(0, CFG.HOURS);
   }
   function isNowRow(r, now) { now = now == null ? nowSec() : now; return r.ts <= now && now < r.ts + 3600; }
 
@@ -927,31 +891,19 @@ var HRO = (function () {
   function amtLabel(a) {
     if (a == null) return "—";
     if (a < 0.005) return "0 in";
-    return (Math.round(a * 100) / 100) + " in";
+    var rounded = Math.round(a * 100) / 100;
+    if ((a < CFG.MED_MIN && rounded >= CFG.MED_MIN) || (a > CFG.HEAVY_OVER && rounded <= CFG.HEAVY_OVER)) rounded = Math.round(a * 1000) / 1000;
+    return rounded + " in";
   }
 
   function total(r) { return r.l == null ? null : r.l + r.m + r.h; }
-
-  function summarize(rows) {
-    var known = (rows || []).filter(function (r) { return r.l != null; });
-    if (!rows || !rows.length) return { kind: "none" };
-    if (!known.length) return { kind: "unknown" };
-    var next = null;
-    known.forEach(function (r) {
-      if (!next && total(r) >= CFG.NEXT_RAIN_MIN) next = r;
-    });
-    return {
-      kind: next ? "rain" : "dry", next: next,
-      partial: known.length < rows.length, est: known.some(function (r) { return r.est; })
-    };
-  }
 
   var F = ["ts", "temp", "hum", "wind", "code", "day", "prob", "amt", "l", "m", "h", "n", "est", "gust", "feels"];
   function rnd(v, d) { if (v == null) return null; var p = Math.pow(10, d); return Math.round(v * p) / p; }
   function pack(rows) {
     return rows.map(function (r) {
       var a = [r.ts, rnd(r.temp, 1), rnd(r.hum, 0), rnd(r.wind, 1), r.code, r.day, r.prob, rnd(r.amt, 3), r.l, r.m, r.h, r.n || 0, r.est ? 1 : 0, rnd(r.gust, 1), rnd(r.feels, 1)];
-      while (a.length > 11 && (a[a.length - 1] === 0 || a[a.length - 1] == null)) a.pop();
+      while (a.length > 11 && a[a.length - 1] == null) a.pop();
       return a;
     });
   }
@@ -960,7 +912,12 @@ var HRO = (function () {
     return arr.filter(Array.isArray).map(function (a) {
       var r = {};
       F.forEach(function (f, i) { r[f] = typeof a[i] === "number" && isFinite(a[i]) ? a[i] : null; });
-      r.est = !!r.est; r.n = r.n || 0;
+      // Discard legacy estimates and corrupt band triples on cache read.
+      if (a[12] || !Number.isInteger(r.n) || r.n <= 0 ||
+          ![r.l, r.m, r.h].every(function (v) { return Number.isInteger(v) && v >= 0; }) || total(r) > 100) {
+        r.l = r.m = r.h = null; r.n = 0;
+      }
+      r.est = false;
       return r;
     }).filter(function (r) { return r.ts != null; });
   }
@@ -972,21 +929,39 @@ var HRO = (function () {
     Object.keys(st.e).forEach(function (k) { if (st.order.indexOf(k) < 0) delete st.e[k]; });
     return st;
   }
-  function storeValid(st) { return !!st && st.v === 3 && Array.isArray(st.order) && st.e && typeof st.e === "object"; }
+  function storeValid(st) { return !!st && st.v === 3 && Array.isArray(st.order) && st.e && typeof st.e === "object" && !Array.isArray(st.e) && st.order.every(function (k) { return typeof k === "string"; }); }
 
   return {
     CFG: CFG, normLoc: normLoc, keyOf: keyOf, sameLoc: sameLoc, parseQuery: parseQuery, buildQuery: buildQuery, maybeUS: maybeUS, validTz: validTz,
-    forecastUrl: forecastUrl, ensembleUrl: ensembleUrl, nwsPointsUrl: nwsPointsUrl, metUrl: metUrl, geocodeUrl: geocodeUrl, nominatimUrl: nominatimUrl, nominatimLoc: nominatimLoc, minutelyUrl: minutelyUrl, parseMinutely: parseMinutely, minutelyPack: minutelyPack, slotLabel: slotLabel, minuteOf: minuteOf,
+    forecastUrl: forecastUrl, ensembleUrl: ensembleUrl, nwsPointsUrl: nwsPointsUrl, metUrl: metUrl, geocodeUrl: geocodeUrl, parseMinutely: parseMinutely, minutelyPack: minutelyPack, slotLabel: slotLabel, minuteOf: minuteOf,
     rowsFromOpenMeteo: rowsFromOpenMeteo, rowsFromEnsemble: rowsFromEnsemble, rowsFromNws: rowsFromNws, rowsFromMet: rowsFromMet,
-    bandCounts: bandCounts, applyEnsemble: applyEnsemble, applyProbFallback: applyProbFallback, oddsState: oddsState, mergeBase: mergeBase,
+    bandCounts: bandCounts, applyEnsemble: applyEnsemble, oddsState: oddsState,
     nwsCode: nwsCode, parseWindMph: parseWindMph, metSymbol: metSymbol,
     nowSec: nowSec, visibleRows: visibleRows, isNowRow: isNowRow, hourLabel: hourLabel, dayKey: dayKey, shortDay: shortDay, localHour: localHour,
-    fmtStamp: fmtStamp, fmt: fmt, partsAt: partsAt, amtLabel: amtLabel, total: total, summarize: summarize,
+    fmtStamp: fmtStamp, fmt: fmt, partsAt: partsAt, amtLabel: amtLabel, total: total,
     pack: pack, unpack: unpack, storeNew: storeNew, storePut: storePut, storeValid: storeValid
   };
 })();
-if (typeof module !== "undefined") module.exports = HRO;
-else {
+if (typeof module !== "undefined" && typeof document === "undefined") {
+  // Legacy CommonJS consumers only. Neither helper is part of the web app.
+  module.exports = Object.assign({}, HRO, {
+    nominatimLoc: function (r) {
+      return r && HRO.normLoc({ name: r.display_name || r.name, short: r.name,
+        lat: r.lat, lon: r.lon, cc: r.address && r.address.country_code });
+    },
+    applyProbFallback: function (rows) {
+      var count = 0;
+      rows.forEach(function (r) {
+        if (r.l != null || r.prob == null) return;
+        r.l = r.m = r.h = r.n = 0;
+        r.est = true;
+        r[r.amt > HRO.CFG.HEAVY_OVER ? "h" : r.amt >= HRO.CFG.MED_MIN ? "m" : "l"] = r.prob;
+        count++;
+      });
+      return count;
+    }
+  });
+} else {
 
   var hroDebug = false;
   try { hroDebug = /[?#&]debug=1(?:&|$)/.test(location.search + location.hash) || localStorage.getItem("hro.debug") === "1"; } catch (e) {}
@@ -1008,7 +983,7 @@ else {
   var $ = function (id) { return document.getElementById(id); };
   var el = {
     name: $("locName"), currentTag: $("currentTag"), sub: $("headSub"), now: $("headNow"), hol: $("headHol"), chips: $("favChips"),
-    notice: $("notice"), tableBox: $("tableBox"), foot: $("footNote"),
+    notice: $("notice"), tableBox: $("tableBox"),
     strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
 
@@ -1033,7 +1008,6 @@ else {
   })();
   lsDel("hro.quick.v1");
   function saveFavs() { lsSet(LS.favs, FAVS); }
-  function isFav(loc) { return FAVS.some(function (f) { return H.sameLoc(f, loc); }); }
   function defaultLoc() {
     var k = lsGet(LS.def);
     for (var i = 0; i < FAVS.length; i++) if (H.keyOf(FAVS[i]) === k) return FAVS[i];
@@ -1045,36 +1019,38 @@ else {
   function saveStore() {
     while (!lsSet(LS.data, store) && store.order.length > 1) H.storePut(store, store.order[0], store.e[store.order[0]], store.order.length - 1);
   }
-  function getEntry(loc) {
-    var e = store.e[H.keyOf(loc)];
-    if (!e) return null;
-
-    var now = Date.now();
-    var m15 = (e.m15 && now - e.at < CFG.TTL_MS && e.m15.onset * 1000 >= now - 15 * 60 * 1000 && Array.isArray(e.m15.slots) &&
-      e.m15.slots.every(function (s) { return Array.isArray(s) && typeof s[0] === "number" && typeof s[1] === "number"; })) ? e.m15 : null;
-    return { rows: H.unpack(e.rows), tz: e.tz, at: e.at, src: e.src, oddsOk: !!e.oddsOk, m15: m15, sun: Array.isArray(e.sun) ? e.sun : null };
-  }
-  function putEntry(loc, v) {
-    H.storePut(store, H.keyOf(loc), { rows: H.pack(v.rows), tz: v.tz, at: v.at, src: v.src, oddsOk: !!v.oddsOk, m15: v.m15 || null, sun: v.sun || null });
-    saveStore();
-  }
-  var nwsPoints = lsGet(LS.nws) || {};
-
   var BAKED = null;
   try { BAKED = JSON.parse($("hro-baked").textContent); } catch (e) {}
-  function bakedFor(loc) {
-    if (!BAKED || !BAKED.loc || !H.sameLoc(BAKED.loc, loc)) return null;
-    return { rows: H.unpack(BAKED.rows), tz: BAKED.tz, at: BAKED.at, src: BAKED.src, oddsOk: true, baked: true, m15: null, sun: null };
+  function getEntry(loc) {
+    var e = store.e[H.keyOf(loc)];
+    var baked = BAKED && H.sameLoc(BAKED.loc, loc) ? BAKED : null;
+    if (!e || !Number.isSafeInteger(e.at) || e.at <= 0 || e.at > Date.now() || !Array.isArray(e.rows)) e = null;
+    if (baked && baked.at <= Date.now() && (!e || baked.at > e.at)) e = baked;
+    if (!e) return null;
+    var rows = H.visibleRows(H.unpack(e.rows));
+    if (!rows.length) return null;
+    if (e.src === "ens") rows = rows.map(function (r) {
+      return { ts: r.ts, n: r.n, l: r.l, m: r.m, h: r.h };
+    });
+    return { loc: loc, saved: true, rows: rows, tz: tzFor(loc, e.tz), at: e.at, src: e.src };
   }
+  function putEntry(loc, v) {
+    H.storePut(store, H.keyOf(loc), { rows: H.pack(v.rows), tz: v.tz, at: v.at, src: v.src });
+    saveStore();
+  }
+  var nwsPoints = lsGet(LS.nws);
+  if (!nwsPoints || typeof nwsPoints !== "object" || Array.isArray(nwsPoints)) nwsPoints = {};
+  Object.keys(nwsPoints).forEach(function (k) {
+    if (!nwsPoints[k] || !Number.isSafeInteger(nwsPoints[k].at)) delete nwsPoints[k];
+  });
 
   var tempMode = "temp", viewMode = "grid", themeChoice = "dark", colHum = true, colWind = true;
-  var currentLoc = FAVS[0] || H.normLoc(DEFAULT_FAVS[0]);
-  var savedLoc = H.normLoc(lsGet(LS.loc));
-  if (savedLoc) currentLoc = savedLoc;
   var urlLoc = H.parseQuery(location.hash) || H.parseQuery(location.search);
-  if (urlLoc && !(savedLoc && H.sameLoc(savedLoc, urlLoc))) currentLoc = urlLoc;
-  var isCurrentMode = lsGet(LS.cur) === H.keyOf(currentLoc);
-  if (!urlLoc) { var dl = defaultLoc(); if (dl) { currentLoc = dl; isCurrentMode = false; } }
+  var wantsCurrent = !urlLoc || /[?#&]cur=1(?:&|$)/.test(location.hash + location.search);
+  var lastNamed = H.normLoc(lsGet(LS.loc));
+  if (lastNamed && lsGet(LS.cur) === H.keyOf(lastNamed)) lastNamed = null;
+  var currentLoc = (!wantsCurrent && urlLoc) || defaultLoc() || lastNamed || H.normLoc(DEFAULT_FAVS[0]);
+  var isCurrentMode = false;
 
   function settingsSuffix() {
     var p = [];
@@ -1084,13 +1060,14 @@ else {
     if (!colHum || !colWind) { var c = (colHum ? "h" : "") + (colWind ? "w" : ""); p.push("cols=" + (c || "none")); }
     return p.length ? "&" + p.join("&") : "";
   }
-  function writeUrl(loc) { try { history.replaceState(null, "", H.buildQuery(isCurrentMode ? { lat: loc.lat, lon: loc.lon, tz: loc.tz } : loc) + (isCurrentMode ? "&cur=1" : "") + settingsSuffix()); } catch (e) {} }
-  function writeSettingsUrl() { if (currentLoc) writeUrl(currentLoc); }
-  function rememberLoc(loc) {
-    lsSet(LS.loc, loc);
-    if (isCurrentMode) lsSet(LS.cur, H.keyOf(loc)); else lsDel(LS.cur);
-    writeUrl(loc);
+  function writeUrl(loc) {
+    try {
+      // Reload current mode by requesting a new fix. Never embed GPS in a shared URL.
+      var hash = isCurrentMode || wantsCurrent ? "#cur=1" : H.buildQuery(loc);
+      history.replaceState(null, "", location.pathname + hash + settingsSuffix());
+    } catch (e) {}
   }
+  function writeSettingsUrl() { if (view) writeUrl(currentLoc); }
 
   var inflight = {}, breakers = {};
   function mkErr(msg, extra) { var e = new Error(msg); for (var k in extra) e[k] = extra[k]; return e; }
@@ -1100,7 +1077,6 @@ else {
     if (host === "ensemble-api.open-meteo.com") return "Open-Meteo ensemble";
     if (host === "api.weather.gov") return "NWS";
     if (host === "api.met.no") return "MET Norway";
-    if (host === "nominatim.openstreetmap.org") return "Nominatim";
     return host || "weather service";
   }
   function svcCode(host) {
@@ -1108,35 +1084,11 @@ else {
     if (host === "ensemble-api.open-meteo.com") return "ENS";
     if (host === "api.weather.gov") return "NWS";
     if (host === "api.met.no") return "MET";
-    if (host === "nominatim.openstreetmap.org") return "NOM";
     return "SVC";
   }
-  /* Error codes (one catalog; every error carries e.code). Plain
-     language goes in e.message for users; the code is for AI/agents
-     and for code. Notes also carry it as data-err in the DOM.
-       OM_<status>  Open-Meteo forecast HTTP error (OM_429 daily
-                    limit, OM_503 unavailable, OM_404, OM_500).
-       ENS_<status> Open-Meteo ensemble HTTP error (ENS_429, ...).
-       NWS_<status> NWS HTTP error (NWS_404 point/forecast not
-                    found, NWS_500).
-       MET_<status> MET Norway HTTP error.
-       <SVC>_TIMEOUT  Request timed out (OM_TIMEOUT, NWS_TIMEOUT).
-       <SVC>_NETWORK  Network error reaching it (OM_NETWORK).
-       <SVC>_OFFLINE  Device offline reaching it (OM_OFFLINE).
-       ABORTED      Request aborted; a newer load superseded it.
-       BREAKER      A service is paused after repeated failures
-                    (429/503); the stored code is reused when known,
-                    otherwise BREAKER.
-       NWS_NO_URL   NWS points had no forecast URL.
-       NWS_OUTSIDE  Location is outside NWS coverage.
-       EMPTY        Forecast returned no usable hours.
-       ENS_PARTIAL  Ensemble odds cover only part of the window;
-                    the rest are ~ estimates.
-       CACHED       Showing a saved forecast inside its 20-minute
-                    freshness window; note says when it was saved.
-       NOM_<status> Nominatim geocoding HTTP error (NOM_429, ...). */
   function getJSON(url, o) {
     o = o || {};
+    if (o.signal && o.signal.aborted) return Promise.reject(mkErr("Request aborted", { aborted: true, code: "ABORTED" }));
     var host = hostOf(url), b = breakers[host];
     if (!o.force && b && Date.now() < b.until) return Promise.reject(mkErr(b.reason + ", paused for a few minutes", { breaker: true, code: b.code || "BREAKER" }));
     var key = url + (o.force ? "#force" : "");
@@ -1158,25 +1110,24 @@ else {
       ctl.abort();
       rejectHard(mkErr("Request aborted", { aborted: true, code: "ABORTED" }));
     };
-    if (o.signal) { if (o.signal.aborted) ctl.abort(); else o.signal.addEventListener("abort", onOuter); }
+    if (o.signal) o.signal.addEventListener("abort", onOuter);
     /* Deferred call: a synchronous fetch() throw (some sandboxed
        webviews) must become a rejection the fallback chain can
        handle, not an exception that kills the load mid-startup. */
     var fp = Promise.resolve().then(function () {
-      return fetch(url, { cache: (o.force || o.noStore) ? "no-store" : "default", signal: ctl.signal, credentials: "omit" });
+      return fetch(url, { cache: "no-store", signal: ctl.signal, credentials: "omit" });
     })
       .then(function (r) {
-        if (r.ok) return r.json();
-        return r.json().catch(function () { return null; }).then(function (j) {
-          var why = j && (j.reason || j.detail) ? " — " + (j.reason || j.detail) : "";
-          var msg = svcName(host) + ": HTTP " + r.status + why;
-          var code = svcCode(host) + "_" + r.status;
-          if (r.status === 429 || r.status === 503) {
-            var ra = parseFloat(r.headers.get("Retry-After"));
-            breakers[host] = { until: Date.now() + (ra > 0 ? Math.min(ra * 1000, 15 * 60000) : CFG.BREAKER_MS), reason: msg, code: code };
-          }
-          throw mkErr(msg, { status: r.status, code: code });
-        });
+        if (ctl.signal.aborted) throw mkErr("Request aborted", { aborted: true });
+        if (r.ok) { delete breakers[host]; return r.json(); }
+        var msg = svcName(host) + " HTTP " + r.status;
+        var code = svcCode(host) + "_" + r.status;
+        if (r.status === 429 || r.status === 503) {
+          var ra = r.headers && r.headers.get("Retry-After");
+          var delay = Number(ra) * 1000 || Date.parse(ra) - Date.now();
+          breakers[host] = { until: Date.now() + (delay > 0 ? Math.min(delay, 15 * 60000) : CFG.BREAKER_MS), reason: msg, code: code };
+        }
+        throw mkErr(msg, { status: r.status, code: code });
       })
       .catch(function (e) {
         if (o.signal && o.signal.aborted) throw mkErr("Request aborted", { aborted: true, code: "ABORTED" });
@@ -1184,7 +1135,7 @@ else {
         if (e && e.status) throw e;
         var off = navigator.onLine === false;
         throw mkErr(svcName(host) + ": " + (off ? "offline" : "network error"), { network: true, code: svcCode(host) + "_" + (off ? "OFFLINE" : "NETWORK") });
-      })
+      });
     var p = Promise.race([fp, hard]).then(function (v) { cleanup(); return v; }, function (e) { cleanup(); throw e; });
     function cleanup() {
       clearTimeout(timer);
@@ -1199,7 +1150,7 @@ else {
       /* No retry after a timeout: the service (or the path to it) is
          hanging, and a second attempt just doubles the stall before
          the fallback chain can paint. */
-      if (e.aborted || e.breaker || e.timeout || e.status === 429 || e.status === 503 || (e.status >= 400 && e.status < 500)) throw e;
+      if (offlineNow() || e.aborted || e.breaker || e.timeout || e.status === 429 || e.status === 503 || (e.status >= 400 && e.status < 500)) throw e;
       return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJSON(url, o); });
     });
   }
@@ -1216,7 +1167,7 @@ else {
 
     var noneFresh = !!(pt && pt.none && pt.cc === cc && Date.now() - pt.at < (cc ? week : 3600000));
     var pointP = ((pt && !pt.none && Date.now() - pt.at < week && typeof pt.url === "string" && pt.url.indexOf("https://api.weather.gov/") === 0) || noneFresh) ? Promise.resolve(pt) :
-      getJSON(H.nwsPointsUrl(loc), Object.assign({}, o, { noStore: true })).then(function (j) {
+      getJSON(H.nwsPointsUrl(loc), o).then(function (j) {
         var p = j && j.properties;
 
         if (!p || typeof p.forecastHourly !== "string" || p.forecastHourly.indexOf("https://api.weather.gov/") !== 0) throw mkErr("NWS: no forecast URL for this point", { code: "NWS_NO_URL" });
@@ -1255,13 +1206,9 @@ else {
 
   function wxKind(r, isDay) {
     var c = r.code;
-    if (c == null) {
-      var a = r.amt || 0;
-      return a > CFG.HEAVY_OVER ? ["heavy", "Heavy rain"] : a >= CFG.MED_MIN ? ["rain", "Rain"] : a >= CFG.LIGHT_MIN ? ["drizzle", "Light rain"] : ["cloud", "No condition data"];
-    }
     if (c === 0 || c === 1) return [isDay ? "sun" : "moon", c ? "Mainly clear" : "Clear"];
     if (c === 2) return [isDay ? "psun" : "pmoon", "Partly cloudy"];
-    return weather[c] ? [weather[c].icon, weather[c].label] : ["cloud", "Cloudy"];
+    return weather[c] ? [weather[c].icon, weather[c].label] : ["unknown", "Conditions unavailable"];
   }
 
   var ICON = (function () {
@@ -1284,113 +1231,89 @@ else {
     };
   })();
   function wxInfo(r, tz) {
-    var h24 = H.localHour(r.ts, tz);
+    var h24 = r.day == null ? H.localHour(r.ts, tz) : null;
     var isDay = r.day != null ? !!r.day : (h24 >= 6 && h24 < 18);
     var k = wxKind(r, isDay), kind = k[0];
-    if (kind === "rain" && (r.amt || 0) >= CFG.MED_MIN) kind = "heavy";
-    var cond = kind === "sun" ? "Sunny" : kind === "moon" ? "Clear" : (kind === "psun" || kind === "pmoon") ? "Cloudy" : k[1];
-    return { kind: kind, label: k[1], cond: cond };
+    return { kind: kind, label: k[1] };
   }
-  function precipType(r) {
-    var tot = (r.l || 0) + (r.m || 0) + (r.h || 0);
-    if (tot <= 0 && !(r.amt && r.amt >= CFG.LIGHT_MIN)) return null;
-    return (weather[r.code] && weather[r.code].type) || "Rain";
+  var typeColors = {
+    Snow: "pt-snow", Rain: "pt-rain", Drizzle: "pt-drizzle", Sleet: "pt-sleet",
+    "Freezing drizzle": "pt-sleet", Thunderstorm: "pt-thunderstorm"
+  };
+  function precipClass(r) {
+    var type = weather[r.code] && weather[r.code].type;
+    return typeColors[type] || "pt-rain";
   }
-  // Map a precipitation label to its pt-* class suffix, for the
-  // sub verdict type (v56). The header condition/rate uses AMT_CLS.
-  function typeCls(label) {
-    if (!label) return "rain";
-    if (label === "Drizzle") return "drizzle";
-    if (label === "Snow" || label === "Heavy snow" || label === "Snow grains") return "snow";
-    if (label === "Sleet" || label === "Freezing drizzle") return "sleet";
-    if (/thunderstorm/i.test(label)) return "thunderstorm";
-    return "rain";
-  }
-  // Precipitation label with intensity: wxInfo gives the condition
-  // with intensity ("Light rain", "Heavy rain", "Drizzle"), while
-  // precipType gives only the type ("Rain"). Use the condition label
-  // so the sub, grid caption, and chit agree with the Now line.
-  // "Freezing rain or sleet" is shortened to "Sleet" for the small labels.
   function precipLabel(r, tz) {
-    var wl = wxInfo(r, tz).label;
-    if (wl === "Freezing rain or sleet") return "Sleet";
-    if ((weather[r.code] && weather[r.code].type) || (r.code == null && r.amt >= CFG.LIGHT_MIN)) return wl;
-    return precipType(r) || "Rain";
+    var type = weather[r.code] && weather[r.code].type;
+    if (type === "Rain" && r.amt >= CFG.LIGHT_MIN) {
+      return (r.amt > CFG.HEAVY_OVER ? "Heavy" : r.amt >= CFG.MED_MIN ? "Medium" : "Light") + " rain";
+    }
+    if (type === "Sleet") return "Freezing rain or sleet";
+    return type ? wxInfo(r, tz).label : "Precipitation";
   }
   function wxImgTag(kind) {
+    if (kind === "unknown") return '<span aria-hidden="true">—</span>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[kind] || ICON.cloud) + "</svg>";
   }
 
-  // First dry hour after a timestamp: total < 20% and amt < 0.01.
-  // Null when the rain does not end within the 48h window.
-  function firstDryAfter(rows, ts) {
-    var out = null;
-    (rows || []).forEach(function (r) {
-      if (out != null || r.ts <= ts) return;
-      var t = H.total(r);
-      if ((t == null || t < CFG.NEXT_RAIN_MIN) && (r.amt == null || r.amt < CFG.LIGHT_MIN)) out = r.ts;
-    });
-    return out;
+  function wetHour(r) {
+    return r.amt >= CFG.LIGHT_MIN || H.total(r) >= CFG.NEXT_RAIN_MIN;
   }
-  function onsetInfo(rows, tz) {
-
-    // If it is raining right now, say so. The m15/hourly onset below is
-    // for the NEXT rain; reporting it while it is already raining
-    // contradicts the Now line (e.g. "Drizzle starts 2:15 AM" while
-    // Light rain is falling at 1:40 AM). A wet current hour is
-    // amt >= 0.01 in/hr or L/M/H total >= 20%.
-    var nowS = H.nowSec(), curRow = null;
-    (rows || []).forEach(function (r) { if (H.isNowRow(r, nowS)) curRow = r; });
-    if (curRow && ((curRow.amt != null && curRow.amt >= CFG.LIGHT_MIN) || (H.total(curRow) != null && H.total(curRow) >= CFG.NEXT_RAIN_MIN))) {
-      return { type: precipLabel(curRow, tz), now: true, ts: curRow.ts, ends: firstDryAfter(rows, curRow.ts) };
+  function firstDryAfter(rows, ts) {
+    var previous = ts;
+    for (var r of rows) {
+      if (r.ts <= ts) continue;
+      if (r.ts - previous !== 3600 || H.total(r) == null) return null;
+      if (!wetHour(r)) return r.ts;
+      previous = r.ts;
     }
-    if (view && view.m15 && view.m15.onset) {
-      var ots = view.m15.onset, orow = null;
-      rows.forEach(function (r) { if (ots >= r.ts && ots < r.ts + 3600) orow = r; });
-      var type = (orow && precipLabel(orow, tz)) || "Rain";
-      var mins = Math.round((ots * 1000 - Date.now()) / 60000);
-      if (mins >= -14) {
-        return { type: type, start: ots, ends: firstDryAfter(rows, ots), ts: ots };
-      }
-    }
-    var s = H.summarize(rows);
-    if (s.kind === "rain" && s.next) {
-      var t2 = precipLabel(s.next, tz) || "Rain";
-      return { type: t2, start: s.next.ts, ends: firstDryAfter(rows, s.next.ts), ts: s.next.ts };
-    }
-    if (s.kind === "dry") return { dry: true };
     return null;
+  }
+  function outlook(rows, tz, now) {
+    // Member shares describe a forecast interval, never an observation.
+    var onset = view.m15 && view.m15.onset;
+    for (var r of rows) {
+      var timed = onset != null && onset + 900 > now && onset >= r.ts && onset < r.ts + 3600;
+      if (!timed && !wetHour(r)) continue;
+      var ts = timed ? onset : r.ts;
+      var day = H.dayKey(ts, tz) === H.dayKey(now, tz) ? "" : H.shortDay(ts, tz) + " ";
+      var when = ts <= now ? "this hour" : "around " + day + H.hourLabel(ts, tz);
+      var label = precipLabel(r, tz);
+      return '<span class="verdict"><span class="vtype ' + precipClass(r) + '">' +
+        esc(label) + "</span> possible " + esc(when) + "</span>";
+    }
+    if (rows.length === CFG.HOURS && H.isNowRow(rows[0], now) && rows.every(function (r, i) {
+      return r.n > 0 && r.ts === rows[0].ts + i * 3600 && !(weather[r.code] && weather[r.code].type);
+    })) return '<span class="verdict">Below 20% each hour</span>';
+    return "";
   }
 
   var busy = false;
   function renderHead(rows, tz, now, nowRow) {
-    // Header shows the actual city name (e.g. "San Francisco"), not
-    // the abbreviated chip label (e.g. "SF"). The chip is the bubble;
-    // the header is the title.
     var cityName = (view.loc.name || view.loc.short).split(",")[0];
     el.name.textContent = cityName;
-    el.currentTag.hidden = !isCurrentMode || isPlaceholder(view.loc.name);
+    el.currentTag.hidden = !isCurrentMode || (!view.loc.approx && cityName === "Current location");
+    el.currentTag.textContent = "current";
     document.title = "Rain odds · " + cityName;
 
     var p = H.partsAt(Date.now(), tz, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
     var nowTxt = (p.weekday + ", " + p.month + " " + p.day + " · " + p.hour + ":" + p.minute + " " + p.dayPeriod).replace(/ /g, "\u00a0");
     var parts = ['<span class="head-now">' + esc(nowTxt) + "</span>"];
-    // Prominent Now line (v50): big temp + condition + rate when wet.
-    // Lives in #headNow next to the controls, so the left column
-    // (title + Now) matches the right column (buttons + toggle) and
-    // there is no blank space. The sub below keeps date/time + verdict.
-    // now/nowRow come from render() so the header, grid, and chits all
-    // use the same 'now'; callers that do not pass them recompute.
-    if (rows && rows.length) {
-      var nowS = now == null ? H.nowSec() : now;
-      if (!nowRow) {
-        for (var ni = 0; ni < rows.length; ni++) { if (H.isNowRow(rows[ni], nowS)) { nowRow = rows[ni]; break; } }
-      }
-      if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null)) {
+    var source = sourceLabel(view.src);
+    if (source) parts.push(source);
+    if (view.saved && rows.length) {
+      parts = ["Saved · " + esc(H.fmtStamp(view.at, tz))];
+      if (source) parts.push(source);
+      el.now.textContent = "";
+      nowRow = null;
+    } else if (rows.length) {
+      if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null || nowRow.currentCode != null)) {
+        if (nowRow.currentCode != null) nowRow = Object.assign({}, nowRow, { code: nowRow.currentCode });
         var wi = wxInfo(nowRow, tz);
         var wetNow = nowRow.amt != null && nowRow.amt >= CFG.LIGHT_MIN;
-        var nowPt = precipType(nowRow);
-        var nowPtCls = nowPt ? " pt-" + (AMT_CLS[nowPt] || "rain") : "";
+        var nowPt = weather[nowRow.code] && weather[nowRow.code].type;
+        var nowPtCls = nowPt ? " " + precipClass(nowRow) : "";
         var nh = '<span class="now-ic">' + wxImgTag(wi.kind) + "</span>";
         var swapFeels = tempMode === "feels" && nowRow.feels != null;
         var bigTemp = swapFeels ? nowRow.feels : nowRow.temp;
@@ -1400,68 +1323,47 @@ else {
         }
         if (bigTemp != null && Math.round(bigTemp) === 69) nh += '<span class="now-nice">Nice.</span>';
         var condLabel = wi.label;
-        if (wetNow && wi.kind === "rain" && H.localHour(nowS, tz) === 0) condLabel = "Midnight rain";
+        if (wetNow && wi.kind === "rain" && H.localHour(now, tz) === 0) condLabel = "Midnight rain";
         nh += '<span class="now-cond' + nowPtCls + '">' + esc(condLabel) + "</span>";
         var subLead = "";
         if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) subLead += '<span class="now-feels">' + (swapFeels ? "Real " + esc(Math.round(nowRow.temp) + "\u00b0") : "Feels " + esc(Math.round(nowRow.feels) + "\u00b0")) + "</span>";
-        if (wetNow) subLead += (subLead ? " \u00b7 " : "") + '<span class="now-rate' + nowPtCls + '">' + esc(nowRow.amt.toFixed(2) + " in/hr") + "</span>";
+        if (wetNow) subLead += (subLead ? " \u00b7 " : "") + '<span class="now-rate' + nowPtCls + '">' + esc(H.amtLabel(nowRow.amt) + " this hour") + "</span>";
         if (subLead) parts.unshift(subLead);
         el.now.innerHTML = nh;
       } else { el.now.innerHTML = ""; }
     } else { el.now.innerHTML = ""; }
-    // Holiday / event callout (v52): show today's holiday or event at
-    // the displayed location as a small festive pill. If today has no
-    // mark, look ahead in the 48h window (audit L8) and show the first
-    // one with a qualifier ("tomorrow" or the weekday). Hidden when
-    // there is no mark in the window.
     var isUS = !!(view && view.loc && H.maybeUS(view.loc));
     var holMark = null, holWhen = "";
-    var todayMarks = dayMarks(Math.floor(Date.now() / 1000), tz, isUS);
+    var todayMarks = dayMarks(now, tz, isUS);
     if (todayMarks && todayMarks.length) { holMark = todayMarks[0]; }
     else {
-      var nowS = Math.floor(Date.now() / 1000), seenDay = {};
-      seenDay[H.dayKey(nowS, tz)] = true;
-      var tomKey = H.dayKey(nowS + 86400, tz);
-      for (var hh = 1; hh <= 48 && !holMark; hh++) {
-        var ts2 = nowS + hh * 3600, dk2 = H.dayKey(ts2, tz);
-        if (seenDay[dk2]) continue;
-        seenDay[dk2] = true;
-        var mk2 = dayMarks(ts2, tz, isUS);
-        if (mk2 && mk2.length) { holMark = mk2[0]; holWhen = (dk2 === tomKey) ? " tomorrow" : " " + H.shortDay(ts2, tz); }
+      var today = H.dayKey(now, tz);
+      // Use local calendar dates, including 23- and 25-hour days.
+      var local = H.partsAt(now * 1000, tz, { year: "numeric", month: "numeric", day: "numeric" });
+      var tomorrow = H.dayKey(Date.UTC(+local.year, local.month - 1, +local.day + 1) / 1000, "UTC");
+      var seen = today;
+      for (var row of rows) {
+        var day = H.dayKey(row.ts, tz);
+        if (day === seen) continue;
+        seen = day;
+        var marks = dayMarks(row.ts, tz, isUS);
+        if (!marks.length) continue;
+        holMark = marks[0];
+        holWhen = day === tomorrow ? " tomorrow" : " " + H.shortDay(row.ts, tz);
+        break;
       }
     }
     if (holMark) {
       el.hol.hidden = false;
       el.hol.innerHTML = "<span>" + esc(holMark[1]) + "</span><span>" + esc(holMark[0]) + esc(holWhen) + "</span>";
     } else { el.hol.hidden = true; el.hol.innerHTML = ""; }
-    var cond = "";
-    var umb = '<span class="umb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9Z"/><path d="M12 12v6a3 3 0 0 0 6 0"/></svg></span> ';
-    if (rows && rows.length) {
-      var oi = onsetInfo(rows, tz);
-      if (oi && oi.dry) { cond = "dry"; parts.push('<span class="verdict">' + esc("No rain likely".replace(/ /g, "\u00a0")) + "</span>"); }
-      else if (oi && oi.now) {
-        cond = String(oi.type || "rain").toLowerCase();
-        if (!nowRow || !(nowRow.l > 80) || !/rain|drizzle/i.test(oi.type)) umb = "";
-        var nowSeg = '<span class="vseg"><span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span>" + esc("\u00a0now") + "</span>";
-        if (oi.ends != null) {
-          var firstD = H.dayKey(rows[0].ts, tz);
-          var endLbl = (H.dayKey(oi.ends, tz) !== firstD ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
-          parts.push('<span class="verdict">' + umb + nowSeg + ' · <span class="vseg">' + esc(("until " + endLbl).replace(/ /g, "\u00a0")) + "</span></span>");
-        } else { parts.push('<span class="verdict">' + umb + nowSeg + "</span>"); }
-      }
-      else if (oi) {
-        cond = String(oi.type || "rain").toLowerCase();
-        var firstD2 = H.dayKey(rows[0].ts, tz);
-        var startLbl = (H.dayKey(oi.start, tz) !== firstD2 ? H.shortDay(oi.start, tz) + " " : "") + H.hourLabel(oi.start, tz);
-        if (oi.ends != null) {
-          var endLbl = (H.dayKey(oi.ends, tz) !== H.dayKey(oi.start, tz) ? H.shortDay(oi.ends, tz) + " " : "") + H.hourLabel(oi.ends, tz);
-          parts.push('<span class="verdict">' + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span> " + esc((startLbl + "-" + endLbl).replace(/ /g, "\u00a0")) + "</span>");
-        } else { parts.push('<span class="verdict">' + '<span class="vtype pt-' + typeCls(oi.type) + '">' + esc(oi.type.replace(/ /g, "\u00a0")) + "</span> " + esc(("starts\u00a0" + startLbl).replace(/ /g, "\u00a0")) + "</span>"); }
-      }
+    if (!view.saved && rows.length) {
+      var verdict = outlook(rows, tz, now);
+      if (verdict) parts.push(verdict);
     }
     if (busy) parts.push("Updating…");
     el.sub.innerHTML = parts.join(" · ");
-    fxRow = nowRow || null;
+    fxRow = view.saved ? null : nowRow;
     syncFx();
   }
 
@@ -1471,17 +1373,17 @@ else {
     if (v == null) return null;
     var t = Math.round(v), light = isLightTheme();
     if (t <= 32) return light ? "#2563eb" : "#60a5fa";
-    if (t <= 50) return light ? "#0284c7" : "#38bdf8";
-    if (t <= 65) return light ? "#059669" : "#34d399";
-    if (t <= 80) return light ? "#d97706" : "#fbbf24";
-    return light ? "#dc2626" : "#f87171";
+    if (t <= 50) return light ? "#03669b" : "#38bdf8";
+    if (t <= 65) return light ? "#047356" : "#34d399";
+    if (t <= 80) return light ? "#975407" : "#fbbf24";
+    return light ? "#be202e" : "#f87171";
   }
   function windColor(v) {
     if (v == null) return null;
     var w = Math.round(v), light = isLightTheme();
     if (w <= 10) return light ? "#16a34a" : "#4ade80";
     if (w <= 20) return light ? "#ea580c" : "#fb923c";
-    return light ? "#dc2626" : "#f87171";
+    return light ? "#be202e" : "#f87171";
   }
   function tempHtml(v) {
     if (v == null) return "&mdash;";
@@ -1490,9 +1392,9 @@ else {
   }
   function windCell(r) {
     var v = r.wind;
-    if (v == null) return '<span class="cell-center">&mdash;</span>';
+    if (v == null) return '<span class="cell-center"><span class="vh">Wind unavailable</span>&mdash;</span>';
     var c = windColor(v);
-    var main = '<span class="wind-num" style="color:' + c + '">' + Math.round(v) + " mph</span>";
+    var main = '<span class="vh">Wind </span><span class="wind-num" style="color:' + c + '">' + Math.round(v) + " mph</span>";
     if (r.gust == null) return '<span class="wind-stack">' + main + "</span>";
     return '<span class="wind-stack">' + main + '<span class="wind-gust">gust ' + Math.round(r.gust) + "</span></span>";
   }
@@ -1522,13 +1424,15 @@ else {
     return "linear-gradient(90deg, " + stops.join(", ") + ")";
   }
   function cumPctCell(r, idx) {
+    var name = ["Light", "Medium", "Heavy"][idx];
     var v = idx === 0 ? r.l : idx === 1 ? r.m : r.h;
     var cls = idx === 0 ? "l" : idx === 1 ? "m" : "h";
-    if (v == null) return '<span class="pct-wrap"><span class="zero">&mdash;</span><span class="pct-meter"></span></span>';
-    var numHtml = v === 0 ? '<span class="zero">0%</span>' : '<span class="num ' + cls + '">' + (r.est ? "~" : "") + v + "%</span>";
+    var open = '<span class="pct-wrap" role="img" aria-label="' + name + " " + (v == null ? "unavailable" : v + "%") + '">';
+    if (v == null) return open + '<span class="zero">&mdash;</span></span>';
+    var numHtml = v === 0 ? '<span class="zero">0%</span>' : '<span class="num ' + cls + '">' + v + "%</span>";
     var bg = cumMeterBg(r.l, r.m, r.h, idx);
     var meter = bg ? '<span class="pct-meter" aria-hidden="true" style="background:' + bg + '"></span>' : '<span class="pct-meter" aria-hidden="true"></span>';
-    return '<span class="pct-wrap">' + numHtml + meter + "</span>";
+    return open + numHtml + meter + "</span>";
   }
   function stackChit(r) {
     if (r.l == null || r.m == null || r.h == null) return "";
@@ -1536,9 +1440,6 @@ else {
       '<span class="stack-seg l" style="width:' + Math.min(100, Math.max(0, r.l)) + '%"></span>' +
       '<span class="stack-seg m" style="width:' + Math.min(100, Math.max(0, r.m)) + '%"></span>' +
       '<span class="stack-seg h" style="width:' + Math.min(100, Math.max(0, r.h)) + '%"></span></span></div>';
-  }
-  function lockGridHeader() {
-    updateDateBar();
   }
   var dateBarPending = false;
   function scheduleDateBar() {
@@ -1559,6 +1460,7 @@ else {
       if (r.top > ref - 2 && r.top < ref + 40) nearTop = true;
     }
     if (nearTop || !current) { bar.hidden = true; return; }
+    if (!bar.hidden && bar.textContent === current.textContent) return;
     var label = current.firstChild ? (current.firstChild.textContent || "") : "";
     bar.textContent = label;
     var marks = current.querySelectorAll(".ghol");
@@ -1605,14 +1507,12 @@ else {
       if (mo === 3 && wd === 0 && d >= 8 && d <= 14) out.push(["Clocks forward", "🕐"]);
       if (mo === 11 && wd === 0 && d <= 7) out.push(["Clocks back", "🕐"]);
     }
-    // Season starts are fixed approximations (audit L9): equinoxes and
-    // solstices move by a day in some years (e.g. the December solstice
-    // occasionally falls on Dec 22). Correct for 2026-2027; decorative
-    // marks only, do not let them block anything.
-    if (mo === 3 && d === 20) out.push(["Spring begins", "🌱"]);
-    if (mo === 6 && d === 21) out.push(["Summer begins", "☀️"]);
-    if (mo === 9 && d === 22) out.push(["Fall begins", "🍂"]);
-    if (mo === 12 && d === 21) out.push(["Winter begins", "❄️"]);
+    // Seasonal accents are approximate and switch hemispheres.
+    var south = view.loc.lat < 0;
+    if (mo === 3 && d === 20) out.push(south ? ["Fall equinox", "🍂"] : ["Spring equinox", "🌱"]);
+    if (mo === 6 && d === 21) out.push(south ? ["Winter solstice", "❄️"] : ["Summer solstice", "☀️"]);
+    if (mo === 9 && d === 22) out.push(south ? ["Spring equinox", "🌱"] : ["Fall equinox", "🍂"]);
+    if (mo === 12 && d === 21) out.push(south ? ["Summer solstice", "☀️"] : ["Winter solstice", "❄️"]);
     return out;
   }
   var SUN_UP_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V3"/><path d="m8.5 6.5 3.5-3.5 3.5 3.5"/><path d="M7.5 19a4.5 4.5 0 0 1 9 0Z" fill="currentColor" stroke="none"/><path d="M3 19h18"/><path d="M5 22h14"/></svg>';
@@ -1623,7 +1523,7 @@ else {
     return h + ":" + m + (p.dayPeriod === "PM" ? "p" : "a");
   }
   var gridHtmlCache = {};
-  var GRID_OPEN = '<div class="ggrid" role="group" aria-describedby="footNote" aria-label="Hourly temperature, humidity, wind and Light, Medium and Heavy rain odds for the next 48 hours">';
+  var GRID_OPEN = '<div class="ggrid" role="group" aria-describedby="footNote" aria-label="Hourly weather and precipitation odds">';
   // Update only the grid blocks whose HTML changed. A block is one
   // hour row plus its day row (when the day changes) and its 15-minute
   // row (when it is the rain-onset hour), keyed by the hour timestamp.
@@ -1631,7 +1531,7 @@ else {
   // new blocks are inserted, dropped blocks removed. Falls back to a
   // full rebuild when the grid does not exist yet.
   function applyGridBlocks(blocks) {
-    var grid = el.tableBox.querySelector(".ggrid");
+    var grid = el.tableBox.querySelector(".ggrid[role]");
     if (!grid) {
       el.tableBox.innerHTML = GRID_OPEN + blocks.map(function (b) { return b.html; }).join("") + "</div>";
       gridHtmlCache = {};
@@ -1689,58 +1589,15 @@ else {
       }
     });
   }
-  // Current-hour precipitation detail strip. Only when precipitation
-  // is expected in the current hour above a nominal amount
-  // (amt >= 0.01 in/hr or L/M/H total >= 20%, the page's wet
-  // definition). No "NOW" label: the top line and the correct time
-  // already say it is now. One thin strip: a stacked Light/Med/Heavy
-  // bar, then intensity + amount + next-15-min + easing/ending.
   function nowDetailHtml(r, rows, tz, now) {
-    var amt = r.amt;
-    var tot = H.total(r);
-    var wet = (amt != null && amt >= CFG.LIGHT_MIN) || (tot != null && tot >= CFG.NEXT_RAIN_MIN);
-    if (!wet) return "";
-    var band = amt == null ? null : amt > CFG.HEAVY_OVER ? "Heavy" : amt >= CFG.MED_MIN ? "Medium" : amt >= CFG.LIGHT_MIN ? "Light" : null;
+    if (!wetHour(r)) return "";
     var label = precipLabel(r, tz);
-    // The amount band (Light/Medium/Heavy) is the authority for rain
-    // intensity. precipLabel comes from the weather code, which can
-    // say "Light rain" while the amount (e.g. 0.23 in/hr) is in the
-    // Medium band. For rain, use the band so the label and the amount
-    // agree. Other types (Snow, Thunderstorm, Sleet, Drizzle) keep
-    // the precipLabel.
-    if (precipType(r) === "Rain" && band) label = band + " rain";
-    var cls = typeCls(label);
-    var p = [r.l || 0, r.m || 0, r.h || 0]; // already percentages: the ensemble sets them via pct3
-    var bar = '<div class="nd-bar">' +
-      '<span class="nd-seg l" style="width:' + p[0] + '%"></span>' +
-      '<span class="nd-seg m" style="width:' + p[1] + '%"></span>' +
-      '<span class="nd-seg h" style="width:' + p[2] + '%"></span></div>';
-    var bandRank = { Light: 1, Medium: 2, Heavy: 3 };
-    var curRank = band ? bandRank[band] : 0;
-    var endsTs = firstDryAfter(rows, r.ts);
-    var easeTs = null, easeBand = null;
-    if (curRank > 1) {
-      (rows || []).forEach(function (f) {
-        if (easeTs != null || f.ts <= r.ts) return;
-        var fb = f.amt == null ? null : f.amt > CFG.HEAVY_OVER ? "Heavy" : f.amt >= CFG.MED_MIN ? "Medium" : f.amt >= CFG.LIGHT_MIN ? "Light" : null;
-        if (fb && bandRank[fb] < curRank) { easeTs = f.ts; easeBand = fb; }
-      });
-    }
-    var ease = "";
-    if (easeTs != null && (endsTs == null || easeTs < endsTs)) ease = "easing to " + easeBand + " by " + H.hourLabel(easeTs, tz);
-    else if (endsTs != null) ease = "ends " + H.hourLabel(endsTs, tz);
-    var m15 = "";
-    if (view && view.m15 && view.m15.slots) {
-      var nowS = now == null ? H.nowSec() : now;
-      view.m15.slots.forEach(function (sl) {
-        if (sl[0] <= nowS && nowS < sl[0] + 900 && sl[1] >= H.CFG.MIN15_WET) m15 = "next 15 min " + sl[1].toFixed(2) + " in";
-      });
-    }
-    var parts = ['<b class="nd-type pt-' + cls + '">' + esc(label) + "</b>"];
-    if (amt != null) parts.push("<b>" + esc(H.amtLabel(amt)) + "/hr</b>");
-    if (m15) parts.push(esc(m15));
-    if (ease) parts.push(esc(ease));
-    return '<div class="nowdetail" data-ts="' + r.ts + '">' + bar + '<div class="nd-text">' + parts.join(" · ") + "</div></div>";
+    var parts = ['<b class="nd-type ' + precipClass(r) + '">' + esc(label) + " forecast</b>"];
+    if (r.amt >= CFG.LIGHT_MIN) parts.push(esc(H.amtLabel(r.amt)) + " this hour");
+    if (r.n) parts.push(H.total(r) + "% total · " + r.n + " members");
+    var end = firstDryAfter(rows, r.ts);
+    if (end) parts.push("below 20% at " + (H.dayKey(end, tz) !== H.dayKey(now, tz) ? H.shortDay(end, tz) + " " : "") + H.hourLabel(end, tz));
+    return '<div class="nowdetail" data-ts="' + r.ts + '"><div class="nd-text">' + parts.join(" · ") + "</div></div>";
   }
   function renderGrid(rows, tz, now, nowRow) {
     if (!rows.length) {
@@ -1755,18 +1612,7 @@ else {
     var p0 = partsOf(firstTs, tz, "short");
     var firstLabel = (lead + " — " + p0.weekday + " " + p0.month + " " + p0.day).toUpperCase();
 
-    var onsetTs = view.m15 && view.m15.onset;
-    var rainingNow = false;
-    rows.forEach(function (r) { if (H.isNowRow(r, now) && ((r.amt != null && r.amt >= CFG.LIGHT_MIN) || (H.total(r) != null && H.total(r) >= CFG.NEXT_RAIN_MIN))) rainingNow = true; });
-    var onsetHourTs = null;
-    if (onsetTs) rows.forEach(function (r) { if (onsetTs >= r.ts && onsetTs < r.ts + 3600) onsetHourTs = r.ts; });
-    var m15Ok = false;
-    if (onsetHourTs != null) rows.forEach(function (r) {
-      if (r.ts < onsetHourTs) return;
-      var t = H.total(r);
-      if ((t != null && t >= CFG.NEXT_RAIN_MIN) || (r.amt != null && r.amt >= 0.01)) m15Ok = true;
-    });
-
+    var onsetTs = !view.saved && view.m15 && view.m15.onset;
     var sunByHour = {};
     if (view && Array.isArray(view.sun)) view.sun.forEach(function (pair) {
       if (!Array.isArray(pair)) return;
@@ -1788,26 +1634,27 @@ else {
         prev = dk;
       }
       var info = wxInfo(r, tz);
-      var now1 = nowRow ? (r.ts === nowRow.ts) : H.isNowRow(r, now);
-      var pt = precipType(r);
+      var now1 = !view.saved && r === nowRow;
 
       var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
-      var hsub = sub ? '<span class="hsub pt-' + (AMT_CLS[pt] || "rain") + '">' + esc(sub) + "</span>" : "";
-      blockHtml += '<div class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '">' +
+      var hsub = sub ? '<span class="hsub ' + precipClass(r) + '">' + esc(sub) + "</span>" : "";
+      blockHtml += '<div role="group" aria-label="' + H.shortDay(r.ts, tz) + " " + H.hourLabel(r.ts, tz) +
+        (r.n ? ", " + H.total(r) + "% precipitation across " + r.n + " members" : ", odds unavailable") +
+        '" class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '">' +
         '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
         '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
-        '<div class="gcell cell-temp temp c-temp"><span class="cell-center">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center">' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
+        '<div class="gcell cell-temp temp c-temp"><span class="cell-center"><span class="vh">' + (tempMode === "feels" ? "Feels like " : "Temperature ") + '</span>' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center"><span class="vh">Humidity </span>' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
         '<div class="gcell c-pct cell-pct-l">' + cumPctCell(r, 0) + '</div><div class="gcell c-pct cell-pct-m">' + cumPctCell(r, 1) + '</div><div class="gcell c-pct cell-pct-h">' + cumPctCell(r, 2) + "</div></div>";
       if (now1) {
         var nd = nowDetailHtml(r, rows, tz, now);
         if (nd) blockHtml += nd;
       }
-      if (m15Ok && onsetHourTs === r.ts && view.m15 && view.m15.slots && view.m15.slots.length) {
+      if (onsetTs && onsetTs >= r.ts && onsetTs < r.ts + 3600 && onsetTs + 900 > now) {
         var slots = "", firstWet = true;
         view.m15.slots.forEach(function (s) {
-          if (s[0] < onsetHourTs || s[0] >= onsetHourTs + 3600) return;
+          if (s[0] < r.ts || s[0] >= r.ts + 3600) return;
           var wet = s[1] >= H.CFG.MIN15_WET;
-          slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && firstWet ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + (wet && firstWet ? (rainingNow ? " resumes" : " start") : "") + "</span>";
+          slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && firstWet ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + "</span>";
           if (wet) firstWet = false;
         });
         blockHtml += '<div class="min15row" data-ts="' + r.ts + '"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></div>";
@@ -1815,72 +1662,59 @@ else {
       blocks.push({ ts: r.ts, html: blockHtml });
     });
     applyGridBlocks(blocks);
-    lockGridHeader();
-    var hasSnow = rows.some(function (r) { return ["Snow", "Sleet"].indexOf(precipType(r)) >= 0; });
-    el.foot.textContent = hasSnow ? "Light / Med / Heavy = chance of that intensity in the hour. The bar under them is one bar: total filled = chance of rain. Snow = chance of snow." : "Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.";
+    updateDateBar();
   }
 
-  var AMT_CLS = { Snow: "snow", Rain: "rain", Drizzle: "drizzle", Sleet: "sleet", "Freezing drizzle": "sleet", Thunderstorm: "thunderstorm" };
-  var CHIT_IC = { Snow: "snow", Sleet: "ice", "Freezing drizzle": "ice", Thunderstorm: "thunder", Drizzle: "drizzle" };
-  function arow(label, v, cls, est) {
-    if (v == null) return '<div class="arow ' + cls + ' z"><i>' + label + '</i><span>&mdash;</span></div>';
-    return '<div class="arow ' + cls + (v === 0 ? " z" : "") + '" style="--p:' + v + '%"><i>' + label + "</i><span>" + (est && v !== 0 ? "~" : "") + v + "%</span></div>";
+  function arow(label, v, cls) {
+    return '<div class="arow ' + cls + (!v ? " z" : "") + '"><i aria-hidden="true">' + label[0] +
+      '</i><span class="vh">' + label + ' </span><span>' + (v == null ? "&mdash;" : v + "%") + "</span></div>";
   }
-  // No NOW badge: the first chit is always the current hour, so the
-  // badge is redundant (Kevin, Dec 7, 2026). The Grid's current-row
-  // highlight is unchanged.
   function chitTop(r, tz, info) {
     return '<div class="aday">' + H.shortDay(r.ts, tz) + '</div><span class="ah">' + H.hourLabel(r.ts, tz) + "</span>" +
       '<div class="awx-slot">' + wxImgTag(info.kind) + '</div><div class="at">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + "</div>";
   }
-  function renderStrip(rows, tz, now, nowRow) {
-    if (viewMode !== "hourly" || !rows.length) return;
-    // The current chit is the shared nowRow (the same row the header
-    // and grid use). rows[0] is the current hour when it is present;
-    // if the current hour is missing from the data, no chit is marked
-    // current rather than marking a future hour as now.
-    if (!nowRow) {
-      var nowS2 = now == null ? H.nowSec() : now;
-      for (var k0 = 0; k0 < rows.length; k0++) { if (H.isNowRow(rows[k0], nowS2)) { nowRow = rows[k0]; break; } }
-    }
-    var h = '<div class="agrid">';
+  function renderStrip(rows, tz, nowRow) {
+    if (viewMode !== "hourly" || !rows.length) { if (el.strip.firstChild) el.strip.textContent = ""; return; }
+    var h = '<div class="agrid" role="group" aria-label="Next four hours">';
     for (var k = 0; k < Math.min(4, rows.length); k++) {
-      var r = rows[k], info = wxInfo(r, tz), t = H.total(r);
-      var isNow = !!(nowRow && r.ts === nowRow.ts);
+      var r = rows[k], info = wxInfo(r, tz);
+      var isNow = !view.saved && r === nowRow;
       var curAttr = isNow ? ' aria-current="time"' : "";
       var curCls = isNow ? " now" : "";
-      if (t != null && t >= CFG.NEXT_RAIN_MIN) {
-        var pt = precipType(r) || "Rain";
-        var pl = precipLabel(r, tz);
-        var lbl = (pt === "Snow" || pt === "Sleet") ? pl + " " + t + "%" : pl;
-        if (r.amt != null && r.amt >= 0.01) lbl += " · " + H.amtLabel(r.amt);
-        h += '<div class="achit wetc' + curCls + '"' + curAttr + ' style="flex:84 1 0">' + chitTop(r, tz, info) + arow("L", r.l, "pl", r.est) + arow("M", r.m, "pm", r.est) + arow("H", r.h, "ph", r.est) + stackChit(r) +
-          '<div class="atype ' + (AMT_CLS[pt] || "rain") + '"><span class="atype-ic">' + wxImgTag(CHIT_IC[pt] || "rain") + '</span><span class="atype-txt">' + lbl + "</span></div></div>";
+      h += '<div class="achit' + curCls + '"' + curAttr + '>' + chitTop(r, tz, info) +
+        arow("Light", r.l, "pl") + arow("Medium", r.m, "pm") + arow("Heavy", r.h, "ph") + stackChit(r);
+      if (wetHour(r)) {
+        var lbl = precipLabel(r, tz);
+        if (r.amt >= CFG.LIGHT_MIN) lbl += " · " + H.amtLabel(r.amt);
+        h += '<div class="atype ' + precipClass(r) + '"><span class="atype-txt">' + esc(lbl) + "</span></div>";
       } else {
-        h += '<div class="achit dryc' + curCls + '"' + curAttr + ' style="flex:' + Math.max(64, Math.ceil(info.cond.length * 6.9) + 26) + ' 1 0">' + chitTop(r, tz, info) + '<div class="acond">' + esc(info.cond) + "</div></div>";
+        h += '<div class="acond">' + esc(info.label) + "</div>";
       }
+      h += "</div>";
     }
     h += "</div>";
-    if (el.strip.innerHTML !== h) el.strip.innerHTML = h;
+    if (stripHtml !== h || !el.strip.firstChild) { el.strip.innerHTML = h; stripHtml = h; }
   }
 
-  var view = null;
+  var view = null, stripHtml = "", lastRender = 0;
   function render() {
     if (!view) return;
     var tz = view.tz, now = H.nowSec(), rows = H.visibleRows(view.rows, now);
-    if (!rows.length && view.rows && view.rows.length && view.saved) {
-      // Expired saved/baked copy (audit H2): show the most recent rows
-      // anyway, with the "hours old" warning from the note, rather
-      // than an empty grid.
-      rows = view.rows.slice(-CFG.HOURS);
+    if (Date.now() - view.at >= CFG.TTL_MS && !view.saved && rows.length) {
+      view.saved = true;
+      setNote("saved", savedNotice(view), "CACHED");
     }
-    // One current row for the whole render, so the header, grid,
-    // and chits cannot disagree about which hour is 'now'.
+    if (view.saved && !rows.length && view.rows.length) {
+      view.rows = [];
+      view.emptyMsg = "The saved forecast has ended. Refresh to try again.";
+      setNote("saved", view.emptyMsg, "EXPIRED");
+    }
     var nowRow = null;
-    for (var ni0 = 0; ni0 < rows.length; ni0++) { if (H.isNowRow(rows[ni0], now)) { nowRow = rows[ni0]; break; } }
+    for (var ni0 = 0; ni0 < rows.length; ni0++) { if (!view.saved && H.isNowRow(rows[ni0], now)) { nowRow = rows[ni0]; break; } }
+    lastRender = now;
     renderHead(rows, tz, now, nowRow);
     renderGrid(rows, tz, now, nowRow);
-    renderStrip(rows, tz, now, nowRow);
+    renderStrip(rows, tz, nowRow);
     syncLocRow();
   }
   var notes = {};
@@ -1899,7 +1733,7 @@ else {
     if (/NETWORK/.test(code)) return "a network error";
     if (code === "EMPTY" || /no data/i.test((e && e.message) || "")) return "no forecast data came back";
     if (code === "BREAKER") return "the weather service is paused after repeated failures";
-    return (e && e.message) || "an error";
+    return e && e.status ? "weather service error " + e.status : "no usable response";
   }
   function offlineNow() { return navigator.onLine === false; }
   function drawNotes() {
@@ -1907,30 +1741,24 @@ else {
     order.forEach(function (k) { if (notes[k]) html += noteCodes[k] ? "<p data-err=\"" + esc(noteCodes[k]) + "\">" + esc(notes[k]) + "</p>" : "<p>" + esc(notes[k]) + "</p>"; });
     if (el.notice.innerHTML !== html) el.notice.innerHTML = html;
   }
-  function setBusy(b) { busy = b; if (view) renderHead(H.visibleRows(view.rows), view.tz); }
-
   var currentBtn = $("currentLocBtn");
   function syncLocRow() {
     Array.prototype.forEach.call(el.chips.children, function (b, i) {
       var on = !isCurrentMode && FAVS[i] && H.sameLoc(FAVS[i], currentLoc);
       b.classList.toggle("on", !!on);
       if (on) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
-      if (on && el.chips.scrollWidth > el.chips.clientWidth) {
-        var cr = el.chips.getBoundingClientRect(), br = b.getBoundingClientRect();
-        if (br.left < cr.left || br.right > cr.right) el.chips.scrollLeft += br.left - cr.left - 4;
-      }
     });
     currentBtn.classList.toggle("on", isCurrentMode);
     currentBtn.setAttribute("aria-pressed", String(isCurrentMode));
   }
   function renderChips() {
     el.chips.textContent = "";
-    el.chips.parentNode.classList.remove("many");
     FAVS.forEach(function (loc) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "chip"; b.textContent = loc.short;
+      b.title = loc.name; b.setAttribute("aria-label", loc.short + (loc.short === loc.name ? "" : " · " + loc.name));
       b.addEventListener("click", function () {
-        if (!H.sameLoc(loc, currentLoc) || isCurrentMode || !view || view.saved) goTo(loc); else load(currentLoc, { force: true });
+        if (locating || !H.sameLoc(loc, currentLoc) || isCurrentMode || !view || view.saved) goTo(loc); else load(currentLoc, { force: true });
       });
       el.chips.appendChild(b);
     });
@@ -1953,217 +1781,155 @@ else {
     retryTimer = setTimeout(function () {
       retryTimer = null;
       if (breakerWait() > 0) { scheduleRetry(); return; }
-      retryN++; load(currentLoc, { auto: true });
+      if (!document.hidden && !busy) { retryN++; load(currentLoc); }
     }, delay);
   }
 
-  function tzFor(loc, a, b) { return H.validTz(a) || H.validTz(b) || loc.tz || "UTC"; }
+  function tzFor(loc, tz) { return H.validTz(tz) || loc.tz || "UTC"; }
 
-  function savedView(loc, s) { return { loc: loc, rows: s.rows, tz: tzFor(loc, s.tz), at: s.at, src: s.src, oddsOk: s.oddsOk, saved: true, m15: s.m15 || null, sun: s.sun || null }; }
-
-  function showSaved(loc, err) {
-    var why = plainWhy(err);
-    var code = (err && err.code) || "";
-    var s = getEntry(loc) || bakedFor(loc);
-    var tail = retryN < CFG.RETRY_MS.length ? " Trying again automatically in a few minutes, or tap Refresh." : " Automatic retries have stopped; tap Refresh to try again.";
-    var lead = offlineNow() ? "You're offline." : "The weather services are down (" + why + ").";
-    if (s && H.visibleRows(s.rows).length) {
-      view = savedView(loc, s);
-      var ageH = (Date.now() - s.at) / 36e5;
-      setNote("saved", lead + " Showing the saved forecast from " + H.fmtStamp(s.at, view.tz) + "." +
-        (ageH > CFG.STALE_H ? " It is " + Math.floor(ageH) + " hours old, so treat it as a rough guide." : "") + tail, code);
-    } else {
-      view = { loc: loc, rows: [], tz: tzFor(loc), at: s ? s.at : 0, emptyMsg: "No live forecast and no usable saved copy for this place yet.", m15: null };
-      setNote("saved", lead + " There's no saved forecast for this place yet." + tail, code);
-    }
-    setNote("source", ""); setNote("odds", "");
-    render();
-    scheduleRetry();
+  function sourceLabel(src) {
+    return src === "nws" ? "NWS" : src === "met" ? "MET Norway" : src === "ens" ? "Ensemble only" : "";
   }
-
+  function savedNotice(v) {
+    var age = Math.floor((Date.now() - v.at) / 36e5);
+    return "Saved forecast from " + H.fmtStamp(v.at, v.tz) + (age >= CFG.STALE_H ? " (" + age + " hours old)" : "") + ".";
+  }
   function load(loc, opts) {
     opts = opts || {};
-    var seq = ++loadSeq;
+    clearRetry();
+    var seq = ++loadSeq, started = Date.now();
     if (loadCtl) loadCtl.abort();
-    var ctl = loadCtl = new AbortController(), sig = ctl.signal, force = !!opts.force;
+    loadCtl = new AbortController();
+    var o = { signal: loadCtl.signal, force: !!opts.force };
     var saved = getEntry(loc);
     currentLoc = loc;
-    if (!loc.tz && saved && saved.tz && saved.tz !== "UTC" && H.validTz(saved.tz)) learnTz(loc, saved.tz);
+    if (!loc.tz && saved && saved.tz !== "UTC") learnTz(loc, saved.tz);
+    view = saved || { loc: loc, rows: [], at: Date.now(), tz: tzFor(loc), emptyMsg: "Loading live weather…" };
+    notes = {}; noteCodes = {};
+    $("forecastStatus").textContent = "";
+    busy = true;
+    setNote("saved", saved ? savedNotice(saved) + " Updating…" : "", "CACHED");
+    render();
 
-    var pre = saved || bakedFor(loc);
-    if (pre && H.visibleRows(pre.rows).length) view = savedView(loc, pre);
-    else view = { loc: loc, rows: [], tz: tzFor(loc), at: 0, emptyMsg: "Loading live weather…", m15: null };
-    if (!opts.auto || !view.saved) { notes = {}; }
-    render(); drawNotes();
-    /* Saved rows paint instantly, but never as if current: label them
-       with their save time until live data replaces them (paint()
-       clears this note; showSaved() overwrites it on failure). */
-    if (view.saved && view.at) setNote("saved", "Showing the saved forecast from " + H.fmtStamp(view.at, view.tz) + " while live weather updates…", "CACHED");
-
-    // No cache-hit shortcut and no "saved at X" message (Kevin,
-    // Dec 11, 2026): paint the saved copy instantly, then always
-    // fetch live in the background and update in place.
-
-    setBusy(true);
-    /* Watchdog: if nothing has painted within 20s, surface the saved
-       copy / error state instead of leaving "Loading live weather…"
-       up indefinitely. The load keeps running; if it later succeeds
-       it paints over this and clears the retry. */
-    var watchdog = setTimeout(function () {
-      if (stale()) return;
-      if (view && view.rows && view.rows.length) return;
-      showSaved(loc, mkErr("Open-Meteo forecast: timed out", { timeout: true, code: "OM_TIMEOUT" }));
-      loadSeq++; if (loadCtl) loadCtl.abort();
-      setBusy(false);
-    }, 20000);
-    var o = { signal: sig, force: force };
-    var ensP = getWithRetry(H.ensembleUrl(loc), Object.assign({ timeout: 15000 }, o)).then(function (j) { return { j: j }; }, function (e) { return { e: e }; });
-
-    var m15Wanted = false, m15Fresh = false;
-    function rainNear(rows) {
-      if (!rows || !rows.length) return false;
-      var now = H.nowSec(), horizon = now + 6 * 3600;
-      return rows.some(function (r) {
-        if (r.ts + 3600 <= now || r.ts > horizon) return false;
-        var t = H.total(r);
-        if (t != null) return t >= CFG.NEXT_RAIN_MIN;
-        if (r.prob != null) return r.prob >= CFG.NEXT_RAIN_MIN;
-        return r.amt != null && r.amt >= CFG.LIGHT_MIN;
-      });
-    }
-    function maybeMinutely(rows) {
-      if (m15Wanted || !rainNear(rows)) return;
-      if (view && view.m15) return; // already have minutely (folded in)
-      m15Wanted = true;
-
-      getWithRetry(H.minutelyUrl(loc), o).then(function (j) { return H.parseMinutely(j); }, function () { return null; })
-        .then(function (slots) {
-          if (stale() || !slots || !view || view.loc !== loc) return;
-          var pack = H.minutelyPack(slots, view.tz);
-          if (pack) { m15Fresh = true; view.m15 = pack; if (view.oddsOk) putEntry(loc, view); render(); }
-        });
-    }
-    if (saved) maybeMinutely(saved.rows);
-    var baseErr = null, src = "om";
-    // A provider that answers with zero usable hours counts as failed:
-    // validate inside each attempt so the chain continues to the next
-    // service instead of giving up (dual-model audit, Dec 11, 2026).
+    // Each request has its own hard deadline. Render either useful answer
+    // immediately, then join only this generation's data by hour start.
+    var base = null, ensemble = null, baseError, oddsError, src = "om";
+    var baseDone = false, oddsDone = false;
     function needRows(b) {
-      if (!b || !H.visibleRows(b.rows).length) throw mkErr("Forecast returned no usable hours", { code: "EMPTY" });
+      b.rows = H.visibleRows(b.rows).filter(function (r) {
+        return r.temp != null || r.code != null || r.amt != null || r.wind != null || r.hum != null;
+      });
+      if (!b.rows.length) throw mkErr("No forecast data", { code: "EMPTY" });
       return b;
     }
-    var baseP = getWithRetry(H.forecastUrl(loc), o).then(H.rowsFromOpenMeteo).then(needRows)
-      .catch(function (e) {
-        if (e.aborted) throw e;
-        baseErr = e;
-        var next = H.maybeUS(loc) ? nwsBase(loc, o).then(needRows).then(function (b) { src = "nws"; return b; }) : Promise.reject(e);
-        return next.catch(function (e2) {
-          if (e2.aborted) throw e2;
-          src = "met";
-          return getWithRetry(H.metUrl(loc), Object.assign({ timeout: 10000 }, o)).then(function (j) { return H.rowsFromMet(j, loc.tz); }).then(needRows);
-        });
-      })
-      .catch(function (e) { if (e.aborted) throw e; if (!baseErr) baseErr = e; return null; });
-
-    function stale() { return seq !== loadSeq; }
-    function paint(base, ens) {
-      var rows = H.visibleRows(base.rows).map(function (r) { return Object.assign({}, r); });
-      var filled = (ens && ens.j) ? H.applyEnsemble(rows, ens.j) : 0;
-      var oddsOk = H.oddsState(filled, rows.length).cacheOk;
-      var tz = tzFor(loc, base.tz, ens && ens.j && ens.j.timezone);
-      var tzKnown = !!(H.validTz(base.tz) || (ens && ens.j && H.validTz(ens.j.timezone)) || H.validTz(loc.tz));
-      // Folded-in minutely: pack the slots from the forecast response
-      // so the onset and detail strip are precise without a second call.
-      var foldedM15 = null;
-      if (base.m15) { foldedM15 = H.minutelyPack(base.m15, tz); if (foldedM15) m15Fresh = true; }
-      view = { loc: loc, rows: rows, tz: tz, at: Date.now(), src: src, oddsOk: oddsOk, oddsFilled: filled, oddsTotal: rows.length, m15: foldedM15 || (m15Fresh && view && view.m15) || null, sun: base.sun || (view && view.sun) || null };
-      if (!loc.tz && tzKnown) learnTz(loc, tz);
-      setNote("saved", "");
-      var why = baseErr ? plainWhy(baseErr) : "";
-      var srcNote = src === "om" ? "" : "Open-Meteo’s forecast is unavailable (" + why + "), so temperature, humidity" +
-        (src === "nws" ? " and wind are from the US National Weather Service" : ", wind and rain amounts are from MET Norway") + ". Rain odds still come from the ensemble.";
-      if (!tzKnown) srcNote = (srcNote ? srcNote + " " : "") + "This place's time zone is unknown, so times are shown in UTC.";
-      setNote("source", srcNote, baseErr && baseErr.code);
-      return { rows: rows, oddsOk: oddsOk, filled: filled, total: rows.length };
+    async function conditions() {
+      try {
+        return needRows(H.rowsFromOpenMeteo(await getWithRetry(H.forecastUrl(loc), o)));
+      } catch (e) { if (o.signal.aborted) return; baseError = e; }
+      if (H.maybeUS(loc)) {
+        try {
+          src = "nws";
+          return needRows(await nwsBase(loc, o));
+        } catch (e) { if (o.signal.aborted) return; }
+      }
+      src = "met";
+      var j = await getWithRetry(H.metUrl(loc), Object.assign({ timeout: 10000 }, o));
+      return needRows(H.rowsFromMet(j, loc.tz));
     }
-
-    var ensSettled = null;
-    ensP.then(function (r) { ensSettled = r; });
-    var main = baseP.then(function (base) {
-      if (stale()) return;
-      if (!base) return ensP.then(function (ens) {
-        if (stale()) return;
-        if (ens.j) {
-          var sk = H.rowsFromEnsemble(ens.j);
-          sk.rows = H.visibleRows(sk.rows);
-          var filledE = sk.rows.filter(function (r) { return r.l != null; }).length;
-          if (sk.rows.length && filledE) {
-            H.mergeBase(sk.rows, saved && saved.rows);
-            var osE = H.oddsState(filledE, sk.rows.length);
-            var estE = osE.state === "partial" ? H.applyProbFallback(sk.rows) : 0;
-            view = { loc: loc, rows: sk.rows, tz: tzFor(loc, sk.tz), at: Date.now(), src: "ens", oddsOk: osE.cacheOk, oddsFilled: filledE, oddsTotal: sk.rows.length, m15: (m15Fresh && view && view.m15) || null, sun: (view && view.sun) || null };
-            setNote("saved", ""); setNote("source", "The forecast services are down (" + plainWhy(baseErr) + "), but rain odds are live. Temperature, humidity and wind are from the saved copy where available.", baseErr && baseErr.code);
-            setNote("odds", osE.state === "partial" ? "Rain odds are live for " + filledE + " of " + sk.rows.length + " hours. " + (estE ? "Hours marked ~ are estimates from the forecast rain chance." : "Hours without odds show —.") : "", osE.state === "partial" ? "ENS_PARTIAL" : "");
-            putEntry(loc, view); render(); maybeMinutely(view.rows); scheduleRetry(); return;
-          }
-        }
-        showSaved(loc, baseErr || ens.e || "network error");
-      });
-
-      paint(base, ensSettled);
-      render();
-      maybeMinutely(view.rows);
-      var ensDone = ensSettled ? Promise.resolve(ensSettled) : ensP.then(function (ens) {
-        if (!stale()) { try { paint(base, ens); } catch (pe) { setNote("odds", "Rain odds couldn't be shown because " + plainWhy(pe) + ".", pe && pe.code); } }
-        return ens;
-      });
-      return ensDone.then(function (ens) {
-        if (stale() || !ens) return;
-        var filledN = view.oddsFilled || 0, totalN = view.oddsTotal || view.rows.length;
-        var osN = H.oddsState(filledN, totalN);
-        if (osN.state === "none") {
-          var n = H.applyProbFallback(view.rows);
-          setNote("odds", "The ensemble rain odds didn't load (" + plainWhy(ens.e) + "). " +
-            (n ? "Odds marked ~ are estimates from the forecast rain chance." : "No estimate is available, so hours with no odds show —."), ens.e && ens.e.code);
-        } else if (osN.state === "partial") {
-          var estN = H.applyProbFallback(view.rows);
-          setNote("odds", "Rain odds are live for " + filledN + " of " + totalN + " hours. " +
-            (estN ? "Hours marked ~ are estimates from the forecast rain chance." : "Hours without odds show —."), "ENS_PARTIAL");
-        } else setNote("odds", "");
-        try { putEntry(loc, view); } catch (pe) { /* save failure is non-fatal */ }
+    async function odds() {
+      var j = await getWithRetry(H.ensembleUrl(loc), Object.assign({ timeout: 15000 }, o));
+      var data = H.rowsFromEnsemble(j);
+      data.rows = H.visibleRows(data.rows);
+      if (!data.rows.some(function (r) { return r.n > 0; })) throw mkErr("No ensemble data", { code: "EMPTY" });
+      return data;
+    }
+    function paint() {
+      if (seq !== loadSeq) return;
+      if (Date.now() - started >= CFG.TTL_MS) { load(loc); return; }
+      busy = !(baseDone && oddsDone);
+      $("refreshBtn").setAttribute("aria-busy", String(busy));
+      if (!base && !ensemble) {
+        if (busy) return;
+        var err = baseError || oddsError;
+        var why = offlineNow() ? "You're offline." : "Live forecast unavailable (" + plainWhy(err) + ").";
+        view.failedAt = Date.now();
+        view.emptyMsg = "No forecast hours available for this place.";
+        setNote("saved", why + (saved ? " " + savedNotice(saved) : "") + " Tap Refresh to retry.", err && err.code);
         render();
-        maybeMinutely(view.rows);
-        clearRetry(); retryN = 0;
+        scheduleRetry();
+        return;
+      }
+      var byHour = new Map();
+      if (base) base.rows.forEach(function (r) { byHour.set(r.ts, Object.assign({}, r)); });
+      if (ensemble) ensemble.rows.forEach(function (r) {
+        var target = byHour.get(r.ts);
+        if (target) {
+          target.l = r.l; target.m = r.m; target.h = r.h; target.n = r.n;
+        } else if (!base || (r.n && (r.ts - base.rows[0].ts) % 3600 === 0)) {
+          byHour.set(r.ts, r);
+        }
       });
-    }).catch(function (e) {
-      if (e && e.aborted) return;
-      if (stale()) return;
-      // paint() may already have shown live data (e.g. the NWS fallback
-      // after an Open-Meteo 429). A later error (ensemble, save, minutely)
-      // must not wipe that live view out and revert to the stale saved
-      // copy. Only fall back when there is no live view yet. Do not set
-      // an odds note here: the ensemble-specific note is already set in
-      // ensDone.then when the ensemble actually fails, and a generic
-      // post-paint error (save, render) is not an odds failure.
-      if (view && view.rows && view.rows.length && !view.saved) return;
-      showSaved(loc, e || "error");
-    }).then(function () { clearTimeout(watchdog); if (!stale()) setBusy(false); });
-
-    return main;
+      var rows = H.visibleRows(Array.from(byHour.values()));
+      var filled = rows.filter(function (r) { return r.n > 0; }).length;
+      var coverage = H.oddsState(filled, rows.length);
+      var incomplete = rows.length < CFG.HOURS || !H.isNowRow(rows[0]);
+      var zone = (base && base.tz) || (ensemble && ensemble.tz) || loc.tz;
+      var tz = zone || "UTC";
+      if (!loc.tz && zone) learnTz(loc, zone);
+      view = { loc: loc, rows: rows, tz: tz, at: Date.now(), src: base ? src : "ens",
+        m15: base && H.minutelyPack(base.m15, tz, rows), sun: base && base.sun };
+      var source = "";
+      if (baseDone && !base) source = "Only ensemble odds are available. Conditions could not load.";
+      else if (base && src !== "om") source = "Open-Meteo forecast unavailable (" + plainWhy(baseError) +
+        "). Conditions from " + (src === "nws" ? "the US National Weather Service (NWS)." : "MET Norway.");
+      if (!zone) source += " Times shown in UTC.";
+      if (!busy && incomplete) source += " Some forecast hours are missing.";
+      setNote("saved", "");
+      setNote("source", source.trim(), baseError && baseError.code);
+      if (oddsDone && !filled) {
+        setNote("odds", "Ensemble odds unavailable (" + plainWhy(oddsError) + "). Dashes mean unknown.", (oddsError && oddsError.code) || "ENS_EMPTY");
+      } else if (oddsDone && coverage.state === "partial") {
+        setNote("odds", "Ensemble odds available for " + filled + " of " + rows.length + " hours. Dashes mean unknown.", "ENS_PARTIAL");
+      }
+      render();
+      if (busy) return;
+      $("forecastStatus").textContent = view.loc.name + " forecast updated. " + filled + " hours with ensemble odds.";
+      // Preserve a useful last good snapshot through a degraded refresh.
+      if (!saved || (base && coverage.cacheOk && rows.length >= saved.rows.length) ||
+          (!saved.rows.some(function (r) { return r.n; }) && filled)) putEntry(loc, view);
+      if (!base || coverage.state !== "complete" || src !== "om" || incomplete) scheduleRetry();
+      else retryN = 0;
+    }
+    $("refreshBtn").setAttribute("aria-busy", "true");
+    return Promise.all([
+      conditions().then(function (b) { base = b; }, function (e) { baseError = baseError || e; })
+        .then(function () { baseDone = true; paint(); }),
+      odds().then(function (data) { ensemble = data; }, function (e) { oddsError = e; })
+        .then(function () { oddsDone = true; paint(); })
+    ]);
   }
 
   function learnTz(loc, tz) {
     loc.tz = tz;
-    if (loc === currentLoc) rememberLoc(loc);
+    if (loc === currentLoc) writeUrl(loc);
     var changed = false;
     FAVS.forEach(function (f) { if (!f.tz && H.sameLoc(f, loc)) { f.tz = tz; changed = true; } });
     if (changed) saveFavs();
   }
-  var userPicked = false, locGen = 0;
-  function goTo(loc) { userPicked = true; locGen++; isCurrentMode = false; setLocation(loc); }
+  var locGen = 0;
+  function goTo(loc) {
+    locGen++;
+    wantsCurrent = false;
+    setLocating(false);
+    setLocStatus("");
+    isCurrentMode = false;
+    lsSet(LS.loc, loc);
+    lsDel(LS.cur);
+    setLocation(loc);
+  }
   function setLocation(loc) {
     clearRetry(); retryN = 0;
-    rememberLoc(loc);
+    writeUrl(loc);
     load(loc);
   }
 
@@ -2174,18 +1940,10 @@ else {
     return p.join(", ");
   }
   function geocode(q) {
-    // Open-Meteo geocoding first; fall back to Nominatim
-    // (OpenStreetMap) if it fails, so place search still works when
-    // the primary geocoder is down or rate-limited. Nominatim gives
-    // no timezone; the forecast uses timezone=auto from coordinates.
     return getJSON(H.geocodeUrl(q), { timeout: 10000 }).then(function (j) {
       return (j && j.results || []).map(function (r) {
         return H.normLoc({ name: placeName(r), short: r.name, lat: r.latitude, lon: r.longitude, tz: r.timezone, cc: r.country_code });
       }).filter(Boolean);
-    }).catch(function (e) {
-      return getJSON(H.nominatimUrl(q), { timeout: 10000 }).then(function (arr) {
-        return (arr || []).map(H.nominatimLoc).filter(Boolean);
-      }).catch(function () { throw e; });
     });
   }
 
@@ -2207,88 +1965,59 @@ else {
   function applyCurrentLoc(loc, quiet) {
     setLocating(false);
     if (!loc) { locatingFailed("Could not get your location. Pick a city above instead."); return; }
-    isCurrentMode = true;
+    isCurrentMode = wantsCurrent = true;
     setLocation(loc);
-    nameCoordsLoc(loc);
     if (!quiet) setLocStatus("Showing weather for your current location.");
   }
 
   function coordsLoc(lat, lon) {
-    return H.normLoc({ name: "Current location", short: "Current location", lat: lat, lon: lon });
+    var loc = H.normLoc({ name: "Current location", short: "Here", lat: lat, lon: lon });
+    if (!loc) return null;
+    var match = FAVS.find(function (f) { return H.sameLoc(f, loc); });
+    return match ? Object.assign({}, match) : loc;
   }
-
-  function reverseName(lat, lon) {
-    var url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + lat.toFixed(2) + "&longitude=" + lon.toFixed(2) + "&localityLanguage=en";
-    return getJSON(url, { timeout: 8000, noStore: true }).then(function (j) {
-      if (!j) return null;
-      var city = typeof j.city === "string" && j.city ? j.city : (typeof j.locality === "string" ? j.locality : "");
-      var state = typeof j.principalSubdivision === "string" ? j.principalSubdivision : "";
-      var cc = /^[A-Za-z]{2}$/.test(j.countryCode || "") ? j.countryCode.toUpperCase() : "";
-      if (!city && !state) return null;
-      var parts = [];
-      if (city) parts.push(city);
-      if (state && state !== city) parts.push(state);
-      if (cc !== "US" && j.countryName && parts.indexOf(j.countryName) < 0) parts.push(j.countryName);
-      return H.normLoc({ name: parts.join(", "), short: city || state, lat: lat, lon: lon, cc: cc || undefined });
-    });
-  }
-
-  function isPlaceholder(name) { return name === "Current location" || /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/.test(name); }
-  function nameCoordsLoc(loc) {
-    reverseName(loc.lat, loc.lon).catch(function () { return null; }).then(function (named) {
-      if (!named) return;
-      function apply(o) { o.name = named.name; o.short = named.short; if (named.cc) o.cc = named.cc; }
-      if (H.sameLoc(currentLoc, loc)) {
-        apply(currentLoc);
-        if (view && view.loc && view.loc !== currentLoc) apply(view.loc);
-        rememberLoc(currentLoc);
-      }
-      var favChanged = false;
-      FAVS.forEach(function (f) { if (H.sameLoc(f, loc) && f.name !== named.name && isPlaceholder(f.name)) { apply(f); favChanged = true; } });
-      if (favChanged) { saveFavs(); renderChips(); if (sheetOpen && sheetPage === 1) renderLocPage(); syncSheetMeta(); }
-      render();
-    }, function () {});
-  }
-  function ipFallback(auto) {
-    getJSON("https://ipwho.is/", { timeout: 3000, noStore: true, svc: "IP location" }).then(function (d) {
-      setLocating(false);
-      if (!d || d.success === false || typeof d.latitude !== "number" || typeof d.longitude !== "number") { if (!auto) locatingFailed("Location is blocked here and IP lookup could not place you. Pick a city above."); return; }
-      if (auto && userPicked) return;
-      var loc = coordsLoc(d.latitude, d.longitude);
-      if (d.city) loc.name = d.city;
+  function ipFallback(gen) {
+    if (gen !== locGen) return;
+    function failed() {
+      if (gen === locGen) locatingFailed("Location unavailable. Choose a saved place or try Current again.");
+    }
+    getJSON("https://ipwho.is/", { timeout: 3000 }).then(function (d) {
+      if (gen !== locGen) return;
+      var loc = d && d.success !== false && H.normLoc({ name: d.city || "Current location", lat: d.latitude,
+        lon: d.longitude, cc: d.country_code, tz: d.timezone && d.timezone.id });
+      if (!loc) return failed();
       loc.approx = true;
-      applyCurrentLoc(loc, auto);
-      setLocStatus("Current location: " + (d.city || "nearby"), false, true);
-    }, function () { setLocating(false); if (!auto) locatingFailed("Location is blocked here and IP lookup could not place you. Pick a city above."); });
+      applyCurrentLoc(loc, true);
+      
+    }, failed);
   }
   function locate(auto) {
     if (locating) return;
     var gen = ++locGen;
     setLocating(true);
     if (!auto) setLocStatus("Locating…", false, true);
-    if (!("geolocation" in navigator)) { ipFallback(auto); return; }
+    if (!("geolocation" in navigator)) { ipFallback(gen); return; }
     var settled = false;
     var watchdog = setTimeout(function () {
       if (settled) return;
       settled = true;
-      ipFallback(auto);
+      ipFallback(gen);
     }, 12000);
     function done() { settled = true; clearTimeout(watchdog); }
     try {
       navigator.geolocation.getCurrentPosition(function (pos) {
-        if (settled || gen !== locGen) { setLocating(false); return; }
+        if (settled || gen !== locGen) return;
         done();
         lsDel(LS.geoOff);
-        if (auto && userPicked) { setLocating(false); return; }
         applyCurrentLoc(coordsLoc(pos.coords.latitude, pos.coords.longitude), auto);
       }, function (err) {
-        if (settled) return;
+        if (settled || gen !== locGen) return;
         done();
         if (err && err.code === 1) lsSet(LS.geoOff, true);
-        ipFallback(auto);
+        ipFallback(gen);
       }, { timeout: 10000, maximumAge: 60000 });
     } catch (e) {
-      if (!settled) { done(); ipFallback(auto); }
+      if (!settled) { done(); ipFallback(gen); }
     }
   }
   currentBtn.addEventListener("click", function () { locate(false); });
@@ -2336,7 +2065,7 @@ else {
     });
     lsSet(LS.cols, { h: colHum ? 1 : 0, w: colWind ? 1 : 0 });
     writeSettingsUrl();
-    lockGridHeader();
+    updateDateBar();
   }
   colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); if (view) render(); });
   colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); if (view) render(); });
@@ -2353,8 +2082,7 @@ else {
     if (special) return special;
     var holiday = H.maybeUS(loc) && usHoliday(Math.floor(now / 1000), tz);
     if (holiday) return holiday[1];
-    var season = Math.floor(+p.month / 3) + (loc.lat < 0 ? 2 : 0);
-    return ["🌲", "🌸", "🌻", "🍂"][season % 4];
+    return null;
   }
   function stopFx() {
     if (!fxScene) return;
@@ -2632,6 +2360,8 @@ else {
           "</span>";
         row.innerHTML = html;
         var md = row.querySelector(".loc-makedef");
+        row.querySelector(".loc-change").setAttribute("aria-label", loc ? "Change " + loc.name : "Add place " + (i + 1));
+        if (md) md.setAttribute("aria-label", "Make " + loc.name + " default");
         if (md) md.addEventListener("click", function () {
           lsSet(LS.def, H.keyOf(loc));
           renderLocPage(); syncSheetMeta();
@@ -2643,7 +2373,7 @@ else {
           grip.addEventListener("keydown", function (e) {
             var d = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" ? 1 : 0;
             var j = i + d;
-            if (!d || j < 0 || j > 2 || !FAVS[i]) return;
+            if (!d || j < 0 || j >= FAVS.length || !FAVS[i]) return;
             e.preventDefault();
             var moved = FAVS.splice(i, 1)[0];
             FAVS.splice(j, 0, moved);
@@ -2784,16 +2514,18 @@ else {
       if (!finish()) return;
       chgMsg("Location did not answer. Check location permission for this app, or type a city instead.");
     }, 12000);
-    navigator.geolocation.getCurrentPosition(function (pos) {
-      if (!finish()) return;
-      var loc = H.normLoc({ name: "Current location", short: "Here", lat: pos.coords.latitude, lon: pos.coords.longitude });
-      if (!loc) { chgMsg("Could not read your location. Type a city instead."); return; }
-      pickPlace(loc);
-      nameCoordsLoc(loc);
-    }, function () {
-      if (!finish()) return;
-      chgMsg("Could not get your location. Check location permission for this app, or type a city instead.");
-    }, { timeout: 12000, maximumAge: 300000 });
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (!finish()) return;
+        var loc = coordsLoc(pos.coords.latitude, pos.coords.longitude);
+        if (!loc) { chgMsg("Could not read your location. Type a city instead."); return; }
+        if (loc.name === "Current location") loc.short = loc.name = loc.lat.toFixed(2) + " / " + loc.lon.toFixed(2);
+        pickPlace(loc);
+      }, function () {
+        if (!finish()) return;
+        chgMsg("Could not get your location. Check location permission for this app, or type a city instead.");
+      }, { timeout: 12000, maximumAge: 300000 });
+    } catch (e) { if (finish()) chgMsg("Location unavailable. Type a city instead."); }
   });
   $("chgCancel").addEventListener("click", function () { showSheetPage(1); });
   $("chgRemove").addEventListener("click", function () {
@@ -2807,7 +2539,11 @@ else {
   $("sheetAboutRow").addEventListener("click", function () {
     closeSheet();
     var d = document.querySelector(".srcdetails");
-    if (d) { d.open = true; setTimeout(function () { d.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+    if (d) {
+      d.open = true;
+      d.querySelector("summary").focus({ preventScroll: true });
+      d.scrollIntoView({ behavior: fxMotion && fxMotion.matches ? "auto" : "smooth", block: "end" });
+    }
   });
   $("sheetResetRow").addEventListener("click", function () {
     applyFx(false);
@@ -2825,7 +2561,7 @@ else {
     }
     Object.keys(LS).forEach(function (k) { lsDel(LS[k]); });
     try { localStorage.removeItem("hro.debug"); } catch (e) {}
-    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
     location.reload();
   });
 
@@ -2837,7 +2573,6 @@ else {
     if (themeChoice === "system") return themeMq && themeMq.matches ? "light" : "dark";
     return "dark";
   }
-  var thBtns = {};
   var stThBtns = { dark: $("stDark"), system: $("stSystem"), light: $("stLight") };
   function applyTheme() {
     var r = resolvedTheme();
@@ -2846,14 +2581,10 @@ else {
     if (tm) tm.setAttribute("content", r === "light" ? "#eef3f7" : "#0b0d10");
     var cm = document.querySelector('meta[name="color-scheme"]');
     if (cm) cm.setAttribute("content", r);
-    [thBtns, stThBtns].forEach(function (set) {
-      Object.keys(set).forEach(function (k) {
-        var b = set[k];
-        if (!b) return;
-        var on = themeChoice === k;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", String(on));
-      });
+    Object.keys(stThBtns).forEach(function (k) {
+      var b = stThBtns[k], on = themeChoice === k;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
     });
   }
   function setTheme(k) {
@@ -2863,10 +2594,8 @@ else {
     writeSettingsUrl();
     if (view) render();
   }
-  [thBtns, stThBtns].forEach(function (set) {
-    Object.keys(set).forEach(function (k) {
-      if (set[k]) set[k].addEventListener("click", function () { setTheme(k); });
-    });
+  Object.keys(stThBtns).forEach(function (k) {
+    stThBtns[k].addEventListener("click", function () { setTheme(k); });
   });
   if (themeMq) {
     var onThemeMq = function () { if (themeChoice === "system") { applyTheme(); if (view) render(); } };
@@ -2877,24 +2606,29 @@ else {
 
   $("refreshBtn").addEventListener("click", function () { clearRetry(); retryN = 0; load(currentLoc, { force: true }); });
 
-  var tick = null;
-  function scheduleTick() {
-    clearTimeout(tick);
-    var ms = 3600000 - (Date.now() % 3600000) + 2000;
-    tick = setTimeout(function () { onWake(); scheduleTick(); }, Math.min(ms, 15 * 60000));
-  }
   function onWake() {
-    if (document.visibilityState === "hidden") return;
-    render();
-    var e = getEntry(currentLoc);
-    if (!busy && (!e || Date.now() - e.at > CFG.TTL_MS || !e.oddsOk)) load(currentLoc, { auto: true });
+    if (document.hidden) return;
+    if (!busy && (!view || view.saved || !view.at || Date.now() - view.at >= CFG.TTL_MS)) load(currentLoc);
+    else render();
   }
   window.addEventListener("pageshow", function (e) { if (e.persisted) onWake(); });
-  window.addEventListener("online", function () { if (!busy && (!view || view.saved || !view.rows.length || !view.oddsOk)) { retryN = 0; load(currentLoc, { auto: true }); } });
-  window.addEventListener("offline", function () { if (view) setNote("saved", "You're offline. Showing the saved forecast; it will refresh when your connection returns.", "OFFLINE"); });
-  if ("ResizeObserver" in window) new ResizeObserver(lockGridHeader).observe(el.wrap);
-  else window.addEventListener("resize", lockGridHeader);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lockGridHeader);
+  window.addEventListener("online", function () { retryN = 0; load(currentLoc); });
+  window.addEventListener("offline", function () {
+    if (!view) return;
+    if (busy) {
+      loadSeq++;
+      loadCtl.abort();
+      busy = false;
+      $("refreshBtn").setAttribute("aria-busy", "false");
+    }
+    if (view.rows.length) view.saved = true;
+    else view.emptyMsg = "No saved forecast available for this place.";
+    setNote("saved", "You're offline. " + (view.saved ? savedNotice(view) + " " : "") + "We'll refresh when you reconnect.", "OFFLINE");
+    render();
+  });
+  if ("ResizeObserver" in window) new ResizeObserver(updateDateBar).observe(el.wrap);
+  else window.addEventListener("resize", updateDateBar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateDateBar);
   window.addEventListener("scroll", scheduleDateBar, { passive: true });
 
   (function initSettings() {
@@ -2912,22 +2646,27 @@ else {
     lsSet(LS.temp, tempMode);
     applyCols();
     syncTempToggle();
-    if ((q && q.get("v") === "hourly") || lsGet(LS.view) === "hourly") setViewMode("hourly");
-    else if (q && q.get("v") === "grid") setViewMode("grid");
+    if (q && q.get("v") === "grid") setViewMode("grid");
+    else if ((q && q.get("v") === "hourly") || lsGet(LS.view) === "hourly") setViewMode("hourly");
   })();
   renderChips();
-  rememberLoc(currentLoc);
+  writeUrl(currentLoc);
   load(currentLoc);
-  if ((!urlLoc || /[?#&]cur=1(?:&|$)/.test(location.hash + location.search)) && !lsGet(LS.geoOff)) locate(true);
-
-  if (isPlaceholder(currentLoc.name)) nameCoordsLoc(currentLoc);
-  scheduleTick();
-
+  if (wantsCurrent && !lsGet(LS.geoOff)) locate(true);
   var clockTimer = null;
-  // Full render (not just the header) so the grid, chits, and
-  // header all move to the new hour together when the hour rolls
-  // over. render() is cheap via the changed-rows-only diff.
-  function clockTick() { if (view) render(); }
+  function clockTick() {
+    if (!view || document.hidden) return;
+    var now = H.nowSec();
+    if (!busy && !retryTimer && Date.now() - (view.failedAt || view.at) >= CFG.TTL_MS) {
+      load(currentLoc);
+    } else if (Math.floor(lastRender / 900) !== Math.floor(now / 900)) {
+      render();
+    } else if (Math.floor(lastRender / 60) !== Math.floor(now / 60) && !view.saved) {
+      var rows = H.visibleRows(view.rows, now);
+      renderHead(rows, view.tz, now, rows.find(function (r) { return H.isNowRow(r, now); }));
+      lastRender = now;
+    }
+  }
   function startClock() { if (clockTimer == null && document.visibilityState !== "hidden") clockTimer = setInterval(clockTick, 30000); }
   function stopClock() { if (clockTimer != null) { clearInterval(clockTimer); clockTimer = null; } }
   document.addEventListener("visibilitychange", function () { if (document.hidden || document.visibilityState === "hidden") { stopClock(); syncFx(); } else { startClock(); onWake(); } });
