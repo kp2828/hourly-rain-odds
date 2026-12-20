@@ -423,8 +423,24 @@ body.sheet-open{overflow:hidden}
 
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 #fxCanvas{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:-1}
+/* Keep the horizon behind the moving layer. Fade the sky out at the
+   edges so the temperature and buttons keep their original contrast. */
+#fxCanvas[data-kind="goldenHour"]{
+  background:radial-gradient(ellipse 55% 65% at var(--horizon),#ffca68b3,#ff783f52 48%,transparent),
+    linear-gradient(#c27ab224,#ff974d45 66%,transparent)}
+#fxCanvas[data-kind="blueHour"]{
+  background:radial-gradient(ellipse 46% 20% at var(--horizon),#ff9876ad,transparent),
+    linear-gradient(#101c50,#214884 50%,#75619d 73%,transparent)}
+#fxCanvas:is([data-kind="goldenHour"],[data-kind="blueHour"]){
+  mask-image:linear-gradient(to right,#0002,#0004 35%,#000 68%,#0004)}
+#fxCanvas[data-kind="meteor"]{background:radial-gradient(ellipse 70% 100% at 70% 0%,#354d9b66,transparent),linear-gradient(#101938,transparent)}
+:root[data-theme="light"] #fxCanvas[data-kind="blueHour"]{
+  background:radial-gradient(ellipse 46% 20% at var(--horizon),#ffb184cc,transparent),
+    linear-gradient(105deg,#fff9,transparent 72%),linear-gradient(#4164ae,#92b3eb 55%,#ccbee4 74%,transparent)}
+:root[data-theme="light"] #fxCanvas[data-kind="meteor"]{background:linear-gradient(#819bda88,transparent)}
 #fxMark{font-size:17px;pointer-events:none;transform-origin:50% 80%;animation:sway 6s ease-in-out infinite alternate}
 #fxMark.slot{flex:0 0 30px;height:28px;animation:none}
+#fxMark.portrait{flex-basis:56px}
 @keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 </style>
 </head>
@@ -472,7 +488,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 137 &middot; Built Dec 20, 2026, 11:42 AM ET</div>
+  <div class="verline">Version 138 &middot; Built Dec 20, 2026, 3:14 PM ET</div>
   <div class="foot" id="footNote">Each percentage counts the share of available ensemble members in that band. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Conditions and amounts come from a separate forecast. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 
@@ -519,7 +535,7 @@ body.sheet-open{overflow:hidden}
     </div></div></div>
   </div>
 <!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797784844446,"src":"nws","rows":[[1797782400,37,54,8,0,1,0,null,0,0,0,140,0],[1797786000,39,52,9,0,1,0,null,0,0,0,140,0],[1797789600,42,51,10,0,1,0,null,0,0,0,140,0],[1797793200,43,49,10,0,1,0,null,0,0,0,140,0],[1797796800,43,51,9,0,1,0,null,0,0,0,140,0],[1797800400,44,51,8,0,1,0,null,0,0,0,139,0],[1797804000,42,57,8,1,1,0,null,0,0,0,139,0],[1797807600,41,62,8,3,0,0,null,0,0,0,139,0],[1797811200,41,62,8,3,0,7,null,0,0,0,140,0],[1797814800,41,62,8,3,0,7,null,0,0,0,140,0],[1797818400,41,62,7,3,0,7,null,0,0,0,140,0],[1797822000,41,62,7,61,0,23,null,2,0,0,140,0],[1797825600,41,65,7,61,0,23,null,4,0,0,140,0],[1797829200,41,65,7,61,0,23,null,3,0,0,140,0],[1797832800,41,65,8,3,0,8,null,5,0,0,140,0],[1797836400,41,67,9,3,0,8,null,5,0,0,140,0],[1797840000,41,67,10,3,0,8,null,5,0,0,140,0],[1797843600,41,67,12,2,0,9,null,0,0,0,139,0],[1797847200,42,65,13,2,0,9,null,0,0,0,139,0],[1797850800,42,67,13,1,1,9,null,0,0,0,139,0],[1797854400,43,65,14,1,1,4,null,0,0,0,139,0],[1797858000,43,65,14,1,1,4,null,0,0,0,139,0],[1797861600,45,60,15,1,1,4,null,0,0,0,139,0],[1797865200,46,56,15,0,1,0,null,0,0,0,139,0],[1797868800,48,49,15,0,1,0,null,0,0,0,139,0],[1797872400,48,47,15,0,1,0,null,0,0,0,139,0],[1797876000,49,44,15,1,1,0,null,0,0,0,140,0],[1797879600,50,39,14,0,1,0,null,0,0,0,140,0],[1797883200,48,42,13,0,1,0,null,0,0,0,140,0],[1797886800,48,42,12,1,1,0,null,0,0,0,139,0],[1797890400,46,43,10,0,1,0,null,0,0,0,139,0],[1797894000,44,49,9,1,0,0,null,0,0,0,139,0],[1797897600,43,49,8,1,0,0,null,0,0,0,139,0],[1797901200,43,49,8,0,0,0,null,0,0,0,139,0],[1797904800,42,51,7,0,0,0,null,0,0,0,139,0],[1797908400,41,50,7,1,0,0,null,0,0,0,139,0],[1797912000,40,52,7,1,0,0,null,0,0,0,139,0],[1797915600,40,52,6,1,0,0,null,0,0,0,139,0],[1797919200,39,54,6,1,0,0,null,0,0,0,139,0],[1797922800,38,57,6,1,0,0,null,0,0,0,139,0],[1797926400,37,59,5,1,0,0,null,0,0,0,139,0],[1797930000,37,59,5,1,0,0,null,0,0,0,140,0],[1797933600,36,61,5,1,0,0,null,0,0,0,140,0],[1797937200,35,64,3,0,1,0,null,0,0,0,140,0],[1797940800,35,66,3,0,1,0,null,0,0,0,140,0],[1797944400,36,67,3,0,1,0,null,0,0,0,140,0],[1797948000,38,64,2,0,1,0,null,0,0,0,140,0],[1797951600,40,62,2,0,1,0,null,0,0,0,139,0]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797797630994,"src":"om","rows":[[1797796800,44.2,42,8.6,0,1,0,0,0,0,0,140,0,15.7,35.4],[1797800400,42.7,45,7.9,0,1,1,0,0,0,0,139,0,17.4,34.4],[1797804000,39,52,7.8,0,0,1,0,0,0,0,139,0,13.4,30.7],[1797807600,37.2,59,7,1,0,1,0,0,0,0,139,0,13.6,29.4],[1797811200,38,61,7.3,3,0,1,0,0,0,0,140,0,15.4,30.2],[1797814800,38.8,62,6.6,3,0,2,0,0,0,0,140,0,13,31.4],[1797818400,38.3,69,6.2,3,0,4,0,0,0,0,140,0,16.6,31.5],[1797822000,37.5,82,8,1,0,5,0,2,0,0,140,0,15.4,30.4],[1797825600,37.6,81,7.5,3,0,6,0,4,0,0,140,0,23,30.6],[1797829200,37.9,80,8,3,0,8,0,3,0,0,140,0,20.6,30.7],[1797832800,38,79,6.8,3,0,5,0,5,0,0,140,0,21.3,31.4],[1797836400,38.2,80,7.3,3,0,4,0,5,0,0,140,0,21,31.4],[1797840000,38,82,6.1,3,0,4,0,5,0,0,140,0,23.3,31.7],[1797843600,38.1,83,6.7,3,0,4,0,0,0,0,139,0,19.2,31.7],[1797847200,38.5,80,8.4,3,0,2,0,0,0,0,139,0,14.5,31.3],[1797850800,36.7,81,6.8,3,0,1,0,0,0,0,139,0,16.8,29.9],[1797854400,36.2,79,7.5,0,0,1,0,0,0,0,139,0,25.5,28.9],[1797858000,38.6,75,11.3,3,1,1,0,0,0,0,139,0,30,29.9],[1797861600,42.8,74,11.7,3,1,1,0,0,0,0,139,0,23.9,34.5],[1797865200,44.7,76,10.2,3,1,0,0,0,0,0,139,0,26.2,37.5],[1797868800,47.2,66,14.3,1,1,0,0,0,0,0,139,0,29.5,38.1],[1797872400,48.4,50,16.5,3,1,0,0,0,0,0,139,0,28.9,37.4],[1797876000,49.2,40,16.8,1,1,0,0,0,0,0,140,0,28.4,37.4],[1797879600,49.4,34,16.6,0,1,0,0,0,0,0,140,0,32.7,37.3],[1797883200,49.4,32,14.8,0,1,0,0,0,0,0,140,0,27.7,37.9],[1797886800,46.9,30,13,0,1,0,0,0,0,0,139,0,16.8,35.8],[1797890400,42.5,38,6.6,0,0,0,0,0,0,0,139,0,18.8,34.2],[1797894000,40.2,44,7.7,0,0,0,0,0,0,0,139,0,13.9,31.6],[1797897600,38,49,6.1,0,0,0,0,0,0,0,139,0,15.4,30.1],[1797901200,36.2,53,5.4,0,0,0,0,0,0,0,139,0,13.9,28.7],[1797904800,35.3,54,6.7,0,0,0,0,0,0,0,139,0,18.6,27.1],[1797908400,34.6,58,9,0,0,0,0,0,0,0,139,0,18.1,25.6],[1797912000,33.5,63,7.4,0,0,0,0,0,0,0,139,0,13.4,25.3],[1797915600,32.1,68,6.1,0,0,0,0,0,0,0,139,0,13.4,24.5],[1797919200,31.8,71,5.4,0,0,0,0,0,0,0,139,0,14.1,24.6],[1797922800,31.7,74,5.7,0,0,0,0,0,0,0,139,0,14.8,24.4],[1797926400,31.7,75,6.7,0,0,0,0,0,0,0,139,0,14.8,24.1],[1797930000,31.7,76,6.9,0,0,0,0,0,0,0,140,0,13.9,24],[1797933600,31.7,77,6.8,0,0,0,0,0,0,0,140,0,13.4,24.1],[1797937200,31.7,77,6.6,2,0,0,0,0,0,0,140,0,12.3,24.1],[1797940800,31.6,79,5.8,3,0,0,0,0,0,0,140,0,8.3,24.5],[1797944400,32.1,81,2.6,3,1,0,0,0,0,0,140,0,9.8,26.5],[1797948000,35.9,77,4,3,1,0,0,0,0,0,140,0,8.5,30],[1797951600,39.2,71,3.2,0,1,0,0,0,0,0,139,0,5.7,33.8],[1797955200,41.2,61,2.8,0,1,0,0,0,0,0,139,0,3.5,35.8],[1797958800,42.4,54,2,0,1,0,0,0,0,0,139,0,4.1,37],[1797962400,43.3,47,2.7,1,1,0,0,0,0,0,140,0,4.3,37.3],[1797966000,43.8,41,3.4,0,1,0,0,0,0,0,140,0,4.7,37.2]]}</script>
 
 <!-- ======================================================================
      CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
@@ -2218,8 +2234,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     var active = fxOn && fxRow && !document.hidden && document.visibilityState !== "hidden" && !(fxMotion && fxMotion.matches);
     var now = H.nowSec(), code = active ? fxRow.code : null;
     var kind = active && effectKind(fxRow, now);
-    var slot = ["sunShower", "sunrise", "sunset", "goldenHour", "blueHour", "eclipse",
-      "cat", "frog", "groundhog", "pi"].indexOf(kind) >= 0;
+    var portrait = ["eclipse", "groundhog", "easter", "cat"].indexOf(kind) >= 0;
+    var slot = portrait || ["sunShower", "sunrise", "sunset", "frog", "pi"].indexOf(kind) >= 0;
     var mark = "";
     if (!kind && (code === 0 || code === 1 || code === 2)) {
       var p = H.partsAt(now * 1000, view.tz, { month: "numeric", day: "numeric" });
@@ -2228,27 +2244,42 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     }
     if (fxMark.textContent !== mark) fxMark.textContent = mark;
     fxMark.classList.toggle("slot", slot);
+    fxMark.classList.toggle("portrait", portrait);
     fxMark.hidden = !mark && !slot;
     if (!kind) { stopFx(); return; }
 
-    var w = fxHead.clientWidth, h = el.sub.offsetTop;
+    // Keep the drawing below the safe area and above the holiday/date line.
+    var top = fxHead.querySelector(".ahead-top").offsetTop;
+    var inset = Math.max(0, top - 3);
+    var w = fxHead.clientWidth, h = (el.hol.hidden ? el.sub : el.hol).offsetTop - inset;
     var temp = el.now.querySelector(".now-temp");
-    var cut = temp && [temp.offsetLeft - 3, temp.offsetTop - 2, temp.offsetWidth + 6, temp.offsetHeight + 4];
-    var cx = fxMark.offsetLeft + fxMark.offsetWidth / 2, cy = fxMark.offsetTop + fxMark.offsetHeight / 2;
-    var dpr = Math.min(1.5, window.devicePixelRatio || 1);
+    var cut = temp && [temp.offsetLeft - 3, temp.offsetTop - inset - 2, temp.offsetWidth + 6, temp.offsetHeight + 4];
+    var cx = fxMark.offsetLeft + fxMark.offsetWidth / 2, cy = fxMark.offsetTop - inset + fxMark.offsetHeight / 2;
+    // Measure once per sync. Let moving artwork use the space between the
+    // location and the controls, even when the current tag wraps.
+    var controls = $("refreshBtn").offsetLeft;
+    var left = Math.max(el.name.offsetLeft + el.name.offsetWidth, el.currentTag.offsetLeft + el.currentTag.offsetWidth);
+    var nowTop = el.now.offsetTop - inset;
+    var conditionLabel = el.now.lastElementChild;
+    var conditionEnd = conditionLabel ? conditionLabel.offsetLeft + conditionLabel.offsetWidth : left;
+    var sunX = controls - 44;
+    var horizon = conditionEnd > sunX - 26 && left < sunX - 26 ? nowTop - 12 : h * 0.74;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
     var nightRain = kind === "rain" && H.localHour(now, view.tz) === 0;
     var light = isLightTheme();
-    var key = [kind, code, w, h, cx, cy, cut, dpr, light, nightRain].join("|");
+    var key = [kind, code, w, h, cx, cy, cut, left, controls, top, nowTop, conditionEnd, dpr, light, nightRain].join("|");
     if (fxScene && fxScene.key === key) return;
     stopFx();
-    if (!w || !h) return;
+    if (!w || h <= 0) return;
     var canvas = document.createElement("canvas");
     canvas.id = "fxCanvas";
     canvas.setAttribute("aria-hidden", "true");
     canvas.dataset.kind = kind;
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
+    canvas.style.top = inset + "px";
     canvas.style.height = h + "px";
+    canvas.style.setProperty("--horizon", sunX + "px " + horizon + "px");
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.scale(canvas.width / w, canvas.height / h);
@@ -2288,15 +2319,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     function sunlight(t) {
       var horizon = kind === "sunrise" || kind === "sunset";
       var ink = kind === "sunset" ? (light ? "#db5537" : "#ff9972") : gold;
-      if (kind === "blueHour") {
-        ctx.strokeStyle = skyBlue;
-        for (var i = 0; i < 3; i++) {
-          ctx.globalAlpha = 0.6 + 0.3 * Math.sin(i * 2 + t);
-          line(-11 + i * 3, 4 + i * 3, 11 - i * 3, 4 + i * 3);
-          dot(i * 8 - 8, i === 1 ? -8 : -3, i === 1 ? 1.8 : 1.1, skyBlue);
-        }
-        return;
-      }
       if (horizon) {
         ctx.strokeStyle = ink;
         line(-12, 6, 12, 6);
@@ -2308,12 +2330,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         ctx.globalAlpha = Math.min(1, 8 * phase, 8 * (1 - phase));
         ctx.translate(0, 8 - 10 * (kind === "sunrise" ? phase : 1 - phase));
       }
-      var eclipse = kind === "eclipse";
-      dot(0, 0, eclipse ? 9 : 6, ink);
-      if (eclipse) {
-        dot(2 + 1.4 * Math.sin(t / 4), -1, 8.6, "#192335");
-        return;
-      }
+      dot(0, 0, 6, ink);
       ctx.rotate(t / 10);
       ctx.strokeStyle = ink;
       for (var j = 0; j < 8; j++) {
@@ -2321,53 +2338,295 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         line(8.5, 0, 11 + Math.sin(t + j), 0);
       }
     }
-    function character(t) {
-      var frog = kind === "frog", cat = kind === "cat";
-      var ink = frog ? "#65bc72" : cat ? (light ? "#232536" : "#7782a2") : "#bc8056";
-      var hop = Math.max(0, Math.sin(t * 2));
-      if (cat) ctx.rotate(0.12 * Math.sin(t));
-      if (frog) ctx.translate(0, 4 - 9 * hop * hop);
-      if (kind === "groundhog") {
-        ctx.strokeStyle = ink;
-        line(-13, 9, 13, 9);
-        ctx.beginPath();
-        ctx.rect(-14, -14, 28, 22);
-        ctx.clip();
-        ctx.translate(0, 8 - 8 * Math.sin(t));
-      }
-      for (var side = -1; side <= 1; side += 2) {
-        if (cat) {
-          ctx.fillStyle = ink;
-          ctx.beginPath();
-          ctx.moveTo(side * 9, 0);
-          ctx.lineTo(side * 9, -11);
-          ctx.lineTo(side, -5);
-          ctx.fill();
-        } else dot(side * 6, -5, 4, ink);
-      }
+    function oval(x, y, rx, ry, ink, angle) {
       ctx.fillStyle = ink;
       ctx.beginPath();
-      ctx.ellipse(0, 1, 10, 7.5, 0, 0, tau);
+      ctx.ellipse(x, y, rx, ry, angle || 0, 0, tau);
       ctx.fill();
-      var eyeY = frog ? -5 : 0;
-      for (var k = -1; k <= 1; k += 2) {
-        var x = k * (frog ? 6 : 4);
-        if (frog || cat) dot(x, eyeY, 2.4, cat ? "#ffdc76" : "#fff");
-        dot(x, eyeY, 1.3, "#162030");
-      }
-      if (frog) {
-        ctx.strokeStyle = "#235638";
-        ctx.beginPath();
-        ctx.arc(0, 0, 5, 0.5, Math.PI - 0.5);
-        ctx.stroke();
-      } else {
-        if (!cat) {
-          dot(0, 5, 3.8, "#f4cca3");
-          ctx.fillStyle = "#fff";
-          ctx.fillRect(-1.5, 6, 3, 2.5);
+    }
+    function glow(x, y, r, ink) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, ink);
+      g.addColorStop(1, ink.slice(0, 7) + "00");
+      dot(x, y, r, g);
+    }
+    function glint(x, y, size, ink) {
+      ctx.lineWidth = 0.9;
+      ctx.strokeStyle = ink;
+      line(x - size, y, x + size, y);
+      line(x, y - size * 1.4, x, y + size * 1.4);
+    }
+    // Fade moving details behind lettering and controls without a hard edge.
+    function visibility(x, y) {
+      var edge = left + (conditionEnd - left) * Math.max(0, Math.min(1, (y - nowTop + 10) / 20));
+      return 0.07 + 0.93 * Math.max(0, Math.min(1, (x - edge) / 26, (controls - x) / 26));
+    }
+    // A thin band of light at dusk, with drifting flecks in warm air
+    // and a few brighter stars as the sky deepens.
+    function skyLight(t) {
+      var warm = kind === "goldenHour", blue = kind === "blueHour";
+      var ink = warm ? (light ? "#ae580f" : "#ffdf99") : (light && !blue ? "#223f89" : "#f2f8ff");
+      var n = Math.min(32, Math.ceil(w / (warm ? 22 : 14)));
+      if (warm) {
+        ctx.fillStyle = light ? "#fff9c6" : "#ffdc88";
+        ctx.globalAlpha = light ? 0.23 : 0.08;
+        for (var j = 0; j < 5; j++) {
+          var end = sunX + (j - 3) * 56 + 9 * Math.sin(t / 7);
+          ctx.beginPath();
+          ctx.moveTo(sunX, horizon);
+          ctx.lineTo(end, 0);
+          ctx.lineTo(end + (j % 2 ? 9 : 24), 0);
+          ctx.fill();
         }
-        dot(0, 3, 1.5, cat ? "#ffb1af" : "#432e25");
+        ctx.globalAlpha = visibility(sunX, horizon);
+        glow(sunX, horizon - 4, 27 + 2 * Math.sin(t / 3), "#fff8abe0");
+        dot(sunX, horizon - 4, 6, "#fff9d9");
       }
+      if (blue || warm) {
+        ctx.globalAlpha = visibility(sunX, horizon) * 0.7;
+        for (var b = 0; b < 3; b++) {
+          oval(sunX + 5 * Math.sin(t / 3 + 2 * b), horizon + b * 3.4,
+            36 / (1 + b), 0.65, warm ? "#ffedb5" : "#ffd0c6");
+        }
+      }
+      for (var i = 0; i < n; i++) {
+        var x = (w * ((0.71 + i * 0.618) % 1) + (warm ? (t * 3) % w : 0)) % w;
+        var y = h * (0.07 + (i * 0.3571 + 0.19) % 1 * (blue ? 0.58 : 0.79));
+        if (warm) y += 4 * Math.sin(t / 3 + i);
+        ctx.globalAlpha = visibility(x, y) * (0.57 + 0.28 * Math.sin(t * (0.8 + i % 3 * 0.24) + i * 4));
+        dot(x, y, 0.65 + (i % 4) * 0.22, ink);
+        if (!warm && i % 6 === 0) {
+          glow(x, y, 6, "#becfff88");
+          glint(x, y, 2.2, ink);
+        }
+      }
+      if (kind !== "meteor") return;
+      // A short, bright head and tapered ion trail. Vary the launch point
+      // between passes and let the tail burn out before reaching the text.
+      var pass = (t + 0.36) / 2.35, p = (pass % 1) * 2.35 / 0.96;
+      if (p >= 1) return;
+      var k = Math.floor(pass) % 4, run = Math.min(168, Math.max(72, controls - left - 30));
+      var mx = controls + [16, -10, 8, -4][k] - run * p;
+      var rise = h * (0.78 + k * 0.043);
+      var my = rise * p;
+      ctx.translate(mx, my);
+      ctx.rotate(-Math.atan2(rise, run));
+      ctx.globalAlpha = Math.sin(p * Math.PI) * visibility(mx, my);
+      var tail = ctx.createLinearGradient(0, 0, 85, 0);
+      tail.addColorStop(0, light ? "#325caf" : "#fff9df");
+      tail.addColorStop(0.32, light ? "#597ad6aa" : "#89beffba");
+      tail.addColorStop(1, "#89beff00");
+      ctx.fillStyle = tail;
+      ctx.beginPath();
+      ctx.moveTo(0, -1.6);
+      ctx.lineTo(85, 0);
+      ctx.lineTo(0, 1.6);
+      ctx.fill();
+      for (var spark = 1; spark <= 5; spark++) {
+        var trail = spark * 8 + p * 12;
+        dot(trail, 2.6 * Math.sin(spark * 5 + p * 4), 1 - spark * 0.11, skyBlue);
+      }
+      glow(0, 0, 11, light ? "#5679efaa" : "#94caffd9");
+      dot(0, 0, 2.1, "#fffbe9");
+    }
+    function eclipse(t) {
+      var rim = light ? "#ad6c2e" : "#ffebc4";
+      glow(0, 0, 36, light ? "#50457dc4" : "#a7a2ff80");
+      glow(0, 0, 24, "#ffdea6e0");
+      ctx.strokeStyle = rim;
+      ctx.lineWidth = 1.1;
+      for (var i = 0; i < 80; i++) {
+        var a = i * tau / 80, ray = Math.pow(Math.sin(i * 7 + t / 3), 4);
+        ctx.globalAlpha = 0.11 + 0.21 * ray;
+        var r = 16 + ray * (5 + 3 * Math.cos(3 * a + t / 4));
+        line(12 * Math.cos(a), 12 * Math.sin(a), r * Math.cos(a), r * Math.sin(a));
+      }
+      ctx.globalAlpha = 1;
+      dot(0, 0, 14.3, "#ffeab5");
+      dot(0.55 * Math.sin(t / 3), 0.55, 12.9, "#080a15");
+      var bead = -0.8 + 0.24 * Math.sin(t / 4);
+      ctx.translate(13.6 * Math.cos(bead), 13.6 * Math.sin(bead));
+      glow(0, 0, 9, "#ffdc80");
+      dot(0, 0, 1.9, "#fffdf2");
+      glint(0, 0, 3.3 + Math.sin(t * 1.4), "#fffdf2");
+    }
+    function frog(t) {
+      var hop = Math.max(0, Math.sin(t * 2));
+      ctx.translate(0, 4 - 9 * hop * hop);
+      dot(-6, -5, 4, "#65bc72");
+      dot(6, -5, 4, "#65bc72");
+      oval(0, 1, 10, 7.5, "#65bc72");
+      for (var k = -1; k <= 1; k += 2) {
+        dot(k * 6, -5, 2.4, "#fff");
+        dot(k * 6, -5, 1.3, "#162030");
+      }
+      ctx.strokeStyle = "#235638";
+      ctx.beginPath();
+      ctx.arc(0, 0, 5, 0.5, Math.PI - 0.5);
+      ctx.stroke();
+    }
+    var egg = kind === "easter" && new Path2D("M0 -8C6 -8 10 8 0 8S-6 -8 0 -8Z");
+    function paintedEgg(x, tilt, ink, striped) {
+      ctx.save();
+      ctx.translate(x, 12);
+      ctx.rotate(tilt);
+      ctx.fillStyle = ink;
+      ctx.fill(egg);
+      ctx.clip(egg);
+      glow(-3, -5, 10, "#ffffff80");
+      ctx.strokeStyle = "#fff7e9";
+      ctx.lineWidth = 1.8;
+      if (striped) {
+        line(-7, -2, 7, -2);
+        line(-7, 3, 7, 3);
+      } else {
+        for (var i = -1; i <= 1; i++) {
+          dot(i * 3.7, i ? -2 : -4, 1.3, "#fff7e9");
+          dot(i * 3.7, i ? 4 : 2, 1.3, "#fff7e9");
+        }
+      }
+      oval(-2.5, -5.5, 0.9, 1.5, "#fff9");
+      ctx.restore();
+    }
+    // Groundhog Day nod: the bedside clock trips over to 6:00 before
+    // each repeat. Keep the numerals legible even at the smaller scale.
+    function alarm(cycle) {
+      ctx.save();
+      ctx.translate(14, 13);
+      var flip = Math.min(1, cycle / 0.32);
+      ctx.rotate(0.09 * Math.sin(cycle * 28) * Math.max(0, 1 - cycle));
+      ctx.fillStyle = "#db9071";
+      ctx.fillRect(-13, -7, 26, 14);
+      ctx.fillStyle = "#281f29";
+      ctx.fillRect(-12, -6, 24, 12);
+      ctx.scale(1, Math.max(0.12, Math.abs(1 - 2 * flip)));
+      ctx.fillStyle = "#fff1ce";
+      ctx.textAlign = "center";
+      ctx.font = "bold 9px monospace";
+      ctx.fillText(flip < 0.5 ? "5:59" : "6:00", 0, 3);
+      ctx.restore();
+    }
+    function peeker(t) {
+      var bunny = kind === "easter", dark = "#38222a";
+      var fur = bunny ? (light ? "#e0c7b6" : "#f6e7d9") : "#ad663e";
+      var cream = bunny ? "#fff9ef" : "#ffd199";
+      var cycle = (t + 1) % 8;
+      var up = Math.max(0, Math.min(1, (cycle - 0.18) / 0.8, (7.6 - cycle) / 0.8));
+      var look = Math.sin(t * 1.6);
+      oval(0, 17, 25, 4, bunny ? "#6ba581" : "#925735");
+      if (!bunny) oval(0, 16, 19, 3.5, "#422921");
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-27, -23, 54, 40);
+      ctx.clip();
+      ctx.translate(look * 1.6 + (bunny ? 0 : -7), bunny ? 3 - 3 * Math.pow(Math.max(0, Math.sin(t * 2)), 2) :
+        38 * (1 - up * up * (3 - 2 * up)));
+      oval(0, 14, 12, 11, fur);
+      oval(0, 15, 7, 9, cream);
+      ctx.save();
+      ctx.rotate(look * 0.09);
+      for (var s = -1; s <= 1; s += 2) {
+        if (bunny) {
+          var tilt = s * 0.25 + 0.12 * look;
+          oval(s * 6, -11, 3.8, 10, fur, tilt);
+          oval(s * 6, -11, 1.8, 7.4, "#ed92a5", tilt);
+        } else {
+          dot(s * 10, -7, 4.2, fur);
+          dot(s * 10, -7, 2.4, "#633827");
+        }
+      }
+      oval(0, 2, 13, 10.8, fur);
+      for (var side = -1; side <= 1; side += 2) {
+        var x = side * 5.8 + look;
+        oval(side * 6, 5, 7.5, 5.2, bunny ? cream : "#c9834f");
+        var blink = cycle > 4.2 && cycle < 4.36;
+        oval(x, 0, 1.9, blink ? 0.5 : 2.4, dark);
+        if (!blink) dot(x - 0.55, -0.8, 0.7, "#fff");
+        oval(side * 3, 5.9, 4.2, 3.4, cream);
+        if (!bunny) {
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(side * 0.5 - (side < 0 ? 2 : 0), 8, 2, 3.4);
+        }
+      }
+      oval(0, 4, bunny ? 1.9 : 3.2, 1.9, bunny ? "#e2758b" : dark);
+      if (bunny) {
+        ctx.strokeStyle = "#9c615b";
+        ctx.lineWidth = 1;
+        line(0, 6, 0, 8);
+        for (var j = -1; j <= 1; j += 2) {
+          ctx.beginPath();
+          ctx.moveTo(0, 7);
+          ctx.quadraticCurveTo(1.5 * j, 9, 3 * j, 7);
+          ctx.stroke();
+          oval(8.5 * j, 4, 2.4, 1.4, "#f8aaad");
+        }
+      } else {
+        // Tipped top hat.
+        ctx.translate(-2, -8);
+        ctx.rotate(-0.16);
+        ctx.fillStyle = "#242333";
+        ctx.fillRect(-6, -9, 12, 9);
+        ctx.fillStyle = "#cf4f44";
+        ctx.fillRect(-6, -4, 12, 2.2);
+        oval(0, 0, 10, 1.8, "#272636");
+        ctx.strokeStyle = "#878398";
+        ctx.lineWidth = 1;
+        line(-5.5, -9, 5.5, -9);
+      }
+      ctx.restore();
+      oval(-9, 16, 4, 3, fur);
+      oval(9, 16, 4, 3, fur);
+      ctx.restore();
+      if (bunny) {
+        for (var k = -2; k <= 2; k++) {
+          if (k) oval(k * 11, 15, 1.6, 5, "#73b78a", k * 0.34);
+        }
+        paintedEgg(-17, -0.32, "#eb85ac", false);
+        paintedEgg(18, 0.28, "#77afe5", true);
+        paintedEgg(10, -0.2, "#efb444", false);
+      } else alarm(cycle);
+    }
+    var catHead = kind === "cat" && new Path2D("M-10 -4L-10 -14L-3 -9Q0 -10 4 -9L11 -14L10 -3C13 10 -13 10 -10 -4Z");
+    function blackCat(t) {
+      var fur = "#090911", rim = "#9696c6";
+      // Pace only in the open lane. A long city name leaves room to sit still.
+      var travel = Math.max(0, cx - Math.max(left, conditionEnd) - 33);
+      var phase = t * Math.min(0.74, 100 / Math.max(1, travel));
+      var walk = travel > 8 ? Math.sin(phase) : 0;
+      var facing = travel > 8 ? Math.max(-1, Math.min(1, Math.sin(phase + 0.24) * 5)) : 1;
+      ctx.translate(travel * (Math.cos(phase) - 1) / 2, 0);
+      glow(0, 4, 33, light ? "#b0a3ef66" : "#a7a6f9c4");
+      ctx.beginPath();
+      ctx.moveTo(10 * facing, 8);
+      ctx.bezierCurveTo(28 * facing, 12, (17 + 3 * Math.sin(t * 2)) * facing, -16, 25 * facing, -10 + 3 * Math.cos(t));
+      ctx.lineWidth = 5.4;
+      ctx.strokeStyle = rim;
+      ctx.stroke();
+      ctx.lineWidth = 3.7;
+      ctx.strokeStyle = fur;
+      ctx.stroke();
+      var stride = phase * travel / 8;
+      for (var j = 0; j < 4; j++) {
+        var step = stride + (j % 2) * Math.PI + (j < 2 ? 0 : Math.PI);
+        var hip = (j < 2 ? -9 : 6) + (j % 2) * 4;
+        line(hip, 9, hip + 4 * Math.sin(step) * walk, 17 - Math.max(0, Math.cos(step)) * 3 * Math.abs(walk));
+      }
+      oval(1, 6, 14, 8.5, fur);
+      ctx.translate(-10 * facing, -2 - Math.abs(walk * Math.sin(stride)));
+      ctx.rotate(0.09 * Math.sin(t * 1.6));
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = rim;
+      ctx.stroke(catHead);
+      ctx.fillStyle = fur;
+      ctx.fill(catHead);
+      for (var s = -1; s <= 1; s += 2) {
+        var eye = t % 4.7 > 4.54 ? 0.45 : 2.2;
+        oval(4.5 * s, -2, 2.8, eye, "#ffd655", -s * 0.18);
+        oval(4.5 * s, -2, 0.8, eye, fur);
+        line(7 * s, 1, 13 * s, 0);
+        line(7 * s, 3, 12 * s, 4);
+      }
+      oval(0, 1, 1.3, 0.85, "#f5a4ad");
     }
     function fireworks(t) {
       var p = t % 3.6 / 2;
@@ -2383,79 +2642,150 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         line(Math.cos(a) * r, Math.sin(a) * r + 8 * p * p, Math.cos(a) * r * 0.78, Math.sin(a) * r * 0.78 + 8 * p * p);
       }
     }
+    var bulbColors = light ? ["#de394d", "#dc8e00", "#129964", "#347cf1", "#cd4dad"] :
+      ["#ff5966", "#ffd054", "#46dc92", "#699bff", "#f78acc"];
     function lights(t) {
-      var bulbs = Math.min(18, Math.ceil(w / 30)), colors = ["#ef6060", gold, "#38b987", skyBlue];
-      ctx.strokeStyle = light ? "#658a78" : "#598676";
-      ctx.globalAlpha = 0.55;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.quadraticCurveTo(w / 2, 11, w, 0);
-      ctx.stroke();
-      for (var i = 0; i < bulbs; i++) {
-        var f = (i + 0.5) / bulbs;
-        ctx.globalAlpha = 0.65 + 0.25 * Math.sin(t * 1.5 + i);
-        dot(w * f, 22 * f * (1 - f) + 2, 2.2, colors[i % 4]);
+      var split = Math.max(controls / 2, Math.min(left + 12, controls * 0.75));
+      var cord = light ? "#3b725d" : "#698876";
+      var k = 0;
+      for (var j = 0; j < 2; j++) {
+        var startX = j ? split : 0, span = j ? controls - split : split;
+        // Shallow, miniature lights over the title, a deeper swoop in
+        // open space. Wrapped names need the full top edge for text.
+        var small = startX < left;
+        var sag = small ? 1.5 : 11;
+        var n = Math.min(9, Math.ceil(span / 22));
+        ctx.globalAlpha = 0.85;
+        ctx.strokeStyle = cord;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(startX, 0);
+        ctx.quadraticCurveTo(startX + span / 2, sag * 2, startX + span, 0);
+        ctx.stroke();
+        for (var i = 0; i < n; i++, k++) {
+          var f = (i + 0.5) / n, x = startX + span * f;
+          var y = 4 * sag * f * (1 - f);
+          var c = bulbColors[k % bulbColors.length];
+          var pulse = 0.76 + 0.24 * Math.sin(t * 2 + k * 1.7);
+          ctx.save();
+          ctx.translate(x, y);
+          if (small) ctx.scale(0.7, 0.62);
+          ctx.rotate((f - 0.5) * 0.42);
+          ctx.globalAlpha = pulse * (x < left && nowTop > 40 ? 0.28 : 1);
+          ctx.fillStyle = cord;
+          ctx.fillRect(-1.7, 0, 3.4, 3.5);
+          glow(0, 6, 10 + 5 * pulse, c + "bd");
+          oval(0, 6, 3, 4.1, c);
+          oval(-0.9, 4.9, 0.85, 1.4, "#fffee9");
+          ctx.restore();
+        }
+      }
+    }
+    var leaf = kind === "wind" && new Path2D("M-7 1Q-3 -7 8 -2Q4 5 -7 1Z");
+    function wind(t) {
+      var flow = t + 0.42 * Math.sin(1.3 * t);
+      var n = Math.min(12, Math.ceil(w / 38));
+      for (var i = 0; i < n; i++) {
+        var length = 56 + (i % 4) * 15 + 10 * Math.cos(t * 1.3);
+        var x = (w + length + 16) * ((flow * 0.24 + i / n + 0.025 * Math.sin(t + i)) % 1) - 12;
+        var y = h * (0.14 + (i * 0.391 % 1) * 0.7) + 5 * Math.sin(t * 2 + i);
+        var bend = 12 * Math.sin(i * 5 + flow * 3);
+        var curl = i % 4 === 2;
+        var g = ctx.createLinearGradient(x - length, 0, x + (curl ? 14 : 0), 0);
+        g.addColorStop(0, light ? "#18699400" : "#bae8ff00");
+        g.addColorStop(0.84, light ? "#186994" : "#bae8ff");
+        g.addColorStop(1, light ? "#18699400" : "#bae8ff00");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.5;
+        ctx.globalAlpha = 0.57 * Math.min(visibility(x - 14, y), 0.3 + visibility(x - length * 0.6, y));
+        ctx.beginPath();
+        ctx.moveTo(x - length, y);
+        ctx.bezierCurveTo(x - length * 0.55, y + bend, x - 24, y - bend, x, y);
+        if (curl) {
+          ctx.bezierCurveTo(x + 13, y + 2, x + 9, y - 15, x + 1, y - 11);
+          ctx.quadraticCurveTo(x - 3, y - 9, x, y - 6);
+        }
+        ctx.stroke();
+        if (i % 4 !== 3) continue;
+        ctx.save();
+        ctx.globalAlpha = 0.92 * visibility(x, y);
+        ctx.translate(x, y);
+        ctx.rotate(0.9 * Math.sin(t * 3 + i));
+        ctx.scale(1, 0.88 + 0.27 * Math.cos(t * 4 + i));
+        ctx.fillStyle = i === 7 ? "#df9844" : "#82ac59";
+        ctx.fill(leaf);
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = light ? "#556832" : "#fff4ba";
+        line(-9, 2, 4, -1);
+        ctx.restore();
+      }
+    }
+    function bats(t) {
+      var n = Math.min(6, Math.ceil(w / 96));
+      for (var i = 0; i < n; i++) {
+        var p = (t / 8 + (i + 0.4) / n + 0.025 * Math.sin(t + i)) % 1;
+        var a = p * tau * 1.6 + i * 2, beat = t * (13 + i * 0.6) + i * 3;
+        var flap = Math.sin(beat);
+        var x = p * (w + 44) - 22;
+        var y = h * (0.47 + 0.18 * Math.sin(a) + 0.08 * Math.sin(2 * a)) + 1.3 * flap;
+        var size = 1.12 - (i % 3) * 0.17;
+        ctx.save();
+        ctx.globalAlpha = 0.86 * visibility(x, y);
+        ctx.translate(x, y);
+        ctx.rotate(0.31 * Math.cos(a) + 0.12 * Math.cos(2 * a));
+        ctx.scale(size, size);
+        var ink = light ? "#251831" : "#c3a1f0";
+        // Fixed ears and body. The wrist leads the tip through the beat,
+        // pulling the scalloped membrane down on each power stroke.
+        var wrist = -6 - 4 * Math.sin(beat + 0.7);
+        var tip = -4 - 8 * flap;
+        ctx.fillStyle = ink;
+        for (var s = -1; s <= 1; s += 2) {
+          ctx.beginPath();
+          ctx.moveTo(0, -3);
+          ctx.lineTo(s * 3, -7);
+          ctx.lineTo(s * 2, -1);
+          ctx.bezierCurveTo(s * 6, wrist, s * 9, wrist, s * 16, tip);
+          ctx.quadraticCurveTo(s * 12, tip + 3, s * 12, 3 + tip * 0.4);
+          ctx.quadraticCurveTo(s * 8, tip * 0.35, s * 7, 4 + tip * 0.22);
+          ctx.quadraticCurveTo(s * 3, 1, 0, 6);
+          ctx.fill();
+        }
+        oval(0, 0, 2.7, 4.8, ink);
+        ctx.restore();
       }
     }
     var shapes = {
       hearts: "M0 5C-12 -3 -4 -8 0 -4C4 -8 12 -3 0 5",
-      shamrocks: "M0 0C-10 7 -9 -6 -2 -2C-7 -10 7 -10 2 -2C9 -6 10 7 1 0L3 6H1Z",
-      bats: "M-10 -5Q-6 -6 -2 -2L-2 -5L0 -3L2 -5L2 -2Q6 -6 10 -5Q7 -3 8 1Q3 -1 0 5Q-3 -1 -8 1Q-7 -3 -10 -5",
-      easter: "M0 -7C5 -7 9 6 0 6C-9 6 -5 -7 0 -7"
+      shamrocks: "M0 0C-10 7 -9 -6 -2 -2C-7 -10 7 -10 2 -2C9 -6 10 7 1 0L3 6H1Z"
     };
     var shape = shapes[kind] && new Path2D(shapes[kind]);
     function garland(t) {
-      var bats = kind === "bats", n = Math.min(7, Math.ceil(w / 72));
+      var n = Math.min(7, Math.ceil(w / 72));
       for (var i = 0; i < n; i++) {
         var phase = (t / 12 + i * 0.618) % 1;
         ctx.save();
         ctx.globalAlpha = 0.38 * Math.sin(phase * Math.PI);
-        ctx.translate(bats ? w * phase : w * (i + 0.5) / n + 7 * Math.sin(t + i),
-          bats ? 14 + 8 * Math.sin(t * 2 + i) + i * 5 : h * (1 - phase));
+        ctx.translate(w * (i + 0.5) / n + 7 * Math.sin(t + i), h * (1 - phase));
         ctx.rotate(0.24 * Math.sin(i + t));
-        if (bats) ctx.scale(1, 0.75 + 0.35 * Math.sin(t * 8 + i));
-        ctx.fillStyle = bats ? (light ? "#382a55" : "#bea4ff") : kind === "hearts" ? "#f54c83" :
-          kind === "shamrocks" ? "#22b574" : ["#ed7fb0", skyBlue, gold][i % 3];
+        ctx.fillStyle = kind === "hearts" ? "#f54c83" : "#22b574";
         ctx.fill(shape);
-        if (kind === "easter") {
-          ctx.strokeStyle = light ? "#584980" : "#fff";
-          line(-4, 0, 4, 0);
-          line(-3, 3, 3, 3);
-        }
         ctx.restore();
-      }
-    }
-    function trails(t) {
-      var meteor = kind === "meteor";
-      ctx.strokeStyle = skyBlue;
-      for (var i = 0; i < 3; i++) {
-        var p = (t / (meteor ? 10 : 6) + i / 3) % 1;
-        if (meteor) {
-          if (p > 0.1) continue;
-          p *= 10;
-          var x = w * (0.4 + 0.19 * i) - 80 * p, y = h * 0.8 * p;
-          ctx.globalAlpha = 0.6 * Math.sin(p * Math.PI);
-          line(x, y, x + 24, y - h * 0.24);
-          dot(x, y, 1.8, skyBlue);
-        } else {
-          ctx.globalAlpha = 0.35 * Math.sin(p * Math.PI);
-          ctx.save();
-          ctx.translate(w * (1 - p), 12 + i * 17);
-          ctx.beginPath();
-          ctx.moveTo(42, 0);
-          ctx.lineTo(0, 0);
-          ctx.arc(0, -5, 5, Math.PI / 2, Math.PI * 2);
-          ctx.stroke();
-          line(12, 5, 30, 5);
-          ctx.restore();
-        }
       }
     }
     function accent(t) {
       ctx.save();
       ctx.globalAlpha = 0.88;
       ctx.lineWidth = 1.4;
-      if (slot) {
+      if (portrait) {
+        ctx.globalAlpha = 1;
+        var tight = conditionEnd > cx - 32;
+        ctx.translate(cx, cy + (tight ? 0 : 4));
+        if (tight) ctx.scale(0.8, 0.8);
+        if (kind === "eclipse") eclipse(t);
+        else if (kind === "cat") blackCat(t);
+        else peeker(t);
+      } else if (slot) {
         ctx.translate(cx, cy);
         if (kind === "pi") {
           ctx.rotate(0.13 * Math.sin(t));
@@ -2463,12 +2793,14 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
           ctx.fillStyle = skyBlue;
           ctx.textAlign = "center";
           ctx.fillText("π", 0, 6);
-        } else if (kind === "frog" || kind === "cat" || kind === "groundhog") character(t);
+        } else if (kind === "frog") frog(t);
         else sunlight(t);
       } else if (shape) garland(t);
       else if (kind === "newYear" || kind === "july4") fireworks(t);
       else if (kind === "lights") lights(t);
-      else if (kind === "wind" || kind === "meteor") trails(t);
+      else if (kind === "wind") wind(t);
+      else if (kind === "bats") bats(t);
+      else if (kind === "goldenHour" || kind === "blueHour" || kind === "meteor") skyLight(t);
       ctx.restore();
     }
     var strike = 0, boltX;
@@ -2504,7 +2836,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       var dt = Math.min(t - last, 80) / 1000;
       last = t;
       ctx.clearRect(0, 0, w, h);
-      if (!precip || slot) accent((t - start) / 1000);
+      if (!precip || slot) accent(Math.max(0, t - start) / 1000);
       var drift = kind === "blizzard" ? 2.6 + 1.2 * Math.sin(t / 750) : heavy ? 0.8 : 0;
       for (var j = 0; j < drops.length; j++) {
         var q = drops[j], step = speed * q.scale * dt;
@@ -2527,7 +2859,9 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         }
       }
       if (kind === "thunder" || hail) lightning(t);
-      if (cut) ctx.clearRect(cut[0], cut[1], cut[2], cut[3]);
+      if (cut && (precip || shape || kind === "newYear" || kind === "july4")) {
+        ctx.clearRect(cut[0], cut[1], cut[2], cut[3]);
+      }
     }
     scene.raf = requestAnimationFrame(frame);
   }
