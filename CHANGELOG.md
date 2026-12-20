@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [124] - 2026 Dec 19
+
+- Accessibility: sheet focus trap, chip touch targets; Swift vectors refresh
+
 ## [123] - 2026 Dec 19
 
 - Audit fixes: reload location, generation token, watchdog cancel, tz, cooldown scope

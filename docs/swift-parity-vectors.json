@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15",
-  "appVersion": 116,
+  "generated": "2026-12-20T02:06:35.785797+00:00",
+  "appVersion": 124,
   "note": "Golden vectors from web core. Swift port must reproduce exactly.",
   "cfg": {
     "HOURS": 48,

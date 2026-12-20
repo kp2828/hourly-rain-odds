@@ -377,7 +377,7 @@ body.sheet-open{overflow:hidden}
   .apphead .sub{font-size:11px}
 }
 @media (max-width:320px){
-  .chip{padding:0 4px;font-size:9.5px;height:26px;min-height:26px}
+  .chip{padding:0 4px;font-size:9.5px;height:36px;min-height:36px}
   .wx-ic{width:16px;height:16px}
   .num{font-size:11px}
   .ghead-cell{font-size:8.5px;padding-left:3px;padding-right:3px}
@@ -461,7 +461,7 @@ body.sheet-open{overflow:hidden}
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
 
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 123 &middot; Built Dec 19, 2026, 8:51 PM ET</div>
+  <div class="verline">Version 124 &middot; Built Dec 19, 2026, 9:07 PM ET</div>
   <div class="foot" id="footNote">Light / Med / Heavy = chance of that rain intensity in the hour. The bar under them is one bar: total filled = chance of rain.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. Place names by <a href="https://www.bigdatacloud.com/" target="_blank" rel="noopener noreferrer">BigDataCloud</a>. No account, no key, nothing tracked.</div></details>
 
@@ -2368,7 +2368,17 @@ else {
   $("settingsBtn").addEventListener("click", openSheet);
   $("sheetDone").addEventListener("click", closeSheet);
   backdrop.addEventListener("click", closeSheet);
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && sheetOpen) { if (sheetPage > 0) showSheetPage(sheetPage - 1); else closeSheet(); } });
+  document.addEventListener("keydown", function (e) {
+    if (!sheetOpen) return;
+    if (e.key === "Escape") { if (sheetPage > 0) showSheetPage(sheetPage - 1); else closeSheet(); return; }
+    if (e.key !== "Tab") return;
+    var f = sheet.querySelectorAll("button:not([disabled]), input:not([disabled]), [tabindex]");
+    var vis = Array.prototype.filter.call(f, function (el) { return el.offsetParent !== null; });
+    if (!vis.length) return;
+    var first = vis[0], last = vis[vis.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
   (function () {
     var startY = null, dy = 0;
     var grab = $("sheetGrab"), head = sheet.querySelector(".sheet-head");
