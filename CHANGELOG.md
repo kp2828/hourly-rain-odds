@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [139] - 2026 Dec 20
+
+- St Patrick beer mugs, Halloween pumpkin orange black
+
 ## [138] - 2026 Dec 20
 
 - Graphics upgrade: sky, groundhog, Easter, bats, lights, cat
