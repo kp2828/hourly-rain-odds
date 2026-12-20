@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [134] - 2026 Dec 20
+
+- CSS sticky day headers, remove JS date bar; Astra robust review fixes
+
 ## [133] - 2026 Dec 20
 
 - Day header stays locked across day boundary
