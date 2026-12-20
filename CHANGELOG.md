@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [130] - 2026 Dec 20
+
+- Current location shows city name (reverse geocode restored)
+
 ## [129] - 2026 Dec 20
 
 - Astra whole-project rewrite; solstice/equinox names; exact-date holiday marks
