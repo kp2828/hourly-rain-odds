@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [142] - 2026 Dec 20
+
+- Remove Easter eggs settings row, 69 always
+
 ## [141] - 2026 Dec 20
 
 - Category toggles Weather Sky Holidays, Easter always
