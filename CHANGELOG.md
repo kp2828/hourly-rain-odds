@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [143] - 2026 Dec 21
+
+- Disable golden and blue hour
+
 ## [142] - 2026 Dec 20
 
 - Remove Easter eggs settings row, 69 always
