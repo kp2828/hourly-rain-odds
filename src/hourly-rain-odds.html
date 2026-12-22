@@ -42,7 +42,6 @@ try {
 <link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com">
 <title>Hourly Rain Odds</title>
 <style>
-
 :root{
   color-scheme:dark;
   --bg:#050607; --panel:#121417; --ink:#eef4f8; --muted:#a8b8c4; --line:#23262b;
@@ -50,7 +49,6 @@ try {
   --chip:#17191d; --phone:#0a0a0c; --phone-head:#0b0d10;
   --snow-ink:#bae6fd;
   --pct-track:rgba(255,255,255,.10);
-
   --focus:#facc15;
   --grid-cols:18% 8% 10% 9.5% 14% 13.5% 13.5% 13.5%;
   --rain-light:#facc15; --rain-med-t:#fb923c; --rain-heavy-t:#f87171;
@@ -98,7 +96,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .wrap{max-width:720px;margin:0 auto;background:var(--phone);min-height:100dvh;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 20px 48px rgba(0,0,0,.45);padding-bottom:calc(10px + env(safe-area-inset-bottom))}
-
 .apphead{position:relative;isolation:isolate;background:var(--phone-head);color:#fff;padding:calc(3px + env(safe-area-inset-top, 0px)) 12px 4px;display:flex;flex-direction:column;gap:0;border-bottom:1px solid var(--line)}
 .stickwrap{position:sticky;top:0;z-index:30;background:var(--phone)}
 .ghead{border-bottom:1px solid var(--line);background:var(--panel)}
@@ -129,7 +126,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :root[data-theme="light"] .now-cond{color:rgba(21,34,45,.85)}
 :root[data-theme="light"] .now-rate{color:#0284c7}
 :root[data-theme="light"] .now-feels{color:#496174}
-/* One palette for condition, outlook, captions and cards. */
 .pt-snow{color:#e0f2fe}
 .pt-rain{color:#38bdf8}
 .pt-drizzle{color:#7dd3fc}
@@ -154,7 +150,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .vtoggle button{border:0;background:transparent;border-radius:999px;padding:0 10px;font-weight:700;font-size:11px;color:var(--muted);height:30px;min-height:30px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
 .vtoggle button.on{background:rgba(255,255,255,.16);color:#fff}
 :root[data-theme="light"] .vtoggle button.on{background:#fff;color:#15222d}
-/* Settings bottom sheet (v95) */
 :root{--sheet:#1c1e22;--sgroup:#26282d;--sline:#33363c;--sval:#8b98a5}
 :root[data-theme="light"]{--sheet:#f2f2f7;--sgroup:#ffffff;--sline:#e3e3e8;--sval:#53657a}
 .sheet-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;transition:opacity .3s ease;z-index:60}
@@ -253,15 +248,12 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .colpill{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--sline);background:var(--chip);color:var(--sval);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .colpill.on{background:var(--blue);border-color:var(--blue);color:#fff}
 body.sheet-open{overflow:hidden}
-/* Optional columns (v95): setting-driven at every width, grid
-   redistributes the freed space. Sky/Temp/Light/Med/Heavy always on. */
 :root[data-cols="h"]{--grid-cols:19% 8.5% 10.5% 10% 0 17.33% 17.33% 17.34%}
 :root[data-cols="h"] .c-wind{display:none}
 :root[data-cols="w"]{--grid-cols:18% 8% 10% 0 14% 16.66% 16.66% 16.68%}
 :root[data-cols="w"] .c-hum{display:none}
 :root[data-cols="none"]{--grid-cols:19% 9% 12% 0 0 20% 20% 20%}
 :root[data-cols="none"] .c-hum,:root[data-cols="none"] .c-wind{display:none}
-
 .locrow{display:flex;align-items:center;gap:5px;padding:4px 12px 0}
 .chips{display:flex;gap:5px;flex-wrap:nowrap;overflow:hidden;flex:1 1 auto;min-width:0}
 .chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:0 9px;font-size:11px;font-weight:700;height:36px;min-height:36px;display:block;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 0;min-width:0;line-height:1}
@@ -276,18 +268,14 @@ body.sheet-open{overflow:hidden}
 .locstatus{padding:6px 12px 0;font-size:11px;line-height:1.4;color:var(--muted)}
 .locstatus.err{color:#fca5a5}
 @keyframes locpulse{0%,100%{opacity:1}50%{opacity:.3}}
-
-
 .notice{overflow-wrap:anywhere;margin:8px 12px 0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:#f2c0a0;font-size:12px;line-height:1.45}
 .notice:empty{display:none}
 .notice p{margin:0}
 .notice p+p{margin-top:5px}
-
 [data-table]{width:100%;min-width:0;background:var(--panel)}
 .ggrid{width:100%;background:var(--panel);font-size:clamp(10.5px,3.2vw,12.5px);font-variant-numeric:tabular-nums}
 .grow,.gsuper{display:grid;grid-template-columns:var(--grid-cols)}
 .cell-hour{grid-column:1}.cell-sky{grid-column:2}.cell-temp{grid-column:3}.cell-hum{grid-column:4}.cell-wind{grid-column:5}.cell-pct-l{grid-column:6}.cell-pct-m{grid-column:7}.cell-pct-h{grid-column:8}
-/* A day's own box limits how far its heading can stick. */
 .gday{
   position:sticky;top:var(--header-height,0px);z-index:20;background:var(--sky);
   font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b8c9d6;
@@ -363,7 +351,6 @@ body.sheet-open{overflow:hidden}
 .srcdetails[open] .srcsum::after{content:" \25b4"}
 .verline{padding:8px 16px 2px;font-size:10.5px;font-weight:700;color:var(--ink);line-height:1.5;text-align:center}
 .credits a{color:#93a7b8}
-
 @media (max-width:430px){
   .sheet-back:not([hidden])~.sheet-done{margin-left:0}
   .sheet-head{padding-inline:12px}
@@ -421,7 +408,6 @@ body.sheet-open{overflow:hidden}
   .vtoggle button{padding:0 6px;font-size:10.5px}
   .foot{padding-left:10px;padding-right:10px}
 }
-
 .stripA{margin:8px 0 0;color:#fff}
 .agrid{display:flex;gap:4px;align-items:stretch}
 .achit{flex:1 1 0;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:6px 2px 5px;text-align:center;min-width:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:3px}
@@ -439,11 +425,8 @@ body.sheet-open{overflow:hidden}
 .arow.pl span{color:var(--rain-light)}.arow.pm span{color:var(--rain-med-t)}.arow.ph span{color:var(--rain-heavy-t)}
 .arow.z{color:var(--muted)}
 .arow.z span{color:inherit}
-
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
 #fxCanvas{position:absolute;top:0;left:0;width:100%;pointer-events:none;z-index:-1}
-/* Keep the horizon behind the moving layer. Fade the sky out at the
-   edges so the temperature and buttons keep their original contrast. */
 #fxCanvas[data-kind="goldenHour"]{
   background:radial-gradient(ellipse 55% 65% at var(--horizon),#ffca68b3,#ff783f52 48%,transparent),
     linear-gradient(#c27ab224,#ff974d45 66%,transparent)}
@@ -499,19 +482,14 @@ body.sheet-open{overflow:hidden}
   </div>
   <div class="ghead" id="headGrid"><div class="gsuper"><span class="gsuper-label">Precipitation odds</span></div><div class="grow ghead-row"><div class="ghead-cell cell-hour">Hour</div><div class="ghead-cell cell-sky wx"><span class="vh">Sky</span></div><div class="ghead-cell cell-temp c-temp" id="tempHeadLabel">Temp</div><div class="ghead-cell cell-hum c-hum">HUM</div><div class="ghead-cell cell-wind c-wind">Wind</div><div class="ghead-cell c-pct cell-pct-l h-light">Light</div><div class="ghead-cell c-pct cell-pct-m h-med">Med</div><div class="ghead-cell c-pct cell-pct-h h-heavy">Heavy</div></div></div>
   </div>
-
   <div class="locstatus" id="locStatus" role="status" aria-live="polite" hidden></div>
-
   <div class="notice" id="notice" aria-atomic="true" role="status" aria-live="polite"></div>
-
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
-
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 146 &middot; Built Dec 21, 2026, 8:51 PM ET</div>
+  <div class="verline">Version 147 &middot; Built Dec 21, 2026, 9:06 PM ET</div>
   <div class="foot" id="footNote">Each percentage counts the share of available ensemble members in that band. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Conditions and amounts come from a separate forecast. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
-
 </main>
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
   <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden inert>
@@ -529,7 +507,7 @@ body.sheet-open{overflow:hidden}
       <div class="sheet-group" role="group" aria-labelledby="effectsTitle">
         <button type="button" class="sheet-row sheet-link effect-row" role="switch" id="stWeather" aria-checked="false" aria-labelledby="weatherLabel" aria-describedby="weatherDesc">
           <span class="tile t-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 14a4 4 0 0 1 0-8 6 6 0 0 1 11.6 1.5A3.7 3.7 0 1 1 19 14M8 13l-2 5m7-5-3 8m8-8-2 5"/></svg></span>
-          <span class="sheet-lab"><span id="weatherLabel">Weather</span><span class="effect-desc" id="weatherDesc">Animate rain, snow, wind and storms.</span></span>
+          <span class="sheet-lab"><span id="weatherLabel">Weather</span><span class="effect-desc" id="weatherDesc">Animate local conditions. Effects are decorative and don’t indicate warnings.</span></span>
           <span class="effect-switch" aria-hidden="true"></span>
         </button>
         <button type="button" class="sheet-row sheet-link effect-row" role="switch" id="stSky" aria-checked="false" aria-labelledby="skyLabel" aria-describedby="skyDesc">
@@ -572,12 +550,7 @@ body.sheet-open{overflow:hidden}
       </div>
     </div></div></div>
   </div>
-<!-- Baked last-resort copy (HRO.pack rows) -->
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797904276783,"src":"om","rows":[[1797901200,41.5,26,6,0,0,0,0,0,0,0,140,0,13.6,32.7],[1797904800,40.9,27,5.8,0,0,0,0,0,0,0,140,0,17.2,32.3],[1797908400,39.2,31,6.7,0,0,0,0,0,0,0,140,0,20.1,30.3],[1797912000,38.4,43,8.3,0,0,0,0,0,0,0,140,0,16.8,29.4],[1797915600,36.6,52,7.3,0,0,0,0,0,0,0,140,0,17,28.3],[1797919200,35.3,58,6.8,0,0,0,0,0,0,0,140,0,10.1,27.4],[1797922800,33.9,61,4.3,0,0,0,0,0,0,0,140,0,9.6,27],[1797926400,32.6,66,5.1,0,0,0,0,0,0,0,140,0,11.2,25.3],[1797930000,31.7,71,5.7,0,0,0,0,0,0,0,140,0,11,24.4],[1797933600,31.5,74,4.7,0,0,0,0,0,0,0,140,0,9.2,24.6],[1797937200,31.5,77,4.1,0,0,0,0,0,0,0,140,0,8.7,25],[1797940800,31.5,77,4.1,0,0,0,0,0,0,0,140,0,8.3,25],[1797944400,32.1,76,3.9,3,1,1,0,0,0,0,140,0,12.1,25.7],[1797948000,36.5,74,5.7,0,1,1,0,0,0,0,140,0,8.5,29.8],[1797951600,39.7,71,5.2,0,1,1,0,0,0,0,140,0,5.1,33.5],[1797955200,42.1,67,3,0,1,1,0,0,0,0,140,0,3.8,37],[1797958800,43.9,60,1.1,0,1,1,0,0,0,0,140,0,4,39.5],[1797962400,45,53,1.1,3,1,1,0,0,0,0,140,0,2.7,40.3],[1797966000,45.9,50,2,3,1,1,0,0,0,0,140,0,7.8,40.7],[1797969600,45.4,51,6.9,3,1,1,0,0,0,0,140,0,9.2,38.1],[1797973200,42.7,58,6.1,3,1,1,0,0,0,0,140,0,8.9,35.9],[1797976800,38.9,66,4.2,2,0,1,0,0,0,0,140,0,8.3,32.7],[1797980400,36.8,73,4.2,1,0,0,0,0,0,0,140,0,7.2,30.7],[1797984000,35.5,78,4,3,0,0,0,0,0,0,140,0,5.1,29.6],[1797987600,34.5,80,2.7,0,0,0,0,0,0,0,140,0,6.5,29.1],[1797991200,33.6,83,3.7,1,0,0,0,0,0,0,140,0,7.2,27.8],[1797994800,33,84,3.4,0,0,0,0,0,0,0,140,0,7.8,27.3],[1797998400,32.8,83,3.2,0,0,0,0,0,0,0,140,0,8.3,27.1],[1798002000,32.9,83,3.8,0,0,1,0,0,0,0,140,0,7.8,27],[1798005600,32.8,84,3.2,0,0,1,0,0,0,0,140,0,7.2,27.1],[1798009200,32.6,85,3,0,0,1,0,0,0,0,140,0,7.6,27],[1798012800,32.7,85,3.4,3,0,1,0,0,0,0,140,0,6.5,27],[1798016400,32.7,86,2.7,0,0,1,0,0,0,0,140,0,7.2,27.3],[1798020000,35,92,3.5,3,0,1,0,0,0,0,140,0,5.6,29.8],[1798023600,37,92,2.9,3,0,1,0,0,0,0,140,0,6.3,32.4],[1798027200,38,90,2.5,3,0,8,0,4,0,0,140,0,8.3,33.6],[1798030800,40.5,91,3,51,1,8,0.016,4,0,0,140,0,12.3,36.4],[1798034400,44.2,92,6.4,3,1,8,0,6,0,0,140,0,15.7,39.5],[1798038000,47.6,87,5.4,3,1,8,0.001,9,0,0,140,0,24,43.7],[1798041600,51.3,87,9.9,3,1,8,0.002,9,0,0,140,0,30.6,46.5],[1798045200,52.5,85,12.7,3,1,8,0.003,9,0,0,140,0,31.3,46.7],[1798048800,52,85,13.9,3,1,12,0,2,0,0,139,0,33.6,45.5],[1798052400,51.9,86,14,3,1,12,0,1,0,0,139,0,34.9,45.4],[1798056000,52.6,85,15.3,3,1,12,0,2,0,0,139,0,35.8,45.7],[1798059600,52.5,87,15,3,1,12,0,7,1,0,140,0,37.4,45.8],[1798063200,52.8,88,16.2,3,0,12,0,8,0,0,140,0,38.5,45.8],[1798066800,53.2,88,16.5,3,0,12,0,9,0,0,140,0,39.4,46.1],[1798070400,53.9,86,17,3,0,69,0,29,3,0,140,0,39.6,46.7]]}</script>
-
-<!-- ======================================================================
-     CORE: pure logic, no DOM. Keep it free of document/window/localStorage access.
-     ====================================================================== -->
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797905182685,"src":"nws","rows":[[1797904800,44,43,8,0,0,0,null,0,0,0,140,0],[1797908400,43,47,8,0,0,0,null,0,0,0,140,0],[1797912000,42,46,8,0,0,0,null,0,0,0,140,0],[1797915600,41,48,7,0,0,0,null,0,0,0,140,0],[1797919200,40,52,7,0,0,0,null,0,0,0,140,0],[1797922800,39,54,7,0,0,0,null,0,0,0,140,0],[1797926400,38,57,6,0,0,0,null,0,0,0,140,0],[1797930000,37,61,6,0,0,0,null,0,0,0,140,0],[1797933600,36,64,6,0,0,0,null,0,0,0,140,0],[1797937200,36,64,5,0,1,0,null,0,0,0,140,0],[1797940800,35,69,5,0,1,2,null,0,0,0,140,0],[1797944400,36,69,5,0,1,2,null,0,0,0,140,0],[1797948000,38,67,5,0,1,2,null,0,0,0,140,0],[1797951600,41,62,5,0,1,2,null,0,0,0,140,0],[1797955200,42,60,3,0,1,2,null,0,0,0,140,0],[1797958800,44,53,2,0,1,2,null,0,0,0,140,0],[1797962400,45,51,2,0,1,1,null,0,0,0,140,0],[1797966000,46,49,2,1,1,1,null,0,0,0,140,0],[1797969600,47,49,3,1,1,1,null,0,0,0,140,0],[1797973200,45,53,5,2,1,1,null,0,0,0,140,0],[1797976800,45,53,5,2,1,1,null,0,0,0,140,0],[1797980400,44,58,3,3,0,1,null,0,0,0,140,0],[1797984000,43,60,3,3,0,0,null,0,0,0,140,0],[1797987600,43,62,2,2,0,0,null,0,0,0,140,0],[1797991200,42,65,2,2,0,0,null,0,0,0,140,0],[1797994800,42,65,2,1,0,0,null,0,0,0,140,0],[1797998400,42,67,2,1,0,0,null,0,0,0,140,0],[1798002000,41,73,3,1,0,0,null,0,0,0,140,0],[1798005600,42,73,3,1,0,0,null,0,0,0,140,0],[1798009200,42,76,3,1,0,0,null,0,0,0,140,0],[1798012800,42,79,3,2,0,0,null,0,0,0,140,0],[1798016400,43,79,3,3,0,1,null,0,0,0,140,0],[1798020000,44,79,3,3,0,1,null,0,0,0,140,0],[1798023600,45,82,5,2,1,1,null,0,0,0,140,0],[1798027200,46,86,6,3,1,12,null,4,0,0,140,0],[1798030800,48,86,7,3,1,12,null,4,0,0,140,0],[1798034400,50,86,8,3,1,12,null,6,0,0,140,0],[1798038000,53,83,9,61,1,16,null,9,0,0,140,0],[1798041600,55,83,10,61,1,16,null,9,0,0,140,0],[1798045200,57,80,13,61,1,16,null,9,0,0,140,0],[1798048800,59,78,14,61,1,28,null,2,0,0,139,0],[1798052400,60,78,15,61,1,28,null,1,0,0,139,0],[1798056000,60,78,16,61,1,28,null,2,0,0,139,0],[1798059600,60,78,16,61,1,28,null,7,1,0,140,0],[1798063200,60,81,16,61,1,28,null,8,0,0,140,0],[1798066800,60,81,16,61,0,28,null,9,0,0,140,0],[1798070400,60,84,16,61,0,76,null,29,3,0,140,0],[1798074000,60,87,17,61,0,76,null,30,3,0,140,0]]}</script>
 <script id="hro-core">
 (function () {
 var HRO = (function () {
@@ -597,10 +570,8 @@ var HRO = (function () {
     BREAKER_MS: 3 * 60 * 1000,
     RETRY_MS: [5 * 60000, 10 * 60000, 20 * 60000]
   };
-
   function num(v) { return (v == null || typeof v !== "number" || !isFinite(v)) ? null : v; }
   function r2(x) { return Math.round(x * 100) / 100; }
-  // Largest remainders keep the three shares equal to the rounded wet total.
   function pct3(l, m, h, n) {
     if (!n) return [0, 0, 0];
     var raw = [l / n * 100, m / n * 100, h / n * 100];
@@ -611,7 +582,6 @@ var HRO = (function () {
     for (var k = 0; k < rem; k++) out[order[k % 3]]++;
     return out;
   }
-
   function validTz(tz) {
     if (typeof tz !== "string" || !tz || tz.length > 64) return null;
     try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return tz; } catch (e) { return null; }
@@ -638,7 +608,6 @@ var HRO = (function () {
       return normLoc({ name: q.get("name") || "Shared location", lat: q.get("lat"), lon: q.get("lon"), tz: q.get("tz"), cc: q.get("cc") });
     } catch (e) { return null; }
   }
-
   function buildQuery(loc) {
     var q = new URLSearchParams();
     q.set("lat", loc.lat.toFixed(2)); q.set("lon", loc.lon.toFixed(2));
@@ -647,12 +616,10 @@ var HRO = (function () {
     if (loc.cc) q.set("cc", loc.cc);
     return "#" + q.toString();
   }
-
   function maybeUS(loc) {
     if (loc.cc) return loc.cc === "US" || loc.cc === "PR" || loc.cc === "GU" || loc.cc === "VI";
     return loc.lat > 17 && loc.lat < 72 && loc.lon > -180 && loc.lon < -64;
   }
-
   function ll(loc) { return "?latitude=" + loc.lat.toFixed(2) + "&longitude=" + loc.lon.toFixed(2); }
   function forecastUrl(loc) {
     return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
@@ -677,13 +644,6 @@ var HRO = (function () {
     return out.length ? out.sort(function (a, b) { return a.ts - b.ts; }) : null;
   }
   function minuteOf(ts, tz) { return +partsAt(ts * 1000, tz, { minute: "numeric" }).minute; }
-
-  // minutely_15 precipitation is a "Preceding 15 minutes sum" per the
-  // Open-Meteo docs (https://open-meteo.com/en/docs, 15-Minutely
-  // Parameter Definition): the value at ts covers ts-900..ts. So the
-  // onset (when rain starts) is ts-900, and the -900 below is correct.
-  // Do not "fix" it to ts. (Hourly precipitation is likewise a
-  // "Preceding hour sum", which is why amt/prob are read at index i+1.)
   function minutelyPack(slots, tz, rows) {
     if (!slots || !slots.length || !tz) return null;
     var now = nowSec(), oi = -1;
@@ -694,7 +654,6 @@ var HRO = (function () {
     if (oi < 0) return null;
     var onsetStart = slots[oi].ts - 900;
     if (onsetStart > now + CFG.HOURS * 3600) return null;
-    // Match the provider's actual hourly interval in fractional-offset zones.
     var row = rows && rows.find(function (r) { return isNowRow(r, onsetStart); });
     if (rows && !row) return null;
     var start = row ? row.ts : onsetStart - minuteOf(onsetStart, tz) * 60;
@@ -703,15 +662,11 @@ var HRO = (function () {
     return { onset: onsetStart, slots: win };
   }
   function slotLabel(ts, tz) { var p = partsAt(ts * 1000, tz, O_HOUR); return p.hour + ":" + p.minute; }
-
   function blankRow(ts) { return { ts: ts, temp: null, hum: null, wind: null, gust: null, code: null, day: null, prob: null, amt: null, l: null, m: null, h: null, n: 0, est: false, feels: null }; }
-
   function rowsFromOpenMeteo(j) {
     var h = j && j.hourly;
     if (!h || !Array.isArray(h.time)) return { rows: [], tz: null };
     var T = h.time, rows = [];
-    // Instantaneous fields describe the row start. Open-Meteo assigns
-    // gust maxima, precipitation codes and totals to the interval end.
     for (var i = 0; i < T.length - 1; i++) {
       if (!Number.isSafeInteger(T[i])) continue;
       var r = blankRow(T[i]), w = i + 1;
@@ -732,8 +687,6 @@ var HRO = (function () {
       }
       rows.push(r);
     }
-    // Current conditions are modeled. Keep the hourly amounts, gusts
-    // and condition code together even when the current sky differs.
     var cur = j.current;
     if (cur && Number.isSafeInteger(cur.time) && cur.time <= nowSec() && nowSec() - cur.time < 1800) {
       var nowS2 = nowSec(), curRow = null;
@@ -746,8 +699,6 @@ var HRO = (function () {
         v = num(cur.wind_speed_10m); if (v != null) curRow.wind = v;
         v = num(cur.is_day); if (v != null) curRow.day = v;
         curRow.currentCode = num(cur.weather_code);
-        // Open-Meteo's sunshine threshold (direct normal irradiance in W/m²).
-        // Daylight or a shower code alone doesn't imply visible sunshine.
         curRow.sunny = num(cur.direct_normal_irradiance_instant) > 120;
       }
     }
@@ -760,12 +711,9 @@ var HRO = (function () {
       }
       if (!sun.length) sun = null;
     }
-    // Minutely slots ride with the forecast (folded in, no separate
-    // request).
     var m15 = parseMinutely(j);
     return { rows: rows, tz: validTz(j.timezone), sun: sun, m15: m15 };
   }
-
   function bandCounts(values) {
     var l = 0, m = 0, h = 0, n = 0;
     for (var k = 0; k < values.length; k++) {
@@ -779,11 +727,7 @@ var HRO = (function () {
   function ensembleMembers(j) {
     var h = j && j.hourly;
     if (!h || !Array.isArray(h.time)) return null;
-    // Only precipitation members from the requested models. Member zero
-    // (control) normally has no member suffix. Ignore summary variables.
     var models = CFG.ENSEMBLE_MODELS.split(","), cols = new Map();
-    // Request and response names can differ. Count a model/member pair
-    // only once even if the response includes both spellings.
     var aliases = new Map([
       ["icon_seamless_eps", "icon_seamless"],
       ["ecmwf_ifs025_ensemble", "ecmwf_ifs025"],
@@ -802,14 +746,11 @@ var HRO = (function () {
       if (unit && unit !== "inch" && unit !== "in") return;
       cols.set(model + ":" + Number(member || 0), h[key]);
     });
-    // An isolated unqualified precipitation column could be deterministic.
     if (h.precipitation && !Array.from(cols.keys()).some(function (id) { return id.startsWith(":") && id !== ":0"; })) cols.delete(":0");
     return cols.size ? { time: h.time, cols: Array.from(cols.values()) } : null;
   }
-
   function applyEnsemble(rows, j) {
     var E = ensembleMembers(j);
-    // Reapplying an incomplete forecast must also clear prior odds.
     rows.forEach(function (r) { r.l = r.m = r.h = null; r.n = 0; r.est = false; });
     if (!E) return 0;
     var idx = new Map();
@@ -826,7 +767,6 @@ var HRO = (function () {
     });
     return filled;
   }
-
   function rowsFromEnsemble(j) {
     var times = j && j.hourly && j.hourly.time;
     if (!Array.isArray(times)) return { rows: [], tz: null };
@@ -834,11 +774,6 @@ var HRO = (function () {
     applyEnsemble(rows, j);
     return { rows: rows, tz: validTz(j.timezone) };
   }
-
-  // Coverage decision, kept pure so it is unit-testable: completeness
-  // (every displayed hour has ensemble odds) is separate from cache
-  // policy (90% coverage is good enough to cache). Anything between
-  // none and complete is partial and must be disclosed, even at 44/48.
   function oddsState(filled, total) {
     if (!total || !filled) return { state: "none", cacheOk: false };
     return {
@@ -846,7 +781,6 @@ var HRO = (function () {
       cacheOk: filled >= Math.ceil(total * 0.9)
     };
   }
-
   var NWS_RULES = [
     [/heavy hail/, 99], [/hail/, 96], [/heavy thunder|severe thunder/, 97], [/thunder|t-storm/, 95],
     [/freezing drizzle/, 56], [/freezing|sleet|ice pellets/, 66], [/heavy snow|blizzard/, 75], [/snow|flurr/, 71],
@@ -881,12 +815,14 @@ var HRO = (function () {
       r.gust = p.windGust ? parseWindMph(p.windGust) : null;
       r.day = p.isDaytime == null ? null : +!!p.isDaytime;
       r.code = nwsCode(p.shortForecast);
+      var hint = /\b(tornado|smoke|blowing dust|dust storm)\b/i.exec(p.shortForecast);
+      if (hint && !/\b(no|possible|chance|risk|isolated|watch|potential)\b/i.test(p.shortForecast))
+        r.phenomenon = /dust/i.test(hint[0]) ? "dust" : hint[0].toLowerCase();
       r.prob = num(p.probabilityOfPrecipitation && p.probabilityOfPrecipitation.value);
       rows.push(r);
     });
     return { rows: rows, tz: validTz(tz) };
   }
-
   var MET_SYM = { clearsky: 0, fair: 1, partlycloudy: 2, cloudy: 3, fog: 45,
     lightrainshowers: 61, lightrain: 61, rainshowers: 63, rain: 63, heavyrainshowers: 65, heavyrain: 65,
     lightsleet: 66, sleet: 66, heavysleet: 67, lightsleetshowers: 66, sleetshowers: 66, heavysleetshowers: 67,
@@ -922,9 +858,7 @@ var HRO = (function () {
     });
     return { rows: rows, tz: validTz(tz) };
   }
-
   function nowSec() { return Math.floor(Date.now() / 1000); }
-
   function visibleRows(rows, now) {
     now = now == null ? nowSec() : now;
     var seen = new Set();
@@ -935,7 +869,6 @@ var HRO = (function () {
     }).sort(function (a, b) { return a.ts - b.ts; }).slice(0, CFG.HOURS);
   }
   function isNowRow(r, now) { now = now == null ? nowSec() : now; return r.ts <= now && now < r.ts + 3600; }
-
   var fmtCache = {};
   function fmt(tz, opts) {
     var k = tz + "|" + JSON.stringify(opts);
@@ -967,9 +900,7 @@ var HRO = (function () {
     if ((a < CFG.MED_MIN && rounded >= CFG.MED_MIN) || (a > CFG.HEAVY_OVER && rounded <= CFG.HEAVY_OVER)) rounded = Math.round(a * 1000) / 1000;
     return rounded + " in";
   }
-
   function total(r) { return r.l == null ? null : r.l + r.m + r.h; }
-
   var F = ["ts", "temp", "hum", "wind", "code", "day", "prob", "amt", "l", "m", "h", "n", "est", "gust", "feels"];
   function rnd(v, d) { if (v == null) return null; var p = Math.pow(10, d); return Math.round(v * p) / p; }
   function pack(rows) {
@@ -984,7 +915,6 @@ var HRO = (function () {
     return arr.filter(Array.isArray).map(function (a) {
       var r = {};
       F.forEach(function (f, i) { r[f] = typeof a[i] === "number" && isFinite(a[i]) ? a[i] : null; });
-      // Discard legacy estimates and corrupt band triples on cache read.
       if (a[12] || !Number.isInteger(r.n) || r.n <= 0 ||
           ![r.l, r.m, r.h].every(function (v) { return Number.isInteger(v) && v >= 0; }) || total(r) > 100) {
         r.l = r.m = r.h = null; r.n = 0;
@@ -993,7 +923,6 @@ var HRO = (function () {
       return r;
     }).filter(function (r) { return r.ts != null; });
   }
-
   function storeNew() { return { v: 3, order: [], e: {} }; }
   function storePut(st, key, entry, max) {
     st.e[key] = entry;
@@ -1002,7 +931,6 @@ var HRO = (function () {
     return st;
   }
   function storeValid(st) { return !!st && st.v === 3 && Array.isArray(st.order) && st.e && typeof st.e === "object" && !Array.isArray(st.e) && st.order.every(function (k) { return typeof k === "string"; }); }
-
   return {
     CFG: CFG, normLoc: normLoc, keyOf: keyOf, sameLoc: sameLoc, parseQuery: parseQuery, buildQuery: buildQuery, maybeUS: maybeUS, validTz: validTz,
     forecastUrl: forecastUrl, ensembleUrl: ensembleUrl, nwsPointsUrl: nwsPointsUrl, metUrl: metUrl, geocodeUrl: geocodeUrl, parseMinutely: parseMinutely, minutelyPack: minutelyPack, slotLabel: slotLabel, minuteOf: minuteOf,
@@ -1015,7 +943,6 @@ var HRO = (function () {
   };
 })();
 if (typeof module !== "undefined" && typeof document === "undefined") {
-  // Legacy CommonJS consumers only. Neither helper is part of the web app.
   module.exports = Object.assign({}, HRO, {
     nominatimLoc: function (r) {
       return r && HRO.normLoc({ name: r.display_name || r.name, short: r.name,
@@ -1034,7 +961,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     }
   });
 } else {
-
   var hroDebug = false;
   try { hroDebug = /[?#&]debug=1(?:&|$)/.test(location.search + location.hash) || localStorage.getItem("hro.debug") === "1"; } catch (e) {}
   if (hroDebug) window.HRO = HRO;
@@ -1042,10 +968,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
 }
 })();
 </script>
-
-<!-- ======================================================================
-     UI: DOM, network, storage, lifecycle.
-     ====================================================================== -->
 <script>
 (function () {
   "use strict";
@@ -1058,13 +980,12 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     notice: $("notice"), tableBox: $("tableBox"),
     strip: $("stripBox"), headStrip: $("headStrip"), wrap: $("wrap")
   };
-
   var LS = { loc: "hro.location.v1", favs: "hro.favs.v1", data: "hro.data.v3", nws: "hro.nws.v1", view: "hro.view.v1", cur: "hro.current.v1", theme: "hro.theme.v1", temp: "hro.temp.v1", cols: "hro.cols.v1", def: "hro.default.v1", geoOff: "hro.geooff.v1", fx: "hro.fx.v2", weather: "hro.weather.v1", sky: "hro.sky.v1", holidays: "hro.holidays.v1" };
+  LS.snow = "hro.nycSnow.v1";
   function lsGet(k) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   lsDel("hro.lastGood.v2");
-
   var MAX_FAVS = 3;
   var DEFAULT_FAVS = [
     { name: "Hoboken, New Jersey", short: "Hoboken", lat: 40.7433, lon: -74.0324, tz: "America/New_York", cc: "US" },
@@ -1085,7 +1006,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     for (var i = 0; i < FAVS.length; i++) if (H.keyOf(FAVS[i]) === k) return FAVS[i];
     return FAVS[0] || null;
   }
-
   var store = lsGet(LS.data);
   if (!H.storeValid(store)) store = H.storeNew();
   function saveStore() {
@@ -1115,7 +1035,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   Object.keys(nwsPoints).forEach(function (k) {
     if (!nwsPoints[k] || !Number.isSafeInteger(nwsPoints[k].at)) delete nwsPoints[k];
   });
-
   var tempMode = "temp", viewMode = "grid", themeChoice = "dark", colHum = true, colWind = true;
   var urlLoc = H.parseQuery(location.hash) || H.parseQuery(location.search);
   var wantsCurrent = !urlLoc || /[?#&]cur=1(?:&|$)/.test(location.hash + location.search);
@@ -1123,7 +1042,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   if (lastNamed && lsGet(LS.cur) === H.keyOf(lastNamed)) lastNamed = null;
   var currentLoc = (!wantsCurrent && urlLoc) || defaultLoc() || lastNamed || H.normLoc(DEFAULT_FAVS[0]);
   var isCurrentMode = false;
-
   function settingsSuffix() {
     var p = [];
     if (tempMode === "feels") p.push("t=feels");
@@ -1134,13 +1052,11 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   function writeUrl(loc) {
     try {
-      // Reload current mode by requesting a new fix. Never embed GPS in a shared URL.
       var hash = isCurrentMode || wantsCurrent ? "#cur=1" : H.buildQuery(loc);
       history.replaceState(null, "", location.pathname + hash + settingsSuffix());
     } catch (e) {}
   }
   function writeSettingsUrl() { if (view) writeUrl(currentLoc); }
-
   var inflight = {}, breakers = {};
   function mkErr(msg, extra) { var e = new Error(msg); for (var k in extra) e[k] = extra[k]; return e; }
   function hostOf(url) { try { return new URL(url).host; } catch (e) { return url; } }
@@ -1166,11 +1082,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     var key = url + (o.force ? "#force" : "");
     if (inflight[key]) return inflight[key];
     var ctl = new AbortController(), timedOut = false;
-    /* Hard deadline: reject at the timeout even if aborting does not
-       settle the fetch. Some desktop webviews blackhole the connection
-       and never answer the abort, which used to leave the load pending
-       forever ("Loading live weather…" with nothing populating). The
-       race below guarantees every request settles. */
     var rejectHard = null;
     var hard = new Promise(function (res, rej) { rejectHard = rej; });
     var timer = setTimeout(function () {
@@ -1183,9 +1094,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       rejectHard(mkErr("Request aborted", { aborted: true, code: "ABORTED" }));
     };
     if (o.signal) o.signal.addEventListener("abort", onOuter);
-    /* Deferred call: a synchronous fetch() throw (some sandboxed
-       webviews) must become a rejection the fallback chain can
-       handle, not an exception that kills the load mid-startup. */
     var fp = Promise.resolve().then(function () {
       return fetch(url, { cache: "no-store", signal: ctl.signal, credentials: "omit" });
     })
@@ -1219,14 +1127,10 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   function getWithRetry(url, o) {
     return getJSON(url, o).catch(function (e) {
-      /* No retry after a timeout: the service (or the path to it) is
-         hanging, and a second attempt just doubles the stall before
-         the fallback chain can paint. */
       if (offlineNow() || e.aborted || e.breaker || e.timeout || e.status === 429 || e.status === 503 || (e.status >= 400 && e.status < 500)) throw e;
       return new Promise(function (res) { setTimeout(res, 1500); }).then(function () { return getJSON(url, o); });
     });
   }
-
   function saveNwsPoints() {
     var now = Date.now(), week = 7 * 864e5;
     Object.keys(nwsPoints).forEach(function (k) { if (now - (nwsPoints[k].at || 0) > week) delete nwsPoints[k]; });
@@ -1236,12 +1140,10 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   function nwsBase(loc, o) {
     var k = H.keyOf(loc), pt = nwsPoints[k], week = 7 * 864e5, cc = loc.cc || "";
-
     var noneFresh = !!(pt && pt.none && pt.cc === cc && Date.now() - pt.at < (cc ? week : 3600000));
     var pointP = ((pt && !pt.none && Date.now() - pt.at < week && typeof pt.url === "string" && pt.url.indexOf("https://api.weather.gov/") === 0) || noneFresh) ? Promise.resolve(pt) :
       getJSON(H.nwsPointsUrl(loc), o).then(function (j) {
         var p = j && j.properties;
-
         if (!p || typeof p.forecastHourly !== "string" || p.forecastHourly.indexOf("https://api.weather.gov/") !== 0) throw mkErr("NWS: no forecast URL for this point", { code: "NWS_NO_URL" });
         var v = { url: p.forecastHourly, tz: p.timeZone, at: Date.now() };
         nwsPoints[k] = v; saveNwsPoints(); return v;
@@ -1254,9 +1156,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       return getJSON(v.url, o).then(function (j) { return H.rowsFromNws(j, v.tz); });
     });
   }
-
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  // A single classification for the header, precipitation captions and effects.
   var weather = Object.create(null);
   function condition(codes, icon, label, fx, type) {
     codes.forEach(function (c) { weather[c] = { icon: icon, label: label, fx: fx, type: type }; });
@@ -1275,14 +1175,12 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   condition([95, 98], "thunder", "Thunderstorm", "thunder", "Thunderstorm");
   condition([97], "thunder", "Heavy thunderstorm", "thunder", "Thunderstorm");
   condition([96, 99], "thunder", "Thunderstorm with hail", "hail", "Thunderstorm");
-
   function wxKind(r, isDay) {
     var c = r.code;
     if (c === 0 || c === 1) return [isDay ? "sun" : "moon", c ? "Mainly clear" : "Clear"];
     if (c === 2) return [isDay ? "psun" : "pmoon", "Partly cloudy"];
     return weather[c] ? [weather[c].icon, weather[c].label] : ["unknown", "Conditions unavailable"];
   }
-
   var ICON = (function () {
     var cl = '<path d="M7 18h9.2a3.8 3.8 0 0 0 .7-7.5A5.5 5.5 0 0 0 6.2 12 3.2 3.2 0 0 0 7 18z" fill="#8e9aa3"/>';
     var cs = '<path d="M9 19h8a3.2 3.2 0 0 0 .6-6.3A4.8 4.8 0 0 0 8.6 14 2.8 2.8 0 0 0 9 19z" fill="#8e9aa3"/>';
@@ -1328,7 +1226,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     if (kind === "unknown") return '<span aria-hidden="true">—</span>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[kind] || ICON.cloud) + "</svg>";
   }
-
   function wetHour(r) {
     return r.amt >= CFG.LIGHT_MIN || H.total(r) >= CFG.NEXT_RAIN_MIN;
   }
@@ -1343,7 +1240,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     return null;
   }
   function outlook(rows, tz, now) {
-    // Member shares describe a forecast interval, never an observation.
     var onset = view.m15 && view.m15.onset;
     for (var r of rows) {
       var timed = onset != null && onset + 900 > now && onset >= r.ts && onset < r.ts + 3600;
@@ -1360,7 +1256,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     })) return '<span class="verdict">Below 20% each hour</span>';
     return "";
   }
-
   var busy = false;
   function renderHead(rows, tz, now, nowRow) {
     var cityName = (view.loc.name || view.loc.short).split(",")[0];
@@ -1368,7 +1263,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     el.currentTag.hidden = !isCurrentMode || (!view.loc.approx && cityName === "Current location");
     el.currentTag.textContent = "current";
     document.title = "Rain odds · " + cityName;
-
     var p = H.partsAt(Date.now(), tz, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", hour12: true });
     var nowTxt = (p.weekday + ", " + p.month + " " + p.day + " · " + p.hour + ":" + p.minute + " " + p.dayPeriod).replace(/ /g, "\u00a0");
     var parts = ['<span class="head-now">' + esc(nowTxt) + "</span>"];
@@ -1404,12 +1298,16 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         el.now.innerHTML = nh;
       } else { el.now.innerHTML = ""; }
     } else { el.now.innerHTML = ""; }
-    // Only today's event can animate. Keep advance notices in the callout.
     fxHoliday = dayMarks(now, tz, view.loc, true)[0] || null;
+    if (effects.holidays && (!fxHoliday || !fxHoliday[2]) && !view.saved && nowRow && inNYC(view.loc) &&
+        weather[nowRow.code] && weather[nowRow.code].type === "Snow" && firstSnow(now, tz)) {
+      fxHoliday = ["First snow in NYC", "❄️", "firstSnow"];
+    }
+    if (fxHoliday && fxHoliday[2] === "coney" && H.localHour(now, tz) >= 12 &&
+        skyAt(now, nowRow || {}, view.loc, view.sun).day === 0) fxHoliday = FX_DATES["7-4"];
     var holMark = fxHoliday, holWhen = "";
     if (!holMark && effects.holidays) {
       var today = H.dayKey(now, tz);
-      // Use local calendar dates, including 23- and 25-hour days.
       var local = H.partsAt(now * 1000, tz, { year: "numeric", month: "numeric", day: "numeric" });
       var tomorrow = H.dayKey(Date.UTC(+local.year, local.month - 1, +local.day + 1) / 1000, "UTC");
       var seen = today;
@@ -1437,7 +1335,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     fxRow = view.saved ? null : nowRow;
     syncFx();
   }
-
   function n0(v, suf) { return v == null ? "&mdash;" : Math.round(v) + suf; }
   function isLightTheme() { return document.documentElement.getAttribute("data-theme") === "light"; }
   function tempColor(v) {
@@ -1512,8 +1409,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       '<span class="stack-seg m" style="width:' + Math.min(100, Math.max(0, r.m)) + '%"></span>' +
       '<span class="stack-seg h" style="width:' + Math.min(100, Math.max(0, r.h)) + '%"></span></span></div>';
   }
-  // CSS handles scrolling in the document or an embedded scrollport.
-  // Only the space occupied by the sticky header needs measuring.
   var stickyHead = $("stickwrap"), columns = $("headGrid"), headerObserver;
   function sizeHeader() {
     var height = stickyHead.getBoundingClientRect().height || columns.getBoundingClientRect().height;
@@ -1527,14 +1422,12 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     window.addEventListener("resize", sizeHeader);
     if (document.fonts) document.fonts.ready.then(sizeHeader);
   }
-
   function partsOf(ts, tz, weekday) { return H.partsAt(ts * 1000, tz, { weekday: weekday, month: "short", day: "numeric" }); }
   function dayHeadLabel(ts, tz) {
     var p = partsOf(ts, tz, "long");
     return p.weekday + " — " + p.month + " " + p.day;
   }
   var HOL_WD = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-  // Local calendar name, icon and optional canvas scene.
   var FX_DATES = {
     "1-1": ["New Year's Day", "🎉", "newYear"],
     "2-2": ["Groundhog Day", "groundhog", "groundhog"],
@@ -1556,7 +1449,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     if (isEaster(+p.year, +p.month, +p.day)) return ["Easter", "🐰", "easter"];
     return FX_DATES[date];
   }
-  // Share the stocking silhouette between the calendar pills and the mantel.
   var stockingBody = "M9 5H20V15Q20 18 17 19L9 22.5C3 25 0 16 5 14L9 12Z";
   var stockingCuff = "M9 1H20Q22 1 22 3V5Q22 7 20 7H9Q7 7 7 5V3Q7 1 9 1Z";
   function calendarIcon(icon) {
@@ -1596,10 +1488,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     if (wd === 4 && mo === 11 && d >= 22 && d <= 28) return ["Thanksgiving", "🦃"];
     return null;
   }
-  // Actual Super Bowl dates, pulled from the NFL's announced schedule (via NBC Sports / FB Schedules) and cached here; refresh once a year when the next date is announced. Not computed from a rule.
   var SUPER_BOWL = { 2025: [2, 9], 2026: [2, 8], 2027: [2, 14], 2028: [2, 13], 2029: [2, 11], 2030: [2, 10] };
-  // UTC instants, March through December. Convert before matching the
-  // local day. Source: https://www.astropixels.com/ephemeris/soleq2001.html
   var SEASONS = {
     2024: ["03-20T03:07", "06-20T20:51", "09-22T12:44", "12-21T09:20"],
     2025: ["03-20T09:02", "06-21T02:42", "09-22T18:20", "12-21T15:03"],
@@ -1615,6 +1504,38 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     2035: ["03-20T19:03", "06-21T12:33", "09-23T04:39", "12-22T01:31"]
   };
   var SEASON_LABELS = [["Spring equinox", "🌱"], ["Summer solstice", "☀️"], ["Fall equinox", "🍂"], ["Winter solstice", "❄️"]];
+  function inNYC(loc) {
+    return Math.hypot((loc.lat - 40.71) * 111, (loc.lon + 74.01) * 84) <= 25;
+  }
+  var snowDay = lsGet(LS.snow);
+  function firstSnow(now, tz) {
+    var p = H.partsAt(now * 1000, tz, { year: "numeric", month: "numeric", day: "numeric" });
+    var month = +p.month, day = month + "-" + p.day;
+    if (month > 4 && month < 10) return false;
+    var season = (+p.year - (month < 5)) + "/";
+    if (typeof snowDay !== "string" || !snowDay.startsWith(season)) {
+      snowDay = season + day;
+      lsSet(LS.snow, snowDay);
+    }
+    return snowDay === season + day;
+  }
+  function nycEvent(y, mo, d, wd) {
+    if (mo === 5) {
+      if (d <= 7 && wd === 0) return ["Five Boro Bike Tour", "🚲", "fiveBoro"];
+      if (d <= 7 && wd === 1) return ["Met Gala", "👗", "metGala"];
+      if (d === 23) return ["NYPL birthday", "📚", "nypl"];
+      if (d === 24) return ["Brooklyn Bridge anniversary", "🌉", "brooklyn"];
+    }
+    if (mo === 6) {
+      if (y === 2027 && d === 26) return ["Cyclone centennial", "🎢", "cyclone"];
+      if (wd === 6 && d >= 18 && d <= 24) return ["Mermaid Parade", "🧜‍♀️", "mermaid"];
+    }
+    if (mo === 7 && d === 4) return ["Coney Island Hot Dog Contest", "🌭", "coney"];
+    if (mo === 10 && d === 25) return ["Staten Island Ferry anniversary", "⛴️", "ferry"];
+    if (mo === 11 && wd === 0 && d <= 7) return ["NYC Marathon", "🏃", "marathon"];
+    if (wd === 3 && ((mo === 11 && d >= 28) || (mo === 12 && d <= 4)))
+      return ["Rockefeller Center Tree Lighting", "🎄", "rockefeller"];
+  }
   function dayMarks(ts, tz, loc, fullCalendar) {
     if (!effects.holidays) return [];
     var isUS = H.maybeUS(loc);
@@ -1622,13 +1543,13 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     var y = +p.year, mo = +p.month, d = +p.day, wd = HOL_WD[p.weekday];
     var out = [];
     if (!y || !mo || !d || wd == null) return out;
-    // Show the full calendar on its local day without adding new advance notices.
+    var nyc = fullCalendar && inNYC(loc) && nycEvent(y, mo, d, wd);
+    if (nyc) out.push(nyc);
     var hol = (isUS && usHoliday(p)) || (fullCalendar && calendarEvent(p, loc));
     if (hol) out.push(hol);
     if (isUS) {
       var sb = SUPER_BOWL[y];
       if (sb && mo === sb[0] && d === sb[1]) out.push(["Super Bowl Sunday", "🏈"]);
-      // Check the actual zone change, including places that skip DST.
       if (wd === 0 && (mo === 3 || mo === 11)) {
         var utc = Date.UTC(y, mo - 1, d) / 1000;
         var elapsed = (H.localHour(utc + 15 * 3600, tz) - H.localHour(utc + 3 * 3600, tz) + 24) % 24;
@@ -1653,8 +1574,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     return h + ":" + m + (p.dayPeriod === "PM" ? "p" : "a");
   }
   var GRID_OPEN = '<div class="ggrid" role="group" aria-describedby="footNote" aria-label="Hourly weather and precipitation odds">';
-  // Keep unchanged hours and headings in place across refreshes. Each
-  // heading and all of its rows share one containing block for sticky.
   function applyGridBlocks(days) {
     var grid = el.tableBox.querySelector(".ggrid[role]");
     if (!grid) {
@@ -1737,7 +1656,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       }
       var info = wxInfo(r, tz);
       var now1 = !view.saved && r === nowRow;
-
       var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
       var hsub = sub ? '<span class="hsub ' + precipClass(r) + '">' + esc(sub) + "</span>" : "";
       blockHtml += '<div role="group" aria-label="' + H.shortDay(r.ts, tz) + " " + H.hourLabel(r.ts, tz) +
@@ -1765,7 +1683,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     });
     applyGridBlocks(days);
   }
-
   function arow(label, v, cls) {
     return '<div class="arow ' + cls + (!v ? " z" : "") + '"><i aria-hidden="true">' + label[0] +
       '</i><span class="vh">' + label + ' </span><span>' + (v == null ? "&mdash;" : v + "%") + "</span></div>";
@@ -1796,7 +1713,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     h += "</div>";
     if (stripHtml !== h || !el.strip.firstChild) { el.strip.innerHTML = h; stripHtml = h; }
   }
-
   var view = null, stripHtml = "", lastRender = 0;
   function render() {
     if (!view) return;
@@ -1822,9 +1738,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   var notes = {};
   var noteCodes = {};
   function setNote(k, text, code) { notes[k] = text || ""; noteCodes[k] = code || ""; drawNotes(); }
-  // Plain-language reason for an error, for the visible note. The
-  // structured code stays in data-err for machines/agents; the user
-  // sees this, not the code.
   function plainWhy(e) {
     var code = (e && e.code) || "";
     if (navigator.onLine === false || /OFFLINE/.test(code)) return "no internet connection";
@@ -1866,10 +1779,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     });
     syncLocRow();
   }
-
   var loadSeq = 0, loadCtl = null, retryTimer = null, retryN = 0;
   function clearRetry() { clearTimeout(retryTimer); retryTimer = null; }
-
   function breakerWait() {
     var WEATHER_HOSTS = { "api.open-meteo.com": 1, "ensemble-api.open-meteo.com": 1, "api.weather.gov": 1, "api.met.no": 1 };
     var now = Date.now(), wait = 0;
@@ -1878,7 +1789,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   function scheduleRetry() {
     if (retryTimer || retryN >= CFG.RETRY_MS.length) return;
-
     var delay = Math.max(CFG.RETRY_MS[retryN], breakerWait());
     retryTimer = setTimeout(function () {
       retryTimer = null;
@@ -1886,9 +1796,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       if (!document.hidden && !busy) { retryN++; load(currentLoc); }
     }, delay);
   }
-
   function tzFor(loc, tz) { return H.validTz(tz) || loc.tz || "UTC"; }
-
   function sourceLabel(src) {
     return src === "nws" ? "NWS" : src === "met" ? "MET Norway" : src === "ens" ? "Ensemble only" : "";
   }
@@ -1912,9 +1820,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     busy = true;
     setNote("saved", saved ? savedNotice(saved) + " Updating…" : "", "CACHED");
     render();
-
-    // Each request has its own hard deadline. Render either useful answer
-    // immediately, then join only this generation's data by hour start.
     var base = null, ensemble = null, baseError, oddsError, src = "om";
     var baseDone = false, oddsDone = false;
     function needRows(b) {
@@ -1996,7 +1901,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       render();
       if (busy) return;
       $("forecastStatus").textContent = view.loc.name + " forecast updated. " + filled + " hours with ensemble odds.";
-      // Preserve a useful last good snapshot through a degraded refresh.
       if (!saved || (base && coverage.cacheOk && rows.length >= saved.rows.length) ||
           (!saved.rows.some(function (r) { return r.n; }) && filled)) putEntry(loc, view);
       if (!base || coverage.state !== "complete" || src !== "om" || incomplete) scheduleRetry();
@@ -2010,7 +1914,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         .then(function () { oddsDone = true; paint(); })
     ]);
   }
-
   function learnTz(loc, tz) {
     loc.tz = tz;
     if (loc === currentLoc) writeUrl(loc);
@@ -2034,7 +1937,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     writeUrl(loc);
     load(loc);
   }
-
   function placeName(r) {
     var p = [r.name];
     if (r.admin1 && r.admin1 !== r.name) p.push(r.admin1);
@@ -2048,7 +1950,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       }).filter(Boolean);
     });
   }
-
   var locStatus = $("locStatus"), locating = false, locStatusTimer = null;
   function setLocStatus(msg, isErr, sticky) {
     if (locStatusTimer) { clearTimeout(locStatusTimer); locStatusTimer = null; }
@@ -2078,14 +1979,12 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     setLocStatus(
       quiet ? "" : "Showing weather for your current location.");
   }
-
   function coordsLoc(lat, lon) {
     var loc = H.normLoc({ name: "Current location", short: "Here", lat: lat, lon: lon });
     if (!loc) return null;
     var match = FAVS.find(function (f) { return H.sameLoc(f, loc); });
     return match ? Object.assign({}, match) : loc;
   }
-
   function nameCoordsLoc(loc) {
     if (loc.name !== "Current location") return Promise.resolve(null);
     var url = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=" + loc.lat.toFixed(2) + "&longitude=" + loc.lon.toFixed(2) + "&localityLanguage=en";
@@ -2107,7 +2006,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       if (!loc) return failed();
       loc.approx = true;
       applyCurrentLoc(loc, true);
-      
     }, failed);
   }
   function locate(auto) {
@@ -2140,7 +2038,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     }
   }
   currentBtn.addEventListener("click", function () { locate(false); });
-
   var vtG = $("vtGrid"), vtH = $("vtHourly");
   function setViewMode(m) {
     viewMode = m;
@@ -2154,7 +2051,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   vtH.addEventListener("click", function () { setViewMode("hourly"); });
   $("stGrid").addEventListener("click", function () { setViewMode("grid"); });
   $("stHourly").addEventListener("click", function () { setViewMode("hourly"); });
-
   var stTemp = $("stTemp"), stFeels = $("stFeels"), tempHeadLabel = $("tempHeadLabel");
   function syncTempToggle() {
     var feels = tempMode === "feels";
@@ -2173,7 +2069,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   stTemp.addEventListener("click", function () { setTempMode("temp"); });
   stFeels.addEventListener("click", function () { setTempMode("feels"); });
-
   var colHumBtn = $("colHumBtn"), colWindBtn = $("colWindBtn");
   function applyCols() {
     var c = (colHum ? "h" : "") + (colWind ? "w" : "");
@@ -2187,946 +2082,1076 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); if (view) render(); });
   colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); if (view) render(); });
-  // Preserve the former combined opt-in until each category has its own choice.
-  var legacyFx = lsGet(LS.fx) === true;
-  function savedEffect(key, fallback) {
-    var value = lsGet(key);
-    return typeof value === "boolean" ? value : fallback;
+  var legacyFx=lsGet(LS.fx)===true;
+  function savedEffect(key,fallback) {
+    var value=lsGet(key);
+    return typeof value==="boolean" ? value : fallback;
   }
-  var effects = {
-    weather: savedEffect(LS.weather, legacyFx),
-    sky: savedEffect(LS.sky, legacyFx),
-    holidays: savedEffect(LS.holidays, true)
+  var effects={
+    weather: savedEffect(LS.weather,legacyFx),
+    sky: savedEffect(LS.sky,legacyFx),
+    holidays: savedEffect(LS.holidays,true)
   };
-  // Calendar events can still appear without a live weather row.
-  var fxRow = null, fxHoliday = null, fxScene = null;
-  var fxMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-  var fxHead = document.querySelector(".apphead"), fxMark = $("fxMark");
-  // Gregorian Easter (Meeus/Jones/Butcher), evaluated in the forecast calendar.
-  function isEaster(y, month, day) {
-    var floor = Math.floor, a = y % 19, b = floor(y / 100), c = y % 100;
-    var f = floor((b + 8) / 25), g = floor((b - f + 1) / 3);
-    var h = (19 * a + b - floor(b / 4) - g + 15) % 30;
-    var l = (32 + 2 * (b % 4) + 2 * floor(c / 4) - h - c % 4) % 7;
-    var n = h + l - 7 * floor((a + 11 * h + 22 * l) / 451) + 114;
-    return month === floor(n / 31) && day === n % 31 + 1;
+  var fxRow=null,fxHoliday=null,fxScene=null;
+  var fxMotion=window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  var fxHead=document.querySelector(".apphead"),fxMark=$("fxMark");
+  function isEaster(y,month,day) {
+    var floor=Math.floor,a=y%19,b=floor(y/100),c=y%100;
+    var f=floor((b+8)/25),g=floor((b-f+1)/3);
+    var h=(19*a+b-floor(b/4)-g+15)%30;
+    var l=(32+2*(b%4)+2*floor(c/4)-h-c%4)%7;
+    var n=h+l-7*floor((a+11*h+22*l)/451)+114;
+    return month===floor(n/31) && day===n%31+1;
   }
   function calendarFx(now) {
-    var kind = fxHoliday[2];
-    if (kind === "newYearEve" || kind === "newYear" || kind === "july4") {
-      var day = skyAt(now, fxRow || {}, view.loc, view.sun).day;
-      var hour = H.localHour(now, view.tz);
-      if (kind === "newYearEve") {
-        // Match the weather icon's local-hour fallback without a forecast.
-        if (day == null) day = +(hour >= 6 && hour < 18);
+    var kind=fxHoliday[2];
+    if (kind==="newYearEve" || kind==="newYear" || kind==="july4") {
+      var hour=H.localHour(now,view.tz);
+      if ((kind==="newYearEve" && hour===23) ||
+          (kind==="newYear" && hour===0 && +H.partsAt(now*1000,view.tz,{ minute: "numeric" }).minute<15))
+        return "ballDrop";
+      var day=skyAt(now,fxRow || {},view.loc,view.sun).day;
+      if (kind==="newYearEve") {
+        if (day==null) day=+(hour>=6 && hour<18);
         if (day) return "countdown";
-        return hour >= 12 ? "newYear" : null;
+        return hour>=12 ? "newYear" : null;
       }
-      // Jan 1 before sunrise, July 4 after sunset.
-      if (day !== 0) return null;
-      if (kind === "newYear") return hour < 12 ? kind : null;
-      return hour >= 12 ? kind : null;
+      if (day!==0) return null;
+      if (kind==="newYear") return hour<12 ? kind : null;
+      return hour>=12 ? kind : null;
     }
     return kind;
   }
-
-  var DEG = Math.PI / 180;
-  // Fred Espenak, NASA GSFC, https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html
-  // UTC date -> reference TT hour, delta T (s), tan f1, polynomials for x, y, d, l1, mu.
-  var ECLIPSES = {
-    "2024-04-08": [18, 70.6, 0.0046683, [-0.318157,0.5117105,0.0000326,-0.0000085], [0.219747,0.2709586,-0.0000594,-0.0000047], [7.5862,0.014844,-0.000002], [0.535813,0.0000618,-0.0000128], [89.59122,15.004084]],
-    "2025-03-29": [11, 71, 0.0046823, [-0.402783,0.50941,0.0000416,-0.0000084], [0.965641,0.2788346,-0.0000723,-0.0000048], [3.56602,0.015538,-0.000001], [0.535765,-0.0000533,-0.0000129], [343.83157,15.004364]],
-    "2025-09-21": [20, 71.1, 0.0046583, [-0.390002,0.4531641,0.0000024,-0.0000064], [-1.001816,-0.2521622,0.0000456,0.0000032], [0.36472,-0.0156,0], [0.562492,0.0000909,-0.0000102], [121.78191,15.004772]],
-    "2026-02-17": [12, 71.2, 0.0047320, [0.322033,0.4827116,-0.0000336,-0.0000049], [-0.926964,0.2355386,0.0001168,-0.0000033], [-11.8793,0.014049,0.000002], [0.557719,-0.0001181,-0.0000111], [356.51443,15.001985]],
-    "2026-08-12": [18, 71.4, 0.0046141, [0.475593,0.5189288,-0.0000773,-0.0000088], [0.771161,-0.2301664,-0.0001245,0.0000037], [14.79667,-0.012065,-0.000003], [0.537954,0.000094,-0.0000121], [88.74776,15.003093]],
-    "2027-02-06": [16, 71.6, 0.0047426, [0.111743,0.4664823,-0.0000325,-0.0000032], [-0.273277,0.203184,0.0001025,-0.0000025], [-15.54794,0.012383,0.000004], [0.571927,-0.0000653,-0.0000101], [56.49306,15.000512]],
-    "2027-08-02": [10, 71.7, 0.0046064, [-0.019645,0.5447105,-0.0000444,-0.0000091], [0.160063,-0.2111569,-0.0001217,0.0000037], [17.76247,-0.010181,-0.000004], [0.530596,0.0000138,-0.0000128], [328.42249,15.002093]],
-    "2028-01-26": [15, 71.9, 0.0047501, [-0.205226,0.4742711,-0.0000377,-0.000007], [0.340278,0.1738579,0.0000968,-0.000002], [-18.72825,0.010073,0.000005], [0.574116,0.000042,-0.0000099], [41.8912,14.998972]],
-    "2028-07-22": [3, 72.1, 0.0046016, [-0.1543,0.5449941,-0.0000226,-0.0000095], [-0.58638,-0.1746077,-0.0001022,0.0000029], [20.18231,-0.007974,-0.000005], [0.535236,-0.0000859,-0.0000123], [223.37866,15.001018]],
-    "2029-01-14": [17, 72.2, 0.0047541, [-0.407345,0.5081627,-0.0000396,-0.0000077], [0.981051,0.1455276,0.0000923,-0.000002], [-21.16301,0.00724,0.000006], [0.562665,0.0001189,-0.0000108], [72.69289,14.997629]],
-    "2029-06-12": [4, 72.3, 0.0046048, [-0.010734,0.5247594,0.0000101,-0.0000067], [1.295406,-0.0176371,-0.0002058,4e-7], [23.15931,0.00259,-0.000005], [0.556661,-0.0001027,-0.0000104], [240.03554,14.999201]],
-    "2029-07-11": [16, 72.4, 0.0045994, [-0.137212,0.525257,-0.0000092,-0.0000066], [-1.427119,-0.1280404,-0.0000767,0.0000019], [22.00245,-0.005424,-0.000006], [0.548755,-0.0001269,-0.000011], [58.60257,15.000009]],
-    "2029-12-05": [15, 72.5, 0.0047446, [-0.063748,0.5766308,-0.0000036,-0.0000092], [-1.059709,-0.0140158,0.0002296,0], [-22.44545,-0.005054,0.000006], [0.540641,0.0000699,-0.0000129], [47.30986,14.997174]],
-    "2030-06-01": [6, 76.9, 0.0046120, [-0.269346,0.5056356,0.0000191,-0.0000058], [0.551976,0.0210146,-0.0001586,-1e-7], [22.0613,0.005582,-0.000006], [0.566149,-0.000013,-0.0000097], [270.53992,14.999707]],
-    "2030-11-25": [7, 77.3, 0.0047361, [0.0442,0.5787731,0.0000157,-0.0000099], [-0.392726,-0.0551896,0.0001744,8e-7], [-20.761,-0.007989,0.000005], [0.538213,-0.0000379,-0.000013], [288.27457,14.99836]]
+  var DEG=Math.PI/180;
+  var ECLIPSES={
+    "2024-04-08": [18,70.6,0.0046683,[-0.318157,0.5117105,0.0000326,-0.0000085],[0.219747,0.2709586,-0.0000594,-0.0000047],[7.5862,0.014844,-0.000002],[0.535813,0.0000618,-0.0000128],[89.59122,15.004084]],
+    "2025-03-29": [11,71,0.0046823,[-0.402783,0.50941,0.0000416,-0.0000084],[0.965641,0.2788346,-0.0000723,-0.0000048],[3.56602,0.015538,-0.000001],[0.535765,-0.0000533,-0.0000129],[343.83157,15.004364]],
+    "2025-09-21": [20,71.1,0.0046583,[-0.390002,0.4531641,0.0000024,-0.0000064],[-1.001816,-0.2521622,0.0000456,0.0000032],[0.36472,-0.0156,0],[0.562492,0.0000909,-0.0000102],[121.78191,15.004772]],
+    "2026-02-17": [12,71.2,0.0047320,[0.322033,0.4827116,-0.0000336,-0.0000049],[-0.926964,0.2355386,0.0001168,-0.0000033],[-11.8793,0.014049,0.000002],[0.557719,-0.0001181,-0.0000111],[356.51443,15.001985]],
+    "2026-08-12": [18,71.4,0.0046141,[0.475593,0.5189288,-0.0000773,-0.0000088],[0.771161,-0.2301664,-0.0001245,0.0000037],[14.79667,-0.012065,-0.000003],[0.537954,0.000094,-0.0000121],[88.74776,15.003093]],
+    "2027-02-06": [16,71.6,0.0047426,[0.111743,0.4664823,-0.0000325,-0.0000032],[-0.273277,0.203184,0.0001025,-0.0000025],[-15.54794,0.012383,0.000004],[0.571927,-0.0000653,-0.0000101],[56.49306,15.000512]],
+    "2027-08-02": [10,71.7,0.0046064,[-0.019645,0.5447105,-0.0000444,-0.0000091],[0.160063,-0.2111569,-0.0001217,0.0000037],[17.76247,-0.010181,-0.000004],[0.530596,0.0000138,-0.0000128],[328.42249,15.002093]],
+    "2028-01-26": [15,71.9,0.0047501,[-0.205226,0.4742711,-0.0000377,-0.000007],[0.340278,0.1738579,0.0000968,-0.000002],[-18.72825,0.010073,0.000005],[0.574116,0.000042,-0.0000099],[41.8912,14.998972]],
+    "2028-07-22": [3,72.1,0.0046016,[-0.1543,0.5449941,-0.0000226,-0.0000095],[-0.58638,-0.1746077,-0.0001022,0.0000029],[20.18231,-0.007974,-0.000005],[0.535236,-0.0000859,-0.0000123],[223.37866,15.001018]],
+    "2029-01-14": [17,72.2,0.0047541,[-0.407345,0.5081627,-0.0000396,-0.0000077],[0.981051,0.1455276,0.0000923,-0.000002],[-21.16301,0.00724,0.000006],[0.562665,0.0001189,-0.0000108],[72.69289,14.997629]],
+    "2029-06-12": [4,72.3,0.0046048,[-0.010734,0.5247594,0.0000101,-0.0000067],[1.295406,-0.0176371,-0.0002058,4e-7],[23.15931,0.00259,-0.000005],[0.556661,-0.0001027,-0.0000104],[240.03554,14.999201]],
+    "2029-07-11": [16,72.4,0.0045994,[-0.137212,0.525257,-0.0000092,-0.0000066],[-1.427119,-0.1280404,-0.0000767,0.0000019],[22.00245,-0.005424,-0.000006],[0.548755,-0.0001269,-0.000011],[58.60257,15.000009]],
+    "2029-12-05": [15,72.5,0.0047446,[-0.063748,0.5766308,-0.0000036,-0.0000092],[-1.059709,-0.0140158,0.0002296,0],[-22.44545,-0.005054,0.000006],[0.540641,0.0000699,-0.0000129],[47.30986,14.997174]],
+    "2030-06-01": [6,76.9,0.0046120,[-0.269346,0.5056356,0.0000191,-0.0000058],[0.551976,0.0210146,-0.0001586,-1e-7],[22.0613,0.005582,-0.000006],[0.566149,-0.000013,-0.0000097],[270.53992,14.999707]],
+    "2030-11-25": [7,77.3,0.0047361,[0.0442,0.5787731,0.0000157,-0.0000099],[-0.392726,-0.0551896,0.0001744,8e-7],[-20.761,-0.007989,0.000005],[0.538213,-0.0000379,-0.000013],[288.27457,14.99836]]
   };
-  function localEclipse(now, loc) {
-    var utc = new Date(now * 1000).toISOString().slice(0, 10);
-    var e = ECLIPSES[utc];
+  function localEclipse(now,loc) {
+    var utc=new Date(now*1000).toISOString().slice(0,10);
+    var e=ECLIPSES[utc];
     if (!e) return false;
-    var t = (now % 86400 + e[1]) / 3600 - e[0];
-    if (Math.abs(t) > 4) return false;
-    function value(a) { return a.reduceRight(function (v, c) { return v * t + c; }, 0); }
-    // Project the observer onto the plane of the penumbra. A global
-    // eclipse date alone doesn't tell us whether this city is inside it.
-    var u = Math.atan(0.99664719 * Math.tan(loc.lat * DEG));
-    var s = 0.99664719 * Math.sin(u), c = Math.cos(u);
-    var d = value(e[5]) * DEG, hour = (value(e[7]) + loc.lon - e[1] / 239.346) * DEG;
-    var x = c * Math.sin(hour), y = s * Math.cos(d) - c * Math.cos(hour) * Math.sin(d);
-    var z = s * Math.sin(d) + c * Math.cos(hour) * Math.cos(d);
-    return z > 0 && Math.hypot(value(e[3]) - x, value(e[4]) - y) < value(e[6]) - z * e[2];
+    var t=(now%86400+e[1])/3600-e[0];
+    if (Math.abs(t)>4) return false;
+    function value(a) { return a.reduceRight(function (v,c) { return v*t+c; },0); }
+    var u=Math.atan(0.99664719*Math.tan(loc.lat*DEG));
+    var s=0.99664719*Math.sin(u),c=Math.cos(u);
+    var d=value(e[5])*DEG,hour=(value(e[7])+loc.lon-e[1]/239.346)*DEG;
+    var x=c*Math.sin(hour),y=s*Math.cos(d)-c*Math.cos(hour)*Math.sin(d);
+    var z=s*Math.sin(d)+c*Math.cos(hour)*Math.cos(d);
+    return z>0 && Math.hypot(value(e[3])-x,value(e[4])-y)<value(e[6])-z*e[2];
   }
-
-  // USNO https://aa.usno.navy.mil/faq/sun_approx and /faq/GAST
-  // Use the actual rise/set pair for daylight and the horizon crossing.
-  // The Sun's altitude sets the length of twilight at this latitude.
-  function skyAt(now, row, loc, sun) {
-    var days = now / 86400 - 10957.5, anomaly = (357.529 + 0.98560028 * days) * DEG;
-    var longitude = 280.459 + 0.98564736 * days + 1.915 * Math.sin(anomaly) + 0.020 * Math.sin(2 * anomaly);
-    var lat = loc.lat * DEG, decl = Math.asin(Math.sin(23.439 * DEG) * Math.sin(longitude * DEG));
-    var sky = { day: row.day, phase: null, meteor: false };
-    var nearest = Infinity;
+  function skyAt(now,row,loc,sun) {
+    var days=now/86400-10957.5,anomaly=(357.529+0.98560028*days)*DEG;
+    var longitude=280.459+0.98564736*days+1.915*Math.sin(anomaly)+0.020*Math.sin(2*anomaly);
+    var lat=loc.lat*DEG,decl=Math.asin(Math.sin(23.439*DEG)*Math.sin(longitude*DEG));
+    var sky={ day: row.day,phase: null,meteor: false };
+    var nearest=Infinity;
     (sun || []).forEach(function (pair) {
-      var rise = pair[0], set = pair[1];
-      if (!(rise > 0 && set > rise && set - rise < 86400)) return;
-      var morning = now < (rise + set) / 2, delta = now - (morning ? rise : set);
-      if (Math.abs(delta) >= nearest || Math.abs(delta) > 43200) return;
-      nearest = Math.abs(delta);
-      sky.day = +(now >= rise && now < set);
-      // At either horizon crossing the Sun's center is about 0.833° below
-      // the horizon. Use the measured day length for the hour angle there.
-      var angle = Math.PI * (set - rise) / 86400;
-      var offset = (morning ? -1 : 1) * delta * Math.PI / 43200;
-      var altitude = Math.asin(Math.sin(-0.833 * DEG) + Math.cos(lat) * Math.cos(decl) *
-        (Math.cos(angle + offset) - Math.cos(angle))) / DEG;
-      // Give the horizon motif five minutes on each side of the event.
-      sky.phase = nearest <= 300 ? (morning ? "sunrise" : "sunset") :
-        null /* golden/blue hour disabled Dec 21, revisit later */;
+      var rise=pair[0],set=pair[1];
+      if (!(rise>0 && set>rise && set-rise<86400)) return;
+      var morning=now<(rise+set)/2,delta=now-(morning ? rise : set);
+      if (Math.abs(delta)>=nearest || Math.abs(delta)>43200) return;
+      nearest=Math.abs(delta);
+      sky.day=+(now>=rise && now<set);
+      var angle=Math.PI*(set-rise)/86400;
+      var offset=(morning ? -1 : 1)*delta*Math.PI/43200;
+      var altitude=Math.asin(Math.sin(-0.833*DEG)+Math.cos(lat)*Math.cos(decl)*
+        (Math.cos(angle+offset)-Math.cos(angle)))/DEG;
+      sky.phase=nearest<=300 ? (morning ? "sunrise" : "sunset") : null;
     });
-    if (sky.day === 0 && !sky.phase && row.code <= 1) {
-      // IMO shower maxima (J2000 solar longitude, radiant RA/Dec in degrees).
-      // https://www.imo.net/files/meteor-shower/cal2027.pdf table 5.
-      var solar = (longitude - 0.00003824 * days) % 360;
-      var sidereal = (18.697375 + 24.065709824279 * days) * 15 + loc.lon;
-      sky.meteor = [[283.15,230,49], [140,48,58], [208,95,16], [235.27,152,22], [262.2,112,33], [270.7,217,76]]
+    if (sky.day===0 && !sky.phase && row.code<=1) {
+      var solar=(longitude-0.00003824*days)%360;
+      var sidereal=(18.697375+24.065709824279*days)*15+loc.lon;
+      sky.meteor=[[283.15,230,49],[140,48,58],[208,95,16],[235.27,152,22],[262.2,112,33],[270.7,217,76]]
         .some(function (peak) {
-          if (Math.abs(solar - peak[0]) > 0.5) return false;
-          var dec = peak[2] * DEG;
-          return Math.sin(lat) * Math.sin(dec) + Math.cos(lat) * Math.cos(dec) * Math.cos((sidereal - peak[1]) * DEG) > 0;
+          if (Math.abs(solar-peak[0])>0.5) return false;
+          var dec=peak[2]*DEG;
+          return Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos((sidereal-peak[1])*DEG)>0;
         });
     }
     return sky;
   }
-  function forecastFx(row, now) {
-    // Match the high wind band in windColor. Never infer wind from snow.
-    var code = row.code, windy = Math.round(row.wind) > 20;
-    if (code === 0 || code === 1 || code === 2) {
-      if (effects.sky) {
-        var sky = skyAt(now, row, view.loc, view.sun);
-        if (sky.day === 1 && localEclipse(now, view.loc)) return "eclipse";
-        if (sky.phase) return sky.phase;
-        if (sky.meteor) return "meteor";
-      }
-      return effects.weather && windy ? "wind" : null;
+  function regionalFx(r,now) {
+    var loc=view.loc,lat=loc.lat,lon=loc.lon,c=r.code;
+    var type=weather[c] && weather[c].type;
+    if (r.phenomenon==="tornado") return "tornado";
+    if (type) {
+      if ((c===65 || c===82 || type==="Thunderstorm") && r.amt>=1.5) return "flashFlood";
+      if (lat>=36 && lat<=46 && lon>=-77 && lon<=-66 &&
+          (type==="Snow" || type==="Rain") && r.wind>=25 && r.gust>=40 &&
+          r.temp!=null && r.temp<=45 && r.amt>=0.1) return "noreaster";
+      return null;
+    }
+    if (r.amt>=CFG.LIGHT_MIN) return null;
+    if (r.phenomenon) return r.phenomenon;
+    if (c==null || c<0 || c>3) return null;
+    if (r.hum!=null && r.hum<=20 && r.wind>=25 && r.gust>=40 && r.temp>=65) {
+      var month=+H.partsAt(now*1000,view.tz,{ month: "numeric" }).month;
+      if (lat>=32.5 && lat<=35 && lon>=-120 && lon<=-116 && (month>=9 || month<=4))
+        return "santaAna";
+      if (lat>=31 && lat<=38 && lon>=-116 && lon<=-103) return "dust";
+    }
+    if (r.day===1 && c<=2 && (r.temp>=100 || (r.temp>=90 && r.feels>=105))) return "heat";
+  }
+  function forecastFx(row,now) {
+    var code=row.code,windy=Math.round(row.wind)>20;
+    var clear=code===0 || code===1 || code===2;
+    if (clear && effects.sky) {
+      var sky=skyAt(now,row,view.loc,view.sun);
+      if (sky.day===1 && localEclipse(now,view.loc)) return "eclipse";
+      if (sky.phase) return sky.phase;
+      if (sky.meteor) return "meteor";
     }
     if (!effects.weather) return null;
-    var kind = weather[code] && weather[code].fx;
-    if (kind === "blizzard" && !windy) return "snow";
-    if (code >= 80 && code <= 82 && row.sunny && skyAt(now, row, view.loc, view.sun).day === 1) return "sunShower";
+    var regional=regionalFx(row,now);
+    if (regional) return regional;
+    if (clear && windy) return "wind";
+    var kind=weather[code] && weather[code].fx;
+    if (kind==="blizzard" && !windy) return "snow";
+    if (code>=80 && code<=82 && row.sunny && skyAt(now,row,view.loc,view.sun).day===1) return "sunShower";
     return kind;
   }
   function stopFx() {
     if (!fxScene) return;
     cancelAnimationFrame(fxScene.raf);
     fxScene.canvas.remove();
-    fxScene = null;
+    fxScene=null;
   }
   function syncFx() {
-    var active = view && !document.hidden && document.visibilityState !== "hidden" && !(fxMotion && fxMotion.matches);
-    var now = H.nowSec(), code = null;
-    // Calendar scenes take priority and never inherit precipitation from the current row.
-    var kind = active && fxHoliday && calendarFx(now);
+    var active=view && !document.hidden && document.visibilityState!=="hidden" && !(fxMotion && fxMotion.matches);
+    var now=H.nowSec(),code=null;
+    var kind=active && fxHoliday && calendarFx(now);
     if (!kind && active && fxRow && (effects.weather || effects.sky)) {
-      code = fxRow.code;
-      kind = forecastFx(fxRow, now);
+      code=fxRow.code;
+      kind=forecastFx(fxRow,now);
     }
-    var meteorNote = $("meteorNote");
-    meteorNote.hidden = kind !== "meteor";
-    var portrait = ["eclipse", "groundhog", "easter", "goalie", "july4", "stockings"].indexOf(kind) >= 0;
-    var slot = portrait || ["sunShower", "sunrise", "sunset", "frog", "pi", "shamrocks", "bats", "countdown"].indexOf(kind) >= 0;
-    var mark = active && fxHoliday && !kind ? fxHoliday[1] : "";
-    if (fxMark.dataset.icon !== mark) {
-      fxMark.dataset.icon = mark;
-      fxMark.innerHTML = calendarIcon(mark);
+    var meteorNote=$("meteorNote");
+    meteorNote.hidden=kind!=="meteor";
+    var city=["nypl","cyclone","ferry","metGala","marathon","mermaid","firstSnow",
+      "brooklyn","rockefeller","fiveBoro","coney","ballDrop"].indexOf(kind)>=0;
+    var portrait=city || ["eclipse","groundhog","easter","goalie","july4","stockings","tornado","heat"].indexOf(kind)>=0;
+    var slot=portrait || ["sunShower","sunrise","sunset","frog","pi","shamrocks","bats","countdown"].indexOf(kind)>=0;
+    var mark=active && fxHoliday && !kind ? fxHoliday[1] : "";
+    if (fxMark.dataset.icon!==mark) {
+      fxMark.dataset.icon=mark;
+      fxMark.innerHTML=calendarIcon(mark);
     }
-    fxMark.classList.toggle("slot", slot);
-    fxMark.classList.toggle("portrait", portrait);
-    fxMark.hidden = !mark && !slot;
+    fxMark.classList.toggle("slot",slot);
+    fxMark.classList.toggle("portrait",portrait);
+    fxMark.hidden=!mark && !slot;
     if (!kind) { stopFx(); return; }
-
-    // Keep the drawing below the safe area and above the holiday/date line.
-    var top = fxHead.querySelector(".ahead-top").offsetTop;
-    var inset = Math.max(0, top - 3);
-    var bottom = !meteorNote.hidden ? meteorNote : el.hol.hidden ? el.sub : el.hol;
-    var w = fxHead.clientWidth, h = bottom.offsetTop - inset;
-    var temp = el.now.querySelector(".now-temp");
-    var cut = temp && [temp.offsetLeft - 3, temp.offsetTop - inset - 2, temp.offsetWidth + 6, temp.offsetHeight + 4];
-    var cx = fxMark.offsetLeft + fxMark.offsetWidth / 2, cy = fxMark.offsetTop - inset + fxMark.offsetHeight / 2;
-    // Measure once per sync. Let moving artwork use the space between the
-    // location and the controls, even when the current tag wraps.
-    var controls = $("refreshBtn").offsetLeft;
-    var left = Math.max(el.name.offsetLeft + el.name.offsetWidth, el.currentTag.offsetLeft + el.currentTag.offsetWidth);
-    var nowTop = el.now.offsetTop - inset;
-    var conditionLabel = el.now.lastElementChild;
-    var conditionEnd = conditionLabel ? conditionLabel.offsetLeft + conditionLabel.offsetWidth : left;
-    var sunX = controls - 44;
-    var horizon = conditionEnd > sunX - 26 && left < sunX - 26 ? nowTop - 12 : h * 0.74;
-    var dpr = Math.min(2, window.devicePixelRatio || 1);
-    var nightRain = kind === "rain" && H.localHour(now, view.tz) === 0;
-    var light = isLightTheme();
-    var key = [kind, code, w, h, cx, cy, cut, left, controls, top, nowTop, conditionEnd, dpr, light, nightRain].join("|");
-    if (fxScene && fxScene.key === key) return;
+    var top=fxHead.querySelector(".ahead-top").offsetTop;
+    var inset=Math.max(0,top-3);
+    var bottom=!meteorNote.hidden ? meteorNote : el.hol.hidden ? el.sub : el.hol;
+    var w=fxHead.clientWidth,h=bottom.offsetTop-inset;
+    var temp=el.now.querySelector(".now-temp");
+    var cut=temp && [temp.offsetLeft-3,temp.offsetTop-inset-2,temp.offsetWidth+6,temp.offsetHeight+4];
+    var cx=fxMark.offsetLeft+fxMark.offsetWidth/2,cy=fxMark.offsetTop-inset+fxMark.offsetHeight/2;
+    var controls=$("refreshBtn").offsetLeft;
+    var left=Math.max(el.name.offsetLeft+el.name.offsetWidth,el.currentTag.offsetLeft+el.currentTag.offsetWidth);
+    var nowTop=el.now.offsetTop-inset;
+    var conditionLabel=el.now.lastElementChild;
+    var conditionEnd=conditionLabel ? conditionLabel.offsetLeft+conditionLabel.offsetWidth : left;
+    var sunX=controls-44;
+    var horizon=conditionEnd>sunX-26 && left<sunX-26 ? nowTop-12 : h*0.74;
+    var dpr=Math.min(2,window.devicePixelRatio || 1);
+    var nightRain=kind==="rain" && H.localHour(now,view.tz)===0;
+    var light=isLightTheme();
+    var gale=kind==="santaAna" || kind==="noreaster";
+    var force=gale ? Math.min(2,fxRow.wind/25) : 1;
+    var key=[kind,code,force,view.tz,w,h,cx,cy,cut,left,controls,top,nowTop,conditionEnd,dpr,light,nightRain].join("|");
+    if (fxScene && fxScene.key===key) return;
     stopFx();
-    if (!w || h <= 0) return;
-    var canvas = document.createElement("canvas");
-    canvas.id = "fxCanvas";
-    canvas.setAttribute("aria-hidden", "true");
-    canvas.dataset.kind = kind;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    canvas.style.top = inset + "px";
-    canvas.style.height = h + "px";
-    canvas.style.setProperty("--horizon", sunX + "px " + horizon + "px");
-    var ctx = canvas.getContext("2d");
+    if (!w || h<=0) return;
+    var canvas=document.createElement("canvas");
+    canvas.id="fxCanvas";
+    canvas.setAttribute("aria-hidden","true");
+    canvas.dataset.kind=kind;
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    canvas.style.top=inset+"px";
+    canvas.style.height=h+"px";
+    canvas.style.setProperty("--horizon",sunX+"px "+horizon+"px");
+    var ctx=canvas.getContext("2d");
     if (!ctx) return;
-    ctx.scale(canvas.width / w, canvas.height / h);
+    ctx.scale(canvas.width/w,canvas.height/h);
     fxHead.appendChild(canvas);
-    var scene = fxScene = { key: key, canvas: canvas, raf: 0 };
-    var snow = kind === "snow" || kind === "blizzard", hail = kind === "hail";
-    var heavy = [65, 75, 82, 86, 97, 99].indexOf(code) >= 0;
-    var fine = kind === "drizzle" || code === 56 || code === 57;
-    var ice = snow || hail || kind === "freezing";
-    var color = light ? (ice ? "#506990" : "#0369a1") :
+    var scene=fxScene={ key: key,canvas: canvas,raf: 0 };
+    var precip=weather[code] && weather[code].type;
+    var snow=precip==="Snow",hail=kind==="hail";
+    var heavy=kind==="flashFlood" || kind==="noreaster" || [65,75,82,86,97,99].indexOf(code)>=0;
+    var fine=kind==="drizzle" || code===56 || code===57;
+    var ice=snow || hail || kind==="freezing";
+    var color=light ? (ice ? "#506990" : "#0369a1") :
       ice ? "#eefaff" : nightRain ? "#b7adff" : "#8bceff";
-    ctx.strokeStyle = ctx.fillStyle = color;
-    ctx.lineCap = "round";
-    var drops = [], random = Math.random;
-    var precip = weather[code] && weather[code].type;
-    var count = precip ? Math.min(60, Math.ceil(w / (heavy ? 7 : fine ? 16 : 11))) : 0;
-    var speed = snow ? (heavy ? 38 : 18) : fine ? 42 : hail ? 135 : heavy ? 185 : 110;
-    for (var i = 0; i < count; i++) {
-      drops.push({ x: random() * w, y: random() * h, scale: 0.55 + random() * 0.7 });
+    ctx.strokeStyle=ctx.fillStyle=color;
+    ctx.lineCap="round";
+    var drops=[],random=Math.random;
+    var count=precip ? Math.min(60,Math.ceil(w/(heavy ? 7 : fine ? 16 : 11))) : 0;
+    var speed=snow ? (heavy ? 38 : 18) : fine ? 42 : hail ? 135 : heavy ? 185 : 110;
+    for (var i=0; i<count; i++) {
+      drops.push({ x: random()*w,y: random()*h,scale: 0.55+random()*0.7 });
     }
-
-    var tau = Math.PI * 2, gold = light ? "#c27808" : "#ffcf61", skyBlue = light ? "#3362ac" : "#95caff";
-    function dot(x, y, r, ink) {
-      ctx.fillStyle = ink;
+    var tau=Math.PI*2,gold=light ? "#c27808" : "#ffcf61",skyBlue=light ? "#3362ac" : "#95caff";
+    function startPath(x,y) {
       ctx.beginPath();
-      ctx.arc(x, y, r, 0, tau);
+      ctx.moveTo(x,y);
+    }
+    function box(x,y,width,height,ink) {
+      ctx.fillStyle=ink;
+      ctx.fillRect(x,y,width,height);
+    }
+    function dot(x,y,r,ink) {
+      ctx.fillStyle=ink;
+      ctx.beginPath();
+      ctx.arc(x,y,r,0,tau);
       ctx.fill();
     }
-    function line(x, y, x2, y2) {
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.lineTo(x2, y2);
+    function line(x,y,x2,y2) {
+      startPath(x,y);
+      ctx.lineTo(x2,y2);
       ctx.stroke();
     }
-    // The small foreground motifs use the existing mark's space beside the
-    // controls. Reserve it in layout so a long location never runs under one.
     function sunlight(t) {
-      var horizon = kind === "sunrise" || kind === "sunset";
-      var ink = kind === "sunset" ? (light ? "#db5537" : "#ff9972") : gold;
+      var horizon=kind==="sunrise" || kind==="sunset";
+      var ink=kind==="sunset" ? (light ? "#db5537" : "#ff9972") : gold;
       if (horizon) {
-        ctx.strokeStyle = ink;
-        line(-12, 6, 12, 6);
-        line(-6, 9, 6, 9);
+        ctx.strokeStyle=ink;
+        line(-12,6,12,6);
+        line(-6,9,6,9);
         ctx.beginPath();
-        ctx.rect(-15, -14, 30, 19);
+        ctx.rect(-15,-14,30,19);
         ctx.clip();
-        var phase = t % 9 / 9;
-        ctx.globalAlpha = Math.min(1, 8 * phase, 8 * (1 - phase));
-        ctx.translate(0, 8 - 10 * (kind === "sunrise" ? phase : 1 - phase));
+        var phase=t%9/9;
+        ctx.globalAlpha=Math.min(1,8*phase,8*(1-phase));
+        ctx.translate(0,8-10*(kind==="sunrise" ? phase : 1-phase));
       }
-      dot(0, 0, 6, ink);
-      ctx.rotate(t / 10);
-      ctx.strokeStyle = ink;
-      for (var j = 0; j < 8; j++) {
-        ctx.rotate(tau / 8);
-        line(8.5, 0, 11 + Math.sin(t + j), 0);
+      dot(0,0,6,ink);
+      ctx.rotate(t/10);
+      ctx.strokeStyle=ink;
+      for (var j=0; j<8; j++) {
+        ctx.rotate(tau/8);
+        line(8.5,0,11+Math.sin(t+j),0);
       }
     }
-    function oval(x, y, rx, ry, ink, angle) {
-      ctx.fillStyle = ink;
+    function oval(x,y,rx,ry,ink,angle) {
+      ctx.fillStyle=ink;
       ctx.beginPath();
-      ctx.ellipse(x, y, rx, ry, angle || 0, 0, tau);
+      ctx.ellipse(x,y,rx,ry,angle || 0,0,tau);
       ctx.fill();
     }
-    function glow(x, y, r, ink) {
-      var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, ink);
-      g.addColorStop(1, ink.slice(0, 7) + "00");
-      dot(x, y, r, g);
+    function glow(x,y,r,ink) {
+      var g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,ink);
+      g.addColorStop(1,ink.slice(0,7)+"00");
+      dot(x,y,r,g);
     }
-    function glint(x, y, size, ink) {
-      ctx.lineWidth = 0.9;
-      ctx.strokeStyle = ink;
-      line(x - size, y, x + size, y);
-      line(x, y - size * 1.4, x, y + size * 1.4);
+    function glint(x,y,size,ink) {
+      ctx.lineWidth=0.9;
+      ctx.strokeStyle=ink;
+      line(x-size,y,x+size,y);
+      line(x,y-size*1.4,x,y+size*1.4);
     }
-    // Fade moving details behind lettering and controls without a hard edge.
-    function visibility(x, y) {
-      var edge = left + (conditionEnd - left) * Math.max(0, Math.min(1, (y - nowTop + 10) / 20));
-      return 0.07 + 0.93 * Math.max(0, Math.min(1, (x - edge) / 26, (controls - x) / 26));
+    function visibility(x,y) {
+      var edge=left+(conditionEnd-left)*Math.max(0,Math.min(1,(y-nowTop+10)/20));
+      return 0.07+0.93*Math.max(0,Math.min(1,(x-edge)/26,(controls-x)/26));
     }
-    // A thin band of light at dusk, with drifting flecks in warm air
-    // and a few brighter stars as the sky deepens.
     function skyLight(t) {
-      var warm = kind === "goldenHour", blue = kind === "blueHour";
-      var ink = warm ? (light ? "#ae580f" : "#ffdf99") : (light && !blue ? "#223f89" : "#f2f8ff");
-      var n = Math.min(32, Math.ceil(w / (warm ? 22 : 14)));
+      var warm=kind==="goldenHour",blue=kind==="blueHour";
+      var ink=warm ? (light ? "#ae580f" : "#ffdf99") : (light && !blue ? "#223f89" : "#f2f8ff");
+      var n=Math.min(32,Math.ceil(w/(warm ? 22 : 14)));
       if (warm) {
-        ctx.fillStyle = light ? "#fff9c6" : "#ffdc88";
-        ctx.globalAlpha = light ? 0.23 : 0.08;
-        for (var j = 0; j < 5; j++) {
-          var end = sunX + (j - 3) * 56 + 9 * Math.sin(t / 7);
-          ctx.beginPath();
-          ctx.moveTo(sunX, horizon);
-          ctx.lineTo(end, 0);
-          ctx.lineTo(end + (j % 2 ? 9 : 24), 0);
+        ctx.fillStyle=light ? "#fff9c6" : "#ffdc88";
+        ctx.globalAlpha=light ? 0.23 : 0.08;
+        for (var j=0; j<5; j++) {
+          var end=sunX+(j-3)*56+9*Math.sin(t/7);
+          startPath(sunX,horizon);
+          ctx.lineTo(end,0);
+          ctx.lineTo(end+(j%2 ? 9 : 24),0);
           ctx.fill();
         }
-        ctx.globalAlpha = visibility(sunX, horizon);
-        glow(sunX, horizon - 4, 27 + 2 * Math.sin(t / 3), "#fff8abe0");
-        dot(sunX, horizon - 4, 6, "#fff9d9");
+        ctx.globalAlpha=visibility(sunX,horizon);
+        glow(sunX,horizon-4,27+2*Math.sin(t/3),"#fff8abe0");
+        dot(sunX,horizon-4,6,"#fff9d9");
       }
       if (blue || warm) {
-        ctx.globalAlpha = visibility(sunX, horizon) * 0.7;
-        for (var b = 0; b < 3; b++) {
-          oval(sunX + 5 * Math.sin(t / 3 + 2 * b), horizon + b * 3.4,
-            36 / (1 + b), 0.65, warm ? "#ffedb5" : "#ffd0c6");
+        ctx.globalAlpha=visibility(sunX,horizon)*0.7;
+        for (var b=0; b<3; b++) {
+          oval(sunX+5*Math.sin(t/3+2*b),horizon+b*3.4,
+            36/(1+b),0.65,warm ? "#ffedb5" : "#ffd0c6");
         }
       }
-      for (var i = 0; i < n; i++) {
-        var x = (w * ((0.71 + i * 0.618) % 1) + (warm ? (t * 3) % w : 0)) % w;
-        var y = h * (0.07 + (i * 0.3571 + 0.19) % 1 * (blue ? 0.58 : 0.79));
-        if (warm) y += 4 * Math.sin(t / 3 + i);
-        ctx.globalAlpha = visibility(x, y) * (0.57 + 0.28 * Math.sin(t * (0.8 + i % 3 * 0.24) + i * 4));
-        dot(x, y, 0.65 + (i % 4) * 0.22, ink);
-        if (!warm && i % 6 === 0) {
-          glow(x, y, 6, "#becfff88");
-          glint(x, y, 2.2, ink);
+      for (var i=0; i<n; i++) {
+        var x=(w*((0.71+i*0.618)%1)+(warm ? (t*3)%w : 0))%w;
+        var y=h*(0.07+(i*0.3571+0.19)%1*(blue ? 0.58 : 0.79));
+        if (warm) y+=4*Math.sin(t/3+i);
+        ctx.globalAlpha=visibility(x,y)*(0.57+0.28*Math.sin(t*(0.8+i%3*0.24)+i*4));
+        dot(x,y,0.65+(i%4)*0.22,ink);
+        if (!warm && i%6===0) {
+          glow(x,y,6,"#becfff88");
+          glint(x,y,2.2,ink);
         }
       }
-      if (kind !== "meteor") return;
-      // A short, bright head and tapered ion trail. Vary the launch point
-      // between passes and let the tail burn out before reaching the text.
-      var pass = (t + 0.36) / 2.35, p = (pass % 1) * 2.35 / 0.96;
-      if (p >= 1) return;
-      var k = Math.floor(pass) % 4, run = Math.min(168, Math.max(72, controls - left - 30));
-      var mx = controls + [16, -10, 8, -4][k] - run * p;
-      var rise = h * (0.78 + k * 0.043);
-      var my = rise * p;
-      ctx.translate(mx, my);
-      ctx.rotate(-Math.atan2(rise, run));
-      ctx.globalAlpha = Math.sin(p * Math.PI) * visibility(mx, my);
-      var tail = ctx.createLinearGradient(0, 0, 85, 0);
-      tail.addColorStop(0, light ? "#325caf" : "#fff9df");
-      tail.addColorStop(0.32, light ? "#597ad6aa" : "#89beffba");
-      tail.addColorStop(1, "#89beff00");
-      ctx.fillStyle = tail;
-      ctx.beginPath();
-      ctx.moveTo(0, -1.6);
-      ctx.lineTo(85, 0);
-      ctx.lineTo(0, 1.6);
+      if (kind!=="meteor") return;
+      var pass=(t+0.36)/2.35,p=(pass%1)*2.35/0.96;
+      if (p>=1) return;
+      var k=Math.floor(pass)%4,run=Math.min(168,Math.max(72,controls-left-30));
+      var mx=controls+[16,-10,8,-4][k]-run*p;
+      var rise=h*(0.78+k*0.043);
+      var my=rise*p;
+      ctx.translate(mx,my);
+      ctx.rotate(-Math.atan2(rise,run));
+      ctx.globalAlpha=Math.sin(p*Math.PI)*visibility(mx,my);
+      var tail=ctx.createLinearGradient(0,0,85,0);
+      tail.addColorStop(0,light ? "#325caf" : "#fff9df");
+      tail.addColorStop(0.32,light ? "#597ad6aa" : "#89beffba");
+      tail.addColorStop(1,"#89beff00");
+      ctx.fillStyle=tail;
+      startPath(0,-1.6);
+      ctx.lineTo(85,0);
+      ctx.lineTo(0,1.6);
       ctx.fill();
-      for (var spark = 1; spark <= 5; spark++) {
-        var trail = spark * 8 + p * 12;
-        dot(trail, 2.6 * Math.sin(spark * 5 + p * 4), 1 - spark * 0.11, skyBlue);
+      for (var spark=1; spark<=5; spark++) {
+        var trail=spark*8+p*12;
+        dot(trail,2.6*Math.sin(spark*5+p*4),1-spark*0.11,skyBlue);
       }
-      glow(0, 0, 11, light ? "#5679efaa" : "#94caffd9");
-      dot(0, 0, 2.1, "#fffbe9");
+      glow(0,0,11,light ? "#5679efaa" : "#94caffd9");
+      dot(0,0,2.1,"#fffbe9");
     }
     function eclipse(t) {
-      var rim = light ? "#ad6c2e" : "#ffebc4";
-      glow(0, 0, 36, light ? "#50457dc4" : "#a7a2ff80");
-      glow(0, 0, 24, "#ffdea6e0");
-      ctx.strokeStyle = rim;
-      ctx.lineWidth = 1.1;
-      for (var i = 0; i < 80; i++) {
-        var a = i * tau / 80, ray = Math.pow(Math.sin(i * 7 + t / 3), 4);
-        ctx.globalAlpha = 0.11 + 0.21 * ray;
-        var r = 16 + ray * (5 + 3 * Math.cos(3 * a + t / 4));
-        line(12 * Math.cos(a), 12 * Math.sin(a), r * Math.cos(a), r * Math.sin(a));
+      var rim=light ? "#ad6c2e" : "#ffebc4";
+      glow(0,0,36,light ? "#50457dc4" : "#a7a2ff80");
+      glow(0,0,24,"#ffdea6e0");
+      ctx.strokeStyle=rim;
+      ctx.lineWidth=1.1;
+      for (var i=0; i<80; i++) {
+        var a=i*tau/80,ray=Math.pow(Math.sin(i*7+t/3),4);
+        ctx.globalAlpha=0.11+0.21*ray;
+        var r=16+ray*(5+3*Math.cos(3*a+t/4));
+        line(12*Math.cos(a),12*Math.sin(a),r*Math.cos(a),r*Math.sin(a));
       }
-      ctx.globalAlpha = 1;
-      dot(0, 0, 14.3, "#ffeab5");
-      dot(0.55 * Math.sin(t / 3), 0.55, 12.9, "#080a15");
-      var bead = -0.8 + 0.24 * Math.sin(t / 4);
-      ctx.translate(13.6 * Math.cos(bead), 13.6 * Math.sin(bead));
-      glow(0, 0, 9, "#ffdc80");
-      dot(0, 0, 1.9, "#fffdf2");
-      glint(0, 0, 3.3 + Math.sin(t * 1.4), "#fffdf2");
+      ctx.globalAlpha=1;
+      dot(0,0,14.3,"#ffeab5");
+      dot(0.55*Math.sin(t/3),0.55,12.9,"#080a15");
+      var bead=-0.8+0.24*Math.sin(t/4);
+      ctx.translate(13.6*Math.cos(bead),13.6*Math.sin(bead));
+      glow(0,0,9,"#ffdc80");
+      dot(0,0,1.9,"#fffdf2");
+      glint(0,0,3.3+Math.sin(t*1.4),"#fffdf2");
     }
     function frog(t) {
-      var hop = Math.max(0, Math.sin(t * 2));
-      ctx.translate(0, 4 - 9 * hop * hop);
-      dot(-6, -5, 4, "#65bc72");
-      dot(6, -5, 4, "#65bc72");
-      oval(0, 1, 10, 7.5, "#65bc72");
-      for (var k = -1; k <= 1; k += 2) {
-        dot(k * 6, -5, 2.4, "#fff");
-        dot(k * 6, -5, 1.3, "#162030");
+      var hop=Math.max(0,Math.sin(t*2));
+      ctx.translate(0,4-9*hop*hop);
+      dot(-6,-5,4,"#65bc72");
+      dot(6,-5,4,"#65bc72");
+      oval(0,1,10,7.5,"#65bc72");
+      for (var k=-1; k<=1; k+=2) {
+        dot(k*6,-5,2.4,"#fff");
+        dot(k*6,-5,1.3,"#162030");
       }
-      ctx.strokeStyle = "#235638";
+      ctx.strokeStyle="#235638";
       ctx.beginPath();
-      ctx.arc(0, 0, 5, 0.5, Math.PI - 0.5);
+      ctx.arc(0,0,5,0.5,Math.PI-0.5);
       ctx.stroke();
     }
-    var egg = kind === "easter" && new Path2D("M0 -8C6 -8 10 8 0 8S-6 -8 0 -8Z");
-    function paintedEgg(x, tilt, ink, striped) {
+    var egg=kind==="easter" && new Path2D("M0 -8C6 -8 10 8 0 8S-6 -8 0 -8Z");
+    function paintedEgg(x,tilt,ink,striped) {
       ctx.save();
-      ctx.translate(x, 12);
+      ctx.translate(x,12);
       ctx.rotate(tilt);
-      ctx.fillStyle = ink;
+      ctx.fillStyle=ink;
       ctx.fill(egg);
       ctx.clip(egg);
-      glow(-3, -5, 10, "#ffffff80");
-      ctx.strokeStyle = "#fff7e9";
-      ctx.lineWidth = 1.8;
+      glow(-3,-5,10,"#ffffff80");
+      ctx.strokeStyle="#fff7e9";
+      ctx.lineWidth=1.8;
       if (striped) {
-        line(-7, -2, 7, -2);
-        line(-7, 3, 7, 3);
+        line(-7,-2,7,-2);
+        line(-7,3,7,3);
       } else {
-        for (var i = -1; i <= 1; i++) {
-          dot(i * 3.7, i ? -2 : -4, 1.3, "#fff7e9");
-          dot(i * 3.7, i ? 4 : 2, 1.3, "#fff7e9");
+        for (var i=-1; i<=1; i++) {
+          dot(i*3.7,i ? -2 : -4,1.3,"#fff7e9");
+          dot(i*3.7,i ? 4 : 2,1.3,"#fff7e9");
         }
       }
-      oval(-2.5, -5.5, 0.9, 1.5, "#fff9");
+      oval(-2.5,-5.5,0.9,1.5,"#fff9");
       ctx.restore();
     }
-    // Groundhog Day nod: the bedside clock trips over to 6:00 before
-    // each repeat. Keep the numerals legible even at the smaller scale.
     function alarm(cycle) {
       ctx.save();
-      ctx.translate(14, 13);
-      var flip = Math.min(1, cycle / 0.32);
-      ctx.rotate(0.09 * Math.sin(cycle * 28) * Math.max(0, 1 - cycle));
-      ctx.fillStyle = "#db9071";
-      ctx.fillRect(-13, -7, 26, 14);
-      ctx.fillStyle = "#281f29";
-      ctx.fillRect(-12, -6, 24, 12);
-      ctx.scale(1, Math.max(0.12, Math.abs(1 - 2 * flip)));
-      ctx.fillStyle = "#fff1ce";
-      ctx.textAlign = "center";
-      ctx.font = "bold 9px monospace";
-      ctx.fillText(flip < 0.5 ? "5:59" : "6:00", 0, 3);
+      ctx.translate(14,13);
+      var flip=Math.min(1,cycle/0.32);
+      ctx.rotate(0.09*Math.sin(cycle*28)*Math.max(0,1-cycle));
+      box(-13,-7,26,14,"#db9071");
+      box(-12,-6,24,12,"#281f29");
+      ctx.scale(1,Math.max(0.12,Math.abs(1-2*flip)));
+      ctx.fillStyle="#fff1ce";
+      ctx.textAlign="center";
+      ctx.font="bold 9px monospace";
+      ctx.fillText(flip<0.5 ? "5:59" : "6:00",0,3);
       ctx.restore();
     }
     function peeker(t) {
-      var bunny = kind === "easter", dark = "#38222a";
-      var fur = bunny ? (light ? "#e0c7b6" : "#f6e7d9") : "#ad663e";
-      var cream = bunny ? "#fff9ef" : "#ffd199";
-      var cycle = (t + 1) % 8;
-      var up = Math.max(0, Math.min(1, (cycle - 0.18) / 0.8, (7.6 - cycle) / 0.8));
-      var look = Math.sin(t * 1.6);
-      oval(0, 17, 25, 4, bunny ? "#6ba581" : "#925735");
-      if (!bunny) oval(0, 16, 19, 3.5, "#422921");
+      var bunny=kind==="easter",dark="#38222a";
+      var fur=bunny ? (light ? "#e0c7b6" : "#f6e7d9") : "#ad663e";
+      var cream=bunny ? "#fff9ef" : "#ffd199";
+      var cycle=(t+1)%8;
+      var up=Math.max(0,Math.min(1,(cycle-0.18)/0.8,(7.6-cycle)/0.8));
+      var look=Math.sin(t*1.6);
+      oval(0,17,25,4,bunny ? "#6ba581" : "#925735");
+      if (!bunny) oval(0,16,19,3.5,"#422921");
       ctx.save();
       ctx.beginPath();
-      ctx.rect(-27, -23, 54, 40);
+      ctx.rect(-27,-23,54,40);
       ctx.clip();
-      ctx.translate(look * 1.6 + (bunny ? 0 : -7), bunny ? 3 - 3 * Math.pow(Math.max(0, Math.sin(t * 2)), 2) :
-        38 * (1 - up * up * (3 - 2 * up)));
-      oval(0, 14, 12, 11, fur);
-      oval(0, 15, 7, 9, cream);
+      ctx.translate(look*1.6+(bunny ? 0 : -7),bunny ? 3-3*Math.pow(Math.max(0,Math.sin(t*2)),2) :
+        38*(1-up*up*(3-2*up)));
+      oval(0,14,12,11,fur);
+      oval(0,15,7,9,cream);
       ctx.save();
-      ctx.rotate(look * 0.09);
-      for (var s = -1; s <= 1; s += 2) {
+      ctx.rotate(look*0.09);
+      for (var s=-1; s<=1; s+=2) {
         if (bunny) {
-          var tilt = s * 0.25 + 0.12 * look;
-          oval(s * 6, -11, 3.8, 10, fur, tilt);
-          oval(s * 6, -11, 1.8, 7.4, "#ed92a5", tilt);
+          var tilt=s*0.25+0.12*look;
+          oval(s*6,-11,3.8,10,fur,tilt);
+          oval(s*6,-11,1.8,7.4,"#ed92a5",tilt);
         } else {
-          dot(s * 10, -7, 4.2, fur);
-          dot(s * 10, -7, 2.4, "#633827");
+          dot(s*10,-7,4.2,fur);
+          dot(s*10,-7,2.4,"#633827");
         }
       }
-      oval(0, 2, 13, 10.8, fur);
-      for (var side = -1; side <= 1; side += 2) {
-        var x = side * 5.8 + look;
-        oval(side * 6, 5, 7.5, 5.2, bunny ? cream : "#c9834f");
-        var blink = cycle > 4.2 && cycle < 4.36;
-        oval(x, 0, 1.9, blink ? 0.5 : 2.4, dark);
-        if (!blink) dot(x - 0.55, -0.8, 0.7, "#fff");
-        oval(side * 3, 5.9, 4.2, 3.4, cream);
+      oval(0,2,13,10.8,fur);
+      for (var side=-1; side<=1; side+=2) {
+        var x=side*5.8+look;
+        oval(side*6,5,7.5,5.2,bunny ? cream : "#c9834f");
+        var blink=cycle>4.2 && cycle<4.36;
+        oval(x,0,1.9,blink ? 0.5 : 2.4,dark);
+        if (!blink) dot(x-0.55,-0.8,0.7,"#fff");
+        oval(side*3,5.9,4.2,3.4,cream);
         if (!bunny) {
-          ctx.fillStyle = "#fff";
-          ctx.fillRect(side * 0.5 - (side < 0 ? 2 : 0), 8, 2, 3.4);
+          box(side*0.5-(side<0 ? 2 : 0),8,2,3.4,"#fff");
         }
       }
-      oval(0, 4, bunny ? 1.9 : 3.2, 1.9, bunny ? "#e2758b" : dark);
+      oval(0,4,bunny ? 1.9 : 3.2,1.9,bunny ? "#e2758b" : dark);
       if (bunny) {
-        ctx.strokeStyle = "#9c615b";
-        ctx.lineWidth = 1;
-        line(0, 6, 0, 8);
-        for (var j = -1; j <= 1; j += 2) {
-          ctx.beginPath();
-          ctx.moveTo(0, 7);
-          ctx.quadraticCurveTo(1.5 * j, 9, 3 * j, 7);
+        ctx.strokeStyle="#9c615b";
+        ctx.lineWidth=1;
+        line(0,6,0,8);
+        for (var j=-1; j<=1; j+=2) {
+          startPath(0,7);
+          ctx.quadraticCurveTo(1.5*j,9,3*j,7);
           ctx.stroke();
-          oval(8.5 * j, 4, 2.4, 1.4, "#f8aaad");
+          oval(8.5*j,4,2.4,1.4,"#f8aaad");
         }
       } else {
-        // Tipped top hat.
-        ctx.translate(-2, -8);
+        ctx.translate(-2,-8);
         ctx.rotate(-0.16);
-        ctx.fillStyle = "#242333";
-        ctx.fillRect(-6, -9, 12, 9);
-        ctx.fillStyle = "#cf4f44";
-        ctx.fillRect(-6, -4, 12, 2.2);
-        oval(0, 0, 10, 1.8, "#272636");
-        ctx.strokeStyle = "#878398";
-        ctx.lineWidth = 1;
-        line(-5.5, -9, 5.5, -9);
+        box(-6,-9,12,9,"#242333");
+        box(-6,-4,12,2.2,"#cf4f44");
+        oval(0,0,10,1.8,"#272636");
+        ctx.strokeStyle="#878398";
+        ctx.lineWidth=1;
+        line(-5.5,-9,5.5,-9);
       }
       ctx.restore();
-      oval(-9, 16, 4, 3, fur);
-      oval(9, 16, 4, 3, fur);
+      oval(-9,16,4,3,fur);
+      oval(9,16,4,3,fur);
       ctx.restore();
       if (bunny) {
-        for (var k = -2; k <= 2; k++) {
-          if (k) oval(k * 11, 15, 1.6, 5, "#73b78a", k * 0.34);
+        for (var k=-2; k<=2; k++) {
+          if (k) oval(k*11,15,1.6,5,"#73b78a",k*0.34);
         }
-        paintedEgg(-17, -0.32, "#eb85ac", false);
-        paintedEgg(18, 0.28, "#77afe5", true);
-        paintedEgg(10, -0.2, "#efb444", false);
+        paintedEgg(-17,-0.32,"#eb85ac",false);
+        paintedEgg(18,0.28,"#77afe5",true);
+        paintedEgg(10,-0.2,"#efb444",false);
       } else alarm(cycle);
     }
-    // A little night goalie in a striped jersey and a vented ice mask.
     function goalie(t) {
-      var trim = "#4cd4c8", navy = "#17253d";
-      ctx.translate(0, Math.sin(t * 1.6) * 0.8);
-      glow(0, 0, 28, light ? "#5985ad44" : "#79cce270");
-      oval(0, 12, 19, 7, navy);
-      for (var s = -1; s <= 1; s += 2) {
-        oval(s * 14, 12, 6, 4.8, trim, s * 0.33);
-        oval(s * 14, 14, 6, 3.8, navy, s * 0.33);
-        ctx.strokeStyle = "#faf1d5";
-        line(0, 16, 6 * s, 10);
+      var trim="#4cd4c8",navy="#17253d";
+      ctx.translate(0,Math.sin(t*1.6)*0.8);
+      glow(0,0,28,light ? "#5985ad44" : "#79cce270");
+      oval(0,12,19,7,navy);
+      for (var s=-1; s<=1; s+=2) {
+        oval(s*14,12,6,4.8,trim,s*0.33);
+        oval(s*14,14,6,3.8,navy,s*0.33);
+        ctx.strokeStyle="#faf1d5";
+        line(0,16,6*s,10);
       }
-      ctx.translate(2 * Math.sin(t * 0.8), -2);
-      ctx.rotate(0.17 * Math.sin(t * 0.95));
-      oval(0, -1, 13, 13, navy);
-      oval(0, 0, 11.5, 13.5, "#f6efd8");
-      oval(0, 8, 8, 7, "#e6ddc1");
-      ctx.fillStyle = "#19878a";
-      ctx.fillRect(-1.7, -13.5, 3.4, 7);
-      for (var side = -1; side <= 1; side += 2) {
-        oval(side * 5, -2, 3.7, 2.7, "#111a2a", -side * 0.23);
-        dot(side * 5 + Math.sin(t), -2, 0.8, gold);
-        dot(side * 7, -8, 1, navy);
-        dot(side * 8, 4, 1, navy);
-        for (var j = 0; j < 2; j++) {
-          dot(side * (2 + j * 3.4), 7, 1, navy);
-          dot(side * (1.6 + j * 3), 10.4, 0.9, navy);
+      ctx.translate(2*Math.sin(t*0.8),-2);
+      ctx.rotate(0.17*Math.sin(t*0.95));
+      oval(0,-1,13,13,navy);
+      oval(0,0,11.5,13.5,"#f6efd8");
+      oval(0,8,8,7,"#e6ddc1");
+      box(-1.7,-13.5,3.4,7,"#19878a");
+      for (var side=-1; side<=1; side+=2) {
+        oval(side*5,-2,3.7,2.7,"#111a2a",-side*0.23);
+        dot(side*5+Math.sin(t),-2,0.8,gold);
+        dot(side*7,-8,1,navy);
+        dot(side*8,4,1,navy);
+        for (var j=0; j<2; j++) {
+          dot(side*(2+j*3.4),7,1,navy);
+          dot(side*(1.6+j*3),10.4,0.9,navy);
         }
       }
     }
     function cookout(t) {
-      // Two pennant poles behind the kettle grill.
-      for (var s = -1; s <= 1; s += 2) {
+      for (var s=-1; s<=1; s+=2) {
         ctx.save();
-        ctx.translate(s * 6, 6);
-        ctx.rotate(s * (0.24 + 0.06 * Math.sin(t * 2)));
-        ctx.strokeStyle = light ? "#596579" : "#dbe4f2";
-        line(0, 0, 0, -21);
-        dot(0, -21, 1.2, gold);
-        ctx.translate(s < 0 ? -15 : 0, -20);
-        ctx.fillStyle = "#fff";
-        ctx.fillRect(0, 0, 15, 9);
-        ctx.fillStyle = "#e43649";
-        for (var i = 0; i < 13; i += 2) ctx.fillRect(0, i * 9 / 13, 15, 9 / 13);
-        ctx.fillStyle = "#234792";
-        ctx.fillRect(0, 0, 7, 5);
-        for (var k = 0; k < 6; k++) dot(1.4 + k % 3 * 2, k < 3 ? 1.4 : 3.5, 0.55, "#fff");
+        ctx.translate(s*6,6);
+        ctx.rotate(s*(0.24+0.06*Math.sin(t*2)));
+        ctx.strokeStyle=light ? "#596579" : "#dbe4f2";
+        line(0,0,0,-21);
+        dot(0,-21,1.2,gold);
+        ctx.translate(s<0 ? -15 : 0,-20);
+        box(0,0,15,9,"#fff");
+        ctx.fillStyle="#e43649";
+        for (var i=0; i<13; i+=2) ctx.fillRect(0,i*9/13,15,9/13);
+        box(0,0,7,5,"#234792");
+        for (var k=0; k<6; k++) dot(1.4+k%3*2,k<3 ? 1.4 : 3.5,0.55,"#fff");
         ctx.restore();
       }
-      var steel = light ? "#38455a" : "#b7c7d9";
-      ctx.strokeStyle = steel;
-      line(-3, 7, -7, 17);
-      line(3, 7, 7, 17);
-      line(-5, 14, 5, 14);
-      dot(7, 17, 2, steel);
-      ctx.fillStyle = "#e13939";
+      var steel=light ? "#38455a" : "#b7c7d9";
+      ctx.strokeStyle=steel;
+      line(-3,7,-7,17);
+      line(3,7,7,17);
+      line(-5,14,5,14);
+      dot(7,17,2,steel);
+      ctx.fillStyle="#e13939";
       ctx.beginPath();
-      ctx.arc(0, 1, 10, 0, Math.PI);
+      ctx.arc(0,1,10,0,Math.PI);
       ctx.fill();
-      oval(0, 1, 10.5, 3.2, "#242f42");
-      oval(-4, 0, 4.2, 2.5, "#e99a43");
-      oval(4, 0, 3.7, 1.6, "#ff7751", -0.28);
-      for (var n = 0; n < 3; n++) {
-        var p = (t / 2 + n / 3) % 1;
-        ctx.globalAlpha = 0.52 * (1 - p);
-        dot(2.5 * Math.sin(8 * p), -4 - 14 * p, 1 + p * 2, steel);
+      oval(0,1,10.5,3.2,"#242f42");
+      oval(-4,0,4.2,2.5,"#e99a43");
+      oval(4,0,3.7,1.6,"#ff7751",-0.28);
+      for (var n=0; n<3; n++) {
+        var p=(t/2+n/3)%1;
+        ctx.globalAlpha=0.52*(1-p);
+        dot(2.5*Math.sin(8*p),-4-14*p,1+p*2,steel);
       }
     }
-    var stocking = kind === "stockings" && new Path2D(stockingBody);
-    var cuff = kind === "stockings" && new Path2D(stockingCuff);
-    var flame = kind === "stockings" && new Path2D(
+    var stocking=kind==="stockings" && new Path2D(stockingBody);
+    var cuff=kind==="stockings" && new Path2D(stockingCuff);
+    var flame=kind==="stockings" && new Path2D(
       "M0 0Q-9 0 -6 -11L-4 -7Q0 -11 -1 -17Q5 -12 4 -7L7 -10Q8 0 0 0Z");
     function stockings(t) {
-      var flicker = 0.1 * Math.sin(4 * t) + 0.06 * Math.sin(7 * t);
-      ctx.fillStyle = "#a64d36";
-      ctx.fillRect(-23, -15, 46, 29);
-      ctx.fillStyle = "#301b24";
-      ctx.fillRect(-18, -13, 36, 27);
-      ctx.fillStyle = "#dc8950";
-      ctx.fillRect(-26, -18, 52, 4);
-      ctx.fillRect(-25, 14, 50, 3);
-      ctx.strokeStyle = "#ffd18a";
-      line(-25, -18, 25, -18);
-
-      // Let the light spill onto the hearth as the flame rises.
-      var glow = ctx.createRadialGradient(0, 10, 0, 0, 10, 18 + 12 * flicker);
-      glow.addColorStop(0, "#ffd048");
-      glow.addColorStop(0.45, "#ff6500bf");
-      glow.addColorStop(1, "#ff580000");
-      ctx.fillStyle = glow;
-      ctx.fillRect(-20, -11, 40, 28);
+      var flicker=0.1*Math.sin(4*t)+0.06*Math.sin(7*t);
+      box(-23,-15,46,29,"#a64d36");
+      box(-18,-13,36,27,"#301b24");
+      box(-26,-18,52,4,"#dc8950");
+      ctx.fillRect(-25,14,50,3);
+      ctx.strokeStyle="#ffd18a";
+      line(-25,-18,25,-18);
+      var glow=ctx.createRadialGradient(0,10,0,0,10,18+12*flicker);
+      glow.addColorStop(0,"#ffd048");
+      glow.addColorStop(0.45,"#ff6500bf");
+      glow.addColorStop(1,"#ff580000");
+      box(-20,-11,40,28,glow);
       ctx.save();
-      ctx.translate(0, 13);
-      ctx.scale(1, 1 + flicker);
-      ctx.rotate(0.08 * Math.sin(3 * t));
-      ctx.fillStyle = "#ff8122";
+      ctx.translate(0,13);
+      ctx.scale(1,1+flicker);
+      ctx.rotate(0.08*Math.sin(3*t));
+      ctx.fillStyle="#ff8122";
       ctx.fill(flame);
-      ctx.scale(0.58, 0.65);
-      ctx.fillStyle = "#fff48c";
+      ctx.scale(0.58,0.65);
+      ctx.fillStyle="#fff48c";
       ctx.fill(flame);
       ctx.restore();
-
-      for (var s = -1; s <= 1; s += 2) {
+      for (var s=-1; s<=1; s+=2) {
         ctx.save();
-        ctx.translate(s * 12, -16);
-        dot(0, 0, 1.4, "#fff1b5");
-        ctx.rotate(0.06 * Math.sin(1.7 * t + s));
-        line(0, 0, 0, 5);
-        ctx.scale(-s * 0.9, 0.9);
-        ctx.translate(-14.5, 3);
-        ctx.fillStyle = s < 0 ? "#ff3652" : "#20c58b";
+        ctx.translate(s*12,-16);
+        dot(0,0,1.4,"#fff1b5");
+        ctx.rotate(0.06*Math.sin(1.7*t+s));
+        line(0,0,0,5);
+        ctx.scale(-s*0.9,0.9);
+        ctx.translate(-14.5,3);
+        ctx.fillStyle=s<0 ? "#ff3652" : "#20c58b";
         ctx.fill(stocking);
-        ctx.fillStyle = "#fff9e9";
+        ctx.fillStyle="#fff9e9";
         ctx.fill(cuff);
         ctx.restore();
       }
     }
     function countdown(t) {
-      // The ball reaches the foot of the pole as the hands meet at twelve.
-      var cycle = t % 12, seconds = Math.min(10, cycle);
-      ctx.strokeStyle = skyBlue;
-      line(11, -12, 11, 12);
-      line(8, 12, 14, 12);
-      var y = -9 + 1.7 * seconds;
-      ctx.globalAlpha = Math.min(1, cycle * 2, 12 - cycle);
-      dot(11, y, 4, gold);
-      glint(10, y - 1, 1.6, "#fffbe4");
-      ctx.globalAlpha = 1;
-      ctx.translate(-5, 0);
-      dot(0, 0, 10.5, gold);
-      dot(0, 0, 9, "#192942");
-      for (var i = 0; i < 12; i++) {
-        ctx.rotate(tau / 12);
-        dot(0, -7.5, i % 3 === 2 ? 0.95 : 0.55, "#fffbe4");
+      var seconds=Math.min(10,t%12);
+      dot(0,0,10.5,gold);
+      dot(0,0,9,"#192942");
+      for (var i=0; i<12; i++) {
+        ctx.rotate(tau/12);
+        dot(0,-7.5,i%3===2 ? 0.95 : 0.55,"#fffbe4");
       }
-      ctx.strokeStyle = "#fffbe4";
-      ctx.lineWidth = 1.6;
-      line(0, 0, 0, -4.5);
-      ctx.rotate((Math.floor(seconds) - 10) * tau / 60);
-      ctx.strokeStyle = gold;
-      line(0, 0, 0, -6.5);
-      dot(0, 0, 1.4, gold);
+      ctx.strokeStyle="#fffbe4";
+      ctx.lineWidth=1.6;
+      line(0,0,0,-4.5);
+      ctx.rotate((Math.floor(seconds)-10)*tau/60);
+      ctx.strokeStyle=gold;
+      line(0,0,0,-6.5);
+      dot(0,0,1.4,gold);
     }
     function fireworks(t) {
-      var july = kind === "july4";
-      var colors = july ? ["#ef585e", light ? "#566380" : "#fff", "#548ffa"] :
-        [gold, "#d38afa", skyBlue];
-      // Stagger three bursts. Use the lower gap when a long name fills the top.
-      var end = july ? cx - 28 : controls;
-      for (var j = 0; j < 3; j++) {
-        var cycle = t / 3 + j / 3, p = (cycle % 1) * 1.35;
-        if (p >= 1) continue;
-        var low = j === 1 || end - left < 30;
-        var startX = low ? conditionEnd : left;
-        var stopX = low ? controls : end;
-        var x = startX + (stopX - startX) * (0.22 + j * 0.28 + 0.07 * Math.sin(Math.floor(cycle) + j));
-        var y = low ? h - 15 : 17 + 3 * j;
-        var radius = (low ? 14 : 19) * p * (2 - p);
-        ctx.globalAlpha = 0.68 * Math.sin(p * Math.PI) * visibility(x, y);
-        for (var i = 0; i < 16; i++) {
-          var a = (i + cycle * 0.2) * tau / 16, r = radius * (i % 2 ? 0.66 : 1);
-          var dx = Math.cos(a) * r, dy = Math.sin(a) * r + 6 * p * p;
-          var ink = colors[(i + j) % 3];
-          ctx.strokeStyle = ink;
-          line(x + dx, y + dy, x + dx * 0.73, y + dy * 0.73);
-          if (i % 2 === 0) dot(x + dx, y + dy, 1, ink);
+      var july=kind==="july4";
+      var colors=july ? ["#ef585e",light ? "#566380" : "#fff","#548ffa"] :
+        [gold,"#d38afa",skyBlue];
+      var end=portrait ? cx-28 : controls;
+      for (var j=0; j<3; j++) {
+        var cycle=t/3+j/3,p=(cycle%1)*1.35;
+        if (p>=1) continue;
+        var low=j===1 || end-left<30;
+        var startX=low ? conditionEnd : left;
+        var stopX=low ? controls : end;
+        var x=startX+(stopX-startX)*(0.22+j*0.28+0.07*Math.sin(Math.floor(cycle)+j));
+        var y=low ? h-15 : 17+3*j;
+        var radius=(low ? 14 : 19)*p*(2-p);
+        ctx.globalAlpha=0.68*Math.sin(p*Math.PI)*visibility(x,y);
+        for (var i=0; i<16; i++) {
+          var a=(i+cycle*0.2)*tau/16,r=radius*(i%2 ? 0.66 : 1);
+          var dx=Math.cos(a)*r,dy=Math.sin(a)*r+6*p*p;
+          var ink=colors[(i+j)%3];
+          ctx.strokeStyle=ink;
+          line(x+dx,y+dy,x+dx*0.73,y+dy*0.73);
+          if (i%2===0) dot(x+dx,y+dy,1,ink);
         }
       }
     }
-    var bulbColors = light ? ["#de394d", "#dc8e00", "#129964", "#347cf1", "#cd4dad"] :
-      ["#ff5966", "#ffd054", "#46dc92", "#699bff", "#f78acc"];
+    var bulbColors=light ? ["#de394d","#dc8e00","#129964","#347cf1","#cd4dad"] :
+      ["#ff5966","#ffd054","#46dc92","#699bff","#f78acc"];
     function lights(t) {
-      var split = Math.max(controls / 2, Math.min(left + 12, controls * 0.75));
-      var cord = light ? "#3b725d" : "#698876";
-      var k = 0;
-      for (var j = 0; j < 2; j++) {
-        var startX = j ? split : 0, span = j ? controls - split : split;
-        // Shallow, miniature lights over the title, a deeper swoop in
-        // open space. Wrapped names need the full top edge for text.
-        var small = startX < left;
-        var sag = small ? 1.5 : 11;
-        var n = Math.min(9, Math.ceil(span / 22));
-        ctx.globalAlpha = 0.85;
-        ctx.strokeStyle = cord;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.moveTo(startX, 0);
-        ctx.quadraticCurveTo(startX + span / 2, sag * 2, startX + span, 0);
+      var split=Math.max(controls/2,Math.min(left+12,controls*0.75));
+      var cord=light ? "#3b725d" : "#698876";
+      var k=0;
+      for (var j=0; j<2; j++) {
+        var startX=j ? split : 0,span=j ? controls-split : split;
+        var small=startX<left;
+        var sag=small ? 1.5 : 11;
+        var n=Math.min(9,Math.ceil(span/22));
+        ctx.globalAlpha=0.85;
+        ctx.strokeStyle=cord;
+        ctx.lineWidth=1.2;
+        startPath(startX,0);
+        ctx.quadraticCurveTo(startX+span/2,sag*2,startX+span,0);
         ctx.stroke();
-        for (var i = 0; i < n; i++, k++) {
-          var f = (i + 0.5) / n, x = startX + span * f;
-          var y = 4 * sag * f * (1 - f);
-          var c = bulbColors[k % bulbColors.length];
-          var pulse = 0.76 + 0.24 * Math.sin(t * 2 + k * 1.7);
+        for (var i=0; i<n; i++,k++) {
+          var f=(i+0.5)/n,x=startX+span*f;
+          var y=4*sag*f*(1-f);
+          var c=bulbColors[k%bulbColors.length];
+          var pulse=0.76+0.24*Math.sin(t*2+k*1.7);
           ctx.save();
-          ctx.translate(x, y);
-          if (small) ctx.scale(0.7, 0.62);
-          ctx.rotate((f - 0.5) * 0.42);
-          ctx.globalAlpha = pulse * (x < left && nowTop > 40 ? 0.28 : 1);
-          ctx.fillStyle = cord;
-          ctx.fillRect(-1.7, 0, 3.4, 3.5);
-          glow(0, 6, 10 + 5 * pulse, c + "bd");
-          oval(0, 6, 3, 4.1, c);
-          oval(-0.9, 4.9, 0.85, 1.4, "#fffee9");
+          ctx.translate(x,y);
+          if (small) ctx.scale(0.7,0.62);
+          ctx.rotate((f-0.5)*0.42);
+          ctx.globalAlpha=pulse*(x<left && nowTop>40 ? 0.28 : 1);
+          box(-1.7,0,3.4,3.5,cord);
+          glow(0,6,10+5*pulse,c+"bd");
+          oval(0,6,3,4.1,c);
+          oval(-0.9,4.9,0.85,1.4,"#fffee9");
           ctx.restore();
         }
       }
     }
-    var leaf = kind === "wind" && new Path2D("M-7 1Q-3 -7 8 -2Q4 5 -7 1Z");
+    var leaf=(kind==="wind" || kind==="santaAna") && new Path2D("M-7 1Q-3 -7 8 -2Q4 5 -7 1Z");
     function wind(t) {
-      var flow = t + 0.42 * Math.sin(1.3 * t);
-      var n = Math.min(12, Math.ceil(w / 38));
-      for (var i = 0; i < n; i++) {
-        var length = 56 + (i % 4) * 15 + 10 * Math.cos(t * 1.3);
-        var x = (w + length + 16) * ((flow * 0.24 + i / n + 0.025 * Math.sin(t + i)) % 1) - 12;
-        var y = h * (0.14 + (i * 0.391 % 1) * 0.7) + 5 * Math.sin(t * 2 + i);
-        var bend = 12 * Math.sin(i * 5 + flow * 3);
-        var curl = i % 4 === 2;
-        var g = ctx.createLinearGradient(x - length, 0, x + (curl ? 14 : 0), 0);
-        g.addColorStop(0, light ? "#18699400" : "#bae8ff00");
-        g.addColorStop(0.84, light ? "#186994" : "#bae8ff");
-        g.addColorStop(1, light ? "#18699400" : "#bae8ff00");
-        ctx.strokeStyle = g;
-        ctx.lineWidth = 1.5;
-        ctx.globalAlpha = 0.57 * Math.min(visibility(x - 14, y), 0.3 + visibility(x - length * 0.6, y));
-        ctx.beginPath();
-        ctx.moveTo(x - length, y);
-        ctx.bezierCurveTo(x - length * 0.55, y + bend, x - 24, y - bend, x, y);
+      var dry=kind==="santaAna" || kind==="dust";
+      var ink=dry ? (light ? "#ad5014" : "#ffbb63") : (light ? "#186994" : "#bae8ff");
+      if (gale) { ctx.translate(w,0); ctx.scale(-1,1); }
+      t*=force;
+      var flow=t+0.42*Math.sin(1.3*t);
+      var n=Math.min(12,Math.ceil(w/38));
+      for (var i=0; i<n; i++) {
+        var length=56+(i%4)*15+10*Math.cos(t*1.3);
+        var x=(w+length+16)*((flow*0.24+i/n+0.025*Math.sin(t+i))%1)-12;
+        var y=h*(0.14+(i*0.391%1)*0.7)+5*Math.sin(t*2+i);
+        var bend=12*Math.sin(i*5+flow*3);
+        var curl=i%4===2;
+        var g=ctx.createLinearGradient(x-length,0,x+(curl ? 14 : 0),0);
+        g.addColorStop(0,ink+"00");
+        g.addColorStop(0.84,ink);
+        g.addColorStop(1,ink+"00");
+        ctx.strokeStyle=g;
+        ctx.lineWidth=1.5;
+        var head=gale ? w-x : x,dir=gale ? 1 : -1;
+        ctx.globalAlpha=0.57*Math.min(visibility(head+dir*14,y),0.3+visibility(head+dir*length*0.6,y));
+        startPath(x-length,y);
+        ctx.bezierCurveTo(x-length*0.55,y+bend,x-24,y-bend,x,y);
         if (curl) {
-          ctx.bezierCurveTo(x + 13, y + 2, x + 9, y - 15, x + 1, y - 11);
-          ctx.quadraticCurveTo(x - 3, y - 9, x, y - 6);
+          ctx.bezierCurveTo(x+13,y+2,x+9,y-15,x+1,y-11);
+          ctx.quadraticCurveTo(x-3,y-9,x,y-6);
         }
         ctx.stroke();
-        if (i % 4 !== 3) continue;
+        if (kind==="dust") {
+          for (var j=0; j<6; j++) dot(x-6*j,y+7*Math.sin(t*4+j*5),1+j%2,ink);
+        }
+        if (!leaf || i%4!==3) continue;
         ctx.save();
-        ctx.globalAlpha = 0.92 * visibility(x, y);
-        ctx.translate(x, y);
-        ctx.rotate(0.9 * Math.sin(t * 3 + i));
-        ctx.scale(1, 0.88 + 0.27 * Math.cos(t * 4 + i));
-        ctx.fillStyle = i === 7 ? "#df9844" : "#82ac59";
+        ctx.globalAlpha=0.92*visibility(head,y);
+        ctx.translate(x,y);
+        ctx.rotate(0.9*Math.sin(t*3+i));
+        ctx.scale(1,0.88+0.27*Math.cos(t*4+i));
+        ctx.fillStyle=dry || i===7 ? "#df9844" : "#82ac59";
         ctx.fill(leaf);
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = light ? "#556832" : "#fff4ba";
-        line(-9, 2, 4, -1);
+        ctx.lineWidth=1;
+        ctx.strokeStyle=light ? "#556832" : "#fff4ba";
+        line(-9,2,4,-1);
         ctx.restore();
+      }
+    }
+    function waves(t,width,y) {
+      ctx.strokeStyle=skyBlue;
+      ctx.beginPath();
+      for (var x=-width; x<width; x+=8) {
+        var dy=Math.sin(t*3+x/6);
+        ctx.moveTo(x,y+dy);
+        ctx.quadraticCurveTo(x+3,y-2,x+6,y-dy);
+      }
+      ctx.stroke();
+    }
+    function weatherAccent(t) {
+      if (kind==="heat") {
+        glow(0,-4,20+2*Math.sin(t),"#ff742fa0");
+        ctx.translate(0,-5);
+        ctx.save(); sunlight(t); ctx.restore();
+        ctx.strokeStyle=orange;
+        for (var j=-1; j<=1; j++) {
+          var x=8*j,bend=4*Math.sin(t*3+j);
+          startPath(x,21);
+          ctx.bezierCurveTo(x-bend,17,x+bend,15,x,11); ctx.stroke();
+        }
+      } else if (kind==="tornado") {
+        for (var i=0; i<11; i++) {
+          var r=2+15*Math.pow(i/10,2),a=t*5+i*0.7;
+          var dx=5*Math.sin(a/3),y=15-3*i;
+          oval(dx,y,r,2.6,i%2 ? skyBlue : (light ? "#52627b" : "#94a4c1"),-0.12);
+          dot(dx+r*Math.cos(a),y+Math.sin(a),1,"#e6f4ff");
+        }
+      } else if (kind==="smoke") {
+        for (var k=0; k<16; k++) {
+          var p=(k*0.618+t/18)%1,sx=w*p,sy=h*(0.5+0.26*Math.sin(k+t/4));
+          ctx.globalAlpha=0.38*visibility(sx,sy)*Math.sin(Math.PI*p);
+          glow(sx,sy,24+k%4*6,light ? "#62574fcd" : "#e2c6aacd");
+        }
+      } else if (kind==="flashFlood") {
+        var span=Math.max(0,w-conditionEnd-16);
+        ctx.translate(w-span/2-8,h-5);
+        for (var b=0; b<3; b++) {
+          ctx.globalAlpha=0.46-b*0.11;
+          waves(t*2+b,span/2,-b*4+2*Math.sin(t));
+        }
+      } else wind(t);
+    }
+    var paths={};
+    function paint(path,ink) {
+      ctx.fillStyle=ink;
+      ctx.fill(paths[path] || (paths[path]=new Path2D(path)));
+    }
+    var midnight;
+    if (kind==="ballDrop") {
+      var clock=H.partsAt(now*1000,view.tz,{ hour: "numeric",minute: "numeric",second: "numeric",hourCycle: "h23" });
+      midnight=(now+(+clock.hour===23 ? 3600 : 0)-clock.minute*60-+clock.second)*1000;
+    }
+    function cityScene(t) {
+      var steel=light ? "#364b65" : "#b0cbe5",red="#ec4558",cream="#fff3d2";
+      var bob=Math.sin(t*2),teal=light ? "#087c7b" : "#35d0b3";
+      ctx.strokeStyle=steel;
+      ctx.lineJoin="round";
+      if (kind==="ballDrop" || kind==="firstSnow") {
+        for (var i=-4; i<=4; i++) {
+          var top=7+(i*i*3%8);
+          box(i*5-2.5,top,5,18-top,light ? "#445579" : "#5273a3");
+          dot(i*5,top+2,0.8,cream);
+        }
+        if (kind==="firstSnow") {
+          paint("M-5 18V0H-3V-5H-1L0 -15L1 -5H3V0H5V18Z",steel);
+          for (var f=0; f<23; f++)
+            dot(f*17%46-23+2*Math.sin(t+f),(t*9+f*7)%36-18,0.8+f%3*0.3,light ? "#588bd7" : "#fff");
+        } else {
+          var y=-11+16*Math.max(0,Math.min(1,1+(Date.now()-midnight)/60000));
+          line(0,-18,0,13);
+          glow(0,y,16+bob*2,"#ffbf55cc");
+          dot(0,y,7.5,gold); dot(0,y,6.5,"#7456b6");
+          for (var n=0; n<16; n++) {
+            var a=n*2.4+t*0.45,r=Math.sqrt(n)*1.5;
+            dot(r*Math.cos(a),y+r*Math.sin(a),1.2,n%2 ? cream : "#73e2ff");
+          }
+          glint(-4,y-4,2+bob,"#fff");
+        }
+      } else if (kind==="brooklyn" || kind==="cyclone") {
+        var bridge=kind==="brooklyn";
+        function track(x) { return bridge ? -12+16*Math.abs(Math.cos(x/8)) : -2+9*Math.sin(x/8); }
+        ctx.lineWidth=0.9;
+        for (var x=-24; x<24; x+=4) {
+          line(x,track(x),x,bridge ? 7 : 15);
+          if (!bridge) line(x,track(x),x+4,15);
+        }
+        ctx.strokeStyle=bridge ? gold : red; ctx.lineWidth=1.8;
+        for (var j=-24; j<24; j++) line(j,track(j),j+1,track(j+1));
+        if (bridge) {
+          for (var s=-1; s<=1; s+=2) {
+            ctx.save(); ctx.translate(s*12.5,0);
+            paint("M-4 13V-14H4V13H2V-6L0 -10L-2 -6V13Z",steel); ctx.restore();
+          }
+          line(-24,7,24,7);
+          dot(t*9%46-23,5,1.6,red); waves(t,24,15);
+        } else {
+          var car=(t*15+12)%46-23;
+          ctx.translate(car,track(car)); ctx.rotate(Math.atan(1.125*Math.cos(car/8)));
+          paint("M-5 -6H5L4 -2H-4Z",gold);
+          dot(-3,-1,1.3,steel); dot(3,-1,1.3,steel);
+        }
+      } else if (kind==="ferry" || kind==="mermaid") {
+        waves(t,24,13); ctx.translate(3*bob,bob);
+        if (kind==="ferry") {
+          paint("M-21 3H21L16 10H-16ZM-16 2V-6H-7V-11H7V-6H16V2Z",orange);
+          line(-17,-6,17,-6); line(0,-11,0,-16);
+          for (var k=-12; k<=12; k+=4) dot(k,-2,1.4,"#243751");
+        } else {
+          ctx.rotate(bob*0.25);
+          paint("M-9 10Q4 3 0 -5Q-11 -4 -15 -15Q-3 -16 1 -9Q5 -17 16 -15Q11 -5 4 -5Q10 7 2 10Z",teal);
+          for (var m=0; m<4; m++) glint(3-m,-4+m*4,1.2,cream);
+        }
+      } else if (kind==="rockefeller" || kind==="metGala") {
+        var tree=kind==="rockefeller";
+        ctx.rotate(bob*(tree ? 0.02 : 0.09));
+        paint(tree ? "M0 -14L9 -3H5L14 6H9L18 15H-18L-9 6H-14L-5 -3H-9Z" :
+          "M-7 -12Q-3 -15 0 -10Q3 -15 7 -12L4 -3Q7 9 19 14Q0 20 -19 14Q-7 9 -4 -3Z",tree ? "#11835e" : red);
+        if (tree) paint("M0 -19L1 -16H5L2 -14L3 -10L0 -12L-3 -10L-2 -14L-5 -16H-1Z",gold);
+        else { ctx.strokeStyle=gold; line(-4,-3,4,-3); }
+        for (var l=0; l<12; l++) {
+          var shimmer=1+0.5*Math.sin(t*3+l);
+          dot((l%4-1.5)*(3+2*Math.floor(l/4)),-2+6*Math.floor(l/4)+l%2*2,
+            shimmer,tree ? bulbColors[l%5] : cream);
+        }
+      } else if (kind==="marathon" || kind==="fiveBoro") {
+        var bike=kind==="fiveBoro",step=Math.sin(t*7);
+        ctx.translate(2*bob,bike ? 0 : -2*Math.abs(step));
+        if (bike) {
+          for (var wheel=-11; wheel<=11; wheel+=22) {
+            ctx.beginPath(); ctx.arc(wheel,8,7,0,tau); ctx.stroke();
+            line(wheel,8,0,8); line(wheel,8,wheel<0 ? -5 : 7,-2);
+          }
+          line(-5,-2,7,-2); line(0,8,7,-2);
+        }
+        ctx.lineWidth=2.6;
+        for (var side=-1; side<=1; side+=2) {
+          var swing=side*step,knee=bike ? 2+swing*3 : swing*7;
+          line(-4,0,knee,6);
+          line(knee,6,bike ? swing*4 : knee-5,bike ? 9+3*side*Math.cos(t*7) : 14-4*swing);
+          var elbow=bike ? 4 : -7*swing;
+          line(1,-7,elbow,-2);
+          line(elbow,-2,elbow+5,bike ? -2 : -6);
+        }
+        ctx.strokeStyle=red; ctx.lineWidth=6; line(-4,0,1,-7);
+        dot(4,-13,3.6,gold);
+      } else if (kind==="nypl") {
+        for (var lion=-1; lion<=1; lion+=2) {
+          ctx.save(); ctx.scale(lion,1);
+          dot(6,-11,3,gold); dot(18,-11,3,gold);
+          dot(12,-5,9,gold); oval(12,-4,6,6,cream);
+          dot(10,-5,1,"#453529"); dot(14,-5,1,"#453529"); dot(12,-2,1.3,"#453529");
+          paint("M0 6Q9 1 21 4V15Q10 12 0 17Z",skyBlue);
+          ctx.rotate(0.05*bob); paint("M0 5Q9 0 19 2V12Q10 10 0 15Z",cream);
+          line(4,7,15,5); line(4,10,15,8); ctx.restore();
+        }
+      } else {
+        ctx.rotate(-0.3+0.08*bob);
+        oval(0,0,22,11,"#e79a45"); oval(0,0,20,8,"#ffce80");
+        ctx.strokeStyle="#bd422b"; ctx.lineWidth=9; line(-18,0,18,0);
+        ctx.strokeStyle="#ffda45"; ctx.lineWidth=2;
+        for (var u=-15; u<15; u+=5) line(u,2*Math.sin(u),u+5,2*Math.sin(u+5));
       }
     }
     function beerMugs(t) {
-      var glass = light ? "#a9660b" : "#ffe6a5";
-      for (var s = -1; s <= 1; s += 2) {
+      var glass=light ? "#a9660b" : "#ffe6a5";
+      for (var s=-1; s<=1; s+=2) {
         ctx.save();
-        ctx.scale(s, 1);
-        ctx.translate(6.5, 1);
-        ctx.rotate(0.22 + 0.08 * Math.sin(t * 1.5));
-        ctx.strokeStyle = glass;
+        ctx.scale(s,1);
+        ctx.translate(6.5,1);
+        ctx.rotate(0.22+0.08*Math.sin(t*1.5));
+        ctx.strokeStyle=glass;
         ctx.beginPath();
-        ctx.arc(4, 0, 3.8, -tau / 4, tau / 4);
+        ctx.arc(4,0,3.8,-tau/4,tau/4);
         ctx.stroke();
-        ctx.fillStyle = "#eda51b";
-        ctx.fillRect(-4, -6, 8, 12);
-        ctx.strokeRect(-4, -6, 8, 12);
-        ctx.strokeStyle = "#fff0bc";
-        line(-1.5, -2, -1.5, 4);
-        dot(-2.7, -6, 2.3, "#fffaf0");
-        dot(0, -7, 2.9, "#fffaf0");
-        dot(2.7, -6, 2.3, "#fffaf0");
+        box(-4,-6,8,12,"#eda51b");
+        ctx.strokeRect(-4,-6,8,12);
+        ctx.strokeStyle="#fff0bc";
+        line(-1.5,-2,-1.5,4);
+        dot(-2.7,-6,2.3,"#fffaf0");
+        dot(0,-7,2.9,"#fffaf0");
+        dot(2.7,-6,2.3,"#fffaf0");
         ctx.restore();
       }
     }
-    var orange = "#ff851b";
-    var pumpkinFace = kind === "bats" && new Path2D(
+    var orange="#ff851b";
+    var pumpkinFace=kind==="bats" && new Path2D(
       "M-7 0L-4 -4L-2 0ZM2 0L4 -4L7 0ZM-7 2L-2 3V5H0V3L7 2Q0 12 -7 2Z");
     function pumpkin() {
-      ctx.strokeStyle = orange;
-      ctx.lineWidth = 3;
-      line(0, -6, 2, -10);
-      oval(-4, 1, 7, 8, "#ef6600");
-      oval(4, 1, 7, 8, "#ef6600");
-      oval(0, 1, 7, 9, orange);
-      ctx.fillStyle = "#000";
+      ctx.strokeStyle=orange;
+      ctx.lineWidth=3;
+      line(0,-6,2,-10);
+      oval(-4,1,7,8,"#ef6600");
+      oval(4,1,7,8,"#ef6600");
+      oval(0,1,7,9,orange);
+      ctx.fillStyle="#000";
       ctx.fill(pumpkinFace);
     }
     function bats(t) {
-      var n = Math.min(6, Math.ceil(w / 96));
-      for (var i = 0; i < n; i++) {
-        var p = (t / 8 + (i + 0.4) / n + 0.025 * Math.sin(t + i)) % 1;
-        var a = p * tau * 1.6 + i * 2, beat = t * (13 + i * 0.6) + i * 3;
-        var flap = Math.sin(beat);
-        var x = p * (w + 44) - 22;
-        var y = h * (0.47 + 0.18 * Math.sin(a) + 0.08 * Math.sin(2 * a)) + 1.3 * flap;
-        var size = 1.12 - (i % 3) * 0.17;
+      var n=Math.min(6,Math.ceil(w/96));
+      for (var i=0; i<n; i++) {
+        var p=(t/8+(i+0.4)/n+0.025*Math.sin(t+i))%1;
+        var a=p*tau*1.6+i*2,beat=t*(13+i*0.6)+i*3;
+        var flap=Math.sin(beat);
+        var x=p*(w+44)-22;
+        var y=h*(0.47+0.18*Math.sin(a)+0.08*Math.sin(2*a))+1.3*flap;
+        var size=1.12-(i%3)*0.17;
         ctx.save();
-        ctx.globalAlpha = 0.86 * visibility(x, y);
-        ctx.translate(x, y);
-        ctx.rotate(0.31 * Math.cos(a) + 0.12 * Math.cos(2 * a));
-        ctx.scale(size, size);
-        var ink = "#000";
-        // Fixed ears and body. The wrist leads the tip through the beat,
-        // pulling the scalloped membrane down on each power stroke.
-        var wrist = -6 - 4 * Math.sin(beat + 0.7);
-        var tip = -4 - 8 * flap;
-        ctx.fillStyle = ink;
-        ctx.strokeStyle = orange;
-        ctx.lineJoin = "round";
-        for (var s = -1; s <= 1; s += 2) {
-          ctx.beginPath();
-          ctx.moveTo(0, -3);
-          ctx.lineTo(s * 3, -7);
-          ctx.lineTo(s * 2, -1);
-          ctx.bezierCurveTo(s * 6, wrist, s * 9, wrist, s * 16, tip);
-          ctx.quadraticCurveTo(s * 12, tip + 3, s * 12, 3 + tip * 0.4);
-          ctx.quadraticCurveTo(s * 8, tip * 0.35, s * 7, 4 + tip * 0.22);
-          ctx.quadraticCurveTo(s * 3, 1, 0, 6);
+        ctx.globalAlpha=0.86*visibility(x,y);
+        ctx.translate(x,y);
+        ctx.rotate(0.31*Math.cos(a)+0.12*Math.cos(2*a));
+        ctx.scale(size,size);
+        var ink="#000";
+        var wrist=-6-4*Math.sin(beat+0.7);
+        var tip=-4-8*flap;
+        ctx.fillStyle=ink;
+        ctx.strokeStyle=orange;
+        ctx.lineJoin="round";
+        for (var s=-1; s<=1; s+=2) {
+          startPath(0,-3);
+          ctx.lineTo(s*3,-7);
+          ctx.lineTo(s*2,-1);
+          ctx.bezierCurveTo(s*6,wrist,s*9,wrist,s*16,tip);
+          ctx.quadraticCurveTo(s*12,tip+3,s*12,3+tip*0.4);
+          ctx.quadraticCurveTo(s*8,tip*0.35,s*7,4+tip*0.22);
+          ctx.quadraticCurveTo(s*3,1,0,6);
           ctx.stroke();
           ctx.fill();
         }
-        oval(0, 0, 2.7, 4.8, ink);
+        oval(0,0,2.7,4.8,ink);
         ctx.restore();
       }
     }
-    var shapes = {
+    var shapes={
       hearts: "M0 5C-12 -3 -4 -8 0 -4C4 -8 12 -3 0 5",
       shamrocks: "M0 0C-10 7 -9 -6 -2 -2C-7 -10 7 -10 2 -2C9 -6 10 7 1 0L3 6H1Z"
     };
-    var shape = shapes[kind] && new Path2D(shapes[kind]);
+    var shape=shapes[kind] && new Path2D(shapes[kind]);
     function garland(t) {
-      var n = Math.min(7, Math.ceil(w / 72));
-      for (var i = 0; i < n; i++) {
-        var phase = (t / 12 + i * 0.618) % 1;
+      var n=Math.min(7,Math.ceil(w/72));
+      for (var i=0; i<n; i++) {
+        var phase=(t/12+i*0.618)%1;
         ctx.save();
-        ctx.globalAlpha = 0.38 * Math.sin(phase * Math.PI);
-        ctx.translate(w * (i + 0.5) / n + 7 * Math.sin(t + i), h * (1 - phase));
-        ctx.rotate(0.24 * Math.sin(i + t));
-        ctx.fillStyle = kind === "hearts" ? "#f54c83" : "#22b574";
+        ctx.globalAlpha=0.38*Math.sin(phase*Math.PI);
+        ctx.translate(w*(i+0.5)/n+7*Math.sin(t+i),h*(1-phase));
+        ctx.rotate(0.24*Math.sin(i+t));
+        ctx.fillStyle=kind==="hearts" ? "#f54c83" : "#22b574";
         ctx.fill(shape);
         ctx.restore();
       }
     }
     function accent(t) {
       ctx.save();
-      ctx.globalAlpha = 0.88;
-      ctx.lineWidth = 1.4;
+      ctx.globalAlpha=0.88;
+      ctx.lineWidth=1.4;
       if (shape) garland(t);
-      else if (kind === "bats") bats(t);
-      else if (kind === "newYear" || kind === "july4") fireworks(t);
+      else if (kind==="bats") bats(t);
+      else if (kind==="newYear" || kind==="july4" || kind==="ballDrop") fireworks(t);
       if (portrait) {
-        ctx.globalAlpha = 1;
-        var tight = conditionEnd > cx - 32;
-        ctx.translate(cx, cy + (tight ? 0 : 4));
-        if (tight) ctx.scale(0.8, 0.8);
-        if (kind === "eclipse") eclipse(t);
-        else if (kind === "goalie") goalie(t);
-        else if (kind === "july4") cookout(t);
-        else if (kind === "stockings") stockings(t);
+        ctx.globalAlpha=1;
+        var tight=conditionEnd>cx-32 || h-cy<25;
+        ctx.translate(cx,cy+(tight ? 0 : 4));
+        if (tight) ctx.scale(0.8,0.8);
+        if (city) cityScene(t);
+        else if (kind==="tornado" || kind==="heat") weatherAccent(t);
+        else if (kind==="eclipse") eclipse(t);
+        else if (kind==="goalie") goalie(t);
+        else if (kind==="july4") cookout(t);
+        else if (kind==="stockings") stockings(t);
         else peeker(t);
       } else if (slot) {
-        ctx.translate(cx, cy);
-        if (kind === "pi") {
-          ctx.rotate(0.13 * Math.sin(t));
-          ctx.font = "bold 25px serif";
-          ctx.fillStyle = skyBlue;
-          ctx.textAlign = "center";
-          ctx.fillText("π", 0, 6);
-        } else if (kind === "frog") frog(t);
-        else if (kind === "shamrocks") beerMugs(t);
-        else if (kind === "countdown") countdown(t);
-        else if (kind === "bats") pumpkin();
+        ctx.translate(cx,cy);
+        if (kind==="pi") {
+          ctx.rotate(0.13*Math.sin(t));
+          ctx.font="bold 25px serif";
+          ctx.fillStyle=skyBlue;
+          ctx.textAlign="center";
+          ctx.fillText("π",0,6);
+        } else if (kind==="frog") frog(t);
+        else if (kind==="shamrocks") beerMugs(t);
+        else if (kind==="countdown") countdown(t);
+        else if (kind==="bats") pumpkin();
         else sunlight(t);
-      } else if (kind === "lights") lights(t);
-      else if (kind === "wind") wind(t);
-      else if (kind === "goldenHour" || kind === "blueHour" || kind === "meteor") skyLight(t);
+      } else if (kind==="lights") lights(t);
+      else if (gale || kind==="wind" || kind==="dust" || kind==="smoke" || kind==="flashFlood") weatherAccent(t);
+      else if (kind==="goldenHour" || kind==="blueHour" || kind==="meteor") skyLight(t);
       ctx.restore();
     }
-    var strike = 0, boltX;
+    var strike=0,boltX;
     function lightning(t) {
-      if (t >= strike) {
-        strike = t + 8000 + random() * 17000;
-        boltX = w * (0.4 + random() * 0.35);
+      if (t>=strike) {
+        strike=t+8000+random()*17000;
+        boltX=w*(0.4+random()*0.35);
       }
-      var fade = (strike - t) / 420;
-      if (fade > 1) return;
+      var fade=(strike-t)/420;
+      if (fade>1) return;
       ctx.save();
-      // One low-contrast pulse with the existing infrequent bolt.
-      ctx.globalAlpha = 0.08 * Math.sin(Math.PI * fade);
-      ctx.fillStyle = light ? "#7563ba" : "#d7e7ff";
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = light ? "#7358bd" : "#ffedaa";
-      ctx.lineWidth = 1.6;
-      ctx.globalAlpha = 0.7 * Math.sin(Math.PI * fade);
-      ctx.beginPath();
-      ctx.moveTo(boltX, 0);
-      ctx.lineTo(boltX - 11, 18);
-      ctx.lineTo(boltX - 3, 16);
-      ctx.lineTo(boltX - 15, 34);
+      ctx.globalAlpha=0.08*Math.sin(Math.PI*fade);
+      box(0,0,w,h,light ? "#7563ba" : "#d7e7ff");
+      ctx.strokeStyle=light ? "#7358bd" : "#ffedaa";
+      ctx.lineWidth=1.6;
+      ctx.globalAlpha=0.7*Math.sin(Math.PI*fade);
+      startPath(boltX,0);
+      ctx.lineTo(boltX-11,18);
+      ctx.lineTo(boltX-3,16);
+      ctx.lineTo(boltX-15,34);
       ctx.stroke();
       ctx.restore();
     }
-    var last = 0, start = performance.now();
-    var interval = precip ? 1000 / 30 : 1000 / 20;
+    var last=0,start=performance.now();
+    var interval=precip ? 1000/30 : 1000/20;
     function frame(t) {
-      if (scene !== fxScene) return;
-      scene.raf = requestAnimationFrame(frame);
-      if (t - last < interval) return;
-      var dt = Math.min(t - last, 80) / 1000;
-      last = t;
-      ctx.clearRect(0, 0, w, h);
-      if (!precip || slot) accent(Math.max(0, t - start) / 1000);
-      var drift = kind === "blizzard" ? 2.6 + 1.2 * Math.sin(t / 750) : heavy ? 0.8 : 0;
-      for (var j = 0; j < drops.length; j++) {
-        var q = drops[j], step = speed * q.scale * dt;
-        q.y += step;
-        q.x += snow ? step * (Math.sin(t / 850 + j) * 0.5 - drift) : -step * 0.18;
-        if (q.y > h) { q.y = -8; q.x = random() * w; }
-        if (q.x < 0) q.x += w;
-        if (q.x > w) q.x -= w;
-        ctx.globalAlpha = 0.66 * (1 - Math.max(0, q.y) / h);
+      if (scene!==fxScene) return;
+      scene.raf=requestAnimationFrame(frame);
+      if (t-last<interval) return;
+      var dt=Math.min(t-last,80)/1000;
+      last=t;
+      ctx.clearRect(0,0,w,h);
+      if (!precip || slot || gale || kind==="flashFlood") accent(Math.max(0,t-start)/1000);
+      var slant=gale ? force*0.7 : 0.18;
+      var drift=kind==="blizzard" || gale ? force*(2.6+1.2*Math.sin(t/750)) : heavy ? 0.8 : 0;
+      for (var j=0; j<drops.length; j++) {
+        var q=drops[j],step=speed*q.scale*dt;
+        q.y+=step;
+        q.x+=snow ? step*(Math.sin(t/850+j)*0.5-drift) : -step*slant;
+        if (q.y>h) { q.y=-8; q.x=random()*w; }
+        if (q.x<0) q.x+=w;
+        if (q.x>w) q.x-=w;
+        ctx.globalAlpha=0.66*(1-Math.max(0,q.y)/h);
         ctx.beginPath();
         if (snow || hail) {
-          ctx.arc(q.x, q.y, q.scale * (hail ? 2.3 : code === 77 ? 0.8 : 1.6), 0, Math.PI * 2);
+          ctx.arc(q.x,q.y,q.scale*(hail ? 2.3 : code===77 ? 0.8 : 1.6),0,tau);
           ctx.fill();
         } else {
-          var len = (fine ? 3 : heavy ? 10 : 6) * q.scale;
-          ctx.lineWidth = q.scale * (ice ? 1.6 : 1.1);
-          ctx.moveTo(q.x, q.y);
-          ctx.lineTo(q.x - len * 0.18, q.y + len);
+          var len=(fine ? 3 : heavy ? 10 : 6)*q.scale;
+          ctx.lineWidth=q.scale*(ice ? 1.6 : 1.1);
+          ctx.moveTo(q.x,q.y);
+          ctx.lineTo(q.x-len*slant,q.y+len);
           ctx.stroke();
         }
       }
-      if (kind === "thunder" || hail) lightning(t);
-      if (cut && (precip || shape || kind === "newYear" || kind === "july4")) {
-        ctx.clearRect(cut[0], cut[1], cut[2], cut[3]);
-      }
+      if (kind==="thunder" || hail) lightning(t);
+      if (cut) ctx.clearRect(cut[0],cut[1],cut[2],cut[3]);
     }
-    scene.raf = requestAnimationFrame(frame);
+    scene.raf=requestAnimationFrame(frame);
   }
   var effectButtons = { weather: $("stWeather"), sky: $("stSky"), holidays: $("stHolidays") };
   function setEffect(name, on) {
@@ -3149,8 +3174,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   window.addEventListener("resize", syncFx);
   if ("ResizeObserver" in window) new ResizeObserver(syncFx).observe(fxHead);
-
-  // Settings bottom sheet
   var sheet = $("settingsSheet"), backdrop = $("sheetBackdrop"), sheetOpen = false, clearArmed = false;
   function syncSheetMeta() {
     var dl = defaultLoc(); $("sheetLocVal").textContent = dl ? String(dl.name || dl.short || "").split(",")[0] : "";
@@ -3219,7 +3242,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       return;
     }
     if (e.key !== "Tab") return;
-    // Translated pages still have an offsetParent. Only tab through this page and its header.
     var controls = sheet.querySelectorAll(".sheet-head button, #sheetPage" + sheetPage + " :is(button,input)");
     var tabs = Array.prototype.filter.call(controls, function (b) {
       return !b.disabled && b.tabIndex >= 0 && b.offsetParent !== null;
@@ -3254,10 +3276,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   })();
   $("sheetBack").addEventListener("click", function () { if (sheetPage > 0) showSheetPage(sheetPage - 1); });
   $("sheetLocRow").addEventListener("click", function () { renderLocPage(); showSheetPage(1); });
-
-  // My locations page: 3 slots, checkmark default, drag to
-  // reorder, Change opens a search page. Grandma rules: every
-  // action is a labeled button, nothing hides behind a gesture.
   var chgSlot = 0, chgTimer = null, chgToken = 0;
   var cancelLocate = null;
   function cancelChange() {
@@ -3409,8 +3427,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     var old = FAVS[chgSlot] || null;
     var dup = -1;
     FAVS.forEach(function (f, j) { if (j !== chgSlot && H.sameLoc(f, loc)) dup = j; });
-    // Move an existing favorite by swapping slots. Splicing first can
-    // shift a different city into the slot about to be replaced.
     if (dup >= 0 && !old) {
       chgMsg(locCity(loc) + " is already saved as place " + (dup + 1) + ".");
       return;
@@ -3500,7 +3516,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     try { history.replaceState(null, "", location.pathname); } catch (e) {}
     location.reload();
   });
-
   themeChoice = lsGet(LS.theme);
   if (themeChoice !== "light" && themeChoice !== "system") themeChoice = "dark";
   var themeMq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: light)") : null;
@@ -3539,9 +3554,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     else if (themeMq.addListener) themeMq.addListener(onThemeMq);
   }
   applyTheme();
-
   $("refreshBtn").addEventListener("click", function () { clearRetry(); retryN = 0; load(currentLoc, { force: true }); });
-
   function onWake() {
     if (document.hidden) return;
     if (!busy && !offlineNow() && (!view || view.saved || !view.rows.length || Date.now() - view.at >= CFG.TTL_MS)) load(currentLoc);
@@ -3563,7 +3576,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     setNote("saved", "You're offline. " + (view.saved ? savedNotice(view) + " " : "") + "We'll refresh when you reconnect.", "OFFLINE");
     render();
   });
-
   (function initSettings() {
     var savedCols = lsGet(LS.cols);
     if (savedCols && typeof savedCols === "object") { colHum = savedCols.h !== 0; colWind = savedCols.w !== 0; }
@@ -3602,12 +3614,18 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       lastRender = now;
     }
   }
-  function startClock() { if (clockTimer == null && document.visibilityState !== "hidden") clockTimer = setInterval(clockTick, 30000); }
-  function stopClock() { if (clockTimer != null) { clearInterval(clockTimer); clockTimer = null; } }
+  function startClock() {
+    if (clockTimer != null || document.visibilityState === "hidden") return;
+    clockTimer = setTimeout(function () {
+      clockTimer = null;
+      startClock();
+      clockTick();
+    }, 30000 - Date.now() % 30000);
+  }
+  function stopClock() { clearTimeout(clockTimer); clockTimer = null; }
   document.addEventListener("visibilitychange", function () { if (document.hidden || document.visibilityState === "hidden") { stopClock(); syncFx(); } else { startClock(); onWake(); } });
   startClock();
 })();
-
 </script>
 <script>
 if ("serviceWorker" in navigator && location.protocol === "https:" && location.hostname.endsWith("github.io")) {
