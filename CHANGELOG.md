@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [148] - 2026 Dec 21
+
+- Revised holidays approved
+
 ## [147] - 2026 Dec 21
 
 - Regional and NYC effects incorporated
