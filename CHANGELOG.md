@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [146] - 2026 Dec 21
+
+- Regional and NYC effects
+
 ## [145] - 2026 Dec 21
 
 - Christmas Eve stockings fireplace
