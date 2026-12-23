@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://nominatim.openstreetmap.org https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
@@ -176,7 +176,6 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .sheet-row.effect-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding-block:10px}
 .effect-desc,.motion-note{font-size:12.5px;line-height:1.35;color:var(--muted)}
 .effect-desc{display:block;margin-top:2px;text-wrap:balance}
-.effect-status{font-size:12px;font-weight:600;color:var(--muted)}
 .effect-switch{display:flex;align-items:center;width:62px;padding:3px;border-radius:999px;background:#566170;color:white;font-size:12px;font-weight:700;box-shadow:inset 0 0 0 1px #ffffff40}
 .effect-switch::before{content:"";width:24px;height:24px;border-radius:50%;background:white}
 .effect-switch::after{content:"Off";flex:1;text-align:center}
@@ -487,7 +486,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 148 &middot; Built Dec 21, 2026, 10:59 PM ET</div>
+  <div class="verline">Version 149 &middot; Built Dec 22, 2026, 10:40 PM ET</div>
   <div class="foot" id="footNote">Each percentage counts the share of available ensemble members in that band. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Conditions and amounts come from a separate forecast. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -550,7 +549,7 @@ body.sheet-open{overflow:hidden}
       </div>
     </div></div></div>
   </div>
-<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797911620020,"src":"om","rows":[[1797908400,39.2,35,7.3,0,0,0,0,0,0,0,140,0,18.1,30.3],[1797912000,38.8,37,7.4,0,0,0,0,0,0,0,140,0,15.9,29.8],[1797915600,37.1,44,6.4,0,0,0,0,0,0,0,140,0,12.3,28.8],[1797919200,35.4,50,5.5,0,0,0,0,0,0,0,140,0,11.2,27.6],[1797922800,34.1,54,5.4,0,0,0,0,0,0,0,140,0,11.4,26.4],[1797926400,32.8,63,5.4,0,0,0,0,0,0,0,140,0,11.6,25.4],[1797930000,32,69,5.7,0,0,0,0,0,0,0,140,0,11,24.6],[1797933600,31.7,73,5.5,0,0,0,0,0,0,0,140,0,9.2,24.4],[1797937200,31.6,76,4.1,0,0,0,0,0,0,0,140,0,8.7,25.1],[1797940800,31.7,75,4.5,0,0,0,0,0,0,0,140,0,7.8,24.9],[1797944400,32.3,76,3.6,2,1,1,0,0,0,0,140,0,11.9,26],[1797948000,36.3,73,5.4,0,1,1,0,0,0,0,140,0,8.3,29.7],[1797951600,39.5,67,5.5,0,1,1,0,0,0,0,140,0,3.6,33],[1797955200,42.1,64,3.1,0,1,1,0,0,0,0,140,0,2.5,36.8],[1797958800,44,56,1.4,0,1,1,0,0,0,0,140,0,2.5,39.2],[1797962400,45.3,53,0.6,0,1,1,0,0,0,0,140,0,4.5,40.8],[1797966000,46.1,52,4.5,0,1,1,0,0,0,0,140,0,8.9,40],[1797969600,45.1,50,7.4,2,1,1,0,0,0,0,140,0,9.2,37.5],[1797973200,43.4,58,6.3,3,1,1,0,0,0,0,140,0,10.3,36.5],[1797976800,39.1,68,4.5,0,0,1,0,0,0,0,140,0,9.2,33],[1797980400,37.1,75,4.4,0,0,0,0,0,0,0,140,0,7.8,31.1],[1797984000,35.9,79,4.1,0,0,0,0,0,0,0,140,0,5.8,30],[1797987600,34.9,83,3.6,1,0,0,0,0,0,0,140,0,6.5,29.3],[1797991200,34.1,83,3.3,0,0,0,0,0,0,0,140,0,6.7,28.5],[1797994800,33.5,83,2.9,0,0,0,0,0,0,0,140,0,7.2,28],[1797998400,33.3,82,3,0,0,0,0,0,0,0,140,0,7.8,27.7],[1798002000,33.1,82,3.8,0,0,1,0,0,0,0,140,0,8.5,27.1],[1798005600,32.7,85,3.7,0,0,1,0,0,0,0,140,0,8.5,26.9],[1798009200,32.5,86,3.7,2,0,1,0,0,0,0,140,0,8.3,26.6],[1798012800,32.6,87,2.7,3,0,1,0,0,0,0,140,0,7.6,27.2],[1798016400,32.8,86,3.4,3,0,1,0,0,0,0,140,0,8.3,27.2],[1798020000,34.4,88,2.5,3,0,1,0,0,0,0,140,0,10.7,29.4],[1798023600,37.2,88,2.5,3,0,1,0,0,0,0,140,0,13.2,32.7],[1798027200,39.5,87,6.8,3,0,4,0,6,0,0,140,0,11.9,33.5],[1798030800,42.2,88,5.9,3,1,4,0,6,0,0,140,0,16.3,37.1],[1798034400,45.1,89,7.2,3,1,14,0,6,0,0,140,0,18.8,40.1],[1798038000,50.8,89,7.6,3,1,14,0,13,0,0,140,0,24.2,47],[1798041600,53.9,86,12.4,3,1,14,0,13,0,0,140,0,34.4,48.6],[1798045200,55.9,83,15.7,3,1,14,0,12,0,0,140,0,35.6,49.5],[1798048800,56.3,83,16,3,1,12,0,7,0,0,140,0,36.9,49.9],[1798052400,56.1,82,16.2,3,1,12,0,6,0,0,140,0,37.6,49.5],[1798056000,56,83,16.2,3,1,12,0,6,0,0,140,0,28,49.4],[1798059600,55.5,84,14.7,55,1,12,0.032,6,0,0,140,0,33,49.5],[1798063200,54.8,86,17,3,0,12,0,6,0,0,140,0,34.6,47.8],[1798066800,54.6,86,16.3,3,0,12,0,6,0,0,140,0,37.7,47.8],[1798070400,54.5,86,17.2,3,0,52,0,23,2,0,140,0,39.6,47.3],[1798074000,54.3,86,17.4,3,0,52,0,23,2,0,140,0,41.2,47],[1798077600,54.8,87,20.8,3,0,52,0,23,2,0,140,0,42.1,46.3]]}</script>
+<script id="hro-baked" type="application/json">{"loc":{"name":"Hoboken, New Jersey","short":"Hoboken","lat":40.7433,"lon":-74.0324,"tz":"America/New_York","cc":"US"},"tz":"America/New_York","at":1797997216649,"src":"om","rows":[[1797994800,36.8,79,3.6,0,0,0,0,0,0,0,140,0,7.6,31.3],[1797998400,36.2,80,2.5,0,0,0,0,0,0,0,140,0,6.7,31.2],[1798002000,35.2,83,4.4,0,0,0,0,0,0,0,140,0,4.5,29.3],[1798005600,34.4,83,1.9,0,0,0,0,0,0,0,140,0,4.3,29.5],[1798009200,36.4,83,2.3,0,0,0,0,0,0,0,140,0,4.7,31.6],[1798012800,38,85,2.2,3,0,3,0,0,0,0,140,0,4,33.5],[1798016400,39.4,91,2.9,3,0,5,0,0,0,0,140,0,4.9,35.2],[1798020000,40.4,93,3.9,51,0,4,0.004,0,0,0,140,0,7.8,36],[1798023600,41.4,93,3.3,3,0,6,0,1,0,0,140,0,9.4,37.5],[1798027200,42.1,93,4.2,53,0,3,0.02,1,0,0,140,0,8.5,38],[1798030800,43.8,93,4.4,51,1,5,0.004,0,0,0,140,0,9.2,39.9],[1798034400,45.6,92,4.6,3,1,4,0,1,0,0,140,0,10.3,42],[1798038000,48.2,90,3.6,51,1,3,0.008,1,0,0,140,0,18.8,45.5],[1798041600,55.2,87,7.1,3,1,4,0,1,0,0,140,0,32.2,52.7],[1798045200,56.7,84,15.1,3,1,4,0,2,0,0,140,0,34.8,50.9],[1798048800,57.5,84,14.2,3,1,5,0,2,0,0,139,0,33.6,52.3],[1798052400,56.1,84,14.6,3,1,4,0,0,0,0,139,0,36.2,50.4],[1798056000,57.1,84,15.8,3,1,5,0,0,0,0,139,0,28.4,51.1],[1798059600,56.5,85,14.9,3,1,6,0,0,0,0,140,0,31.5,50.8],[1798063200,55.8,85,16.8,3,0,8,0,0,0,0,140,0,31.1,49.1],[1798066800,55.8,84,16.6,3,0,10,0,3,0,0,140,0,31.5,49.1],[1798070400,55.9,84,16.5,53,0,20,0.028,19,0,0,140,0,32.2,49.3],[1798074000,56.7,87,17.9,3,0,31,0,24,0,0,140,0,36.5,50],[1798077600,57.3,85,20.5,3,0,30,0,28,1,0,140,0,34.4,49.5],[1798081200,57.6,85,19.1,3,0,37,0,64,4,0,140,0,34.9,50.5],[1798084800,57.6,84,19.5,51,0,38,0.016,66,8,0,140,0,35.3,50.2],[1798088400,57.6,86,19.5,61,0,52,0.071,70,10,0,140,0,46.5,50.4],[1798092000,57.6,90,21.4,63,0,66,0.114,56,40,0,140,0,48.1,50],[1798095600,58.4,91,23.4,63,0,88,0.098,51,47,1,140,0,47.9,50.3],[1798099200,58.4,93,23.3,61,0,100,0.087,49,49,1,140,0,51,50.6],[1798102800,58.4,94,25.7,63,0,100,0.098,17,74,9,140,0,52.3,49.7],[1798106400,58.7,93,26.9,63,0,100,0.169,14,78,8,140,0,49.9,49.5],[1798110000,58.8,94,24.3,63,0,100,0.197,14,78,8,140,0,51.9,50.9],[1798113600,58.6,95,26.9,51,0,100,0.016,14,73,13,140,0,58.6,49.5],[1798117200,58.6,93,29.9,51,1,100,0.016,15,72,13,140,0,55,48],[1798120800,58.3,93,28.3,53,1,100,0.028,14,74,12,140,0,59.5,48.4],[1798124400,59,94,31.1,63,1,100,0.142,23,64,12,140,0,44.1,48.2],[1798128000,58.9,94,21.9,55,1,100,0.043,22,65,12,140,0,49.9,52],[1798131600,59.6,95,25.1,63,1,100,0.098,21,65,12,140,0,51.5,51.6],[1798135200,60.4,95,25.6,65,1,94,0.409,41,45,12,140,0,48.3,52.5],[1798138800,61.1,95,23.8,63,1,94,0.169,37,50,12,140,0,42.5,54.3],[1798142400,61.9,95,20.6,51,1,94,0.016,39,46,14,140,0,30.4,56.8],[1798146000,59.4,95,14.6,51,1,94,0.021,64,23,6,140,0,29.4,55.8],[1798149600,57.6,90,13.4,61,0,94,0.081,66,23,4,140,0,19,53.4],[1798153200,56.5,97,8.5,63,0,94,0.047,67,21,3,140,0,20.1,54.7],[1798156800,56,99,9.8,61,0,100,0.055,69,24,3,140,0,28.6,53.6],[1798160400,53.2,99,11.3,63,0,100,0.102,70,24,2,140,0,27.5,49.3],[1798164000,54.7,99,9.6,61,0,100,0.059,71,24,1,140,0,18.8,52.1]]}</script>
 <script id="hro-core">
 (function () {
 var HRO = (function () {
@@ -624,7 +623,7 @@ var HRO = (function () {
   function forecastUrl(loc) {
     return "https://api.open-meteo.com/v1/forecast" + ll(loc) +
       "&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,weather_code,is_day&minutely_15=precipitation" +
-      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_gusts_10m,is_day,direct_normal_irradiance_instant" +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m,is_day,direct_normal_irradiance_instant" +
       "&daily=sunrise,sunset" +
       "&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=auto&timeformat=unixtime&forecast_hours=" + CFG.FETCH_HOURS;
   }
@@ -646,16 +645,15 @@ var HRO = (function () {
   function minuteOf(ts, tz) { return +partsAt(ts * 1000, tz, { minute: "numeric" }).minute; }
   function minutelyPack(slots, tz, rows) {
     if (!slots || !slots.length || !tz) return null;
-    var now = nowSec(), oi = -1;
-    for (var i = 0; i < slots.length; i++) {
-      if (slots[i].ts <= now) continue;
-      if (slots[i].amt >= CFG.MIN15_WET) { oi = i; break; }
+    var now = nowSec(), onsetStart, row;
+    for (var slot of slots) {
+      if (slot.ts <= now || slot.amt < CFG.MIN15_WET) continue;
+      onsetStart = slot.ts - 900;
+      if (onsetStart >= now + CFG.HOURS * 3600) return null;
+      row = rows && rows.find(function (r) { return isNowRow(r, onsetStart); });
+      if (!rows || row) break;
     }
-    if (oi < 0) return null;
-    var onsetStart = slots[oi].ts - 900;
-    if (onsetStart > now + CFG.HOURS * 3600) return null;
-    var row = rows && rows.find(function (r) { return isNowRow(r, onsetStart); });
-    if (rows && !row) return null;
+    if (onsetStart == null || (rows && !row)) return null;
     var start = row ? row.ts : onsetStart - minuteOf(onsetStart, tz) * 60;
     var win = slots.filter(function (s) { return s.ts > start && s.ts <= start + 3600; })
       .map(function (s) { return [s.ts - 900, Math.round(s.amt * 1000) / 1000]; });
@@ -1256,9 +1254,14 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     })) return '<span class="verdict">Below 20% each hour</span>';
     return "";
   }
+  function updateHtml(node, html) {
+    if (node._html === html) return;
+    node.innerHTML = html;
+    node._html = html;
+  }
   var busy = false;
   function renderHead(rows, tz, now, nowRow) {
-    var cityName = (view.loc.name || view.loc.short).split(",")[0];
+    var cityName = locCity(view.loc);
     el.name.textContent = cityName;
     el.currentTag.hidden = !isCurrentMode || (!view.loc.approx && cityName === "Current location");
     el.currentTag.textContent = "current";
@@ -1271,7 +1274,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     if (view.saved && rows.length) {
       parts = ["Saved · " + esc(H.fmtStamp(view.at, tz))];
       if (source) parts.push(source);
-      el.now.textContent = "";
+      updateHtml(el.now, "");
       nowRow = null;
     } else if (rows.length) {
       if (nowRow && (nowRow.temp != null || nowRow.amt != null || nowRow.code != null || nowRow.currentCode != null)) {
@@ -1295,9 +1298,9 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         if (nowRow.feels != null && nowRow.temp != null && Math.abs(nowRow.feels - nowRow.temp) >= 3) subLead += '<span class="now-feels">' + (swapFeels ? "Real " + esc(Math.round(nowRow.temp) + "\u00b0") : "Feels " + esc(Math.round(nowRow.feels) + "\u00b0")) + "</span>";
         if (wetNow) subLead += (subLead ? " \u00b7 " : "") + '<span class="now-rate' + nowPtCls + '">' + esc(H.amtLabel(nowRow.amt) + " this hour") + "</span>";
         if (subLead) parts.unshift(subLead);
-        el.now.innerHTML = nh;
-      } else { el.now.innerHTML = ""; }
-    } else { el.now.innerHTML = ""; }
+        updateHtml(el.now, nh);
+      } else { updateHtml(el.now, ""); }
+    } else { updateHtml(el.now, ""); }
     fxHoliday = dayMarks(now, tz, view.loc, true)[0] || null;
     if (effects.holidays && (!fxHoliday || !fxHoliday[2]) && !view.saved && nowRow && inNYC(view.loc) &&
         weather[nowRow.code] && weather[nowRow.code].type === "Snow" && firstSnow(now, tz)) {
@@ -1370,27 +1373,18 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     return '<span class="wind-stack">' + main + '<span class="wind-gust">gust ' + Math.round(r.gust) + "</span></span>";
   }
   function cumMeterBg(l, m, h, idx) {
-    if (l == null || m == null || h == null) return "";
-    l = Math.max(0, Math.min(100, l)); m = Math.max(0, Math.min(100, m)); h = Math.max(0, Math.min(100, h));
-    var cellStart = idx * 100 / 3, cellEnd = (idx + 1) * 100 / 3;
-    var segs = [
-      { from: 0, to: l, color: "var(--rain-light)" },
-      { from: l, to: l + m, color: "var(--rain-med-t)" },
-      { from: l + m, to: l + m + h, color: "var(--rain-heavy-t)" }
-    ];
-    var parts = [];
-    segs.forEach(function (sg) {
-      var a = Math.max(sg.from, cellStart), b = Math.min(sg.to, cellEnd);
-      if (b > a) parts.push({ a: (a - cellStart) / (cellEnd - cellStart) * 100, b: (b - cellStart) / (cellEnd - cellStart) * 100, color: sg.color });
-    });
-    if (!parts.length) return "";
-    var stops = [], pos = 0;
-    parts.forEach(function (p) {
-      var a = Math.round(p.a * 10) / 10, b = Math.round(p.b * 10) / 10;
-      if (a > pos) stops.push("var(--pct-track) " + pos + "% " + a + "%");
-      stops.push(p.color + " " + a + "% " + b + "%");
-      pos = b;
-    });
+    // One percentage point spans 3% of a cell. Clip each band to this third.
+    var start = idx * 100, pos = 0, stops = [];
+    function band(end, color) {
+      var x = Math.min(100, 3 * end - start);
+      if (x <= pos) return;
+      stops.push("var(--rain-" + color + ") " + pos + "% " + x + "%");
+      pos = x;
+    }
+    band(l, "light");
+    band(l + m, "med-t");
+    band(l + m + h, "heavy-t");
+    if (!pos) return "";
     if (pos < 100) stops.push("var(--pct-track) " + pos + "% 100%");
     return "linear-gradient(90deg, " + stops.join(", ") + ")";
   }
@@ -1595,10 +1589,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       existing.delete(day.key);
       if (group !== grid.children[i]) grid.insertBefore(group, grid.children[i] || null);
       var heading = group.firstElementChild;
-      if (heading._html !== day.heading) {
-        heading.innerHTML = day.heading;
-        heading._html = day.heading;
-      }
+      updateHtml(heading, day.heading);
       var hours = new Map();
       for (var node of group.children) {
         if (node !== heading) hours.set(node.dataset.hour, node);
@@ -1606,11 +1597,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       day.hours.forEach(function (block, j) {
         var hour = hours.get(block.key) || document.createElement("div");
         hours.delete(block.key);
-        if (hour._html !== block.html) {
-          hour.dataset.hour = block.key;
-          hour.innerHTML = block.html;
-          hour._html = block.html;
-        }
+        if (!hour.dataset.hour) hour.dataset.hour = block.key;
+        updateHtml(hour, block.html);
         if (hour !== group.children[j + 1]) group.insertBefore(hour, group.children[j + 1] || null);
       });
       hours.forEach(function (node) { node.remove(); });
@@ -1645,7 +1633,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     var days = [], day;
     rows.forEach(function (r) {
       var blockHtml = "";
-      var dk = H.dayKey(r.ts, tz);
+      var dk = H.dayKey(r.ts, tz), hour = H.hourLabel(r.ts, tz);
       if (!day || dk !== day.key) {
         var label = dayHeadLabel(r.ts, tz);
         if (dk === today) {
@@ -1654,17 +1642,17 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         }
         var marks = dayMarks(r.ts, tz, view.loc, true);
         var marksHtml = marks.map(function (mk) { return '<span class="ghol"><span aria-hidden="true">' + calendarIcon(mk[1]) + "</span> " + esc(mk[0]) + "</span>"; }).join("");
-        day = { key: dk, heading: "<span>" + esc(label) + "</span>" + (marksHtml ? " " + marksHtml : ""), hours: [] };
+        day = { key: dk, weekday: H.shortDay(r.ts, tz), heading: "<span>" + esc(label) + "</span>" + (marksHtml ? " " + marksHtml : ""), hours: [] };
         days.push(day);
       }
       var info = wxInfo(r, tz);
       var now1 = !view.saved && r === nowRow;
       var sub = (r.amt != null && r.amt >= 0.01) ? [precipLabel(r, tz), H.amtLabel(r.amt)].filter(Boolean).join(" · ") : "";
       var hsub = sub ? '<span class="hsub ' + precipClass(r) + '">' + esc(sub) + "</span>" : "";
-      blockHtml += '<div role="group" aria-label="' + H.shortDay(r.ts, tz) + " " + H.hourLabel(r.ts, tz) +
+      blockHtml += '<div role="group" aria-label="' + day.weekday + " " + hour +
         (r.n ? ", " + H.total(r) + "% precipitation across " + r.n + " members" : ", odds unavailable") +
         '" class="grow' + (now1 ? ' now" aria-current="time"' : '"') + ' data-ts="' + r.ts + '">' +
-        '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + H.hourLabel(r.ts, tz) + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
+        '<div class="gcell cell-hour hour"><span class="hour-stack"><span class="hour-lab">' + hour + "</span>" + hsub + (sunByHour[r.ts] || "") + "</span></div>" +
         '<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="' + esc(info.label) + '" title="' + esc(info.label) + '">' + wxImgTag(info.kind) + "</span></span></div>" +
         '<div class="gcell cell-temp temp c-temp"><span class="cell-center"><span class="vh">' + (tempMode === "feels" ? "Feels like " : "Temperature ") + '</span>' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + '</span></div><div class="gcell cell-hum c-hum"><span class="cell-center"><span class="vh">Humidity </span>' + n0(r.hum, "%") + '</span></div><div class="gcell cell-wind c-wind">' + windCell(r) + "</div>" +
         '<div class="gcell c-pct cell-pct-l">' + cumPctCell(r, 0) + '</div><div class="gcell c-pct cell-pct-m">' + cumPctCell(r, 1) + '</div><div class="gcell c-pct cell-pct-h">' + cumPctCell(r, 2) + "</div></div>";
@@ -1673,12 +1661,11 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         if (nd) blockHtml += nd;
       }
       if (onsetTs && onsetTs >= r.ts && onsetTs < r.ts + 3600 && onsetTs + 900 > now) {
-        var slots = "", firstWet = true;
+        var slots = "";
         view.m15.slots.forEach(function (s) {
           if (s[0] < r.ts || s[0] >= r.ts + 3600) return;
           var wet = s[1] >= H.CFG.MIN15_WET;
-          slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && firstWet ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + "</span>";
-          if (wet) firstWet = false;
+          slots += '<span class="m15-slot' + (wet ? " wet" : "") + (wet && s[0] === onsetTs ? " first" : "") + '">' + H.slotLabel(s[0], tz) + " <b>" + (wet ? s[1].toFixed(2) + "&Prime;" : "&mdash;") + "</b>" + "</span>";
         });
         blockHtml += '<div class="min15row" data-ts="' + r.ts + '"><div class="m15"><span class="m15-tag">15m</span>' + slots + "</div></div>";
       }
@@ -1695,7 +1682,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       '<div class="awx-slot">' + wxImgTag(info.kind) + '</div><div class="at">' + tempHtml(tempMode === "feels" ? r.feels : r.temp) + "</div>";
   }
   function renderStrip(rows, tz, nowRow) {
-    if (viewMode !== "hourly" || !rows.length) { if (el.strip.firstChild) el.strip.textContent = ""; return; }
+    if (viewMode !== "hourly" || !rows.length) { updateHtml(el.strip, ""); return; }
     var h = '<div class="agrid" role="group" aria-label="Next four hours">';
     for (var k = 0; k < Math.min(4, rows.length); k++) {
       var r = rows[k], info = wxInfo(r, tz);
@@ -1714,9 +1701,9 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       h += "</div>";
     }
     h += "</div>";
-    if (stripHtml !== h || !el.strip.firstChild) { el.strip.innerHTML = h; stripHtml = h; }
+    updateHtml(el.strip, h);
   }
-  var view = null, stripHtml = "", lastRender = 0;
+  var view = null, lastRender = 0;
   function render() {
     if (!view) return;
     var tz = view.tz, now = H.nowSec(), rows = H.visibleRows(view.rows, now);
@@ -1731,6 +1718,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     }
     var nowRow = null;
     for (var ni0 = 0; ni0 < rows.length; ni0++) { if (!view.saved && H.isNowRow(rows[ni0], now)) { nowRow = rows[ni0]; break; } }
+    view.m15 = !view.saved && H.minutelyPack(view.slots, tz, rows);
     lastRender = now;
     renderHead(rows, tz, now, nowRow);
     renderGrid(rows, tz, now, nowRow);
@@ -1757,7 +1745,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   function drawNotes() {
     var order = ["saved", "source", "odds"], html = "";
     order.forEach(function (k) { if (notes[k]) html += noteCodes[k] ? "<p data-err=\"" + esc(noteCodes[k]) + "\">" + esc(notes[k]) + "</p>" : "<p>" + esc(notes[k]) + "</p>"; });
-    if (el.notice.innerHTML !== html) el.notice.innerHTML = html;
+    updateHtml(el.notice, html);
   }
   var currentBtn = $("currentLocBtn");
   function syncLocRow() {
@@ -1782,8 +1770,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     });
     syncLocRow();
   }
-  var loadSeq = 0, loadCtl = null, retryTimer = null, retryN = 0;
-  function clearRetry() { clearTimeout(retryTimer); retryTimer = null; }
+  var loadSeq = 0, loadCtl = null, retryTimer = null, retryN = 0, retryDue = false;
+  function clearRetry() { clearTimeout(retryTimer); retryTimer = null; retryDue = false; }
   function breakerWait() {
     var WEATHER_HOSTS = { "api.open-meteo.com": 1, "ensemble-api.open-meteo.com": 1, "api.weather.gov": 1, "api.met.no": 1 };
     var now = Date.now(), wait = 0;
@@ -1796,7 +1784,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     retryTimer = setTimeout(function () {
       retryTimer = null;
       if (breakerWait() > 0) { scheduleRetry(); return; }
-      if (!document.hidden && !busy) { retryN++; load(currentLoc); }
+      if (document.hidden || offlineNow()) retryDue = true;
+      else if (!busy) { retryN++; load(currentLoc); }
     }, delay);
   }
   function tzFor(loc, tz) { return H.validTz(tz) || loc.tz || "UTC"; }
@@ -1887,7 +1876,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       var tz = zone || "UTC";
       if (!loc.tz && zone) learnTz(loc, zone);
       view = { loc: loc, rows: rows, tz: tz, at: started, src: base ? src : "ens",
-        m15: base && H.minutelyPack(base.m15, tz, rows), sun: base && base.sun };
+        slots: base && base.m15, sun: base && base.sun };
       var source = "";
       if (baseDone && !base) source = "Only ensemble odds are available. Conditions could not load.";
       else if (base && src !== "om") source = "Open-Meteo forecast unavailable (" + plainWhy(baseError) +
@@ -1904,8 +1893,8 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       render();
       if (busy) return;
       $("forecastStatus").textContent = view.loc.name + " forecast updated. " + filled + " hours with ensemble odds.";
-      if (!saved || (base && coverage.cacheOk && rows.length >= saved.rows.length) ||
-          (!saved.rows.some(function (r) { return r.n; }) && filled)) putEntry(loc, view);
+      if (!saved || (base && rows.length >= saved.rows.length &&
+          (coverage.cacheOk || (filled && !saved.rows.some(function (r) { return r.n; }))))) putEntry(loc, view);
       if (!base || coverage.state !== "complete" || src !== "om" || incomplete) scheduleRetry();
       else retryN = 0;
     }
@@ -1972,6 +1961,12 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     setLocating(false);
     if (!loc) { locatingFailed("Could not get your location. Pick a city above instead."); return; }
     isCurrentMode = wantsCurrent = true;
+    if (quiet && H.sameLoc(loc, currentLoc) && loc.name === currentLoc.name && (busy || !view.saved && view.rows.length)) {
+      writeUrl(currentLoc);
+      render();
+      setLocStatus("");
+      return;
+    }
     setLocation(loc);
     var gen = locGen;
     nameCoordsLoc(loc).then(function (named) {
@@ -2042,13 +2037,12 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   }
   currentBtn.addEventListener("click", function () { locate(false); });
   var vtG = $("vtGrid"), vtH = $("vtHourly");
-  function setViewMode(m) {
+  function setViewMode(m, defer) {
     viewMode = m;
     [[vtG, "grid"], [vtH, "hourly"], [$("stGrid"), "grid"], [$("stHourly"), "hourly"]].forEach(function (b) { if (!b[0]) return; b[0].classList.toggle("on", m === b[1]); b[0].setAttribute("aria-pressed", String(m === b[1])); });
     el.headStrip.hidden = m !== "hourly";
     lsSet(LS.view, m);
-    writeSettingsUrl();
-    if (view) render();
+    if (view && !defer) { writeSettingsUrl(); render(); }
   }
   vtG.addEventListener("click", function () { setViewMode("grid"); });
   vtH.addEventListener("click", function () { setViewMode("hourly"); });
@@ -2063,12 +2057,11 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     });
     tempHeadLabel.textContent = feels ? "Feels" : "Temp";
   }
-  function setTempMode(m) {
+  function setTempMode(m, defer) {
     tempMode = m === "feels" ? "feels" : "temp";
     lsSet(LS.temp, tempMode);
     syncTempToggle();
-    writeSettingsUrl();
-    if (view) render();
+    if (view && !defer) { writeSettingsUrl(); render(); }
   }
   stTemp.addEventListener("click", function () { setTempMode("temp"); });
   stFeels.addEventListener("click", function () { setTempMode("feels"); });
@@ -2082,9 +2075,10 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     });
     lsSet(LS.cols, { h: colHum ? 1 : 0, w: colWind ? 1 : 0 });
     writeSettingsUrl();
+    if (!headerObserver && view) sizeHeader();
   }
-  colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); if (view) render(); });
-  colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); if (view) render(); });
+  colHumBtn.addEventListener("click", function () { colHum = !colHum; applyCols(); });
+  colWindBtn.addEventListener("click", function () { colWind = !colWind; applyCols(); });
   var legacyFx=lsGet(LS.fx)===true;
   function savedEffect(key,fallback) {
     var value=lsGet(key);
@@ -2141,7 +2135,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   function skyAt(now,row,loc,sun) {
     var days=now/86400-10957.5,anomaly=(357.529+0.98560028*days)*DEG;
     var longitude=280.459+0.98564736*days+1.915*Math.sin(anomaly)+0.020*Math.sin(2*anomaly);
-    var lat=loc.lat*DEG,decl=Math.asin(Math.sin(23.439*DEG)*Math.sin(longitude*DEG));
+    var lat=loc.lat*DEG;
     var sky={ day: row.day,phase: null,meteor: false };
     var nearest=Infinity;
     (sun || []).forEach(function (pair) {
@@ -2151,10 +2145,6 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       if (Math.abs(delta)>=nearest || Math.abs(delta)>43200) return;
       nearest=Math.abs(delta);
       sky.day=+(now>=rise && now<set);
-      var angle=Math.PI*(set-rise)/86400;
-      var offset=(morning ? -1 : 1)*delta*Math.PI/43200;
-      var altitude=Math.asin(Math.sin(-0.833*DEG)+Math.cos(lat)*Math.cos(decl)*
-        (Math.cos(angle+offset)-Math.cos(angle)))/DEG;
       sky.phase=nearest<=300 ? (morning ? "sunrise" : "sunset") : null;
     });
     if (sky.day===0 && !sky.phase && row.code<=1) {
@@ -2237,7 +2227,10 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
 		fxMark.classList.toggle("slot",slot);
 		fxMark.classList.toggle("portrait",portrait);
 		fxMark.hidden=!mark && !slot;
-		if (!kind) { stopFx(); return; }
+		if (!kind || (typeof Path2D !== "function" && (slot || kind==="wind" || kind==="santaAna" || kind==="hearts"))) {
+			stopFx();
+			return;
+		}
 		var top=fxHead.querySelector(".ahead-top").offsetTop;
 		var inset=Math.max(0,top-3);
 		var bottom=!meteorNote.hidden ? meteorNote : el.hol.hidden ? el.sub : el.hol;
@@ -3258,7 +3251,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   if ("ResizeObserver" in window) new ResizeObserver(syncFx).observe(fxHead);
   var sheet = $("settingsSheet"), backdrop = $("sheetBackdrop"), sheetOpen = false, clearArmed = false;
   function syncSheetMeta() {
-    var dl = defaultLoc(); $("sheetLocVal").textContent = dl ? String(dl.name || dl.short || "").split(",")[0] : "";
+    var dl = defaultLoc(); $("sheetLocVal").textContent = dl ? locCity(dl) : "";
     var vm = document.querySelector(".verline");
     var m = vm && vm.textContent.match(/Version\s+(\d+)/);
     $("sheetVerVal").textContent = m ? "v" + m[1] : "";
@@ -3343,11 +3336,11 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       sheet.style.transform = "translateY(" + dy + "px)";
       backdrop.style.opacity = String(Math.max(0, 1 - dy / 320));
     }
-    function onEnd() {
+    function onEnd(e) {
       if (startY == null) return;
       startY = null;
       sheet.style.transition = ""; backdrop.style.opacity = "";
-      if (dy > 90) closeSheet(); else sheet.style.transform = "";
+      if (e.type === "touchend" && dy > 90) closeSheet(); else sheet.style.transform = "";
     }
     [grab, head].forEach(function (elm) {
       elm.addEventListener("touchstart", onStart, { passive: true });
@@ -3405,7 +3398,7 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
             e.preventDefault();
             var moved = FAVS.splice(i, 1)[0];
             FAVS.splice(j, 0, moved);
-            saveFavs(); renderChips(); renderLocPage();
+            saveFavs(); renderChips(); renderLocPage(); syncSheetMeta();
             var g2 = $("locRows").children[j].querySelector(".loc-grip");
             if (g2) g2.focus();
           });
@@ -3442,14 +3435,14 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
         r.style.transform = shift ? "translateY(" + shift + "px)" : "";
       });
     }
-    function up() {
+    function up(ev) {
       document.removeEventListener("pointermove", move);
       document.removeEventListener("pointerup", up);
       document.removeEventListener("pointercancel", up);
-      if (toIdx !== fromIdx && FAVS[fromIdx]) {
+      if (ev.type === "pointerup" && sheetOpen && sheetPage === 1 && toIdx !== fromIdx && FAVS[fromIdx]) {
         var moved = FAVS.splice(fromIdx, 1)[0];
         FAVS.splice(toIdx, 0, moved);
-        saveFavs(); renderChips();
+        saveFavs(); renderChips(); syncSheetMeta();
       }
       renderLocPage();
     }
@@ -3581,9 +3574,9 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
     setEffect("weather", false);
     setEffect("sky", false);
     setEffect("holidays", true);
-    setTempMode("temp");
-    setViewMode("grid");
-    setTheme("dark");
+    setTempMode("temp", true);
+    setViewMode("grid", true);
+    setTheme("dark", true);
     colHum = true; colWind = true; applyCols();
     if (view) render();
   });
@@ -3620,12 +3613,11 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
       b.setAttribute("aria-pressed", String(on));
     });
   }
-  function setTheme(k) {
+  function setTheme(k, defer) {
     themeChoice = k;
     lsSet(LS.theme, k);
     applyTheme();
-    writeSettingsUrl();
-    if (view) render();
+    if (view && !defer) { writeSettingsUrl(); render(); }
   }
   Object.keys(stThBtns).forEach(function (k) {
     stThBtns[k].addEventListener("click", function () { setTheme(k); });
@@ -3639,8 +3631,10 @@ if (typeof module !== "undefined" && typeof document === "undefined") {
   $("refreshBtn").addEventListener("click", function () { clearRetry(); retryN = 0; load(currentLoc, { force: true }); });
   function onWake() {
     if (document.hidden) return;
-    if (!busy && !offlineNow() && (!view || view.saved || !view.rows.length || Date.now() - view.at >= CFG.TTL_MS)) load(currentLoc);
-    else render();
+    if (!busy && !offlineNow() && (retryDue || !view || view.saved || !view.rows.length || Date.now() - view.at >= CFG.TTL_MS)) {
+      if (retryDue) retryN++;
+      load(currentLoc);
+    } else render();
   }
   window.addEventListener("pageshow", function (e) { if (e.persisted) onWake(); });
   window.addEventListener("online", function () { retryN = 0; load(currentLoc); });

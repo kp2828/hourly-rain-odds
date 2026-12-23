@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [149] - 2026 Dec 22
+
+- Astra audit fixes performance workflow
+
 ## [148] - 2026 Dec 21
 
 - Revised holidays approved
