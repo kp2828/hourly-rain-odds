@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [159] - 2026 Dec 24
+
+- Clean disconnected copy
+
 ## [158] - 2026 Dec 24
 
 - Remove model detail line
