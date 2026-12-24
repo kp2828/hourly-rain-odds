@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [163] - 2026 Dec 24
+
+- Remove holiday glow panels, feather remaining regional scenes
+
 ## [162] - 2026 Dec 24
 
 - Blend regional effect scenes into header, no brown panel

@@ -438,14 +438,12 @@ body.sheet-open{overflow:hidden}
 }
 #fxCanvas[data-kind="dust"]{background:linear-gradient(100deg,transparent 42%,#c4904a24 74%,#96622c30)}
 #fxCanvas[data-kind="smoke"]{background:linear-gradient(#e07a282e,#924e221a 70%,transparent)}
-#fxCanvas[data-kind="tornado"]{background:linear-gradient(#546e5457,#2c3a3238)}
+#fxCanvas[data-kind="tornado"]{background:linear-gradient(#546e542e,#2c3a321f)}
 #fxCanvas[data-kind="heat"]{background:radial-gradient(ellipse 75% 90% at 78% 0%,#f8713c30,transparent 70%)}
 #fxCanvas[data-kind="santaAna"]{background:linear-gradient(100deg,transparent 40%,#d68a3c1c)}
 #fxCanvas[data-kind="noreaster"]{background:linear-gradient(#7896b42e,#1e507833)}
 #fxCanvas[data-kind="flashFlood"]{background:linear-gradient(transparent 45%,#1d6fa847)}
 #fxCanvas[data-kind="brooklyn"]{background:linear-gradient(#262a5c42,#f082501f)}
-#fxCanvas[data-kind="goalie"]{background:linear-gradient(#1428246b,transparent 72%)}
-#fxCanvas[data-kind="july4"],#fxCanvas[data-kind].dayBall{background:linear-gradient(#56a4e833,transparent 68%)}
 #fxMark{font-size:17px;pointer-events:none;transform-origin:50% 80%;animation:sway 6s ease-in-out infinite alternate}
 #fxMark.slot{flex:0 0 30px;height:28px;animation:none}
 #fxMark.portrait{flex-basis:var(--scene,56px)}
@@ -454,14 +452,6 @@ body.sheet-open{overflow:hidden}
 .festive .nowrow{padding-right:calc(var(--scene) + 6px);min-height:30px}
 .festive .nowline{flex-wrap:wrap;row-gap:1px}
 .festive .now-cond{flex:1 1 62px}
-#fxCanvas:is([data-kind="newYear"],[data-kind="fools"]){background:radial-gradient(ellipse at 80% 42%,#f7ce462e,transparent 72%)}
-#fxCanvas[data-kind="dove"]{background:radial-gradient(ellipse at 80% 42%,#badcff2e,transparent 72%)}
-#fxCanvas[data-kind="stockings"]{background:radial-gradient(ellipse 55% 95% at 80% 78%,#ff8c3229,transparent 72%),linear-gradient(#1420483d,transparent 62%)}
-#fxCanvas[data-kind="lights"]{background:radial-gradient(ellipse 52% 95% at 80% 55%,#2ea05a2e,transparent 72%)}
-#fxCanvas[data-kind="ballDrop"]{background:radial-gradient(ellipse 55% 90% at 82% 40%,#38bdf833,transparent 72%)}
-#fxCanvas[data-kind="fireworks"]{background:linear-gradient(#1018406b,transparent 78%)}
-#fxCanvas[data-kind="memorial"]{background:linear-gradient(#465a8c33,#f0b47814 72%,transparent)}
-#fxCanvas[data-kind="turkey"]{background:radial-gradient(ellipse 55% 95% at 80% 62%,#e88c322b,transparent 72%)}
 @keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
 </style>
 </head>
@@ -506,7 +496,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 162 &middot; Built Dec 24, 2026, 10:10 AM ET</div>
+  <div class="verline">Version 163 &middot; Built Dec 24, 2026, 10:20 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -2307,7 +2297,7 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 		canvas.height=Math.round(h*dpr);
 		canvas.style.top=inset+"px";
 		canvas.style.height=h+"px";
-		if(["dust","smoke","heat","santaAna"].includes(kind)){
+		if(["dust","smoke","heat","santaAna","tornado","noreaster","flashFlood"].includes(kind)){
 			canvas.className="atmosphere";
 			canvas.style.setProperty("--fade",Math.min(controls-38,Math.max(left,conditionEnd-44))+"px");
 			canvas.style.setProperty("--label",conditionEnd+"px");
