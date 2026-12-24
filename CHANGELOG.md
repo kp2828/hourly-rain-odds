@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [154] - 2026 Dec 24
+
+- Christmas Eve mockup parity
+
 ## [153] - 2026 Dec 23
 
 - Remove source callout
