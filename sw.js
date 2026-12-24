@@ -2,7 +2,7 @@
 // Live weather always comes from the network; this only makes the app
 // installable and lets the shell open offline with the baked forecast.
 const PREFIX = "hourly-rain-odds-shell-";
-const CACHE = PREFIX + "v159";
+const CACHE = PREFIX + "v160";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "favicon.svg",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
 const STATIC = new Set(SHELL.map((p) => new URL(p, self.registration.scope).pathname));

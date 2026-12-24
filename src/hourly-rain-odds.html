@@ -499,7 +499,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 159 &middot; Built Dec 24, 2026, 9:14 AM ET</div>
+  <div class="verline">Version 160 &middot; Built Dec 24, 2026, 9:17 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -1255,8 +1255,7 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 		}
 		return null;
 	}
-	function outlook(rows,tz,now){
-		var onset=view.m15&&view.m15.onset;
+	function outlook(rows,tz,now){ if(rows.some(function(r){return r.ts<=now&&now<r.ts+3600&&(weather[r.code]&&weather[r.code].type||r.currentRate>=CFG.LIGHT_MIN);} )) return ""; var onset=view.m15&&view.m15.onset;
 		for(var r of rows){
 			if(r.ts<=now&&now<r.ts+3600&&(weather[r.code]&&weather[r.code].type||r.currentRate>=CFG.LIGHT_MIN)) continue;
 			var timed=onset!=null&&onset+900>now&&onset>=r.ts&&onset<r.ts+3600;
