@@ -311,7 +311,7 @@ body.sheet-open{overflow:hidden}
 .hour{font-weight:700;letter-spacing:-.01em}
 .hour-stack{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:1px;height:100%;line-height:1.25;min-width:0;max-width:100%}
 .hour-lab{font-weight:700;white-space:normal}
-.hsub{font-size:11px;font-weight:600;white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
+.hsub{text-wrap:balance}.hsub .amt{white-space:nowrap}.hsub{font-size:11px;font-weight:600;white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:100%}
 .cell-center{display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;min-width:0}
 .wind-stack{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;height:100%;line-height:1.25;min-width:0}
 .wind-gust{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;line-height:1.3}
@@ -499,7 +499,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 160 &middot; Built Dec 24, 2026, 9:17 AM ET</div>
+  <div class="verline">Version 161 &middot; Built Dec 24, 2026, 9:48 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -1683,7 +1683,7 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			var info=wxInfo(r,tz);
 			var now1=!view.saved&&r===nowRow;
 			var sub=r.amt>=0.01?precipLabel(r)+" · "+H.amtLabel(r.amt):"";
-			var hsub=sub?'<span class="hsub '+precipClass(r)+'">'+esc(sub)+"</span>":"";
+			var hsub=sub?'<span class="hsub '+precipClass(r)+'">'+esc(precipLabel(r))+' <span class="amt">· '+esc(H.amtLabel(r.amt))+'</span></span>':"";
 			blockHtml+='<div role="group" aria-label="'+day.weekday+" "+hour+
 				(r.n?", "+H.total(r)+"% chance of precipitation":", odds unavailable")+
 				'" class="grow'+(now1?' now" aria-current="time"':'"')+' data-ts="'+r.ts+'">'+

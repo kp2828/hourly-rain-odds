@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [161] - 2026 Dec 24
+
+- Keep rain amount together
+
 ## [160] - 2026 Dec 24
 
 - No possible while precipitating
