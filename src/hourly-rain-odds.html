@@ -429,11 +429,18 @@ body.sheet-open{overflow:hidden}
 #fxCanvas[data-kind="meteor"]{background:radial-gradient(ellipse 70% 100% at 70% 0%,#354d9b66,transparent),linear-gradient(#101938,transparent)}
 :root[data-theme="light"] #fxCanvas[data-kind="meteor"]{background:linear-gradient(#819bda88,transparent)}
 #fxCanvas.landscape{mask-image:linear-gradient(90deg,#0002 var(--fade),#000 var(--start),#000 var(--end),#0003 calc(var(--end) + 22px))}
-#fxCanvas[data-kind="dust"]{background:linear-gradient(100deg,transparent 42%,#c4904a4d 74%,#96622c8c)}
-#fxCanvas[data-kind="smoke"]{background:linear-gradient(#e07a2857,#924e2233 70%,transparent)}
+#fxCanvas.atmosphere{
+  /* Feather the sides and base. The last two layers keep the sky above long condition labels. */
+  mask-image:linear-gradient(90deg,transparent calc(var(--fade) - 26px),#0001 var(--fade),#000 min(calc(var(--fade) + 42px),var(--end)),#000 var(--end),transparent calc(var(--end) + 36px)),
+    linear-gradient(#000 calc(100% - 22px),transparent),linear-gradient(#000 42%,transparent 72%),
+    linear-gradient(90deg,transparent calc(var(--label) - 4px),#000 calc(var(--label) + 28px));
+  mask-composite:intersect,intersect,add;
+}
+#fxCanvas[data-kind="dust"]{background:linear-gradient(100deg,transparent 42%,#c4904a24 74%,#96622c30)}
+#fxCanvas[data-kind="smoke"]{background:linear-gradient(#e07a282e,#924e221a 70%,transparent)}
 #fxCanvas[data-kind="tornado"]{background:linear-gradient(#546e5457,#2c3a3238)}
-#fxCanvas[data-kind="heat"]{background:radial-gradient(ellipse at 78% 0%,#f8713c57,transparent)}
-#fxCanvas[data-kind="santaAna"]{background:linear-gradient(100deg,transparent 40%,#d68a3c38)}
+#fxCanvas[data-kind="heat"]{background:radial-gradient(ellipse 75% 90% at 78% 0%,#f8713c30,transparent 70%)}
+#fxCanvas[data-kind="santaAna"]{background:linear-gradient(100deg,transparent 40%,#d68a3c1c)}
 #fxCanvas[data-kind="noreaster"]{background:linear-gradient(#7896b42e,#1e507833)}
 #fxCanvas[data-kind="flashFlood"]{background:linear-gradient(transparent 45%,#1d6fa847)}
 #fxCanvas[data-kind="brooklyn"]{background:linear-gradient(#262a5c42,#f082501f)}
@@ -499,7 +506,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 161 &middot; Built Dec 24, 2026, 9:48 AM ET</div>
+  <div class="verline">Version 162 &middot; Built Dec 24, 2026, 10:10 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -2300,7 +2307,12 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 		canvas.height=Math.round(h*dpr);
 		canvas.style.top=inset+"px";
 		canvas.style.height=h+"px";
-		if(city||regional){
+		if(["dust","smoke","heat","santaAna"].includes(kind)){
+			canvas.className="atmosphere";
+			canvas.style.setProperty("--fade",Math.min(controls-38,Math.max(left,conditionEnd-44))+"px");
+			canvas.style.setProperty("--label",conditionEnd+"px");
+			canvas.style.setProperty("--end",controls-24+"px");
+		}else if(city||regional){
 			canvas.className="landscape";
 			if(city&&kind!=="brooklyn") canvas.style.background="linear-gradient(#"+city+",transparent 68%)";
 			var edge=city?cx-fxMark.offsetWidth/2:Math.min(controls-92,Math.max(left,conditionEnd));
@@ -2942,27 +2954,27 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			}
 			if(kind==="dust"){
 				var front=w*.6+13*s(t*.3)+6*s(t*.79);
-				box(front,0,w,h,"#926031");oval(front,h,80,10,brown);
-				at(front-16+10*s(t),h);
-				paint("M-3 0V-18q-10 0 -10 -10v-8h5v9q0 4 5 4v-21h6v27q6 0 6 -5v-7h5v9q0 8 -11 8v12","#352a21");
-				ctx.restore();
+				oval(front,h,80,10,"#80492688");
 				for(i=0;i<26;i++){
 					x=front+17+hash(i)*86;y=h*hash(i+5);
-					dot(x,y,15+10*s(t+i),"#704220ac");
+					dot(x,y,15+10*s(t+i),"#b67d3740");
 				}
-				dot(w-42,20,9,"#ffe08c66");
+				dot(controls-18,20,9,"#ffe08c66");
 				for(i=0;i<9;i++){
 					x=front+9*s(i+t);y=h*i/8;
-					dot(x,y,18,sand);dot(x+4,y+2,18,"#bc803f");oval(x+7,y,12,6,"#92582988",t+i);
+					dot(x,y,18,"#efb56c66");dot(x+4,y+2,18,"#bc803f55");oval(x+7,y,12,6,"#92582955",t+i);
 				}
+				at(front-16+10*s(t),h);
+				paint("M-3 0V-18q-10 0 -10 -10v-8h5v9q0 4 5 4v-21h6v27q6 0 6 -5v-7h5v9q0 8 -11 8v12","#352a21d9");
+				ctx.restore();
 				gusts(22,320,36,sand);gusts(10,430,22,cream);
 				for(i=0;i<60;i++) dot(w-(t*240+hash(i)*w)%w,h*hash(i+4),1,"#f8b45099");
 			}else if(kind==="smoke"){
-				glow(.86*w,h-4,58+8*s(t*2.3),"#f97316cc");
+				glow(.86*w,h-4,58+8*s(t*2.3),"#f9731688");
 				for(i=0;i<12;i++){
 					x=w*(.5+i*.045);y=h-12-6*hash(i);
-					oval(x,h,26,h-y,"#301a12");dot(x,y,2+s(6*t+i),orange);
-					startPath(x,y);stroke(i%2?"#91421c66":"#c47a3a77",10);
+					oval(x,h,26,h-y,"#301a1266");dot(x,y,2+s(6*t+i),orange);
+					startPath(x,y);stroke(i%2?"#91421c44":"#c47a3a4d",10);
 					ctx.bezierCurveTo(x+40*s(t+i),y-26,x-75,26+15*c(t+i),x-68+10*s(t),-4);ctx.stroke();
 				}
 				glow(sunX,h*.34,36,"#ff652999");dot(sunX,h*.34,12,"#ec521e");
@@ -2989,10 +3001,10 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 					oval(a+18*c(t*5+i),20+10*s(t*6+i),3,1,sand,t*9+i);
 				}
 			}else if(kind==="heat"){
-				box(0,h-16,w,16,"#953d20");box(0,h-17,w,2,orange);
+				box(0,h-16,w,16,"#953d2088");box(0,h-17,w,2,"#ff851b88");
 				for(i=0;i<12;i++){
 					x=w*(.26+.062*i);
-					stroke(brown,2);line(x,h,x-7,h-10);line(x-7,h-10,x-17,h-8);line(x-7,h-10,x+4,h-16);
+					stroke("#80492699",2);line(x,h,x-7,h-10);line(x-7,h-10,x-17,h-8);line(x-7,h-10,x+4,h-16);
 					stroke(sand,1.6);ctx.globalAlpha=(.34+.3*s(t*3+i))*visibility(x,h*.6);
 					startPath(x,h-16);
 					for(j=1;j<=7;j++) ctx.lineTo(x+3*s(t*4+j+i),h-16-j*5);
@@ -3008,15 +3020,17 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 				var wind=fxRow.wind,gust=fxRow.gust;
 				var power=Math.max(.12,Math.min(1,(wind-14+(gust-wind)*.55*Math.max(0,Math.min(1,.5+.5*s(.9*t)+.22*s(2.3*t+1.4))))/34));
 				glow(controls-18,14,28,"#fbbf2455");dot(controls-18,14,8,yellow);
-				oval(w*.6,h,180,12,brown);oval(w,h,110,9,"#986136");
+				oval(w*.6,h,180,12,"#80492688");oval(w,h,110,9,"#98613677");
+				at(controls,0);ctx.scale(Math.max(.5,Math.min(1,(controls-left)/90)),1);
 				for(i=0;i<2;i++){
-					x=controls-6-58*i;y=h*(.24+.21*i);a=x-(7+17*power)*(1-.28*i);
+					x=-6-58*i;y=h*(.24+.21*i);a=x-(7+17*power)*(1-.28*i);
 					stroke("#4c3421",5);startPath(x,h);ctx.quadraticCurveTo(x,y+12,a,y);ctx.stroke();
 					for(j=-4;j<=4;j++){
 						stroke(j%2?"#556938":"#80934a",3);
 						startPath(a,y);ctx.quadraticCurveTo(a+j*5,y-12,a+j*6-21*power,y+Math.abs(j)*4+3*s(t*5+j));ctx.stroke();
 					}
 				}
+				ctx.restore();
 				var v=90+power*300;
 				gusts(Math.round(4+power*9),v,34+power*44,sand);
 				for(i=0;i<Math.round(4+power*13);i++) oval(w-(hash(i)*w+t*v*.92)%w,h*hash(i+9)+6*s(t*3+i),4,2,sand,t*(2+4*power)+i);
