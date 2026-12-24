@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [157] - 2026 Dec 24
+
+- Current rain rate label
+
 ## [156] - 2026 Dec 24
 
 - Reconcile current rain label
