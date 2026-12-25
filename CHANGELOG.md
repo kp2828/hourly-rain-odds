@@ -4,6 +4,10 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [165] - 2026 Dec 25
+
+- Remove Below 20 percent verdict, dry header stays clean
+
 ## [164] - 2026 Dec 24
 
 - No zero rain rate in header, city name fallback

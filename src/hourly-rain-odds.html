@@ -496,7 +496,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 164 &middot; Built Dec 24, 2026, 8:15 PM ET</div>
+  <div class="verline">Version 165 &middot; Built Dec 25, 2026, 10:45 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -1265,9 +1265,6 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			return '<span class="verdict"><span class="vtype '+precipClass(r)+'">'+
 				umbrella+esc(label)+"</span> possible "+esc(when)+"</span>";
 		}
-		if(rows.length===CFG.HOURS&&H.isNowRow(rows[0],now)&&rows.every(function(r,i){
-			return r.n>0&&r.ts===rows[0].ts+i*3600&&!(weather[r.code]&&weather[r.code].type);
-		})) return '<span class="verdict">Below 20% each hour</span>';
 		return "";
 	}
 	function updateHtml(node,html){
