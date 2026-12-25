@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: 'self'; connect-src https://api.open-meteo.com https://ensemble-api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.met.no https://api.bigdatacloud.net https://nominatim.openstreetmap.org https://ipwho.is; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark">
@@ -496,7 +496,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 163 &middot; Built Dec 24, 2026, 10:20 AM ET</div>
+  <div class="verline">Version 164 &middot; Built Dec 24, 2026, 8:15 PM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -1305,12 +1305,12 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 				nh+=tc?'<span class="now-temp" style="color:'+tc+'">'+esc(Math.round(bigTemp)+"\u00b0")+"</span>":'<span class="now-temp">'+esc(Math.round(bigTemp)+"\u00b0")+"</span>";
 			}
 			if(bigTemp!=null&&Math.round(bigTemp)===69) nh+='<span class="now-nice">Nice.</span>';
-			var rate=nowRow.currentRate!=null?nowRow.currentRate:nowRow.amt; var condLabel=wi.label; if(nowPt==="Rain"||rate>=CFG.LIGHT_MIN) condLabel=(rate>CFG.HEAVY_OVER?"Heavy":rate>=CFG.MED_MIN?"Medium":"Light")+" rain"; if(!nowPt&&(wetNow||H.total(nowRow)>=50)){condLabel=nowRow.amt>CFG.HEAVY_OVER?"Heavy rain":nowRow.amt>=CFG.MED_MIN?"Rain":"Light rain"; wi={kind:"rain",label:condLabel}; nh='<span class="now-ic">'+wxImgTag(wi.kind)+"</span>"+nh.slice(nh.indexOf("</span>")+7);}
+			var rate=nowRow.currentRate!=null?nowRow.currentRate:nowRow.amt; var condLabel=wi.label; if(nowPt==="Rain"||rate>=CFG.LIGHT_MIN){var band=rate>=CFG.LIGHT_MIN?rate:nowRow.amt; condLabel=(band>CFG.HEAVY_OVER?"Heavy":band>=CFG.MED_MIN?"Medium":"Light")+" rain";} if(!nowPt&&(wetNow||H.total(nowRow)>=50)){condLabel=nowRow.amt>CFG.HEAVY_OVER?"Heavy rain":nowRow.amt>=CFG.MED_MIN?"Rain":"Light rain"; wi={kind:"rain",label:condLabel}; nh='<span class="now-ic">'+wxImgTag(wi.kind)+"</span>"+nh.slice(nh.indexOf("</span>")+7);}
 			if(nowPt==="Rain"&&H.localHour(now,tz)===0) condLabel="Midnight rain";
 			nh+='<span class="now-cond'+nowPtCls+'">'+esc(condLabel)+"</span>";
 			var subLead="";
 			if(nowRow.feels!=null&&nowRow.temp!=null&&Math.abs(nowRow.feels-nowRow.temp)>=3) subLead+='<span class="now-feels">'+(swapFeels?"Real "+esc(Math.round(nowRow.temp)+"\u00b0"):"Feels "+esc(Math.round(nowRow.feels)+"\u00b0"))+"</span>";
-			if(wetNow) subLead+=(subLead?" \u00b7 ":"")+'<span class="now-rate'+nowPtCls+'">'+esc(H.amtLabel(rate)+" per hour now")+"</span>";
+			if(wetNow&&rate>=CFG.LIGHT_MIN) subLead+=(subLead?" \u00b7 ":"")+'<span class="now-rate'+nowPtCls+'">'+esc(H.amtLabel(rate)+" per hour now")+"</span>";
 			if(subLead) parts.unshift(subLead);
 			updateHtml(el.now,nh);
 		}else {updateHtml(el.now,"");}
@@ -2017,9 +2017,16 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 		var url="https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="+loc.lat.toFixed(2)+"&longitude="+loc.lon.toFixed(2)+"&localityLanguage=en";
 		return getJSON(url,{timeout:8000}).then(function(j){
 			var city=j&&(j.city||j.locality);
-			if(typeof city!=="string"||!city.trim()) return null;
+			if(typeof city!=="string"||!city.trim()) throw new Error("no city");
 			return H.normLoc({name:city,short:city,lat:loc.lat,lon:loc.lon,cc:j.countryCode||loc.cc});
-		}).catch(function(){return null;});
+		}).catch(function(){
+			var alt="https://nominatim.openstreetmap.org/reverse?lat="+loc.lat.toFixed(2)+"&lon="+loc.lon.toFixed(2)+"&format=json&zoom=10";
+			return getJSON(alt,{timeout:8000}).then(function(j){
+				var a=j&&j.address, city=a&&(a.city||a.town||a.village||a.suburb||a.county);
+				if(typeof city!=="string"||!city.trim()) return null;
+				return H.normLoc({name:city,short:city,lat:loc.lat,lon:loc.lon,cc:(a.country_code||"").toUpperCase()||loc.cc});
+			}).catch(function(){return null;});
+		});
 	}
 	function ipFallback(gen){
 		if(gen!==locGen) return;
