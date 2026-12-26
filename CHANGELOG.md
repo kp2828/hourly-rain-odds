@@ -4,6 +4,28 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [166] - 2026 Dec 26
+
+Repairs only. The look, odds math and features are otherwise the same.
+
+- When the detailed odds cannot load, each hour shows the forecast's own
+  chance of rain, labelled as simpler and not split into Light, Med and
+  Heavy. Why: it was already downloaded, and dashes hid it. Hours with no
+  chance either still show dashes.
+- A slow connection opens the saved page after 3 seconds. Why: it could
+  hang even with a saved copy. A late answer still updates that copy.
+- Removed the built-in Hoboken forecast and its re-bake tool. Why: it
+  covered one city and expired 48 hours after each release. A first open
+  shows a loading message, then a clear message if loading fails.
+- Removed the check that failed every push once that forecast expired.
+- A missing current rain amount stays unknown. Why: it was read as 0,
+  which hid the "per hour now" line. A real 0 is still 0.
+- Removed unused code, and functions that existed only for tests.
+- One command runs every check, with sample weather instead of live
+  calls. `docs/PROCESS.md` covers change, test, release, rollback and
+  upkeep. Why: checks differed between machines and depended on live
+  services.
+
 ## [165] - 2026 Dec 25
 
 - Remove Below 20 percent verdict, dry header stays clean
