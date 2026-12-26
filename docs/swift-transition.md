@@ -18,7 +18,7 @@ Written Dec 15, 2026 against web Version 115. Goal: a native port that never dis
 | `hro-core` IIFE (pure, Node-tested) | `RainOddsCore` Swift package, no UIKit/SwiftUI imports, unit-tested against parity vectors |
 | UI script (DOM render, diffing rows) | SwiftUI views; Grid and Hourly as two presentations of one view model |
 | localStorage `hro.*` keys | App Group UserDefaults (shared with widget) |
-| Baked 48-row fallback | Bundled seed forecast JSON plus last-good cache |
+| Saved forecast in localStorage (built-in forecast removed in v166) | Last-good cache |
 | Service worker offline shell | Native offline cache; no equivalent needed |
 | URL hash settings/share | Universal links with same query parameters (`lat`, `lon`, `tz`, `t`, `v`, `th`, `cols`) so web and native links interoperate |
 | CSP connect-src allowlist | App Transport Security exceptions: none needed, all 7 hosts are HTTPS; keep the same host allowlist in code review |
@@ -40,5 +40,5 @@ Written Dec 15, 2026 against web Version 115. Goal: a native port that never dis
 
 ## What not to port
 
-- Pinch-zoom lock (web-only decision), service worker, baked-data re-bake tooling, minification pipeline, Muse Space/public-link machinery.
+- Pinch-zoom lock (web-only decision), service worker, minification pipeline, Muse Space/public-link machinery.
 - No backend, no accounts, no analytics, no app-level encryption of public weather data. Transport TLS with hybrid post-quantum key exchange is handled by iOS and the servers.
