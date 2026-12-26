@@ -1,18 +1,14 @@
-## What this changes
+## What this changes, and why
 
 <!-- One or two sentences. Link the issue if there is one. -->
 
 ## Checklist
 
-- [ ] Changed only `index.html` (plus docs if the behavior is documented).
+- [ ] Edited `src/hourly-rain-odds.html`, not `index.html`.
 - [ ] Did not remove or replace the Light / Med / Heavy numbers or headers.
-- [ ] Did not minify the file, and did not add a build step, tracking, or
-      an API key.
-- [ ] Tested at 320px and 390px with no horizontal overflow and the
-      header/body columns aligned.
-- [ ] Updated the version line and `CHANGELOG.md`.
-- [ ] Re-baked the fallback data if the release is more than a day after
-      the last bake (see `CHANGELOG.md`, version 53 notes).
+- [ ] Did not add tracking, accounts or an API key.
+- [ ] `node tools/check.js --build` passes.
+- [ ] For a release: version bumped with `tools/bump.js`, changelog says what and why.
 
 ## Screenshots
 

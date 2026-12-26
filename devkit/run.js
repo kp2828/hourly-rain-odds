@@ -1,94 +1,88 @@
-// run.js — Chrome width sweep. Usage:
-//   node run.js [url]
-// Default url is the local source file. Pass a file:// URL to check a
-// different copy, e.g. the repo's index.html in CI:
-//   node run.js file:///path/to/repo/index.html
-// Loads the live source file in headless Chrome via CDP at phone widths
-// 320, 360, 375, 390, 414, 430, measures widths directly
-// and reports PASS/FAIL per width.
-// Run before shipping any layout change:
-//   node run.js
-// Exit code 0 = all widths pass. Non-zero = a width failed.
-// Criteria per width:
-//   - document scrollWidth equals viewport width (no horizontal overflow)
-//   - body grid (.ggrid / first .grow row) right edge equals viewport width
-//   - header grid (#headGrid) right edge equals viewport width
-//   - Set button right edge is inside the viewport (at least 8px margin)
-//   - direct measurements show grid/header fill the viewport width
-//   - pct column spacing (pctGap) is at least 40px at 390px and above,
-//     and the Heavy cell center (pctLast) is within 60px of the right edge
-//     (the Muse-app symptom: compressed pct columns)
-// This kit catches regressions on desktop Chrome/WebKit. It cannot
-// reproduce the Muse app iOS webview; direct measurements are
-// the instrument for that (open the page in the Muse app, open
-// "About & sources", screenshot the Diag line).
-const { execFile } = require("child_process");
-const PORT = 9351;
-const URL = process.argv[2] || "file:///home/hatch/workspace/your_files/hourly-rain-odds/hourly-rain-odds.html";
+// Browser check at phone widths, with fixed sample weather (mock.js), so the
+// result never depends on a live service.
+//   node devkit/run.js [page.html ...] [--shots folder]
+// Default: the source and the shipped index.html. Exit code 0 = all pass.
+// Every scenario checks what the page says. Every width checks that:
+//   - nothing overflows sideways, and header and grid fill the screen
+//   - the Settings button is inside the screen
+//   - each Light/Med/Heavy cell sits under its own header
+//   - at 390px and up those columns are at least 40px apart, and Heavy is
+//     within 60px of the right edge (the squeezed-columns bug)
+// This is desktop Chrome. It cannot reproduce the Muse app or a real iPhone.
+const path = require("path"), { pathToFileURL } = require("url");
+const { open } = require("./browser"), { SCENARIOS, page } = require("./mock");
+const args = process.argv.slice(2), shotsAt = args.indexOf("--shots");
+const shots = shotsAt < 0 ? null : args.splice(shotsAt, 2)[1];
+const root = path.join(__dirname, "..");
+const files = (args.length ? args : [path.join(root, "src", "hourly-rain-odds.html"), path.join(root, "index.html")]).map((f) => path.resolve(f));
 const WIDTHS = [320, 360, 375, 390, 414, 430];
-function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
-async function main() {
-  const chromeBin = ["google-chrome","google-chrome-stable","chromium","chromium-browser"].find(b=>{try{require("child_process").execFileSync("which",[b],{stdio:"ignore"});return true}catch(e){return false}}) || "google-chrome";
-  const chrome = execFile(chromeBin, ["--headless=new", "--disable-gpu", "--no-sandbox", "--disable-dev-shm-usage", "--no-first-run", "--user-data-dir=/tmp/hro-chrome-profile",
-    `--remote-debugging-port=${PORT}`, "--window-size=390,844", "--hide-scrollbars", "about:blank"], () => {});
-  let targets = null;
-  for (let i = 0; i < 30 && !targets; i++) {
-    try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch (e) { await sleep(500); }
-  }
-  if (!targets) throw new Error("Chrome CDP did not start on port " + PORT + " (binary: " + chromeBin + ")");
-  const page = targets.find((t) => t.type === "page");
-  const ws = new WebSocket(page.webSocketDebuggerUrl);
-  let id = 0; const pending = new Map();
-  const send = (method, params = {}) => new Promise((resolve) => { const mid = ++id; pending.set(mid, { resolve }); ws.send(JSON.stringify({ id: mid, method, params })); });
-  ws.onmessage = (ev) => { const msg = JSON.parse(ev.data); if (msg.id && pending.has(msg.id)) { pending.get(msg.id).resolve(msg.result); pending.delete(msg.id); } };
-  await new Promise((r) => ws.onopen = r);
-  await send("Page.enable"); await send("Runtime.enable");
-  const evalJs = async (expr) => { const r = await send("Runtime.evaluate", { expression: expr, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 500)); return r.result.value; };
 
-  await send("Page.navigate", { url: URL });
-  await sleep(3000);
-  let failures = 0;
-  for (const w of WIDTHS) {
-    await send("Emulation.setDeviceMetricsOverride", { width: w, height: 844, deviceScaleFactor: 2, mobile: true });
-    await sleep(700);
-    const m = await evalJs(`(() => {
-      const vw = document.documentElement.clientWidth;
-      const docSW = document.documentElement.scrollWidth;
-      const firstRow = document.querySelector("#tableBox .grow");
-      const gr = firstRow ? firstRow.getBoundingClientRect() : null;
-      const headGrid = document.getElementById("headGrid");
-      const hr = headGrid ? headGrid.getBoundingClientRect() : null;
-      const setBtn = document.getElementById("settingsBtn");
-      const sr = setBtn ? setBtn.getBoundingClientRect() : null;
-      let pctGap = -1, pctLast = -1;
-      if (firstRow) {
-        const pcs = firstRow.querySelectorAll(".c-pct");
-        if (pcs.length === 3) {
-          const c0 = pcs[0].getBoundingClientRect(), c1 = pcs[1].getBoundingClientRect(), c2 = pcs[2].getBoundingClientRect();
-          pctGap = Math.round((c1.left + c1.width / 2) - (c0.left + c0.width / 2));
-          pctLast = Math.round(c2.left + c2.width / 2);
-        }
-      }
-      return { vw, docSW, overflow: docSW - vw,
-        bodyRight: gr ? Math.round(gr.right) : null,
-        headRight: hr ? Math.round(hr.right) : null,
-        setRight: sr ? Math.round(sr.right) : null,
-        pctGap, pctLast };
-    })()`);
+// In the page: q = one element's text, n = how many elements match.
+const HELPERS = `const q=s=>(document.querySelector(s)||{}).textContent||"",n=s=>document.querySelectorAll(s).length,
+  rows=n("#tableBox .grow"),plain=n("#tableBox .c-plain"),light=n("#tableBox .cell-pct-l"),
+  note=q("#notice"),box=q("#tableBox"),sub=q("#headSub"),done=q("#forecastStatus").includes("updated");`;
+const WAIT = { "all-fail": `note.includes("Tap Refresh")`, loading: `box.includes("Loading")` };
+const EXPECT = {
+  normal: { "48 rows of split odds": `rows===48&&light===48&&plain===0`, "no notice": `note===""`,
+    "current rain rate shown": `sub.includes("0.04 in per hour now")` },
+  "odds-fail": { "plain chance in every known hour": `rows===48&&plain===47&&light===1`,
+    // Hour 0 must use the value stamped one hour later (61), not its own (100).
+    "chance belongs to the right hour": `q("#tableBox .c-plain")==="61%chance of rain"`,
+    "snow hours do not say rain": `document.querySelectorAll("#tableBox .c-plain")[3].textContent==="44%chance of precip"`,
+    "unknown hour keeps dashes": `document.querySelectorAll("#tableBox .grow")[47].querySelectorAll(".c-pct .zero").length===3`,
+    "notice says it is simpler": `note.includes("simpler chance of rain, not split")&&note.includes("Dashes mean unknown")` },
+  "odds-part": { "split odds kept, rest plain": `light===25&&plain===23`, "notice counts hours": `note.includes("24 of 48 hours")` },
+  "null-rain": { "unknown rate is not zero": `sub.includes("0.02 in per hour now")` },
+  "all-fail": { "clear message, no rows": `rows===0&&box.includes("could not load")`, "notice offers a retry": `note.includes("Tap Refresh to retry")` },
+  loading: { "loading message, no rows": `rows===0&&box.includes("Loading live weather")` }
+};
+const MEASURE = `(()=>{
+  const r=s=>{const e=document.querySelector(s);return e&&e.getBoundingClientRect();},mid=b=>b.left+b.width/2;
+  const vw=document.documentElement.clientWidth,row=r("#tableBox .grow"),set=r("#settingsBtn"),out=[];
+  const over=document.documentElement.scrollWidth-vw;
+  if(over) out.push("overflow "+over);
+  if(row&&Math.round(row.right)!==vw) out.push("grid ends at "+row.right);
+  if(Math.round(r("#headGrid").right)!==vw) out.push("header ends at "+r("#headGrid").right);
+  if(set.right>vw-8) out.push("settings button at "+set.right);
+  const head=["l","m","h"].map(c=>r("#headGrid .cell-pct-"+c)),body=["l","m","h"].map(c=>r("#tableBox .cell-pct-"+c));
+  if(body[0]) body.forEach((b,i)=>{if(Math.abs(b.left-head[i].left)>1) out.push("odds column "+i+" is not under its header");});
+  if(vw>=390&&mid(head[1])-mid(head[0])<40) out.push("odds columns squeezed");
+  if(vw>=390&&vw-mid(head[2])>60) out.push("Heavy too far from the edge");
+  const cut=[...document.querySelectorAll("#tableBox .c-plain")].find(c=>c.scrollWidth>c.clientWidth+1);
+  if(cut) out.push("chance of rain text cut off");
+  return out;})()`;
+
+async function check(browser, file, s) {
+  const lines = [], report = (ok, text) => lines.push({ ok, text: path.basename(file) + " " + s + ": " + text });
+  try {
+    const t = await browser.tab();
+    await t.width(390);
+    await t.load(pathToFileURL(file).href, page(s));
+    await t.until(`innerWidth===390&&(()=>{${HELPERS}return ${WAIT[s] || "done"};})()`, "the page to settle");
+    for (const [name, test] of Object.entries(EXPECT[s])) {
+      const got = await t.run(`(()=>{${HELPERS}let ok=false;try{ok=!!(${test});}catch(e){}return {ok,seen:{rows,plain,light,note,sub}};})()`);
+      report(got.ok, name + (got.ok ? "" : " " + JSON.stringify(got.seen)));
+    }
     const problems = [];
-    if (m.overflow !== 0) problems.push("overflow=" + m.overflow);
-    if (m.bodyRight !== m.vw) problems.push("bodyRight=" + m.bodyRight + " != vw=" + m.vw);
-    if (m.headRight !== m.vw) problems.push("headRight=" + m.headRight + " != vw=" + m.vw);
-    if (m.setRight == null || m.setRight > m.vw - 8) problems.push("setRight=" + m.setRight);
-    if (m.vw >= 390 && m.pctGap < 40) problems.push("pctGap=" + m.pctGap + " too small (columns compressed)");
-    if (m.vw >= 390 && m.pctLast > -1 && m.vw - m.pctLast > 60) problems.push("pctLast=" + m.pctLast + " too far from right edge vw=" + m.vw);
-    const status = problems.length === 0 ? "PASS" : "FAIL";
-    if (problems.length) failures++;
-    console.log(status, w + "px:", JSON.stringify(m));
-    if (problems.length) console.log("  problems:", problems.join("; "));
-  }
-  chrome.kill();
-  console.log(failures === 0 ? "ALL PASS" : failures + " width(s) FAILED");
-  process.exit(failures === 0 ? 0 : 1);
+    for (const w of WIDTHS) {
+      await t.width(w);
+      for (const p of await t.run(MEASURE)) problems.push(w + "px " + p);
+      if (shots) await t.shot(path.join(shots, `${path.basename(file, ".html")}-${s}-${w}.png`));
+    }
+    report(!problems.length, "layout at " + WIDTHS.join(", ") + (problems.length ? " :: " + problems.join("; ") : ""));
+  } catch (e) { report(false, e.message); }
+  return lines;
 }
-main().catch((e) => { console.error(e); process.exit(1); });
+(async () => {
+  const browser = await open();
+  const lines = [];
+  try {
+    // One tab per scenario, one page file at a time, to keep the load small.
+    for (const file of files) lines.push(...(await Promise.all(SCENARIOS.map((s) => check(browser, file, s)))).flat());
+  } finally { await browser.close(); }
+  lines.push({ ok: !browser.errors.length, text: "no script errors " + browser.errors.join("; ") });
+  for (const l of lines) console.log((l.ok ? "PASS " : "FAIL ") + l.text);
+  const bad = lines.filter((l) => !l.ok).length;
+  console.log(bad ? bad + " check(s) FAILED" : "ALL PASS");
+  process.exit(bad ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -1,49 +1,32 @@
 name: layout-check
 
-# Runs on every push to main and on pull requests. Fails the run if the
-# page's JS has a syntax error or if the grid does not fill the viewport
-# at any phone width in headless Chrome. This is the gate that stops a
-# broken layout from shipping: do not merge or release while it is red.
-# It cannot reproduce the Muse app iOS webview; the on-page diagnostics
-# line (#diagLine) is the instrument for that.
-#
-# The Chrome sweep is devkit/run.js, the same file the local dev kit
-# uses (hidden_files/devkit/run.js). One source of truth: if the sweep
-# logic changes, update devkit/run.js here and in the dev kit together.
+# Opens the source and the shipped page in headless Chrome at phone widths,
+# with fixed sample weather (devkit/mock.js), so it never depends on a live
+# weather service. Do not merge or release while it is red. It cannot
+# reproduce the Muse app or a real iPhone.
 
 on:
   push:
     branches: [main]
-    paths: [index.html, src/hourly-rain-odds.html, devkit/run.js]
+    paths: [index.html, src/hourly-rain-odds.html, "devkit/**", .github/workflows/layout-check.yml]
   pull_request:
-    paths: [index.html, src/hourly-rain-odds.html, devkit/run.js]
+    paths: [index.html, src/hourly-rain-odds.html, "devkit/**", .github/workflows/layout-check.yml]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   layout:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - name: JS syntax check (script blocks) and baked data
-        run: |
-          node -e "
-          const fs=require('fs');
-          const s=fs.readFileSync('index.html','utf8');
-          const blocks=[...s.matchAll(/<script(?![^>]*type=\"application\/json\")[^>]*>([\s\S]*?)<\/script>/g)];
-          if (!blocks.length) { console.error('no script blocks found'); process.exit(1); }
-          blocks.forEach((b,i)=>{ try{ new Function(b[1]); console.log('block',i,'OK'); }catch(e){ console.error('block',i,'FAIL',e.message); process.exit(1); } });
-          const baked=s.match(/<script id=\"hro-baked\" type=\"application\/json\">([\s\S]*?)<\/script>/);
-          if (!baked) { console.error('no baked block'); process.exit(1); }
-          const j=JSON.parse(baked[1]);
-          if (!j.rows || j.rows.length < 40) { console.error('baked rows < 40:', j.rows ? j.rows.length : 0); process.exit(1); }
-          console.log('baked rows:', j.rows.length);
-          "
-      - name: Chrome width sweep (devkit/run.js)
-        run: |
-          node devkit/run.js "file://$PWD/src/hourly-rain-odds.html"
-          node devkit/run.js "file://$PWD/index.html"
+      - name: Phone-width check in Chrome
+        run: node devkit/run.js
