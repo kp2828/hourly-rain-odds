@@ -1,6 +1,7 @@
 # Process: from change to live
 
 One path for everyone, human or AI. `main` is always what is live.
+The owner decides what goes in a release and when it merges.
 
 ## Set up once
 
@@ -22,23 +23,38 @@ Edit `src/hourly-rain-odds.html`, never `index.html`. Then run:
 
     node tools/check.js --build
 
-It builds `index.html` and runs every check GitHub runs:
+It builds `index.html` and runs every check GitHub runs on a pull request:
 
 | Check | What it protects |
 | --- | --- |
 | `tools/static-check.js` | Scripts parse, one version everywhere, `index.html` is built from the source |
 | `tools/audit.js` | Size, unused styles, required files |
 | `tools/core-test.js` | Odds math, hours, parsing |
+| `tools/vectors.js --check` | The Swift test values still match the app |
 | `tools/sw-test.js` | Offline and slow-network page opening |
 | `devkit/run.js` | The page at six phone widths, with fixed sample weather |
 
 - Checks use sample weather from `devkit/mock.js`, never live services.
   Repeated live calls can hit Open-Meteo's limit and hide the odds for you too.
 - A bug fix gets a test that fails without the fix.
-- To see screenshots: `node devkit/run.js --shots some-folder`
+- If the Swift values fail after an intended change to the odds or web
+  addresses, run `node tools/vectors.js` and review the difference.
+- To see screenshots, make a folder and run
+  `node devkit/run.js --shots that-folder`.
 - For anything visual, also look on a real phone.
 
-## 3. Prepare a release
+## 3. Update the docs
+
+In the same pull request, when they are affected:
+
+| If this changes | Update |
+| --- | --- |
+| What the app shows or does | `README.md`, the About text in the app |
+| A service the app contacts | Privacy in `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, the About text, the page's `connect-src` list |
+| Commands, checks or steps | This file, `AGENTS.md` |
+| Colors or logo | `BRAND.md` |
+
+## 4. Prepare a release
 
     node tools/bump.js 167
 
@@ -49,13 +65,13 @@ icons and the old saved page.
 
 Batch small changes into one release instead of shipping each one.
 
-## 4. Pull request and merge
+## 5. Pull request and merge
 
 Push the branch and open a pull request. `validate` and `layout-check` must be
-green. The maintainer merges with a merge commit (not squash), so one revert
-undoes the whole release.
+green. Once the owner says yes, merge with a merge commit (not squash), so one
+revert undoes the whole release. Then delete the branch.
 
-## 5. Tag and confirm live
+## 6. Tag and confirm live
 
     git switch main
     git pull
@@ -67,7 +83,14 @@ GitHub Pages publishes `main` in a minute or two. `verify-live` waits up to 10
 minutes and passes only when the live files match exactly. The `live-check`
 action does the same after each release. Never move or delete a release tag.
 
-## 6. Roll back
+Muse's copy does not update itself. Give Muse the released `index.html`.
+
+## 7. Roll back
+
+Easiest: open the release's pull request on GitHub, click **Revert**, and merge
+the pull request that creates.
+
+Or from the repo folder. This is the one time a direct push to `main` is fine:
 
     git switch main
     git pull
@@ -84,14 +107,23 @@ places and settings are not touched.
 Rolling back Version 166 to 165 also brings back the old check that fails when
 the built-in forecast is expired. `validate` will be red then. The page is fine.
 
+## GitHub Actions
+
+| Action | Runs on | If it is red |
+| --- | --- | --- |
+| `validate` | Every pull request and push to `main` | Run `node tools/check.js` and fix what it names |
+| `layout-check` | Changes to the page or `devkit` | Same; add `--shots` to see the screens |
+| `live-check` | Page changes reaching `main`, or by hand | Look at the `pages build and deployment` run, then rerun it |
+
+A pull request that changes the source without rebuilding `index.html` gets a
+warning, not a failure. On `main` it fails.
+
 ## Upkeep
 
 - **Each release:** glance at the Actions tab. Red on `main` gets fixed first.
-- **Monthly:** Dependabot opens pull requests for GitHub Actions updates.
-  Merge them when green.
-- **Every few months:** `npm outdated --prefix tools`. If the minifier is
-  updated, rebuild and commit `tools/package-lock.json` in the same release.
+- **Monthly:** Dependabot opens pull requests for updates to GitHub Actions and
+  the minifier. Merge the Actions ones when green. For the minifier, run
+  `node tools/check.js --build` on its branch and commit `index.html` if it
+  changed, as part of a normal release.
 - **When odds go missing for hours:** check Open-Meteo's status and model names
   before changing code.
-- **Copies elsewhere:** Muse's copy does not update itself. Give Muse the
-  released `index.html`.

@@ -8,6 +8,7 @@
 - [ ] Did not remove or replace the Light / Med / Heavy numbers or headers.
 - [ ] Did not add tracking, accounts or an API key.
 - [ ] `node tools/check.js --build` passes.
+- [ ] Docs updated where affected (step 3 of `docs/PROCESS.md`).
 - [ ] For a release: version bumped with `tools/bump.js`, changelog says what and why.
 
 ## Screenshots

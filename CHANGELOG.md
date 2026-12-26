@@ -23,8 +23,10 @@ Repairs only. The look, odds math and features are otherwise the same.
 - Removed unused code, and functions that existed only for tests.
 - One command runs every check, with sample weather instead of live
   calls. `docs/PROCESS.md` covers change, test, release, rollback and
-  upkeep. Why: checks differed between machines and depended on live
+  upkeep, and `AGENTS.md` gives AI agents the rules. Why: checks differed between machines and depended on live
   services.
+- Docs brought up to date: every service the app contacts, brand colors,
+  Swift reference values, README screenshot.
 
 ## [165] - 2026 Dec 25
 

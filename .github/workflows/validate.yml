@@ -37,6 +37,9 @@ jobs:
       - name: Core unit tests
         if: ${{ !cancelled() }}
         run: node tools/core-test.js
+      - name: Swift reference values match the app
+        if: ${{ !cancelled() }}
+        run: node tools/vectors.js --check
       - name: Service worker tests
         if: ${{ !cancelled() }}
         run: node tools/sw-test.js

@@ -4,3 +4,8 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  # The minifier. Rebuild index.html when this changes; see docs/PROCESS.md.
+  - package-ecosystem: npm
+    directory: /tools
+    schedule:
+      interval: monthly

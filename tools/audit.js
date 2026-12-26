@@ -27,7 +27,7 @@ for (const f of ["sw.js", "favicon.svg", "apple-touch-icon.png", "icon-192.png",
 const sw = fs.readFileSync(path.join(repo, "sw.js"), "utf8");
 out.push("SW cache name " + (sw.match(/PREFIX \+ "v\d+"/) || [])[0] + " (bump on shell changes)");
 // repo hygiene
-for (const f of ["README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", ".gitignore", ".github/workflows/validate.yml", ".github/workflows/layout-check.yml", ".github/workflows/live-check.yml", "docs/PROCESS.md", ".github/dependabot.yml"])
+for (const f of ["README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", ".gitignore", ".github/workflows/validate.yml", ".github/workflows/layout-check.yml", ".github/workflows/live-check.yml", "docs/PROCESS.md", "AGENTS.md", ".github/dependabot.yml"])
   out.push("REPO " + f + " " + (fs.existsSync(path.join(repo, f)) ? "ok" : "MISSING"));
 // a11y static
 out.push("A11Y aria-labels " + (src.match(/aria-label/g) || []).length + " roles " + (src.match(/role=/g) || []).length + " alt " + (src.match(/alt=/g) || []).length + " viewport-zoom-lock " + /user-scalable=no/.test(src));
