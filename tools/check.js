@@ -6,11 +6,11 @@ const { spawn, spawnSync } = require("child_process");
 const path = require("path");
 const root = path.join(__dirname, ".."), has = (f) => process.argv.includes(f);
 if (has("--build") && spawnSync(process.execPath, ["tools/build.js"], { cwd: root, stdio: "inherit" }).status) process.exit(1);
-const steps = ["tools/static-check.js", "tools/audit.js", "tools/core-test.js", "tools/sw-test.js"];
+const steps = ["tools/static-check.js", "tools/audit.js", "tools/core-test.js", "tools/vectors.js --check", "tools/sw-test.js"];
 if (!has("--no-browser")) steps.push("devkit/run.js");
 const run = (file) => new Promise((done) => {
   let out = "";
-  const p = spawn(process.execPath, [file], { cwd: root });
+  const p = spawn(process.execPath, file.split(" "), { cwd: root });
   p.stdout.on("data", (d) => { out += d; });
   p.stderr.on("data", (d) => { out += d; });
   p.on("close", (code) => { console.log("=== " + file + "\n" + out.trimEnd()); done(code ? file : null); });

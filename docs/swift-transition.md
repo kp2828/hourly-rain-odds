@@ -1,13 +1,13 @@
 # Swift / iOS Transition Prep
 
-Written Dec 15, 2026 against web Version 115. Goal: a native port that never disagrees with the web app, with no re-litigation of product decisions.
+Written Dec 15, 2026 against web Version 115, updated for Version 166. Goal: a native port that never disagrees with the web app, with no re-litigation of product decisions.
 
 ## Parity contract
 
-- `docs/swift-parity-vectors.json`: golden vectors generated from the web core (config constants, band counting incl. edges, location normalization and coordinate rounding, exact API URLs, odds completeness states, timezone hour labels). Swift unit tests must reproduce every vector exactly before any UI work is judged.
+- `docs/swift-parity-vectors.json`: golden vectors generated from the web core by `node tools/vectors.js`, and checked on every change (config constants, band counting incl. edges, location normalization and coordinate rounding, exact API URLs, odds completeness states, plain chance of rain, timezone hour labels). Swift unit tests must reproduce every vector exactly before any UI work is judged.
 - Bands: Light 0.01 to under 0.1 in/hr, Med 0.1 to 0.3, Heavy over 0.3, liquid-equivalent including snow. Pooled ICON + UKMO + ECMWF + GFS ensemble members (v116, Dec 16, 2026), equal weight, denominator valid members, whole-percent rounding.
 - Coordinates rounded to 2 decimals before storage and every request. Precise GPS never stored or sent. This is a privacy invariant, not an implementation detail.
-- Fallback chain Open-Meteo, then NWS, then MET Norway. Empty responses continue the chain. Partial ensemble disclosed. Cache 20 min TTL, LRU 8, per-host breaker, retry 5/10/20 min.
+- Fallback chain Open-Meteo, then NWS, then MET Norway. Empty responses continue the chain. Partial ensemble disclosed. Hours without ensemble odds show the provider's own chance of precipitation, labelled and never split into bands; it comes from the value stamped one hour later, like the amount. Cache 20 min TTL, LRU 8, per-host breaker, retry 5/10/20 min.
 - Location behavior: open on current location, saved Default as instant placeholder and fallback, denied permission stops auto-asking until manual tap, user pick beats late GPS fix, shared-link place wins.
 - Errors plain language naming the service. Never blank; last good data stays, stale data labeled with timestamp and age.
 
@@ -21,7 +21,7 @@ Written Dec 15, 2026 against web Version 115. Goal: a native port that never dis
 | Saved forecast in localStorage (built-in forecast removed in v166) | Last-good cache |
 | Service worker offline shell | Native offline cache; no equivalent needed |
 | URL hash settings/share | Universal links with same query parameters (`lat`, `lon`, `tz`, `t`, `v`, `th`, `cols`) so web and native links interoperate |
-| CSP connect-src allowlist | App Transport Security exceptions: none needed, all 7 hosts are HTTPS; keep the same host allowlist in code review |
+| CSP connect-src allowlist | App Transport Security exceptions: none needed, all 8 hosts are HTTPS; keep the same host allowlist in code review |
 
 ## Decisions to make before building
 
