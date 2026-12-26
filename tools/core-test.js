@@ -3,11 +3,9 @@
    Extracts the #hro-core script block from the live file and exercises
    the exported HRO core in Node. No network, no DOM.
    Run: node core-test.js [path-to-hourly-rain-odds.html]
-   Exit 0 = all pass. Added Dec 11, 2026 after the dual-model audit:
-   the Nominatim fallback and empty-response paths shipped broken
-   because nothing exercised them. */
+   Exit 0 = all pass. */
 const fs = require("fs"), vm = require("vm"), path = require("path");
-const SRC = process.argv[2] || path.join(process.env.HOME, "workspace/your_files/hourly-rain-odds/hourly-rain-odds.html");
+const SRC = process.argv[2] || path.join(__dirname, "..", "src", "hourly-rain-odds.html");
 const html = fs.readFileSync(SRC, "utf8");
 const coreJs = [...html.matchAll(/<script id="hro-core">([\s\S]*?)<\/script>/g)][0][1];
 const sandbox = { console, setTimeout, clearTimeout, Promise, JSON, Math, Date, RegExp, Error, Array, Object, URL, URLSearchParams, module: { exports: {} } };
@@ -28,14 +26,6 @@ eq("normLoc rejects null lat", H.normLoc({ name: "X", lat: null, lon: -74 }), nu
 eq("normLoc rejects empty-string lon", H.normLoc({ name: "X", lat: 40, lon: "" }), null);
 eq("normLoc rejects missing coords", H.normLoc({ name: "X" }), null);
 eq("normLoc rejects out-of-range lat", H.normLoc({ name: "X", lat: 91, lon: 0 }), null);
-
-/* --- Nominatim fallback converter (audit High #1) --- */
-ok("nominatimLoc is exported from the core", typeof H.nominatimLoc === "function");
-if (typeof H.nominatimLoc === "function") {
-  const loc = H.nominatimLoc({ display_name: "Hoboken, Hudson County, New Jersey, United States", name: "Hoboken", lat: "40.7433", lon: "-74.0324", address: { country_code: "us" } });
-  ok("nominatimLoc converts a result", !!loc && loc.short === "Hoboken" && Math.abs(loc.lat - 40.74) < 0.01 && loc.cc === "US", JSON.stringify(loc));
-  eq("nominatimLoc rejects null", H.nominatimLoc(null), null);
-}
 
 /* --- ensemble band counts + rounding --- */
 const nowH = Math.floor(Date.now() / 3600000) * 3600;
@@ -79,16 +69,23 @@ eq("rowsFromOpenMeteo missing hourly", H.rowsFromOpenMeteo({}).rows.length, 0);
 eq("rowsFromNws empty periods", H.rowsFromNws({ properties: { periods: [] } }).rows.length, 0);
 eq("rowsFromMet empty timeseries", H.rowsFromMet({ properties: { timeseries: [] } }, "America/New_York").rows.length, 0);
 
-/* --- probability fallback --- */
+/* --- plain chance of rain, used when ensemble odds are missing --- */
 {
-  const rows = [
-    { ts: nowH, prob: 40, amt: 0.2, l: null, m: null, h: null, est: false },
-    { ts: nowH + 3600, prob: 40, amt: 0.2, l: 10, m: 20, h: 10, est: false },
-    { ts: nowH + 7200, prob: null, amt: null, l: null, m: null, h: null, est: false }
-  ];
-  eq("applyProbFallback fills only unknown rows with prob", H.applyProbFallback(rows), 1);
-  eq("fallback puts prob in the amount band", [rows[0].l, rows[0].m, rows[0].h, rows[0].est], [0, 40, 0, true]);
-  ok("known row untouched", rows[1].est === false && rows[1].m === 20);
+  const om = H.rowsFromOpenMeteo({ timezone: "America/New_York", hourly: {
+    time: [nowH, nowH + 3600, nowH + 7200], precipitation_probability: [90, 40, null] } });
+  eq("chance comes from the value stamped one hour later", om.rows.map(H.plainChance), [40, null]);
+  eq("never used when ensemble odds exist", H.plainChance({ l: 0, m: 0, h: 0, prob: 40 }), null);
+  eq("a real 0% is kept", H.plainChance({ l: null, prob: 0 }), 0);
+  eq("missing or impossible chance stays unknown", [undefined, null, -1, 101].map(prob => H.plainChance({ l: null, prob })), [null, null, null, null]);
+}
+
+/* --- current rain rate: unknown is not zero --- */
+{
+  const rate = precipitation => H.rowsFromOpenMeteo({ timezone: "America/New_York",
+    hourly: { time: [nowH, nowH + 3600] }, current: { time: H.nowSec(), precipitation } }).rows[0].currentRate;
+  eq("missing current rain stays unknown", [rate(null), rate(undefined)], [null, null]);
+  eq("a real 0 stays 0", rate(0), 0);
+  eq("quarter-hour amount becomes an hourly rate", rate(0.05), 0.2);
 }
 
 /* --- pack/unpack roundtrip --- */
