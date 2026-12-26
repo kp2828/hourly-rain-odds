@@ -303,9 +303,6 @@ body.sheet-open{overflow:hidden}
 .m15-slot.wet b{color:var(--now-line)}
 .m15-slot.first{font-weight:800;color:var(--ink)}
 .m15-slot.first b{color:var(--now-line)}
-.nowdetail{background:var(--sky);padding:6px 12px 7px;grid-column:1 / -1}
-.nd-text{font-size:11px;line-height:1.4;color:var(--muted);white-space:normal}
-.nd-type{font-weight:800}
 .grow.now{background:var(--now);font-weight:700}
 .grow.now .gcell:first-child{box-shadow:inset 3px 0 0 var(--now-line)}
 .hour{font-weight:700;letter-spacing:-.01em}
@@ -961,23 +958,7 @@ var HRO=(function(){
 	};
 })();
 if(typeof module!=="undefined"&&typeof document==="undefined"){
-	module.exports=Object.assign({},HRO,{
-		nominatimLoc:function(r){
-			return r&&HRO.normLoc({name:r.display_name||r.name,short:r.name,
-				lat:r.lat,lon:r.lon,cc:r.address&&r.address.country_code});
-		},
-		applyProbFallback:function(rows){
-			var count=0;
-			rows.forEach(function(r){
-				if(r.l!=null||r.prob==null) return;
-				r.l=r.m=r.h=r.n=0;
-				r.est=true;
-				r[r.amt>HRO.CFG.HEAVY_OVER?"h":r.amt>=HRO.CFG.MED_MIN?"m":"l"]=r.prob;
-				count++;
-			});
-			return count;
-		}
-	});
+	module.exports=HRO;
 }else {
 	var hroDebug=false;
 	try{hroDebug=/[?#&]debug=1(?:&|$)/.test(location.search+location.hash)||localStorage.getItem("hro.debug")==="1";}catch(e){}
@@ -1237,16 +1218,6 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 	function wetHour(r){
 		return r.amt>=CFG.LIGHT_MIN||H.total(r)>=CFG.NEXT_RAIN_MIN;
 	}
-	function firstDryAfter(rows,ts){
-		var previous=ts;
-		for(var r of rows){
-			if(r.ts<=ts) continue;
-			if(r.ts-previous!==3600||H.total(r)==null) return null;
-			if(!wetHour(r)) return r.ts;
-			previous=r.ts;
-		}
-		return null;
-	}
 	function outlook(rows,tz,now){ if(rows.some(function(r){return r.ts<=now&&now<r.ts+3600&&(weather[r.code]&&weather[r.code].type||r.currentRate>=CFG.LIGHT_MIN);} )) return ""; var onset=view.m15&&view.m15.onset;
 		for(var r of rows){
 			if(r.ts<=now&&now<r.ts+3600&&(weather[r.code]&&weather[r.code].type||r.currentRate>=CFG.LIGHT_MIN)) continue;
@@ -1281,8 +1252,6 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			var nowTxt=(p.weekday+", "+p.month+" "+p.day+" · "+p.hour+":"+p.minute+" "+p.dayPeriod).replace(/ /g,"\u00a0");
 			parts=['<span class="head-now">'+esc(nowTxt)+"</span>"];
 		}
-		var source=sourceLabel(view.src);
-		
 		if(nowRow&&(nowRow.phenomenon||nowRow.temp!=null||nowRow.amt!=null||nowRow.code!=null||nowRow.currentCode!=null)){
 			if(nowRow.currentCode!=null) nowRow=Object.assign({},nowRow,{code:nowRow.currentCode});
 			var wi=wxInfo(nowRow,tz);
@@ -1629,16 +1598,6 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 		});
 		existing.forEach(function(group){group.remove();});
 	}
-	function nowDetailHtml(r,rows,tz,now){
-		if(!wetHour(r)) return "";
-		var label=precipLabel(r);
-		var parts=['<b class="nd-type '+precipClass(r)+'">'+esc(label)+" forecast</b>"];
-		if(r.amt>=CFG.LIGHT_MIN) parts.push(esc(H.amtLabel(r.amt))+" this hour");
-		if(r.n) parts.push(H.total(r)+"% total · "+r.n+" members");
-		var end=firstDryAfter(rows,r.ts);
-		if(end) parts.push("below 20% at "+(H.dayKey(end,tz)!==H.dayKey(now,tz)?H.shortDay(end,tz)+" ":"")+H.hourLabel(end,tz));
-		return '<div class="nowdetail" data-ts="'+r.ts+'"><div class="nd-text">'+parts.join(" · ")+"</div></div>";
-	}
 	function renderGrid(rows,tz,now,nowRow){
 		if(!rows.length){
 			el.tableBox.innerHTML='<div class="ggrid"><div class="gmsg">'+esc(view.emptyMsg||"No forecast hours to show yet.")+"</div></div>";
@@ -1680,9 +1639,6 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 				'<div class="gcell cell-sky wx"><span class="cell-center"><span class="wx-ic" role="img" aria-label="'+esc(info.label)+'" title="'+esc(info.label)+'">'+wxImgTag(info.kind)+"</span></span></div>"+
 				'<div class="gcell cell-temp temp c-temp"><span class="cell-center"><span class="vh">'+(tempMode==="feels"?"Feels like ":"Temperature ")+'</span>'+tempHtml(tempMode==="feels"?r.feels:r.temp)+'</span></div><div class="gcell cell-hum c-hum"><span class="cell-center"><span class="vh">Humidity </span>'+n0(r.hum,"%")+'</span></div><div class="gcell cell-wind c-wind">'+windCell(r)+"</div>"+
 				'<div class="gcell c-pct cell-pct-l">'+cumPctCell(r,0)+'</div><div class="gcell c-pct cell-pct-m">'+cumPctCell(r,1)+'</div><div class="gcell c-pct cell-pct-h">'+cumPctCell(r,2)+"</div></div>";
-			if(now1){
-				
-			}
 			if(onsetTs&&onsetTs>=r.ts&&onsetTs<r.ts+3600&&onsetTs+900>now){
 				var slots="";
 				view.m15.slots.forEach(function(s){
@@ -1810,9 +1766,6 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 		},delay);
 	}
 	function tzFor(loc,tz){return H.validTz(tz)||loc.tz||"UTC";}
-	function sourceLabel(src){
-		return src==="nws"?"NWS":src==="met"?"MET Norway":src==="ens"?"Ensemble only":"";
-	}
 	function savedNotice(v){
 		var age=Math.floor((Date.now()-v.at)/36e5);
 		return "Saved forecast from "+H.fmtStamp(v.at,v.tz)+(age>=CFG.STALE_H?" ("+age+" hours old)":"")+".";
