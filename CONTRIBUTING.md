@@ -8,10 +8,11 @@ Please keep it that way.
 Edit `src/hourly-rain-odds.html`, the readable source. The shipped
 `index.html` is generated from it (minified) by the release process;
 never hand-edit `index.html`, your change would be overwritten.
-The deployed app runs with no build step, no server, no package
-manager, and no external fonts or scripts. Generating a release does
-require the maintainer's dev kit (gate, re-bake, minify, tag, push).
-Do not split the app into multiple runtime files.
+The deployed app is one static file: no server, no package manager, and
+no external fonts or scripts. Do not split it into multiple runtime files.
+
+The full path from change to live, including release, rollback and
+upkeep, is in [docs/PROCESS.md](docs/PROCESS.md).
 
 ## How to contribute
 
@@ -20,22 +21,14 @@ Do not split the app into multiple runtime files.
 2. Make the change in `src/hourly-rain-odds.html` (and `README.md` if
    it affects documented behavior).
 3. Open a pull request against `main`. One change per PR when possible.
-   CI runs syntax, version/changelog, baked-data, layout, audit, and
-   core tests. The maintainer regenerates `index.html` on release.
+   CI runs the same checks as `node tools/check.js`. The maintainer
+   regenerates `index.html` on release.
 4. Do not push directly to `main` and do not merge your own PR unless a
    maintainer asks you to.
 
-## Release checklist (maintainer)
+## Release (maintainer)
 
-1. Re-bake the fallback data (`#hro-baked`) in the source. The gate
-   and CI fail when the baked copy ended more than 6 hours ago.
-2. Run the dev-kit gate: JS syntax, 34 core unit tests, Chrome and
-   WebKit width sweeps at 320-430px, `file://` smoke test, baked
-   freshness. A skipped WebKit sweep is reported as skipped.
-3. Release script bumps the version line and CHANGELOG, minifies the
-   source into `index.html`, bumps the service worker cache name,
-   commits, tags `vN`, and pushes. GitHub Pages deploys from `main`
-   and may lag a minute behind.
+Follow [docs/PROCESS.md](docs/PROCESS.md), steps 3 to 5.
 
 ## What not to change
 
@@ -46,10 +39,9 @@ Do not split the app into multiple runtime files.
 
 ## Before opening a PR
 
-- Serve the folder (`python3 -m http.server`) and confirm the page
-  loads and fetches live data.
-- Check phone widths 320 to 430px: no horizontal scroll, header and
-  grid columns aligned, no cut-off text.
+- Run `node tools/check.js --build`. It covers phone widths 320 to 430px
+  with fixed sample weather.
+- Open the page once and confirm it loads live data, with no cut-off text.
 - Keep data-source attribution accurate (Open-Meteo, NWS, MET
   Norway, BigDataCloud, Nominatim).
 
