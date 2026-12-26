@@ -706,7 +706,8 @@ var HRO=(function(){
 				v=num(cur.relative_humidity_2m);if(v!=null) curRow.hum=v;
 				v=num(cur.wind_speed_10m);if(v!=null) curRow.wind=v;
 				v=num(cur.is_day);if(v!=null) curRow.day=v;
-				curRow.currentCode=num(cur.weather_code);curRow.currentRate=num(cur.precipitation)*4;
+				curRow.currentCode=num(cur.weather_code);
+				v=num(cur.precipitation);curRow.currentRate=v==null?null:v*4;
 				curRow.sunny=num(cur.direct_normal_irradiance_instant)>120;
 			}
 		}
