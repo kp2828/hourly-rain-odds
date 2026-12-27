@@ -1,9 +1,7 @@
 // Static audit: size breakdown, dead CSS, security sinks, PWA files, repo hygiene.
 const fs = require("fs"), path = require("path"), zlib = require("zlib");
-const home = process.env.HOME;
-const repoLocal = fs.existsSync("src/hourly-rain-odds.html");
-const repo = repoLocal ? "." : path.join(home, "workspace/goals/hourly-rain-odds-live-build/repo");
-const src = fs.readFileSync(repoLocal ? "src/hourly-rain-odds.html" : path.join(home, "workspace/your_files/hourly-rain-odds/hourly-rain-odds.html"), "utf8");
+const repo = path.join(__dirname, "..");
+const src = fs.readFileSync(path.join(repo, "src/hourly-rain-odds.html"), "utf8");
 const shipped = fs.readFileSync(path.join(repo, "index.html"), "utf8");
 const out = [];
 const kb = n => (n / 1024).toFixed(1) + "KB";
@@ -29,7 +27,7 @@ for (const f of ["sw.js", "favicon.svg", "apple-touch-icon.png", "icon-192.png",
 const sw = fs.readFileSync(path.join(repo, "sw.js"), "utf8");
 out.push("SW cache name " + (sw.match(/PREFIX \+ "v\d+"/) || [])[0] + " (bump on shell changes)");
 // repo hygiene
-for (const f of ["README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", ".gitignore", ".github/workflows/validate.yml", ".github/workflows/layout-check.yml", ".github/dependabot.yml"])
+for (const f of ["README.md", "CHANGELOG.md", "LICENSE", "SECURITY.md", "CONTRIBUTING.md", ".gitignore", ".github/workflows/validate.yml", ".github/workflows/layout-check.yml", ".github/workflows/live-check.yml", "docs/PROCESS.md", "AGENTS.md", ".github/dependabot.yml"])
   out.push("REPO " + f + " " + (fs.existsSync(path.join(repo, f)) ? "ok" : "MISSING"));
 // a11y static
 out.push("A11Y aria-labels " + (src.match(/aria-label/g) || []).length + " roles " + (src.match(/role=/g) || []).length + " alt " + (src.match(/alt=/g) || []).length + " viewport-zoom-lock " + /user-scalable=no/.test(src));

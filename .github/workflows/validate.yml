@@ -1,5 +1,8 @@
 name: validate
 
+# Fast checks on every push to main and every pull request. The same checks
+# run locally with: node tools/check.js
+
 on:
   push:
     branches: [main]
@@ -9,84 +12,34 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request replaces the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Set up Node
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
-
-      - name: Check JavaScript syntax
-        run: |
-          node -e '
-            const fs = require("fs");
-            for (const file of ["src/hourly-rain-odds.html", "index.html"]) {
-            const html = fs.readFileSync(file, "utf8");
-            const blocks = [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)]
-              .filter(m => !/type="(application\/json|application\/ld\+json)"/.test(m[1]));
-            if (!blocks.length) { console.error("no executable script blocks"); process.exit(1); }
-            blocks.forEach((m, i) => fs.writeFileSync(`/tmp/check-${i}.js`, m[2]));
-            console.log(file, "extracted", blocks.length, "executable script blocks");
-            }
-          '
-          for f in /tmp/check-*.js; do
-            node --check "$f" || exit 1
-          done
-
-      - name: Version line matches CHANGELOG
-        run: |
-          node -e '
-            const fs = require("fs");
-            for (const file of ["src/hourly-rain-odds.html", "index.html"]) {
-            const html = fs.readFileSync(file, "utf8");
-            const m = html.match(/Version (\d+) &middot; Built/);
-            if (!m) { console.error("no version line in index.html"); process.exit(1); }
-            const changelog = fs.readFileSync("CHANGELOG.md", "utf8");
-            const top = changelog.match(/^## \[(\d+)\]/m);
-            if (!top) { console.error("no version heading in CHANGELOG.md"); process.exit(1); }
-            if (m[1] !== top[1]) {
-              console.error(`version mismatch: index.html says ${m[1]}, CHANGELOG top is ${top[1]}`);
-              process.exit(1);
-            }
-            console.log(file, "version", m[1], "matches CHANGELOG");
-            }
-          '
-
-      - name: Service worker cache version matches app version
-        run: |
-          node -e '
-            const fs = require("fs");
-            const html = fs.readFileSync("index.html", "utf8");
-            const vm = html.match(/Version (\d+) &middot; Built/);
-            const sw = fs.readFileSync("sw.js", "utf8");
-            const sm = sw.match(/PREFIX \+ "v(\d+)"/);
-            if (!vm || !sm) { console.error("version or sw cache not found"); process.exit(1); }
-            if (vm[1] !== sm[1]) { console.error(`sw cache v${sm[1]} != app Version ${vm[1]}`); process.exit(1); }
-            console.log("sw cache v" + sm[1] + " matches app Version " + vm[1]);
-          '
-
-      - name: Baked fallback data is current
-        run: |
-          node -e '
-            const fs = require("fs");
-            const html = fs.readFileSync("index.html", "utf8");
-            const m = html.match(/<script id="hro-baked" type="application\/json">([\s\S]*?)<\/script>/);
-            if (!m) { console.error("no baked block"); process.exit(1); }
-            const b = JSON.parse(m[1]);
-            const now = Math.floor(Date.now() / 1000);
-            const first = b.rows[0][0], last = b.rows[b.rows.length - 1][0];
-            if (b.rows.length < 40) { console.error("too few baked rows:", b.rows.length); process.exit(1); }
-            if (last < now - 6*3600) { const msg = "baked data ended over 6 hours ago; last row " + new Date(last * 1000).toISOString(); if (process.env.GITHUB_EVENT_NAME === "pull_request") { console.warn("warning (release gate only):", msg); } else { console.error(msg); process.exit(1); } }
-            if (first > now + 3600) { console.error("baked data starts in the future; first row", new Date(first * 1000).toISOString()); process.exit(1); }
-            console.log("baked data current:", b.rows.length, "rows,", new Date(first * 1000).toISOString(), "to", new Date(last * 1000).toISOString());
-          '
-
-      - name: Static audit (size, dead CSS, sinks, PWA, repo hygiene)
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: tools/package-lock.json
+      - run: npm ci --prefix tools --no-audit --no-fund
+      - name: Syntax, one version everywhere, index.html built from source
+        run: node tools/static-check.js
+      - name: Static audit (size, dead CSS, sinks, PWA, repo files)
+        if: ${{ !cancelled() }}
         run: node tools/audit.js
-
       - name: Core unit tests
-        run: node tools/core-test.js src/hourly-rain-odds.html
+        if: ${{ !cancelled() }}
+        run: node tools/core-test.js
+      - name: Swift reference values match the app
+        if: ${{ !cancelled() }}
+        run: node tools/vectors.js --check
+      - name: Service worker tests
+        if: ${{ !cancelled() }}
+        run: node tools/sw-test.js

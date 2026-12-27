@@ -7,5 +7,5 @@
 *.swp
 *~
 
-# Node (unused by this project, kept for safety)
+# Node (tools only)
 node_modules/

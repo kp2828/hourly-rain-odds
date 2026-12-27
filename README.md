@@ -31,7 +31,7 @@
 <table align="center">
   <tr>
     <td align="center"><img src="assets/demo.gif" alt="Live demo: scrolling 48 hours, hourly cards, settings" width="300"><br><sub>Grid, hourly cards, settings</sub></td>
-    <td align="center"><img src="assets/screenshot-dark.png" alt="Hourly Rain Odds in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="300"><br><sub>48 hours at a glance</sub></td>
+    <td align="center"><img src="assets/screenshot-dark.png" alt="Hourly Rain Odds in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="300"><br><sub>48 hours at a glance (sample weather)</sub></td>
   </tr>
 </table>
 
@@ -81,6 +81,10 @@ precipitation that hour. Bands are mutually exclusive, so they can add
 up to less than 100% when some members predict dry or trace conditions.
 Amounts are liquid-equivalent, including snow.
 
+If the ensembles cannot load, each hour shows the forecast's own chance of
+rain instead. It is labelled, and it is never split into bands. A dash
+means unknown.
+
 ## Privacy
 
 No accounts, no analytics, no tracking, no backend. Coordinates are
@@ -88,9 +92,28 @@ rounded to 2 decimal places before storage and every request; precise
 GPS is never stored or sent. Saved places and preferences stay in your
 browser.
 
+The app contacts these services directly, and like any website they can
+see your IP address:
+
+| Service | What for | What it gets |
+| --- | --- | --- |
+| Open-Meteo | Forecast and odds | Rounded coordinates |
+| Open-Meteo geocoding | City search | What you type |
+| US National Weather Service, MET Norway | Backup forecast | Rounded coordinates |
+| BigDataCloud, then OpenStreetMap Nominatim | Naming your current location | Rounded coordinates |
+| ipwho.is | Estimating your city, only if device location fails or is denied | Your IP address |
+
 Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0),
 [US National Weather Service](https://www.weather.gov/documentation/services-web-api),
-[MET Norway](https://api.met.no/) (CC BY 4.0).
+[MET Norway](https://api.met.no/) (CC BY 4.0). Place names may include data
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+## Development
+
+One HTML file, no framework. [CONTRIBUTING.md](CONTRIBUTING.md) has the rules,
+[docs/PROCESS.md](docs/PROCESS.md) the path from change to live, and
+[CHANGELOG.md](CHANGELOG.md) the history. AI agents start at
+[AGENTS.md](AGENTS.md).
 
 ## License
 

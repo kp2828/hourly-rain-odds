@@ -1,0 +1,26 @@
+name: live-check
+
+# After a release reaches main, waits for GitHub Pages and confirms the live
+# site serves exactly the released files.
+
+on:
+  push:
+    branches: [main]
+    paths: [index.html, sw.js]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Live page matches this release
+        run: node tools/verify-live.js 15
