@@ -4,9 +4,10 @@
 //   odds-fail  ensemble says "too many requests"; plain chance of rain expected
 //   odds-part  ensemble covers only the first 24 hours
 //   null-rain  current.precipitation is missing
+//   snow       every hour is snow, with a known amount
 //   all-fail   every service is down
 //   loading    nothing ever answers
-const SCENARIOS = ["normal", "odds-fail", "odds-part", "null-rain", "all-fail", "loading"];
+const SCENARIOS = ["normal", "odds-fail", "odds-part", "null-rain", "snow", "all-fail", "loading"];
 function install(scenario, keepSaved) {
   try {
     if (!keepSaved) localStorage.clear();
@@ -31,6 +32,11 @@ function install(scenario, keepSaved) {
     daily: { time: [h0], sunrise: [h0 + 2 * H + 600], sunset: [h0 + 11 * H + 600] },
     minutely_15: { time: at([0]).map((_, i) => h0 + i * 900), precipitation: at([0, 0, 0, 0, 0, 0.01, 0.03]) }
   };
+  if (scenario === "snow") {
+    const h = forecast.hourly, all = (v) => time.map(() => v);
+    Object.assign(h, { precipitation: all(0.08), temperature_2m: all(28), apparent_temperature: all(20), weather_code: all(73) });
+    Object.assign(forecast.current, { temperature_2m: 28, apparent_temperature: 20, weather_code: 73, precipitation: 0.02 });
+  }
   const ensemble = { timezone: "America/New_York", hourly: { time } };
   for (const model of ["icon_seamless_eps", "ukmo_global_ensemble_20km", "ecmwf_ifs025_ensemble", "ncep_gefs025"]) {
     for (let m = 0; m < 5; m++) {

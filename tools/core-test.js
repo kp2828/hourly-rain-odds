@@ -133,6 +133,30 @@ eq("bandCounts 58 members pooled", H.bandCounts(Array(40).fill(0.05).concat(Arra
   ok("UTC+14 day ahead", H.dayKey(t, "Pacific/Kiritimati") !== H.dayKey(t, "Pacific/Niue"));
 }
 
+/* --- the big words in the header --- */
+{
+  const now = (o) => H.nowLabel(Object.assign({ total: 0 }, o));
+  const kinds = { Snow: ["Snow", "Heavy snow", "Snow grains"], Sleet: ["Freezing rain or sleet"], "Freezing drizzle": ["Freezing drizzle"],
+    Drizzle: ["Drizzle"], Thunderstorm: ["Thunderstorm", "Heavy thunderstorm", "Thunderstorm with hail"] };
+  for (const type in kinds) for (const label of kinds[type])
+    ok(label + " keeps its name at any amount", [null, 0, 0.03, 0.2, 0.5].every((a) => now({ type, label, rate: a, amt: a, temp: 28, total: 100 }) === label));
+  eq("wet, unknown kind, freezing: not called rain", now({ label: "Overcast", rate: 0.05, amt: 0.05, temp: 28 }), "Precipitation");
+  eq("dry sky keeps its name", now({ label: "Overcast", rate: 0, amt: 0, temp: 28 }), "Overcast");
+  // Rain, and wet hours warm enough for it, keep the words they had up to version 169.
+  const before = ({ type, label, rate, amt, total }) => {
+    let l = label;
+    if (type === "Rain" || rate >= 0.01) { const b = rate >= 0.01 ? rate : amt; l = (b > 0.3 ? "Heavy" : b >= 0.1 ? "Medium" : "Light") + " rain"; }
+    if (!type && ((amt != null && amt >= 0.01) || total >= 50)) l = amt > 0.3 ? "Heavy rain" : amt >= 0.1 ? "Rain" : "Light rain";
+    return l;
+  };
+  const steps = [null, 0, 0.005, 0.01, 0.05, 0.1, 0.3, 0.31, 1], bad = [];
+  for (const type of ["Rain", undefined]) for (const rate of steps) for (const amt of steps) for (const total of [0, 49, 50, 100]) for (const temp of [null, 36, 70]) {
+    const o = { type, label: type ? "Rain" : "Overcast", rate, amt, total, temp };
+    if (H.nowLabel(o) !== before(o)) bad.push(o);
+  }
+  eq("rain keeps its words exactly", bad, []);
+}
+
 console.log(fail ? "CORE TESTS FAILED (" + fail + " of " + (pass + fail) + ")" : "CORE TESTS PASS (" + pass + ")");
 process.exit(fail ? 1 : 0);
 

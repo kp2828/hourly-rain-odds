@@ -33,6 +33,9 @@ const EXPECT = {
     "notice says it is simpler": `note.includes("simpler chance of rain, not split")&&note.includes("Dashes mean unknown")` },
   "odds-part": { "split odds kept, rest plain": `light===25&&plain===23`, "notice counts hours": `note.includes("24 of 48 hours")` },
   "null-rain": { "unknown rate is not zero": `sub.includes("0.02 in per hour now")` },
+  snow: { "header says snow, with the amount": `q(".now-cond")==="Snow"&&sub.includes("0.08 in per hour now")`,
+    "no snow hour is called rain": `rows===48&&!/rain/i.test(q("#headNow")+sub+box+[...document.querySelectorAll("#tableBox .wx-ic")].map(e=>e.title).join())`,
+    "hourly view says snow": `(()=>{document.querySelector("#vtHourly").click();const s=q("#stripBox");document.querySelector("#vtGrid").click();return s.includes("Snow")&&!/rain/i.test(s);})()` },
   "all-fail": { "clear message, no rows": `rows===0&&box.includes("could not load")`, "notice offers a retry": `note.includes("Tap Refresh to retry")` },
   loading: { "loading message, no rows": `rows===0&&box.includes("Loading live weather")` }
 };

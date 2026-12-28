@@ -4,6 +4,14 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [170] - 2026 Dec 28
+
+- The big words in the header name what is falling. Snow, sleet, freezing
+  rain, drizzle and thunderstorms keep their own name when an amount is
+  known. Why: any amount turned them into "Light rain".
+- Something wet of an unknown kind says "Precipitation" at 35 degrees or
+  less, like the grid. Why: it is not known to be rain. Rain keeps its words.
+
 ## [169] - 2026 Dec 28
 
 - Easter eggs show their colors, and the Groundhog Day street is whole on

@@ -475,7 +475,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 169 &middot; Built Dec 28, 2026, 9:00 AM ET</div>
+  <div class="verline">Version 170 &middot; Built Dec 28, 2026, 9:18 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. If detailed odds cannot load, a single chance of rain from the forecast is shown instead. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -898,6 +898,17 @@ var HRO=(function(){
 		return rounded+" in";
 	}
 	function total(r){return r.l==null?null:r.l+r.m+r.h;}
+	// The big words in the header. Snow, ice, drizzle and storms keep their own name, whatever the
+	// amount. Rain is named by strength. Something wet of an unknown kind is only rain when it is warm enough.
+	function nowLabel(o){
+		if(o.type&&o.type!=="Rain") return o.label;
+		var wet=!o.type&&(o.amt>=CFG.LIGHT_MIN||o.total>=50);
+		if(!o.type&&!wet&&!(o.rate>=CFG.LIGHT_MIN)) return o.label;
+		if(!o.type&&o.temp!=null&&o.temp<=35) return "Precipitation";
+		var band=!wet&&o.rate>=CFG.LIGHT_MIN?o.rate:o.amt;
+		if(wet&&band>=CFG.MED_MIN&&!(band>CFG.HEAVY_OVER)) return "Rain";
+		return (band>CFG.HEAVY_OVER?"Heavy":band>=CFG.MED_MIN?"Medium":"Light")+" rain";
+	}
 	// The provider's own chance of precipitation, only for hours without ensemble odds.
 	// It is never split into Light, Med and Heavy.
 	function plainChance(r){return r.l==null&&r.prob!=null&&r.prob>=0&&r.prob<=100?Math.round(r.prob):null;}
@@ -938,7 +949,7 @@ var HRO=(function(){
 		bandCounts:bandCounts,applyEnsemble:applyEnsemble,oddsState:oddsState,
 		nwsCode:nwsCode,parseWindMph:parseWindMph,metSymbol:metSymbol,
 		nowSec:nowSec,visibleRows:visibleRows,isNowRow:isNowRow,hourLabel:hourLabel,dayKey:dayKey,shortDay:shortDay,localHour:localHour,
-		fmtStamp:fmtStamp,fmt:fmt,partsAt:partsAt,amtLabel:amtLabel,total:total,plainChance:plainChance,
+		fmtStamp:fmtStamp,fmt:fmt,partsAt:partsAt,amtLabel:amtLabel,total:total,plainChance:plainChance,nowLabel:nowLabel,
 		pack:pack,unpack:unpack,storeNew:storeNew,storePut:storePut,storeValid:storeValid
 	};
 })();
@@ -11004,7 +11015,12 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 				nh+=tc?'<span class="now-temp" style="color:'+tc+'">'+esc(Math.round(bigTemp)+"\u00b0")+"</span>":'<span class="now-temp">'+esc(Math.round(bigTemp)+"\u00b0")+"</span>";
 			}
 			if(bigTemp!=null&&Math.round(bigTemp)===69) nh+='<span class="now-nice">Nice.</span>';
-			var rate=nowRow.currentRate!=null?nowRow.currentRate:nowRow.amt; var condLabel=wi.label; if(nowPt==="Rain"||rate>=CFG.LIGHT_MIN){var band=rate>=CFG.LIGHT_MIN?rate:nowRow.amt; condLabel=(band>CFG.HEAVY_OVER?"Heavy":band>=CFG.MED_MIN?"Medium":"Light")+" rain";} if(!nowPt&&(wetNow||H.total(nowRow)>=50)){condLabel=nowRow.amt>CFG.HEAVY_OVER?"Heavy rain":nowRow.amt>=CFG.MED_MIN?"Rain":"Light rain"; wi={kind:"rain",label:condLabel}; nh='<span class="now-ic">'+wxImgTag(wi.kind)+"</span>"+nh.slice(nh.indexOf("</span>")+7);}
+			var rate=nowRow.currentRate!=null?nowRow.currentRate:nowRow.amt;
+			var condLabel=H.nowLabel({type:nowPt,label:wi.label,rate:rate,amt:nowRow.amt,temp:nowRow.temp,total:H.total(nowRow)});
+			if(!nowPt&&(wetNow||H.total(nowRow)>=50)&&/rain$/i.test(condLabel)){
+				wi={kind:"rain",label:condLabel};
+				nh='<span class="now-ic">'+wxImgTag(wi.kind)+"</span>"+nh.slice(nh.indexOf("</span>")+7);
+			}
 			if(nowPt==="Rain"&&H.localHour(now,tz)===0) condLabel="Midnight rain";
 			nh+='<span class="now-cond'+nowPtCls+'">'+esc(condLabel)+"</span>";
 			var subLead="";

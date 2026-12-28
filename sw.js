@@ -3,7 +3,7 @@
 // installable and lets the page open from its saved copy when the network
 // is offline or slow.
 const PREFIX = "hourly-rain-odds-shell-";
-const CACHE = PREFIX + "v169";
+const CACHE = PREFIX + "v170";
 const PAGE_WAIT_MS = 3000; // after this, open the saved page if there is one
 const SHELL = ["./", "index.html", "manifest.webmanifest", "favicon.svg",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
