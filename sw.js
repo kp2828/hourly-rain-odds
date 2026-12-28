@@ -1,9 +1,9 @@
-// Curb Your Forecast service worker: network-first page, cache-first icons.
+// Hourly Rain Odds service worker: network-first page, cache-first icons.
 // Live weather always comes from the network; this only makes the app
 // installable and lets the page open from its saved copy when the network
 // is offline or slow.
 const PREFIX = "hourly-rain-odds-shell-";
-const CACHE = PREFIX + "v167";
+const CACHE = PREFIX + "v166";
 const PAGE_WAIT_MS = 3000; // after this, open the saved page if there is one
 const SHELL = ["./", "index.html", "manifest.webmanifest", "favicon.svg",
   "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];

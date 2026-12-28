@@ -1,12 +1,11 @@
-# Curb Your Forecast brand
-
-The name for now, since version 167. It was Hourly Rain Odds before, and may
-go back. Under the icon it says "Curb".
+# Hourly Rain Odds brand
 
 ## Mark
-A shrugging man in front of the sun, in the rain. The small browser icon shows
-only his head. The icon of version 166, a cloud with three rain lines, is in the
-history of `favicon.svg`.
+Weather cloud with three crosswind rain lines. The lines are the product:
+Light, Med, and Heavy intensity, increasing in length.
+
+Master file: `favicon.svg` (also `assets/logo-mark.svg`). Do not redraw it;
+regenerate exports from the master.
 
 ## Colors
 | Token | Hex | Use |
@@ -43,5 +42,6 @@ load, uses the text color, never a band color.
 - Clear space: at least 12.5% of icon width on all sides.
 - Minimum size: 16px favicon; below that use the mark without text.
 - Do not add grey shelves, accent colors, outlines, or drop shadows.
-- Do not stretch or rotate the mark, or use the man without his tile.
+- Do not stretch, rotate, or place the cloud on a light background without
+  the sky tile.
 - Tagline: "Know how hard it might rain." Voice: calm, precise, plain.

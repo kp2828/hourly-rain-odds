@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-on-dark.png">
-    <img src="assets/logo-horizontal-on-light.png" alt="Curb Your Forecast — How hard is it going to rain?" width="560">
+    <img src="assets/logo-horizontal-on-light.png" alt="Hourly Rain Odds — How hard is it going to rain?" width="560">
   </picture>
 </p>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://kp2828.github.io/hourly-rain-odds/"><strong>Open Curb Your Forecast</strong></a>
+  <a href="https://kp2828.github.io/hourly-rain-odds/"><strong>Open Hourly Rain Odds</strong></a>
 
 </p>
 
@@ -31,7 +31,7 @@
 <table align="center">
   <tr>
     <td align="center"><img src="assets/demo.gif" alt="Live demo: scrolling 48 hours, hourly cards, settings" width="300"><br><sub>Grid, hourly cards, settings</sub></td>
-    <td align="center"><img src="assets/screenshot-dark.png" alt="Curb Your Forecast in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="300"><br><sub>48 hours at a glance (sample weather)</sub></td>
+    <td align="center"><img src="assets/screenshot-dark.png" alt="Hourly Rain Odds in dark mode showing hourly Light, Med, and Heavy precipitation odds alongside weather conditions" width="300"><br><sub>48 hours at a glance (sample weather)</sub></td>
   </tr>
 </table>
 
@@ -50,10 +50,10 @@ you choose.
 | 9 AM | 50% | 10% | 0% | 60% |
 | 3 PM | 10% | 10% | 40% | 60% |
 
-Same total. Very different hours. Curb Your Forecast shows the split for
+Same total. Very different hours. Hourly Rain Odds shows the split for
 each of the next 48 hours, so you can pick the better time to head outside.
 
-[Open Curb Your Forecast](https://kp2828.github.io/hourly-rain-odds/)
+[Open Hourly Rain Odds](https://kp2828.github.io/hourly-rain-odds/)
 
 ## What it shows
 

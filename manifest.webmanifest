@@ -1,6 +1,6 @@
 {
-  "name": "Curb Your Forecast",
-  "short_name": "Curb",
+  "name": "Hourly Rain Odds",
+  "short_name": "Rain Odds",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#123650",

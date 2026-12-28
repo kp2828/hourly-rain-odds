@@ -2,7 +2,7 @@ blank_issues_enabled: true
 contact_links:
   - name: Live app
     url: https://kp2828.github.io/hourly-rain-odds/
-    about: Open Curb Your Forecast
+    about: Open Hourly Rain Odds
   - name: Contributing guide
     url: https://github.com/kp2828/hourly-rain-odds/blob/main/CONTRIBUTING.md
     about: How to contribute
