@@ -4,6 +4,13 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [167] - 2026 Dec 27
+
+- Basic holidays: event name, date and icon only, in the header and
+  the grid. Large scene graphics (holiday, weather and sky) are
+  temporarily disabled; the painters stay in the file to switch
+  back on later. Why: keep it clean and simple for now.
+
 ## [166] - 2026 Dec 26
 
 Repairs only. The look, odds math and features are otherwise the same.

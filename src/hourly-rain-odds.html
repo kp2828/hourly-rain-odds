@@ -496,7 +496,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 166 &middot; Built Dec 26, 2026, 12:35 PM ET</div>
+  <div class="verline">Version 167 &middot; Built Dec 27, 2026, 11:29 PM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. If detailed odds cannot load, a single chance of rain from the forecast is shown instead. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -526,7 +526,7 @@ body.sheet-open{overflow:hidden}
         </button>
         <button type="button" class="sheet-row sheet-link effect-row" role="switch" id="stHolidays" aria-checked="true" aria-labelledby="holidaysLabel" aria-describedby="holidaysDesc">
           <span class="tile t-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v5M17 2v5M3 10h18M9 15l2 2 4-4"/></svg></span>
-          <span class="sheet-lab"><span id="holidaysLabel">Holidays</span><span class="effect-desc" id="holidaysDesc">Show event labels and holiday animations.</span></span>
+          <span class="sheet-lab"><span id="holidaysLabel">Holidays</span><span class="effect-desc" id="holidaysDesc">Show event labels and icons.</span></span>
           <span class="effect-switch" aria-hidden="true"></span>
         </button>
       </div>
@@ -2210,11 +2210,10 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 	function syncFx(){
 		var active=view&&!document.hidden&&document.visibilityState!=="hidden"&&!(fxMotion&&fxMotion.matches);
 		var now=H.nowSec(),code=null;
-		var kind=active&&fxHoliday&&fxHoliday[2];
-		if(!kind&&active&&fxRow&&(effects.weather||effects.sky)){
-			code=fxRow.code;
-			kind=forecastFx(fxRow,now);
-		}
+		// Basic mode (v167): holiday/event labels and icons only.
+		// Large scene graphics are temporarily disabled; painters stay
+		// in the file so they can be switched back on later.
+		var kind=null;
 		var meteorNote=$("meteorNote");
 		meteorNote.hidden=kind!=="meteor";
 		var regional=["dust","smoke","heat","santaAna","noreaster","flashFlood","tornado"].includes(kind);
