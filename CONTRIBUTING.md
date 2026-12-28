@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping with Hourly Rain Odds. This project is intentionally simple.
+Thanks for helping with Curb Your Forecast. This project is intentionally simple.
 Please keep it that way.
 
 ## Source of truth

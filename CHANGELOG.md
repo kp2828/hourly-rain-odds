@@ -1,8 +1,18 @@
 # Changelog
 
-All notable changes to Hourly Rain Odds. The version line in the page
+All notable changes to Curb Your Forecast (Hourly Rain Odds until version 166). The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
+
+## [167] - 2026 Dec 27
+
+- New name for now: Curb Your Forecast, with a new icon. Under the icon it
+  says "Curb". Why: the owner wants it, and it may go back later.
+- The web address, the repository, the source file and all saved places and
+  settings keep their old names. Why: links, home screen icons and saved data
+  keep working.
+- Nothing else changed: same odds, look and features.
+- To go back, revert the pull request of this release and raise the version.
 
 ## [166] - 2026 Dec 26
 
