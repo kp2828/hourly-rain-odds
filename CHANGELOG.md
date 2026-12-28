@@ -4,6 +4,12 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [169] - 2026 Dec 28
+
+- Easter eggs show their colors, and the Groundhog Day street is whole on
+  the third day. Why: a helper picture made for the first time inside a
+  clipped shape came out wrong and stayed wrong.
+
 ## [168] - 2026 Dec 28
 
 - New header scenes for rain, snow, storms, sky, holidays and New York
