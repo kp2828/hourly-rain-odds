@@ -1,4 +1,4 @@
-# Hourly Rain Odds — security policy
+# Curb Your Forecast — security policy
 
 This is a static single-page app. It has no server, no database, no
 accounts, and no secrets. The page fetches public forecast data in the
