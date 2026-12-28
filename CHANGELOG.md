@@ -4,6 +4,21 @@ All notable changes to Hourly Rain Odds. The version line in the page
 (`Version N · Built ...`) matches the version here. The live page and
 `main` are always the same version.
 
+## [168] - 2026 Dec 28
+
+- New header scenes for rain, snow, storms, sky, holidays and New York
+  days, with people, animals and streets. Why: the old drawings were
+  sparse, and rain and snow were only falling dots and lines.
+- Rain and snow scenes follow the strength: light, medium or heavy.
+- Weather, sky and holiday effects start on for everybody, once, also
+  where one had been switched off. The switches in Settings work as
+  before, and Reset display turns all three on.
+- Scenes slow down after 20 seconds without a touch, to save battery.
+- The page grows from 56 to about 118 KB compressed. It is still one file
+  that works offline.
+- 167 was live for a short time with a new name and was taken back, so its
+  number is not used again.
+
 ## [166] - 2026 Dec 26
 
 Repairs only. The look, odds math and features are otherwise the same.
