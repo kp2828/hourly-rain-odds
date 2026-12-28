@@ -475,7 +475,7 @@ body.sheet-open{overflow:hidden}
   <div class="vh" id="forecastStatus" role="status"></div>
   <div data-table id="tableBox"><div class="ggrid"><div class="gmsg">Loading live weather&hellip;</div></div></div>
   <details class="srcdetails"><summary class="srcsum">About &amp; sources</summary>
-  <div class="verline">Version 168 &middot; Built Dec 28, 2026, 1:31 AM ET</div>
+  <div class="verline">Version 169 &middot; Built Dec 28, 2026, 9:00 AM ET</div>
   <div class="foot" id="footNote">Percentages show precipitation odds by intensity. The bar adds them up. Light starts at 0.01 in, Med covers 0.10–0.30 in, and Heavy is over 0.30 in per hour. Amounts include melted snow and ice. If detailed odds cannot load, a single chance of rain from the forecast is shown instead. Dashes mean unavailable. Quarter-hour timing is approximate. Temperatures are in °F.</div>
   <div class="credits">Weather by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> (forecast, geocoding, ICON, UK Met Office, ECMWF, and NOAA GFS ensembles), with <a href="https://www.weather.gov/documentation/services-web-api" target="_blank" rel="noopener noreferrer">US National Weather Service</a> and <a href="https://api.met.no/" target="_blank" rel="noopener noreferrer">MET Norway</a> as backups. BigDataCloud looks up the city for device coordinates. If device location fails, ipwho.is can estimate your city from your IP address. Coordinates are rounded to two decimal places before requests and storage. Preferences and saved forecasts stay on this device.</div></details>
 </main>
@@ -3413,15 +3413,19 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 	// Part: kids/animals
 /** Drawings from v165. Each takes the time in seconds. */
 	function animalScenes(b) {
-		const { ctx, light, startPath, dot, line, oval, glow, stroke, at } = b;
+		const { ctx, light, startPath, dot, line, oval, stroke, at } = b;
 		const egg = new Path2D("M0 -8C6 -8 10 8 0 8S-6 -8 0 -8Z");
+		// Not glow: it makes its picture on the main canvas the first time, which goes wrong inside the egg's clip.
+		const shine = ctx.createRadialGradient(-3, -5, 0, -3, -5, 10);
+		shine.addColorStop(0, "#ffffff80");
+		shine.addColorStop(1, "#ffffff00");
 		function paintedEgg(x, tilt, ink, striped) {
 			at(x, 12);
 			ctx.rotate(tilt);
 			ctx.fillStyle = ink;
 			ctx.fill(egg);
 			ctx.clip(egg);
-			glow(-3, -5, 10, "#ffffff80");
+			dot(-3, -5, 10, shine);
 			stroke("#fff7e9", 1.8);
 			if (striped) {
 				line(-7, -2, 7, -2);
@@ -5009,18 +5013,18 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			box(-6.5, -4.4, 13, 2.8, "#cf4f44");
 			oval(0, 0, 10.4, 1.9, "#2e2d40");
 		}
+		const bare = () => sprite("hog head", 32, 28, () => {
+			ctx.translate(16, 15);
+			for (const s of [-1, 1]) {
+				dot(s * 10, -7, 4.2, deep);
+				dot(s * 10, -6.6, 2.6, "#e79a7a");
+			}
+			oval(0, 2, 13.4, 11, fur);
+			oval(0, -4, 8, 4, "#c17a4c");
+		});
 		/** His head, about 26 across. */
 		function face({ look = 0, shock = 0, lids = 0, smile = false, hat = "top", shades = false }) {
-			const head = sprite("hog head", 32, 28, () => {
-				ctx.translate(16, 15);
-				for (const s of [-1, 1]) {
-					dot(s * 10, -7, 4.2, deep);
-					dot(s * 10, -6.6, 2.6, "#e79a7a");
-				}
-				oval(0, 2, 13.4, 11, fur);
-				oval(0, -4, 8, 4, "#c17a4c");
-			});
-			ctx.drawImage(head, -16, -15, 32, 28);
+			ctx.drawImage(bare(), -16, -15, 32, 28);
 			oval(look * .7, 6, 9.4, 6, pale);
 			for (const s of [-1, 1]) {
 				const x = s * 5.4 + look;
@@ -5504,6 +5508,9 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			const buried = down >= 1;
 			if (!buried) {
 				const moving = c < 1.7 || c > 3.2 && c < 4.2;
+				// His head and the light around him are made before the clip, like the street on day three.
+				bare();
+				glow(-99, -99, 1, "#fff6e0a0");
 				ctx.save();
 				ctx.beginPath();
 				ctx.rect(0, -20, w, walk + 22 - 1.4 * sunk);
@@ -5619,6 +5626,8 @@ if(typeof module!=="undefined"&&typeof document==="undefined"){
 			});
 			ctx.drawImage(far, edge + left, 0, w, h);
 			if (q > 0) {
+				// Made before the clip: a picture first made inside one comes out wrong.
+				street(true);
 				ctx.save();
 				ctx.beginPath();
 				ctx.rect(0, 0, q, h);
