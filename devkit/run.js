@@ -1,7 +1,8 @@
 // Browser check at phone widths, with fixed sample weather (mock.js), so the
 // result never depends on a live service.
 //   node devkit/run.js [page.html ...] [--shots folder]
-// Default: the source and the shipped index.html. Exit code 0 = all pass.
+// Default: the old app in src/, then new-app.js for the shipped index.html.
+// Exit code 0 = all pass.
 // Every scenario checks what the page says. Every width checks that:
 //   - nothing overflows sideways, and header and grid fill the screen
 //   - the Settings button is inside the screen
@@ -14,7 +15,7 @@ const { open } = require("./browser"), { SCENARIOS, page } = require("./mock");
 const args = process.argv.slice(2), shotsAt = args.indexOf("--shots");
 const shots = shotsAt < 0 ? null : args.splice(shotsAt, 2)[1];
 const root = path.join(__dirname, "..");
-const files = (args.length ? args : [path.join(root, "src", "hourly-rain-odds.html"), path.join(root, "index.html")]).map((f) => path.resolve(f));
+const files = (args.length ? args : [path.join(root, "src", "hourly-rain-odds.html")]).map((f) => path.resolve(f));
 const WIDTHS = [320, 360, 375, 390, 414, 430];
 
 // In the page: q = one element's text, n = how many elements match.
@@ -87,5 +88,6 @@ async function check(browser, file, s) {
   for (const l of lines) console.log((l.ok ? "PASS " : "FAIL ") + l.text);
   const bad = lines.filter((l) => !l.ok).length;
   console.log(bad ? bad + " check(s) FAILED" : "ALL PASS");
-  process.exit(bad ? 1 : 0);
+  const shipped = args.length ? 0 : require("child_process").spawnSync(process.execPath, [path.join(__dirname, "new-app.js")], { stdio: "inherit" }).status;
+  process.exit(bad || shipped ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

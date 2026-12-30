@@ -9,3 +9,6 @@
 
 # Node (tools only)
 node_modules/
+
+# The old app, built to look at
+old-app.html

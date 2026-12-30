@@ -11,7 +11,7 @@ function world(saved) {
   const cache = { match: async () => w.page, put: async (k, r) => { w.page = r; } };
   const self = { registration: { scope: "https://x.github.io/app/" }, addEventListener: (t, f) => { w.handlers[t] = f; } };
   w.network = new Promise((res, rej) => { w.answer = res; w.drop = rej; });
-  vm.runInNewContext(code, { self, URL, Set, Promise, location: { origin: "https://x.github.io" },
+  vm.runInNewContext(code, { self, URL, Set, Promise, location: { origin: "https://x.github.io", href: "https://x.github.io/app/sw.js", toString() { return this.href; } },
     caches: { open: async () => cache }, fetch: () => w.network, setTimeout: (f) => w.timers.push(f) });
   w.open = () => {
     w.result = "waiting";
@@ -22,7 +22,7 @@ function world(saved) {
   w.timeUp = () => w.timers.forEach((f) => f());
   return w;
 }
-const resp = (name, good = true) => { const r = { name, ok: good, clone: () => r }; return r; };
+const resp = (name, good = true) => { const r = { name, ok: good, clone: () => r, arrayBuffer: async () => {}, headers: { get: () => "text/html" } }; return r; };
 const settle = async () => { for (let i = 0; i < 5; i++) await tick(); };
 
 (async () => {

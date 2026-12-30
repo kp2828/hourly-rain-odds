@@ -1,6 +1,6 @@
 // Every check GitHub runs, in one command.
 //   node tools/check.js                check everything
-//   node tools/check.js --build        build index.html first
+//   node tools/check.js --build        build old-app.html first
 //   node tools/check.js --no-browser   skip the Chrome phone-width check
 const { spawn, spawnSync } = require("child_process");
 const path = require("path");

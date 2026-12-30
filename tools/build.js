@@ -1,4 +1,5 @@
-// Build the shipped index.html from the readable source.
+// Build the old app (version 170) from its readable source, to old-app.html.
+// The shipped index.html is the new app and does not come from here.
 // Usage, from the repo root: npm ci --prefix tools   (first time only)
 //                            node tools/build.js
 const fs = require("fs");
@@ -11,6 +12,6 @@ async function build() {
 }
 module.exports = { build };
 if (require.main === module) build().then((out) => {
-  fs.writeFileSync(path.join(root, "index.html"), out);
-  console.log("built index.html", out.length, "bytes");
+  fs.writeFileSync(path.join(root, "old-app.html"), out);
+  console.log("built old-app.html", out.length, "bytes");
 }).catch((e) => { console.error(e); process.exit(1); });

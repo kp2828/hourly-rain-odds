@@ -62,6 +62,10 @@ each of the next 48 hours, so you can pick the better time to head outside.
 - **Rate and type**: rain, drizzle, snow, sleet, thunderstorms
 - **Temperature, feels-like, humidity, wind, and gusts** alongside the odds
 - **Grid or hourly cards**, light or dark
+- **Two looks**: None, or Kids with animated scenes for the weather, the sky
+  and holidays
+- **Critical weather warnings** from the National Weather Service, if you turn
+  them on (US only)
 - **Your places**: opens on your current location, with saved favorites
   one tap away
 
@@ -99,8 +103,9 @@ see your IP address:
 | --- | --- | --- |
 | Open-Meteo | Forecast and odds | Rounded coordinates |
 | Open-Meteo geocoding | City search | What you type |
-| US National Weather Service, MET Norway | Backup forecast | Rounded coordinates |
+| US National Weather Service, MET Norway | Backup forecast, and warnings if you turn them on | Rounded coordinates |
 | BigDataCloud, then OpenStreetMap Nominatim | Naming your current location | Rounded coordinates |
+| GitHub Pages | The app itself and its newer versions | Nothing extra |
 | ipwho.is | Estimating your city, only if device location fails or is denied | Your IP address |
 
 Weather data: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0),

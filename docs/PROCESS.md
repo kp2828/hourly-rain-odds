@@ -19,20 +19,22 @@ One topic per branch. Never commit straight to `main`.
 
 ## 2. Change and test
 
-Edit `src/hourly-rain-odds.html`, never `index.html`. Then run:
+Since version 171 `index.html` is the rewritten app, locked to the themes None
+and Kids. It is built in the owner's private repo. Never edit it here, and never
+build it from `src/`, which is the old app (version 170). Then run:
 
-    node tools/check.js --build
+    node tools/check.js
 
-It builds `index.html` and runs every check GitHub runs on a pull request:
+It runs every check GitHub runs on a pull request:
 
 | Check | What it protects |
 | --- | --- |
-| `tools/static-check.js` | Scripts parse, one version everywhere, `index.html` is built from the source |
+| `tools/static-check.js` | Scripts parse, one version everywhere, the page matches `version.json`, only known services |
 | `tools/audit.js` | Size, unused styles, required files |
-| `tools/core-test.js` | Odds math, hours, parsing |
-| `tools/vectors.js --check` | The Swift test values still match the app |
+| `tools/core-test.js` | Old app: odds math, hours, parsing |
+| `tools/vectors.js --check` | The Swift test values still match the old app |
 | `tools/sw-test.js` | Offline and slow-network page opening |
-| `devkit/run.js` | The page at six phone widths, with fixed sample weather |
+| `devkit/run.js` | The old app, then the shipped page (`devkit/new-app.js`), at six phone widths with fixed sample weather |
 
 - Checks use sample weather from `devkit/mock.js`, never live services.
   Repeated live calls can hit Open-Meteo's limit and hide the odds for you too.
@@ -56,12 +58,10 @@ In the same pull request, when they are affected:
 
 ## 4. Prepare a release
 
-    node tools/bump.js 167
-
-This sets the version in the source and `sw.js`, and adds a changelog
-heading. Write what changed and why. Run `node tools/check.js --build` again
-and commit. The `sw.js` version must change each release, or phones keep old
-icons and the old saved page.
+Build the new page in the private repo and copy `index.html`, `sw.js`,
+`version.json` and `manifest.webmanifest` here, all four from the same build.
+Add a changelog heading with the same number, and write what changed and why.
+Run `node tools/check.js` and commit.
 
 Batch small changes into one release instead of shipping each one.
 
@@ -83,7 +83,8 @@ GitHub Pages publishes `main` in a minute or two. `verify-live` waits up to 10
 minutes and passes only when the live files match exactly. The `live-check`
 action does the same after each release. Never move or delete a release tag.
 
-Muse's copy does not update itself. Give Muse the released `index.html`.
+A copy of version 171 or newer in Muse looks for updates on this address. An
+older copy does not: give Muse the released `index.html` once.
 
 ## 7. Roll back
 
@@ -104,6 +105,10 @@ connection. `sw.js` goes back too, so its saved copy is replaced as well. On a
 slow connection a phone may open the newer saved page once more first. Saved
 places and settings are not touched.
 
+**Back to the old app (version 170):** revert the pull request of version 171,
+and before it any newer release. Tested on Dec 30, 2026 in Chrome with fixed
+sample weather: places and settings stay, also offline.
+
 Rolling back Version 166 to 165 also brings back the old check that fails when
 the built-in forecast is expired. `validate` will be red then. The page is fine.
 
@@ -115,15 +120,10 @@ the built-in forecast is expired. `validate` will be red then. The page is fine.
 | `layout-check` | Changes to the page or `devkit` | Same; add `--shots` to see the screens |
 | `live-check` | Page changes reaching `main`, or by hand | Look at the `pages build and deployment` run, then rerun it |
 
-A pull request that changes the source without rebuilding `index.html` gets a
-warning, not a failure. On `main` it fails.
-
 ## Upkeep
 
 - **Each release:** glance at the Actions tab. Red on `main` gets fixed first.
 - **Monthly:** Dependabot opens pull requests for updates to GitHub Actions and
-  the minifier. Merge the Actions ones when green. For the minifier, run
-  `node tools/check.js --build` on its branch and commit `index.html` if it
-  changed, as part of a normal release.
+  the minifier. Merge them when green. Only the old app uses the minifier.
 - **When odds go missing for hours:** check Open-Meteo's status and model names
   before changing code.

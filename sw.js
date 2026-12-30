@@ -1,52 +1,45 @@
-// Hourly Rain Odds service worker: network-first page, cache-first icons.
-// Live weather always comes from the network; this only makes the app
-// installable and lets the page open from its saved copy when the network
-// is offline or slow.
-const PREFIX = "hourly-rain-odds-shell-";
-const CACHE = PREFIX + "v170";
-const PAGE_WAIT_MS = 3000; // after this, open the saved page if there is one
-const SHELL = ["./", "index.html", "manifest.webmanifest", "favicon.svg",
-  "apple-touch-icon.png", "icon-192.png", "icon-512.png", "icon-maskable-512.png"];
-const STATIC = new Set(SHELL.map((p) => new URL(p, self.registration.scope).pathname));
+// Keeps a copy of the page so the app opens without a connection. Weather always comes live.
+const HOME = new URL("./", location).pathname;
+// With the folder in its name, because all sites at this address share one list of caches.
+const CACHE = `rain-odds-next-6 ${HOME}`;
+const SHELL = ["./", "manifest.webmanifest", "favicon.svg", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
+const FILES = new Set(SHELL.slice(1).map((file) => HOME + file));
+/** A weak signal should not hold up the app, so after this the saved page opens. */
+const WAIT = 4000;
+
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+	e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(
-    ks.filter((k) => k !== CACHE && (k.startsWith(PREFIX) || /^hro-v\d+$/.test(k))).map((k) => caches.delete(k))))
-    .then(() => self.clients.claim()));
+	// Every older cache with a page of this folder, also from the app that was here before. Other folders keep theirs.
+	const clean = async () => {
+		for (const key of await caches.keys())
+			if (key !== CACHE && (await (await caches.open(key)).match("./"))) await caches.delete(key);
+	};
+	e.waitUntil(clean());
 });
-// Resolves once the whole page has arrived and been saved, so a stalled
-// download counts as slow too. A page that cannot be saved is still returned.
-async function pageFromNetwork(request) {
-  const r = await fetch(request);
-  if (r.ok) {
-    try { await (await caches.open(CACHE)).put("index.html", r.clone()); } catch (err) {}
-  }
-  return r;
-}
-async function openPage(network) {
-  const timeUp = new Promise((done) => setTimeout(done, PAGE_WAIT_MS));
-  const r = await Promise.race([network.catch(() => null), timeUp]);
-  if (r) return r;
-  const saved = await caches.open(CACHE).then((c) => c.match("index.html")).catch(() => null);
-  return saved || network;
-}
 self.addEventListener("fetch", (e) => {
-  const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (e.request.mode === "navigate") {
-    const network = pageFromNetwork(e.request);
-    e.waitUntil(network.catch(() => {})); // a late answer still updates the saved copy
-    e.respondWith(openPage(network));
-    return;
-  }
-  if (!STATIC.has(url.pathname)) return; // dynamic same-origin: network only
-  e.respondWith(caches.open(CACHE).then((c) => c.match(e.request)).then((hit) => hit || fetch(e.request).then((r) => {
-    if (r.ok) {
-      const copy = r.clone();
-      e.waitUntil(caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {}));
-    }
-    return r;
-  })));
+	const url = new URL(e.request.url);
+	if (e.request.method !== "GET" || url.origin !== location.origin) return;
+	// Only the page itself may stand in for the page. An icon opened in a tab must not take its place.
+	const page = e.request.mode === "navigate" && (url.pathname === HOME || url.pathname === `${HOME}index.html`);
+	// The app checks its pictures, version.json and new versions itself, with time limits of its own.
+	if (!page && !FILES.has(url.pathname)) return;
+	const saved = () => caches.open(CACHE).then((c) => c.match(page ? "./" : e.request)).catch(() => undefined);
+	const live = fetch(e.request).then(async (r) => {
+		if (!page || !r.ok) return r;
+		const copy = r.clone();
+		// All of it has to be here, or a download that stops half way would open as an empty screen.
+		await r.clone().arrayBuffer();
+		if ((r.headers.get("content-type") ?? "").includes("text/html"))
+			await caches.open(CACHE).then((c) => c.put("./", copy)).catch(() => {});
+		return r;
+	});
+	// A page that comes too late for now is still kept for the next opening.
+	e.waitUntil(live.catch(() => {}));
+	const answer = async () => {
+		const r = await Promise.race([live.catch(() => null), new Promise((ok) => setTimeout(ok, WAIT))]);
+		return r?.ok ? r : ((await saved()) ?? live);
+	};
+	e.respondWith(answer());
 });
