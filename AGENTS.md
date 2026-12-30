@@ -4,7 +4,12 @@ Applies to Claude, Muse, Codex and any other agent working in this repo.
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and
 [docs/PROCESS.md](docs/PROCESS.md) for the steps. The short version:
 
-- **Edit `src/hourly-rain-odds.html`.** `index.html` is built from it.
+- **Since version 171 `index.html` is the rewritten app, locked to the themes
+  None and Kids.** It is built in the owner's private repo and copied here
+  with `sw.js`, `version.json` and `manifest.webmanifest`. Never edit those
+  four by hand, and never build them from `src/`.
+- **`src/hourly-rain-odds.html` is the old app, version 170.** It is kept to
+  go back to. Do not work on it unless the owner asks.
 - **Never commit straight to `main`.** `main` is live. Branch, then open a
   pull request. The owner decides when it merges.
 - **Never remove or replace the Light / Med / Heavy columns.** Do not change
@@ -12,7 +17,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for the rules and
 - **No tracking, accounts, API keys, backend or extra runtime files.**
 - **Unknown stays unknown.** Show a dash or say so. Never turn missing data
   into 0, and never present a guess as detailed odds.
-- **Run `node tools/check.js --build` before every push.** A bug fix gets a
+- **Run `node tools/check.js` before every push.** A bug fix gets a
   test that fails without it.
 - **Test with `devkit/mock.js`, not live weather calls.** Repeated calls hit
   Open-Meteo's limit and hide the odds for real users on the same network.

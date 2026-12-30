@@ -1,8 +1,21 @@
 # Changelog
 
 All notable changes to Hourly Rain Odds. The version line in the page
-(`Version N · Built ...`) matches the version here. The live page and
+(Settings, at the bottom) starts with the number here. The live page and
 `main` are always the same version.
+
+## [171] - 2026 Dec 30
+
+- The page is now the rewritten app, with two themes: None and Kids. It
+  starts on Kids. Why: it has the new header and settings and many fixes,
+  and carrying them over one by one would build the same app twice.
+- New: a Precip column with the whole chance, lower rows, a place for
+  themes in Settings, and optional warnings from the National Weather
+  Service, off until asked for.
+- Saved places, the default place and display settings carry over.
+- The app looks for a newer version on this address and opens it by itself.
+- The old app stays whole in `src/` and under the tag `v170`. Going back is
+  one revert: see "Roll back" in `docs/PROCESS.md`.
 
 ## [170] - 2026 Dec 28
 

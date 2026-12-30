@@ -5,9 +5,10 @@ Please keep it that way.
 
 ## Source of truth
 
-Edit `src/hourly-rain-odds.html`, the readable source. The shipped
-`index.html` is generated from it (minified) by the release process;
-never hand-edit `index.html`, your change would be overwritten.
+Since version 171 the shipped `index.html` is the rewritten app. It is built
+in the owner's private repo, so never hand-edit it here.
+`src/hourly-rain-odds.html` is the old app, version 170, kept to go back to.
+Open an issue for changes to the app.
 The deployed app is one static file: no server, no package manager, and
 no external fonts or scripts. Do not split it into multiple runtime files.
 
@@ -19,11 +20,10 @@ upkeep, is in [docs/PROCESS.md](docs/PROCESS.md). AI agents also follow
 
 1. Branch from `main` (for example `feature/shorter-name` or
    `fix/header-alignment`).
-2. Make the change in `src/hourly-rain-odds.html`, and update the docs it
+2. Make the change, and update the docs it
    affects (step 3 of the process lists them).
 3. Open a pull request against `main`. One change per PR when possible.
-   CI runs the same checks as `node tools/check.js`. The maintainer
-   regenerates `index.html` on release.
+   CI runs the same checks as `node tools/check.js`.
 4. Do not push directly to `main` and do not merge your own PR unless a
    maintainer asks you to.
 
@@ -40,7 +40,7 @@ Follow [docs/PROCESS.md](docs/PROCESS.md), steps 4 to 6.
 
 ## Before opening a PR
 
-- Run `node tools/check.js --build`. It covers phone widths 320 to 430px
+- Run `node tools/check.js`. It covers phone widths 320 to 430px
   with fixed sample weather.
 - Open the page once and confirm it loads live data, with no cut-off text.
 - Keep data-source attribution accurate (Open-Meteo, NWS, MET

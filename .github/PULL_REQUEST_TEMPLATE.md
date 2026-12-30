@@ -7,9 +7,9 @@
 - [ ] Edited `src/hourly-rain-odds.html`, not `index.html`.
 - [ ] Did not remove or replace the Light / Med / Heavy numbers or headers.
 - [ ] Did not add tracking, accounts or an API key.
-- [ ] `node tools/check.js --build` passes.
+- [ ] `node tools/check.js` passes.
 - [ ] Docs updated where affected (step 3 of `docs/PROCESS.md`).
-- [ ] For a release: version bumped with `tools/bump.js`, changelog says what and why.
+- [ ] For a release: the four page files come from one build, changelog says what and why.
 
 ## Screenshots
 

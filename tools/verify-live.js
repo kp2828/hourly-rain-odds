@@ -6,7 +6,7 @@ const end = Date.now() + (Number(process.argv[2]) || 0) * 60000;
 const hash = (b) => createHash("sha256").update(b).digest("hex");
 async function differing() {
   const out = [];
-  for (const f of ["index.html", "sw.js"]) {
+  for (const f of ["index.html", "sw.js", "version.json"]) {
     const want = hash(fs.readFileSync(path.join(__dirname, "..", f)));
     const r = await fetch(SITE + f + "?check=" + Date.now(), { cache: "no-store" });
     const got = r.ok ? hash(Buffer.from(await r.arrayBuffer())) : "HTTP " + r.status;
