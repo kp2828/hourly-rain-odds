@@ -2,5 +2,5 @@
   "name": "hourly-rain-odds-tools",
   "private": true,
   "description": "Build tool for index.html. The app itself has no dependencies.",
-  "dependencies": { "html-minifier-terser": "^7.2.0" }
+  "dependencies": { "html-minifier-terser": "^8.0.0" }
 }
